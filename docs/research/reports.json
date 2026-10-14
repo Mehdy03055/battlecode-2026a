@@ -1,0 +1,290 @@
+[
+  {
+    "edition": "Battlecode 2026: Uneasy Alliances",
+    "title": "2026 Postmortem by “Generalized Stroke’s Theorem” (2nd Overall)",
+    "url": "https://battlecode.org/assets/files/postmortem-2026-generalized-strokes-theorem.pdf",
+    "pages": 10,
+    "sha256": "1a18b872f0c62f88089746e70b61476d49508d223bc1cdcf9e323269fe5bc430",
+    "download": "postmortem-2026-generalized-strokes-theorem.pdf",
+    "review": "sections stratégie et méthode étudiées"
+  },
+  {
+    "edition": "Battlecode 2026: Uneasy Alliances",
+    "title": "2026 Postmortem by “food”",
+    "url": "https://www.alext.app/Battlecode_Postmortem_2026.pdf",
+    "pages": 32,
+    "sha256": "055c7350600e45c84e9af0afd3eaae1badd545b71891bb495c1df51d871c547c",
+    "download": "Battlecode_Postmortem_2026.pdf",
+    "review": "extraits thématiques"
+  },
+  {
+    "edition": "Battlecode 2026: Uneasy Alliances",
+    "title": "2026 Postmortem by “3MiceWalkIntoABar”",
+    "url": "https://www.outercloud.dev/blogs/battlecode-2026/",
+    "review": "page ouverte, sections consultées"
+  },
+  {
+    "edition": "Battlecode 2026: Uneasy Alliances",
+    "title": "2026 Postmortem by “Lorem Ipsum”",
+    "url": "https://battlecode.org/assets/files/postmortem-2026-lorem-ipsum.pdf",
+    "pages": 14,
+    "sha256": "f7ee269d02e75d215df2a8e5b41875e75fb8b096c07e8b94d98868895add54ed",
+    "download": "postmortem-2026-lorem-ipsum.pdf",
+    "review": "extraits thématiques"
+  },
+  {
+    "edition": "Battlecode 2026: Uneasy Alliances",
+    "title": "2026 Postmortem by “Sloppy Joe Pirates”",
+    "url": "https://youtu.be/8PEjZTzAjSA",
+    "review": "indexé seulement"
+  },
+  {
+    "edition": "Battlecode 2025: Chromatic Conflict",
+    "title": "2025 Postmortem by “Just Woke Up” (1st Overall)",
+    "url": "https://battlecode.org/assets/files/postmortem-2025-just-woke-up.pdf",
+    "pages": 24,
+    "sha256": "92d6d22dd3cb4ae665aa53f5e302b74ac70dd7c3348c8e9b8d6b511bb0de9e91",
+    "download": "postmortem-2025-just-woke-up.pdf",
+    "review": "sections stratégie et méthode étudiées"
+  },
+  {
+    "edition": "Battlecode 2025: Chromatic Conflict",
+    "title": "2025 Postmortem by “confused” (2nd Overall)",
+    "url": "https://battlecode.org/assets/files/postmortem-2025-confused.pdf",
+    "pages": 12,
+    "sha256": "cee5d84d1f9061c53d1b291390f6478de8a080a35387f9b995b4fe33b8314554",
+    "download": "postmortem-2025-confused.pdf",
+    "review": "sections stratégie et méthode étudiées"
+  },
+  {
+    "edition": "Battlecode 2025: Chromatic Conflict",
+    "title": "2025 Postmortem by “Om Nom” (3rd Overall)",
+    "url": "https://battlecode.org/assets/files/postmortem-2025-om-nom.pdf",
+    "pages": 14,
+    "sha256": "9b2e2ddae76c55aeb1ee3e233c739d656ea1913ce761d0c11270263dbd974484",
+    "download": "postmortem-2025-om-nom.pdf",
+    "review": "extraits thématiques"
+  },
+  {
+    "edition": "Battlecode 2025: Chromatic Conflict",
+    "title": "2025 Postmortem by “SPAARK” (HS 1st)",
+    "url": "https://battlecode.org/assets/files/postmortem-2025-spaark.pdf",
+    "pages": 24,
+    "sha256": "548c38031b9439c564d3689d7f81074a2167b26dc4d161209051e6256397c3e1",
+    "download": "postmortem-2025-spaark.pdf",
+    "review": "extraits thématiques"
+  },
+  {
+    "edition": "Battlecode 2025: Chromatic Conflict",
+    "title": "2025 Postmortem by “The Kragle”",
+    "url": "https://battlecode.org/assets/files/postmortem-2025-the-kragle.pdf",
+    "pages": 20,
+    "sha256": "10deeebfdcf0cfac3b44be6e27405cb66e474300def46e563c941b56f1314abd",
+    "download": "postmortem-2025-the-kragle.pdf",
+    "review": "extraits thématiques"
+  },
+  {
+    "edition": "Battlecode 2024: Breadwars",
+    "title": "2024 Postmortem by “cout for clout” (HS 1st)",
+    "url": "https://battlecode.org/assets/files/postmortem-2024-cout-for-clout.pdf",
+    "pages": 12,
+    "sha256": "14ac14b5555b327eb3e336ac6ddf032ee340d41f7d16e59d8b2820f21ad6e0f3",
+    "download": "postmortem-2024-cout-for-clout.pdf",
+    "review": "extraits thématiques"
+  },
+  {
+    "edition": "Battlecode 2024: Breadwars",
+    "title": "2024 Postmortem by “muskellunge” (13th)",
+    "url": "https://dteather.com/blogs/battlecode24/",
+    "review": "page ouverte, sections consultées"
+  },
+  {
+    "edition": "Battlecode 2024: Breadwars",
+    "title": "A Guide to Battlecode",
+    "url": "https://battlecode.org/assets/files/battlecode-guide-xsquare.pdf",
+    "pages": 18,
+    "sha256": "2c0649fbc7b4e340f8735842b98bfc821194e060a984adaccb9e777bd79146d8",
+    "download": "battlecode-guide-xsquare.pdf",
+    "review": "sections stratégie et méthode étudiées"
+  },
+  {
+    "edition": "Battlecode 2023: Tempest",
+    "title": "2023 Postmortem by “Gone Fishin’” (2nd)",
+    "url": "https://battlecode.org/assets/files/postmortem-2023-gone-fishin.pdf",
+    "pages": 11,
+    "sha256": "76dfdafdbd456c648cfc2c0b4544f72c9d233b28a1aa323ac334d2ade9b2ba11",
+    "download": "postmortem-2023-gone-fishin.pdf",
+    "review": "sections stratégie et méthode étudiées"
+  },
+  {
+    "edition": "Battlecode 2023: Tempest",
+    "title": "2023 Postmortem by “4 Musketeers” (3rd)",
+    "url": "https://battlecode.org/assets/files/postmortem-2023-4-musketeers.pdf",
+    "pages": 18,
+    "sha256": "dc9266a84cc45329610a822e04a1b402bf5ff635d040cfd7d70a4e22dbf5b416",
+    "download": "postmortem-2023-4-musketeers.pdf",
+    "review": "extraits thématiques"
+  },
+  {
+    "edition": "Battlecode 2023: Tempest",
+    "title": "2023 Postmortem by “don’t @ me” (7th)",
+    "url": "https://battlecode.org/assets/files/postmortem-2023-dont-at-me.pdf",
+    "pages": 23,
+    "sha256": "2cb097f0bbc221a4150befdf49e174e8d43b228657989a78a347e3cc43d1c3dc",
+    "download": "postmortem-2023-dont-at-me.pdf",
+    "review": "extraits thématiques"
+  },
+  {
+    "edition": "Battlecode 2023: Tempest",
+    "title": "2023 Postmortem by “no thoughts head empty” (Newbie 2nd)",
+    "url": "https://battlecode.org/assets/files/postmortem-2023-no-thoughts.pdf",
+    "pages": 4,
+    "sha256": "536c6a69dc4c1aa2b77ba0a421e0aac12f947299aea5a03c91c820ead901e6ae",
+    "download": "postmortem-2023-no-thoughts.pdf",
+    "review": "extraits thématiques"
+  },
+  {
+    "edition": "Battlecode 2022: Mutation",
+    "title": "2022 Postmortem by “5 Musketeers” (7th-8th)",
+    "url": "https://battlecode.org/assets/files/postmortem-2022-5-musketeers.pdf",
+    "pages": 14,
+    "sha256": "4fa12e94bf58c61314a0a5d8f5af2d9259738d1a59b72f36091785c52a732119",
+    "download": "postmortem-2022-5-musketeers.pdf",
+    "review": "extraits thématiques"
+  },
+  {
+    "edition": "Battlecode 2021: Campaign",
+    "title": "2021 Postmortem by “Baby Ducks” (1st)",
+    "url": "http://web.mit.edu/agrebe/www/battlecode/21/index.html",
+    "review": "accès web indisponible"
+  },
+  {
+    "edition": "Battlecode 2021: Campaign",
+    "title": "2021 Postmortem by “Malott Fat Cats” (4th)",
+    "url": "https://battlecode.org/assets/files/postmortem-2021-malott-fat-cats.pdf",
+    "pages": 11,
+    "sha256": "8cc614fab62e352c703ff1848abc0d5e256092c11fa61778ee516fae7c9cac9e",
+    "download": "postmortem-2021-malott-fat-cats.pdf",
+    "review": "extraits thématiques"
+  },
+  {
+    "edition": "Battlecode 2021: Campaign",
+    "title": "2021 Postmortem by “wololo” (7th-8th)",
+    "url": "https://battlecode.org/assets/files/postmortem-2021-wololo.pdf",
+    "pages": 22,
+    "sha256": "3baac83e4cf94f4e5005570453b31b29155d962e8ef0edae6ce378ca0d0a0433",
+    "download": "postmortem-2021-wololo.pdf",
+    "review": "extraits thématiques"
+  },
+  {
+    "edition": "Battlecode 2021: Campaign",
+    "title": "2021 Postmortem by “California Roll” / “Chop Suey” (9th-12th)",
+    "url": "https://blog.stoneztao.com/posts/bc21/",
+    "review": "page ouverte, sections consultées"
+  },
+  {
+    "edition": "Battlecode 2021: Campaign",
+    "title": "2021 Postmortem by “Three Musketeers” (9th-12th)",
+    "url": "https://battlecode.org/assets/files/postmortem-2021-musketeers.pdf",
+    "pages": 12,
+    "sha256": "6e7dfa0e780efd582216ec3018a16ce0b1e8d4f128122156d0e1bcddb3ef9d4f",
+    "download": "postmortem-2021-musketeers.pdf",
+    "review": "extraits thématiques"
+  },
+  {
+    "edition": "Battlecode 2021: Campaign",
+    "title": "2021 Postmortem by “llllllll’s Disciple” (HS 3rd)",
+    "url": "https://ivyzhang.me/bc21-postmortem",
+    "review": "page ouverte, sections consultées"
+  },
+  {
+    "edition": "Battlecode 2020: Soup",
+    "title": "2020 Postmortem by “Java Best Waifu” (1st)",
+    "url": "https://battlecode.org/assets/files/postmortem-2020-java-best-waifu.pdf",
+    "pages": 10,
+    "sha256": "e7bf0f42b7df3f5b7982bd04d16197104b7e8297f2ba26e4384249b51ee754ce",
+    "download": "postmortem-2020-java-best-waifu.pdf",
+    "review": "extraits thématiques"
+  },
+  {
+    "edition": "Battlecode 2020: Soup",
+    "title": "2020 Postmortem by “Battlegaode” (3rd)",
+    "url": "http://web.mit.edu/agrebe/www/battlecode/20/index.html",
+    "review": "accès web indisponible"
+  },
+  {
+    "edition": "Battlecode 2020: Soup",
+    "title": "2020 Postmortem by “The High Ground” (4th)",
+    "url": "https://battlecode.org/assets/files/postmortem-2020-the-high-ground.pdf",
+    "pages": 12,
+    "sha256": "9ca184f73c229f09d57ec6c7dcac867bae0447090e265e6712774f911086b5ec",
+    "download": "postmortem-2020-the-high-ground.pdf",
+    "review": "extraits thématiques"
+  },
+  {
+    "edition": "Battlecode 2020: Soup",
+    "title": "2020 Postmortem by “Bowl of Chowder” (5th-6th)",
+    "url": "https://stonet2000.github.io/battlecode/2020/",
+    "review": "page ouverte, sections consultées"
+  },
+  {
+    "edition": "Battlecode 2020: Soup",
+    "title": "2020 Postmortem by “confused” (HS 2nd)",
+    "url": "https://battlecode.org/assets/files/postmortem-2020-confused.pdf",
+    "pages": 24,
+    "sha256": "e1c1fa94fec925bf164d156f215727b519966ed20ffafa78453958019fc978f1",
+    "download": "postmortem-2020-confused.pdf",
+    "review": "extraits thématiques"
+  },
+  {
+    "edition": "Battlecode 2019: Crusade",
+    "title": "“smite” (1st)",
+    "url": "https://battlecode.org/assets/files/postmortem-2019-smite.pdf",
+    "pages": 13,
+    "sha256": "278075b3e8b1f2f99cb7f2037c91602a561d578021fe15e4ec15d7e9cd0ef9ef",
+    "download": "postmortem-2019-smite.pdf",
+    "review": "extraits thématiques"
+  },
+  {
+    "edition": "Battlecode 2019: Crusade",
+    "title": "“Big Red Battlecode” (Finalist)",
+    "url": "https://battlecode.org/assets/files/postmortem-2019-big-red-battlecode.pdf",
+    "pages": 8,
+    "sha256": "14bdc356f9ef3789f3d75ae41f0edfe324d35195b28a783c4f71c34a852bc2d1",
+    "download": "postmortem-2019-big-red-battlecode.pdf",
+    "review": "extraits thématiques"
+  },
+  {
+    "edition": "Battlecode 2019: Crusade",
+    "title": "“Oak’s Last Disciple”",
+    "url": "https://battlecode.org/assets/files/postmortem-2019-oak.pdf",
+    "pages": 6,
+    "sha256": "33ec73a9116e9b2198ae1346ffe8cdd700e39e2ac5bb7f9c99eb7c48e7cda9b3",
+    "download": "postmortem-2019-oak.pdf",
+    "review": "extraits thématiques"
+  },
+  {
+    "edition": "Battlecode 2019: Crusade",
+    "title": "“Double J” (17th-32nd)",
+    "url": "https://github.com/programjames/BC19Bot/blob/master/Battlecode%202019%20Postmortem/Battlecode%202019%20Postmortem.md",
+    "review": "indexé seulement"
+  },
+  {
+    "edition": "Cambridge Easter 2026",
+    "title": "Pantheon",
+    "url": "https://github.com/HerbertTheBird/Cambridge-Battlecode/blob/main/postmortem/postmortem.pdf",
+    "download": "pantheon-cambridge-2026.pdf",
+    "pages": 24,
+    "sha256": "69900088a03d91a6d8a27b4eb4da598bed18fc8b4e0da0fce42371a940fc0a7f",
+    "review": "sections stratégie, algorithmes et conclusion étudiées"
+  },
+  {
+    "edition": "Cambridge Easter 2026",
+    "title": "Austen Wayne / Clankers",
+    "url": "https://github.com/AustenWayne/battlecode-bot/blob/main/Cambridge_Battlecode_Postmortem.pdf",
+    "download": "austen-wayne-cambridge-2026.pdf",
+    "pages": 17,
+    "sha256": "f3b95fa93aeab431281be327211c1c9433d6c4a0789f51b0137b602d058f2cfa",
+    "review": "sections stratégie, algorithmes et conclusion étudiées"
+  }
+]

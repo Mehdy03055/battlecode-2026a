@@ -38,6 +38,8 @@ Le test de 50 rounds vérifie l'exécution, pas la qualité de la stratégie. É
 - `docs/official/GameRules.md` : règles complètes et champions.
 - `docs/official/BotAPICpp.md` : référence C++ complète.
 - `docs/SOURCES.md` : provenance et date des ressources.
+- `docs/research/ANALYSE.md` : recherche sur les anciennes compétitions et plan expérimental.
+- `docs/research/CATALOGUE.md` : sources et niveau de consultation ; manifests JSON pour les rapports et dépôts.
 
 ## Préparer une soumission
 

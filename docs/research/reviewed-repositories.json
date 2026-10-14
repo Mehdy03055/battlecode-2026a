@@ -1,0 +1,171 @@
+[
+  {
+    "url": "https://github.com/AdUhTkJm/cambridge-battlecode",
+    "commit": "77b5e6c0f08727f76f692685b7bfb755496a026c",
+    "commit_date": "2026-03-17T15:55:18+08:00",
+    "consulted_files": [
+      "README.md"
+    ],
+    "license_files": [],
+    "review": "fichiers sélectionnés; dépôt non exécuté"
+  },
+  {
+    "url": "https://github.com/AustenWayne/battlecode-bot",
+    "commit": "b341cc50dc3251a26353d0c56061c8babaa77eca",
+    "commit_date": "2026-05-23T01:57:18+10:00",
+    "consulted_files": [
+      "Cambridge_Battlecode_Postmortem.pdf"
+    ],
+    "license_files": [],
+    "review": "fichiers sélectionnés; dépôt non exécuté"
+  },
+  {
+    "url": "https://github.com/BenjaminKovacs/Blue-Dragon-2026-Cambridge-Battlecode",
+    "commit": "18fbfaa3139220d76db4faeefef042ca0573fefa",
+    "commit_date": "2026-08-14T17:19:08-05:00",
+    "consulted_files": [
+      "README.txt",
+      "albiorix/bots/gunner.py",
+      "testing_scripts/run_matches.py"
+    ],
+    "license_files": [],
+    "review": "fichiers sélectionnés; dépôt non exécuté"
+  },
+  {
+    "url": "https://github.com/Coook13/cambridge-battlecode-bot",
+    "commit": "27e6855ff213af80084c899fc9c3519f3c2c525d",
+    "commit_date": "2026-10-03T20:22:02+01:00",
+    "consulted_files": [
+      "README.md"
+    ],
+    "license_files": [
+      "LICENSE"
+    ],
+    "review": "fichiers sélectionnés; dépôt non exécuté"
+  },
+  {
+    "url": "https://github.com/Grzybiarzzzz/battlecode-strategy-lab",
+    "commit": "cd0bb0fc352fa4f826718d357056d0f830598751",
+    "commit_date": "2026-09-11T20:56:16+02:00",
+    "consulted_files": [
+      "README.md",
+      "docs/strategies/sprint.md"
+    ],
+    "license_files": [],
+    "review": "fichiers sélectionnés; dépôt non exécuté"
+  },
+  {
+    "url": "https://github.com/HerbertTheBird/Cambridge-Battlecode",
+    "commit": "daf417410854b4563898412c9b2699ac4dedc7ee",
+    "commit_date": "2026-05-22T20:07:44-04:00",
+    "consulted_files": [
+      "README.md",
+      "postmortem/postmortem.tex",
+      "bots/Khaos/units/builder.py",
+      "gauntlet.py"
+    ],
+    "license_files": [],
+    "review": "fichiers sélectionnés; dépôt non exécuté"
+  },
+  {
+    "url": "https://github.com/PraWek/CambridgeBattlecode",
+    "commit": "f4472452c71f53d4365fec8004f82acc98572017",
+    "commit_date": "2026-10-07T00:20:00+03:00",
+    "consulted_files": [
+      "README.md",
+      "bots/final/README.md",
+      "tests/final/VALIDATION.md"
+    ],
+    "license_files": [],
+    "review": "fichiers sélectionnés; dépôt non exécuté"
+  },
+  {
+    "url": "https://github.com/Temoffy/CamBattlecode26OpenSource",
+    "commit": "eeee958293fe6042325f4fd4e608c693b61d62b7",
+    "commit_date": "2026-04-24T10:26:47+00:00",
+    "consulted_files": [
+      "README.md",
+      "MindOfMetalAndWheels/README.md"
+    ],
+    "license_files": [],
+    "review": "fichiers sélectionnés; dépôt non exécuté"
+  },
+  {
+    "url": "https://github.com/battlecode-archive/2022-wololo",
+    "commit": "c42645a0f07395f53477372e8a31a3293a0883e4",
+    "commit_date": "2022-01-27T19:22:01-05:00",
+    "consulted_files": [
+      "src/bug_fixes_18/Micro.java"
+    ],
+    "license_files": [
+      "LICENSE"
+    ],
+    "review": "fichiers sélectionnés; dépôt non exécuté"
+  },
+  {
+    "url": "https://github.com/battlecode-archive/2023-4-Musketeers",
+    "commit": "074963dacf1c597518655de4c7542c36de6bc554",
+    "commit_date": "2023-02-06T19:31:03-05:00",
+    "consulted_files": [
+      "src/MPCombat/Pathfinding.java"
+    ],
+    "license_files": [
+      "LICENSE"
+    ],
+    "review": "fichiers sélectionnés; dépôt non exécuté"
+  },
+  {
+    "url": "https://github.com/battlecode-archive/2025-Just-Woke-Up",
+    "commit": "ba5976b09bd230d43b8c87efc4c34a1680592202",
+    "commit_date": "2025-12-29T12:33:32-08:00",
+    "consulted_files": [
+      "README.md"
+    ],
+    "license_files": [
+      "LICENSE"
+    ],
+    "review": "fichiers sélectionnés; dépôt non exécuté"
+  },
+  {
+    "url": "https://github.com/battlecode-archive/2025-Om-Nom",
+    "commit": "bc2f945b13c78cfaf8331f59fabcd7e16d53c71f",
+    "commit_date": "2025-02-14T15:40:59-05:00",
+    "consulted_files": [
+      "README.md",
+      "templates/Pathing.java.jinja2"
+    ],
+    "license_files": [
+      "LICENSE"
+    ],
+    "review": "fichiers sélectionnés; dépôt non exécuté"
+  },
+  {
+    "url": "https://github.com/ismailfateen/makefire-battlecode",
+    "commit": "646290099dc881470f749e1a4de90867231d9396",
+    "commit_date": "2026-05-22T23:52:03+03:00",
+    "consulted_files": [],
+    "license_files": [],
+    "review": "fichiers sélectionnés; dépôt non exécuté"
+  },
+  {
+    "url": "https://github.com/lxorb/muteki",
+    "commit": "79328f3119c1ad84ff898464368e4ccb8e9f8c1c",
+    "commit_date": "2026-05-07T19:50:59+02:00",
+    "consulted_files": [
+      "README.md",
+      "tools/unrated_runner/version_compare_report.py"
+    ],
+    "license_files": [],
+    "review": "fichiers sélectionnés; dépôt non exécuté"
+  },
+  {
+    "url": "https://github.com/rjav1/battlecode",
+    "commit": "be88262bfebd6427824484a209dfba649584eb12",
+    "commit_date": "2026-04-08T18:57:36-04:00",
+    "consulted_files": [
+      "CLAUDE.md"
+    ],
+    "license_files": [],
+    "review": "fichiers sélectionnés; dépôt non exécuté"
+  }
+]
