@@ -1,0 +1,17 @@
+.cambc/
+bots/*/.cambc/
+matches/
+replays/
+bots/*/build/
+bots/*/target/
+.venv/
+.tools/
+.DS_Store
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+submissions/
+compile_commands.json
+.clangd
