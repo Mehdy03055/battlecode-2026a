@@ -13,7 +13,7 @@ int main() {
             else
                 bot.play_turn();
         } catch (const std::exception& error) {
-            std::cout << "bot error: " << error.what() << std::endl;
+            std::cout << "bot error: " << error.what() << " phase=" << wolves::phase << " fuel=" << cambc::fuel_remaining() << " round=" << cambc::round_number() << std::endl;
         } catch (...) {
             std::cout << "bot error: unknown exception" << std::endl;
         }
