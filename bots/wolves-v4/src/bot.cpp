@@ -1,4 +1,5 @@
 #include "bot.h"
+#include "params.h"
 #include <cmath>
 #include <iostream>
 #include <optional>
@@ -12,7 +13,7 @@ constexpr std::uint16_t kFar = bc::distance_field::unreachable;
 // capturing, 0xC0 away (dead, recalling, depositing or shopping).
 constexpr std::uint8_t kAway = 0xC0;
 constexpr int kMaxGroups = 63;
-constexpr float kWaitCost = 2.0f;
+constexpr float kWaitCost = P_WAIT_COST;
 inline bool isCapturing(std::uint8_t v) { return (v & 0xC0) == 0x80; }
 inline bool isSolo(std::uint8_t v) { return (v & 0xC0) == 0x40; }
 inline bool isAway(std::uint8_t v) { return v == kAway; }
@@ -220,7 +221,7 @@ void Bot::observe() {
     enemies.clear();
     for (const auto& e : bc::vision::champions(bc::team::enemy)) {
         if (!e.is_alive()) continue;
-        enemies.push_back({e, e.position(), e.health(), e.max_health(), e.strength(), e.attack_range(), int(e.gem_count())});
+        enemies.push_back({e, e.position(), e.health(), e.max_health(), e.strength(), e.focus(), e.attack_range(), int(e.gem_count())});
     }
     visAllies.clear();
     for (const auto& a : bc::vision::champions(bc::team::ally))
@@ -318,7 +319,7 @@ float Bot::campDps(CT t) const {
 float Bot::myCampDps() const {
     auto& me = bc::self();
     float dps = me.strength();
-    if (isVarg) dps *= 2.0f;
+    if (isVarg) dps *= P_SPLASH;
     for (const auto& a : me.abilities()) {
         if (!a.info()) continue;
         if (a.is_damage()) dps += a.damage_amount() / 8;
@@ -564,7 +565,7 @@ bool Bot::castAbilities(bool enemiesFirst) {
 
 // Damage the tank takes while a party clears hp worth of camps hitting for
 // str per turn; acceptable while it keeps a margin of its effective life.
-bool tankable(float str, float hp, float dps, float life) { return str * hp / std::max(dps, 1.0f) * 0.8f <= life * 0.85f; }
+bool tankable(float str, float hp, float dps, float life) { return str * hp / std::max(dps, 1.0f) * 0.8f <= life * P_TANK_MARGIN; }
 
 float Bot::myLife() const {
     auto& me = bc::self();
@@ -599,7 +600,7 @@ int Bot::pickTarget(bool force) {
     const float life = myLife();
     const int teamGems = int(bc::global_submitted_gems(bc::team::ally));
     const int remaining = std::max(1, 1000 - teamGems);
-    const float goldW = remaining < 150 ? 0.0f : round < 300 ? 0.25f : round < 600 ? 0.12f : 0.04f;
+    const float goldW = remaining < 150 ? 0.0f : round < 300 ? P_GOLD_W : round < 600 ? P_GOLD_W * 0.5f : P_GOLD_W * 0.16f;
 
     struct Mate { float dps, life; bool melee; int group; };
     std::vector<Mate> mates;
@@ -643,7 +644,7 @@ int Bot::pickTarget(bool force) {
         float tank = std::max(committedTank[g], melee ? life : 0.0f);
         if (hp > 0) {
             // Already cleared quickly without us.
-            if (g != target && committed[g] > 0 && hp / committed[g] < 5) continue;
+            if (g != target && committed[g] > 0 && hp / committed[g] < P_FULL_KILL) continue;
             auto survives = [&]() { return tankable(str, hp, party, tank > 0 ? tank : life); };
             // A recent rally here found nobody: count only real commitments.
             const bool lonely = round - groups[g].rallyFail < 60;
@@ -659,12 +660,12 @@ int Bot::pickTarget(bool force) {
         const float share = hp > 0 ? myDps / std::max(party, 1.0f) : 1.0f;
         const float gemValue = float(std::min(grp.gems, remaining));
         float value = gemValue + goldW * grp.gold;
-        if (grp.gems == 0) value *= 0.7f;
+        if (grp.gems == 0) value *= P_GEMLESS;
         if (value <= 0) continue;
         // Waiting is idle time; the group stays available for later anyway.
-        float score = value * share / (d + kWaitCost * wait + kill + 4 + 0.3f * std::min(grp.dAltar, 60));
+        float score = value * share / (d + kWaitCost * wait + kill + P_OVERHEAD + P_ALTAR_W * std::min(grp.dAltar, 60));
         if (grp.dEnemy + 4 < grp.dHome) score *= 0.75f;
-        if (g == target) score *= 1.25f;
+        if (g == target) score *= P_STICKY;
         if (score > bestScore) { bestScore = score; best = g; }
     }
     return best;
@@ -749,7 +750,7 @@ bool Bot::farm(int g) {
         strLeft += camps[i].str;
     }
     if (rallyGroup != g) { rallyGroup = g; rallyWait = 0; }
-    if (!awake && rallyWait >= 8) {
+    if (!awake && rallyWait >= P_RALLY_MAX) {
         // Nobody came: give up on this group for a while.
         grp.rallyFail = round;
         rallyWait = 0;
@@ -867,54 +868,96 @@ bool Bot::retreat() {
     return true;
 }
 
+// Lanchester-style local balance: total damage per turn times total health,
+// counting spells as focus-scaled burst every eight turns.
 bool Bot::fightEnemies() {
     auto& me = bc::self();
     if (enemies.empty()) return false;
     const vec2 p = me.position();
-    float ourHp = me.health(), ourDps = myCampDps();
+    auto dpsOf = [](float str, float focus) { return str + focus * 0.4f; };
+    float ourHp = me.health(), ourDps = dpsOf(me.strength(), me.focus());
     for (const auto& a : visAllies)
-        if (cheb(a.position(), p) <= 5) {
+        if (cheb(a.position(), p) <= 6) {
             ourHp += a.health();
-            ourDps += a.strength() * 1.3f + 15;
+            ourDps += dpsOf(a.strength(), a.focus());
         }
     float theirHp = 0, theirDps = 0;
     int closest = -1, closestD = 99;
     for (int i = 0; i < int(enemies.size()); ++i) {
         const auto& e = enemies[i];
         const int d = cheb(p, e.pos);
-        if (d > 7) continue;
+        if (d > 8) continue;
         theirHp += e.hp;
-        theirDps += e.str * 1.3f + 20;
+        theirDps += dpsOf(e.str, e.focus);
         if (d < closestD) { closestD = d; closest = i; }
     }
     if (closest < 0) return false;
     mode = "fight";
-    const float ours = ourHp * ourDps, theirs = theirHp * theirDps;
+    const float ratio = (ourHp * ourDps) / std::max(1.0f, theirHp * theirDps);
+    int weakest = -1;
+    for (int i = 0; i < int(enemies.size()); ++i)
+        if (cheb(p, enemies[i].pos) <= 6 && (weakest < 0 || enemies[i].hp - enemies[i].gems * 5 < enemies[weakest].hp - enemies[weakest].gems * 5))
+            weakest = i;
     bool killable = false;
     for (const auto& e : enemies)
-        if (cheb(p, e.pos) <= std::max(me.attack_range(), 4) && e.hp <= me.strength() * 2 + 150) killable = true;
-    const bool favourable = ours >= theirs * 1.1f || killable;
-    if (favourable) {
+        if (cheb(p, e.pos) <= std::max(me.attack_range(), 4) && e.hp <= me.strength() * 2 + me.focus() * 2) killable = true;
+    // Call nearby allies to the fight.
+    const std::uint8_t cell = std::uint8_t(1 + p.x / 8 + (p.y / 8) * 13);
+    if (ratio >= 0.6f && mem[6] != cell) {
+        mem[6] = cell;
+        bc::shared_memory.write(6, std::span{&cell, 1});
+    }
+    const int gems = int(me.gem_count());
+    if (ratio >= 1.3f || (killable && ratio >= 0.7f)) {
         castAbilities(true);
         if (basicAttack()) return true;
-        if (closestD <= 6 && !enemies.empty()) {
-            int weakest = 0;
-            for (int i = 0; i < int(enemies.size()); ++i)
-                if (cheb(p, enemies[i].pos) <= 6 && enemies[i].hp < enemies[weakest].hp) weakest = i;
+        if (weakest >= 0 && (gems < 44 || ratio >= 2.0f)) {
             stepTo(around(enemies[weakest].pos, me.attack_range()), true, false);
             basicAttack();
             castAbilities(true);
             return true;
         }
-        return false;
+        return closestD <= 4;
     }
-    if (closestD <= enemies[closest].range + 2) {
+    if (ratio >= 0.75f && gems < 44) {
+        // Even fight: trade what is in range, do not advance.
+        const bool cast = castAbilities(true);
+        const bool hit = basicAttack();
+        if (cast || hit) return true;
+        return closestD <= enemies[closest].range + 1;
+    }
+    if (closestD <= enemies[closest].range + 3) {
         castAbilities(true);
-        if (ranged) basicAttack();
-        retreat();
+        if (ranged && me.can_attack()) basicAttack();
+        mode = "flee";
+        if (!stepTo(homeTiles, true, true)) basicAttack();
         return true;
     }
     return false;
+}
+
+// Join a fight an ally announced nearby when healthy and not carrying much.
+bool Bot::assist() {
+    auto& me = bc::self();
+    if (!mem[6] || me.gem_count() >= 44 || me.health() < me.max_health() * 0.55f) return false;
+    const int cell = mem[6] - 1;
+    const vec2 c{(cell % 13) * 8 + 4, (cell / 13) * 8 + 4};
+    const vec2 p = me.position();
+    if (cheb(p, c) > 16) return false;
+    if (cheb(p, c) <= 3) {
+        // Nothing here any more: clear the call.
+        if (enemies.empty()) {
+            const std::uint8_t zero = 0;
+            mem[6] = 0;
+            bc::shared_memory.write(6, std::span{&zero, 1});
+        }
+        return false;
+    }
+    mode = "assist";
+    stepTo(around(c, 3) & ~terrain, true, false);
+    castAbilities(true);
+    basicAttack();
+    return true;
 }
 
 void Bot::turn() {
@@ -1004,7 +1047,7 @@ void Bot::turnInner() {
     const int dAltar = altarField.get(p);
 
     // Low health: bank on the way if the altar is close, otherwise go home.
-    if (!onSpawn && (hpFrac < 0.35f || recovering)) {
+    if (!onSpawn && (hpFrac < P_LOW_HP || recovering)) {
         if (gems > 0 && dAltar <= 6 && hpFrac > 0.2f) {
             deposit();
             return;
@@ -1015,19 +1058,20 @@ void Bot::turnInner() {
     }
 
     if (fightEnemies()) return;
+    if (gems < 44 && captureGroup < 0 && assist()) return;
 
     if (gems > 0) {
         const bool win = teamGems + gems >= 1000;
-        const bool shopping = !isTavi && me.gold_count() >= 150;
-        if (win || gems >= 120 || dAltar <= 5 || round > 1940 || hpFrac < 0.5f || (shopping && gems >= 44) ||
-            (gems >= 60 && dAltar <= 15)) {
+        const bool shopping = !isTavi && me.gold_count() >= P_SHOP_GOLD;
+        if (win || gems >= P_DEP_GEMS || dAltar <= P_DEP_NEAR || round > 1940 || hpFrac < 0.5f || (shopping && gems >= 44) ||
+            (gems >= P_DEP_MID_GEMS && dAltar <= P_DEP_MID_DIST)) {
             deposit();
             return;
         }
     }
 
     // Shopping trip for non-Tavi champions holding a spare emblem of gold.
-    if (!isTavi && gems == 0 && !onSpawn && me.gold_count() >= 150) {
+    if (!isTavi && gems == 0 && !onSpawn && me.gold_count() >= P_SHOP_GOLD) {
         recovering = true;
         retreat();
         return;

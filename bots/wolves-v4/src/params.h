@@ -1,0 +1,54 @@
+#pragma once
+// Tunable constants. A tuning run drops a tune.h next to this file.
+#if __has_include("tune.h")
+#include "tune.h"
+#endif
+
+#ifndef P_WAIT_COST
+#define P_WAIT_COST 1.7f
+#endif
+#ifndef P_DEP_GEMS
+#define P_DEP_GEMS 120
+#endif
+#ifndef P_DEP_NEAR
+#define P_DEP_NEAR 5
+#endif
+#ifndef P_DEP_MID_GEMS
+#define P_DEP_MID_GEMS 60
+#endif
+#ifndef P_DEP_MID_DIST
+#define P_DEP_MID_DIST 15
+#endif
+#ifndef P_SHOP_GOLD
+#define P_SHOP_GOLD 150
+#endif
+#ifndef P_LOW_HP
+#define P_LOW_HP 0.35f
+#endif
+#ifndef P_GOLD_W
+#define P_GOLD_W 0.1875f
+#endif
+#ifndef P_ALTAR_W
+#define P_ALTAR_W 0.3f
+#endif
+#ifndef P_STICKY
+#define P_STICKY 1.25f
+#endif
+#ifndef P_FULL_KILL
+#define P_FULL_KILL 5.0f
+#endif
+#ifndef P_TANK_MARGIN
+#define P_TANK_MARGIN 1.36f
+#endif
+#ifndef P_RALLY_MAX
+#define P_RALLY_MAX 8
+#endif
+#ifndef P_SPLASH
+#define P_SPLASH 2.0f
+#endif
+#ifndef P_OVERHEAD
+#define P_OVERHEAD 4.0f
+#endif
+#ifndef P_GEMLESS
+#define P_GEMLESS 0.805f
+#endif

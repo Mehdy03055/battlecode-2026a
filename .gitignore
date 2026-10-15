@@ -16,3 +16,5 @@ submissions/
 compile_commands.json
 .clangd
 bots/*-dbg/
+bots/tune-*/
+bots/tunebase/

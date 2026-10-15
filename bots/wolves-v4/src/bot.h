@@ -40,7 +40,7 @@ struct CampView {
 struct Enemy {
     bc::champion unit;
     vec2 pos;
-    float hp, maxHp, str;
+    float hp, maxHp, str, focus;
     int range, gems;
 };
 
@@ -98,6 +98,7 @@ private:
     bool capture(int g);
     bool deposit();
     bool fightEnemies();
+    bool assist();
     bool retreat();
     bool castAbilities(bool enemiesFirst);
     bool basicAttack();
