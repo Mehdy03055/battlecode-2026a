@@ -79,3 +79,6 @@
 #ifndef P_LONE_FACTOR
 #define P_LONE_FACTOR 1.0f
 #endif
+#ifndef P_FIGHT_LOG
+#define P_FIGHT_LOG 1
+#endif

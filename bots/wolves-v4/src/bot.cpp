@@ -1147,7 +1147,27 @@ bool Bot::assist() {
 
 void Bot::turn() {
     mode = "other";
+    enemies.clear();
     turnInner();
+    // Compact fight trace (kept in server replays): only with enemies near.
+    if (P_FIGHT_LOG && !enemies.empty() && bc::fuel_remaining() > 6000) {
+        auto& me = bc::self();
+        if (me.is_alive()) {
+            const vec2 p = me.position();
+            int near = 0, closest = 99;
+            for (const auto& e : enemies) {
+                const int d = cheb(p, e.pos);
+                if (d <= 6) ++near;
+                closest = std::min(closest, d);
+            }
+            if (near) {
+                bool stunned = false;
+                try { stunned = me.buffs().has_stun(); } catch (const std::exception&) {}
+                std::cout << "F " << round << ' ' << int(type) << ' ' << mode << ' ' << int(me.health()) << ' ' << near << ' '
+                          << closest << ' ' << (lastAction == round ? 1 : 0) << (stunned ? " S" : "") << '\n';
+            }
+        }
+    }
 #ifdef WOLVES_DEBUG
     modeCount[mode] += 1;
     if (round % 100 == 99 || round == 1) {
