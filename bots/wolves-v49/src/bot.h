@@ -1,0 +1,135 @@
+#pragma once
+#include "common.h"
+#include <array>
+#include <cstdint>
+#include <vector>
+#include <map>
+#include <string>
+
+// Static description of a physical camp group plus what this champion
+// last observed about it. Vision is not shared, so each bot keeps its own.
+struct Group {
+    bc::map::camp_group obj;
+    std::vector<vec2> spawns;
+    std::vector<float> baseHp, baseStr;
+    bc::bitboard tiles;
+    vec2 center{0, 0};
+    int gems = 0, gold = 0, respawn = 40, n = 0;
+    float hp = 0, str = 0;
+    bool mono = false;
+    int dHome = 9999, dEnemy = 9999, dAltar = 9999;
+
+    // 0 unknown (assumed alive), 1 alive, 2 reward available, 3 respawning
+    int status = 0;
+    int respawnAt = 0, seen = -1000, rallyFail = -1000, stuckFail = -1000;
+    std::vector<float> memberHp;
+    explicit Group(bc::map::camp_group g);
+    float aliveHp() const;
+    float aliveStr() const;
+};
+
+// Snapshot of a visible camp. Handles stay valid; values are refreshed
+// after our own actions because a killed camp can no longer be queried.
+struct CampView {
+    bc::camp unit;
+    vec2 pos;
+    float hp, maxHp, str;
+    int group;
+};
+
+struct Sighting {
+    vec2 pos;
+    int round;
+};
+
+struct Enemy {
+    bc::champion unit;
+    vec2 pos;
+    float hp, maxHp, str, focus;
+    int range, gems;
+    bool linked;  // enemy Cassi: her death takes Issac too
+    bc::champion_type kind;
+};
+
+// Shared memory: bytes 0..5 one per body (target + 1, 0x80 = capturing,
+// 0x7F = unavailable), byte 6 squad target + 1, byte 7 capture announcement.
+class Bot {
+public:
+    void turn();
+
+private:
+    // Static map knowledge.
+    bool ready = false;
+    int W = 0, H = 0, rank = 0, bodies = 0;
+    bc::champion_type type{};
+    bool ranged = false, focusMain = false, isTavi = false, isVarg = false, melee = true;
+    bc::bitboard terrain, altarGoals, homeTiles;
+    std::vector<vec2> altars;
+    std::vector<Group> groups;
+    std::vector<std::int16_t> lookup;  // spawn tile -> group * 16 + member
+    std::vector<bc::champion> allies;
+    std::vector<bc::champion_type> allyTypes;
+    bc::distance_field homeField, altarField, enemyField;
+    vec2 homeCenter{0, 0}, enemyCenter{0, 0};
+
+    // Per-turn state.
+    int round = 0;
+    bool walked = false;
+    bc::bitboard visible;
+    std::vector<CampView> camps;
+    std::vector<Enemy> enemies;
+    std::vector<bc::champion> visAllies;
+    std::vector<Sighting> sightings;
+    std::array<std::uint8_t, 8> mem{};
+
+    // Persistent intent.
+    int target = -1, lastSelect = -100, stuck = 0, captureGroup = -1;
+    int lastAction = 0, lastGems = 0, lastAnnounce = 0, rallyWait = 0, rallyGroup = -1;
+    bool recovering = false, typeKnown = true;
+    vec2 lastPos{-1, -1};
+
+    void turnInner();
+    const char* mode = "other";
+    std::map<std::string, int> modeCount;  // debug builds only
+    void init();
+    void observe();
+    void shop();
+    void publish(int value);
+    void publishTarget();
+    void announceCapture(int group);
+    float campDps(bc::champion_type t) const;
+    float myCampDps() const;
+    bool usable(int g) const;
+    float myLife() const;
+    int pickTarget(bool force);
+    int squadTarget(bool force);
+    int pickGroup(bool team, int exclude);
+    bool farm(int g);
+    bool capture(int g);
+    bool deposit();
+    bool fightEnemies();
+    bool assist();
+    bool fightBack();
+    bool retreat();
+    bool castAbilities(bool enemiesFirst, bool champsOnly = false);
+    bool basicAttack(bool champsOnly = false);
+    bool fallBack(vec2 pursuer);
+    float localRatio(vec2 at, int rad) const;
+    float prevHp = 0;
+    vec2 stallPos{-9, -9};
+    int stallSince = 0;
+    int captureSince = -100, captureStart = -100, captureWatched = -1;
+    int lastFallback = -100;
+    int fightUntil = -100, fleeUntil = -100;
+    float stanceBias() const;
+    int avoidUntil = -100;
+    vec2 avoidAt{-100, -100};
+    void markRetreat(vec2 threat);
+    int cellSize = 8, cellCols = 13;
+    void callAllies(vec2 at);
+    vec2 cellCenter(int cell) const;
+    int hurtRound = -100;
+    bool stepTo(const bc::bitboard& goals, bool allowDash, bool safe);
+    float tileDanger(vec2 p) const;
+    void refresh();
+};
