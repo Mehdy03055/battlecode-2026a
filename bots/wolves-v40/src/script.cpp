@@ -25,14 +25,17 @@ void ScriptBot::setup() {
     for (int i = 0; i < map->nTypes; ++i)
         if (map->types[i].type == mine) st = &map->types[i];
     if (!st) { std::cout << "script: type " << int(bc::self().champion_name()) << " not in script" << std::endl; return; }
-    // The whole recorded squad must be on our team.
+    // The recorded squad must be our squad: every ally we can see has to be a recorded type.
     const auto allies = bc::champions(bc::team::ally);
     if (int(allies.size()) != map->nTypes) { std::cout << "script: allies " << allies.size() << std::endl; return; }
-    for (int i = 0; i < map->nTypes; ++i) {
-        bool found = false;
-        for (const auto& a : allies)
-            if (int(a.champion_name()) == map->types[i].type) found = true;
-        if (!found) { std::cout << "script: missing type " << map->types[i].type << std::endl; return; }
+    for (const auto& a : allies) {
+        try {
+            const int ty = int(a.champion_name());
+            bool known = false;
+            for (int i = 0; i < map->nTypes; ++i)
+                if (map->types[i].type == ty) known = true;
+            if (!known) { std::cout << "script: foreign type " << ty << std::endl; return; }
+        } catch (const std::exception&) {}
     }
     bc::self().set_priority(20 - st->rank);  // same turn order inside the team as the recording
     // Orientation: the first recorded move starts from our spawn or its mirror.
@@ -42,6 +45,7 @@ void ScriptBot::setup() {
             const vec2 here = bc::self().position();
             if (here == first) { mirror = false; usable = true; }
             else if (here == flip(first)) { mirror = true; usable = true; }
+            else std::cout << "script: orientation mismatch type " << int(st->type) << " here " << here.x << "," << here.y << " first " << first.x << "," << first.y << " kind " << int(st->a[i].kind) << " r " << st->a[i].r << std::endl;
             break;
         }
 }
