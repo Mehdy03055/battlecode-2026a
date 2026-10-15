@@ -94,7 +94,17 @@ bc::item_type emblemFor(int family, bool focus) {
 
 // Lower is a better focus target. Killing Cassi also kills Issac, so she
 // counts at half her health; carried gems are stolen on the kill.
-float focusScore(const Enemy& e) { return e.hp * (e.linked ? 0.55f : 1.0f) - e.gems * 4.0f; }
+float focusScore(const Enemy& e) {
+    float m = 1.0f;
+    switch (e.kind) {
+    case CT::cassi: m = 0.55f; break;                                  // takes Issac with her
+    case CT::stellar: case CT::prism: case CT::tavi: m = 0.85f; break;  // fragile damage dealers
+    case CT::ren: m = 1.3f; break;                                     // retaliates on every hit
+    case CT::ryth: case CT::varg: case CT::marcella: m = 1.15f; break; // frontline tanks
+    default: break;
+    }
+    return e.hp * m - e.gems * 4.0f;
+}
 
 Group::Group(bc::map::camp_group g) : obj(std::move(g)) {
     const auto members = obj.camps();
@@ -237,7 +247,7 @@ void Bot::observe() {
             if (!e.is_alive()) continue;
             const auto t = e.champion_name();
             enemies.push_back({e, e.position(), e.health(), e.max_health(), e.strength(), e.focus(), e.attack_range(),
-                               int(e.gem_count()), t == CT::cassi});
+                               int(e.gem_count()), t == CT::cassi, t});
         } catch (const std::exception&) {}
     }
     if (!typeKnown) {
@@ -1266,7 +1276,10 @@ void Bot::turnInner() {
         if (cheb(p, e.pos) <= e.range + 1) caught = true;
     if (caught && !onSpawn && fightBack()) return;
 
-    if (!onSpawn && (hpFrac < P_LOW_HP || recovering || (enemyClose && hpFrac < fightHp))) {
+    // Top teams go home to heal around 55% health (Varg ~75%), while safe,
+    // so they enter every fight healthy.
+    const float lowHp = isVarg ? P_LOW_HP_VARG : P_LOW_HP;
+    if (!onSpawn && (hpFrac < lowHp || recovering || (enemyClose && hpFrac < fightHp))) {
         if (gems > 0 && dAltar <= 6 && hpFrac > 0.2f) {
             deposit();
             return;

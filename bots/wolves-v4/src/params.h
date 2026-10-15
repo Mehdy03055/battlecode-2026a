@@ -23,7 +23,7 @@
 #define P_SHOP_GOLD 150
 #endif
 #ifndef P_LOW_HP
-#define P_LOW_HP 0.35f
+#define P_LOW_HP 0.55f
 #endif
 #ifndef P_GOLD_W
 #define P_GOLD_W 0.1875f
@@ -81,4 +81,7 @@
 #endif
 #ifndef P_FIGHT_LOG
 #define P_FIGHT_LOG 1
+#endif
+#ifndef P_LOW_HP_VARG
+#define P_LOW_HP_VARG 0.7f
 #endif

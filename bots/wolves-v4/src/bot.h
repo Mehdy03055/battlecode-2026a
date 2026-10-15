@@ -48,6 +48,7 @@ struct Enemy {
     float hp, maxHp, str, focus;
     int range, gems;
     bool linked;  // enemy Cassi: her death takes Issac too
+    bc::champion_type kind;
 };
 
 // Shared memory: bytes 0..5 one per body (target + 1, 0x80 = capturing,
