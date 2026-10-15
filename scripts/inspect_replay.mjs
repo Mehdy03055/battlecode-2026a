@@ -115,7 +115,7 @@ try{
   const entry={opponent:record.opponent??path.basename(path.dirname(file)),map,batch:record.batch??null,match,archive_path:file,archive_sha256:shaFile(file),map_geometry_sha256:mapHash,map_geometry_matches_official_pool:!!map,source_commit:manifest?.source_commit??null};
   const size=game.timelineInfo().size,rounds=[],deaths=[],deposits=[],gains=[],captures=[],campDamage=[];
   const turnChampions=new Map,turnEvents=[],unattributedRollovers=[],nonChampionEndTurns=[];
-  let prev=game.timelineState(),lastRound=prev.round,steps=0;
+  let prev=game.timelineState(),lastRound=prev.round,steps=0;const champDamage=[];
   const acquired=[0,0],bagLost=[0,0],captureCount=[0,0],deathCount=[0,0],firstDeposit=[null,null],firstCapture=[null,null];
   function fullSummary(){game.read(host);const s=decodeSnapshot(engine.memory,game.snapshotPtr);return {round:s.round,input_position:s.inputPosition,submitted_gems:s.submittedGems.map(num),champions:s.champions.map(summarizeChamp),observed_gems_acquired:[...acquired],observed_gems_lost_on_death:[...bagLost],capture_count:[...captureCount],deaths:[...deathCount]};}
   let lastSummary=fullSummary();const initialCamps=prev.camps.map(c=>({id:c.entity.index,type:c.type,position:c.position,health:c.health}));
@@ -136,6 +136,7 @@ try{
     }else if(account)account.turn_rollovers++;else unattributedRollovers.push(event);
     turnEvents.push(event);
    }
+   if(now.step.actor.kind===1){const actor=oldById.get(now.step.actor.index);if(actor){const oldCh=new Map(prev.champions.map(c=>[c.entity.index,c]));for(const c of now.champions){const old=oldCh.get(c.entity.index);if(old&&c.team!==actor.team&&old.alive&&num(c.health)<num(old.health))champDamage.push({round:now.round,actor:actor.entity.index,actor_team:actor.team,actor_type:actor.type,actor_pos:actor.position,target:c.entity.index,target_type:c.type,target_pos:old.position,damage:num(old.health)-num(c.health),before:num(old.health),died:!c.alive,kind:now.step.kind,slot:now.step.abilitySlot??null,ability:now.step.abilityType??null});}}}
    if(now.step.actor.kind===1&&now.round<=damageUntil){const actor=oldById.get(now.step.actor.index);if(actor){const oldCamps=new Map(prev.camps.map(c=>[c.entity.index,c]));for(const c of now.camps){const old=oldCamps.get(c.entity.index);if(old&&c.health<old.health)campDamage.push({round:now.round,input_position:now.inputPosition,champion:actor.entity.index,team:actor.team,type:actor.type,champion_position:actor.position,camp:c.entity.index,camp_type:c.type,camp_position:old.position,damage:old.health-c.health,before_health:old.health,after_health:c.health,step:now.step});}}}
    for(const c of now.champions){
     const old=oldById.get(c.entity.index);if(!old)continue;const increase=num(c.gems)-num(old.gems);
@@ -152,7 +153,7 @@ try{
   for(const t of teams){if(t.deaths!==t.observed_deaths)throw Error('Death conservation check failed: '+match);if(t.observed_gems_acquired!==t.submitted_gems+t.carried_gems+t.observed_gems_lost_on_death)throw Error('Gem conservation check failed: '+match);}
   if(record.rounds!==undefined&&(prev.round!==record.rounds||final.submitted_gems[0]!==record.gems||final.submitted_gems[1]!==record.enemy_gems))throw Error('Decoded final result differs from independent server manifest: '+match);
   const turnAccounting={champions:[...turnChampions.values()],unattributed_rollovers:unattributedRollovers,non_champion_end_turns:nonChampionEndTurns,events:turnEvents};
-  const data={...entry,provenance,timeline_inputs:size,microsteps:steps,outcome:prev.outcome,final_round:prev.round,drafts:prev.drafts,teams,initial_camps:initialCamps,rounds,deaths,deposits,captures,gains,turn_accounting:turnAccounting,camp_damage_first_rounds_limit:damageUntil,camp_damage_first_rounds:campDamage};
+  const data={...entry,provenance,timeline_inputs:size,microsteps:steps,outcome:prev.outcome,final_round:prev.round,drafts:prev.drafts,teams,initial_camps:initialCamps,rounds,deaths,deposits,captures,gains,turn_accounting:turnAccounting,camp_damage_first_rounds_limit:damageUntil,camp_damage_first_rounds:campDamage,champion_damage:champDamage};
   const filename=[entry.opponent,map??'unknown','b'+(entry.batch??'unknown'),match].join('-').replace(/[^a-zA-Z0-9_.-]/g,'_')+'.json',destination=path.join(outDir,filename);
   fs.writeFileSync(destination,stringify(data));all.push({...entry,timeline_path:destination,final_round:prev.round,outcome:prev.outcome,drafts:prev.drafts,teams});
   console.log(entry.opponent,map,'batch',entry.batch,'round',prev.round,'score',final.submitted_gems.join(':'),'deaths',teams.map(t=>t.deaths).join(':'));game.destroy();

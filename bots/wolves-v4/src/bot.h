@@ -107,6 +107,7 @@ private:
     bool deposit();
     bool fightEnemies();
     bool assist();
+    bool fightBack();
     bool retreat();
     bool castAbilities(bool enemiesFirst);
     bool basicAttack();

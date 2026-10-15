@@ -26,7 +26,7 @@ def write_tune(src_dir, params):
     (src_dir / 'tune.h').write_text('#pragma once\n' + '\n'.join(lines) + '\n')
 
 
-FLOATS = {'P_WAIT_COST', 'P_LOW_HP', 'P_GOLD_W', 'P_ALTAR_W', 'P_STICKY', 'P_FULL_KILL', 'P_TANK_MARGIN', 'P_SPLASH', 'P_OVERHEAD', 'P_GEMLESS'}
+FLOATS = {'P_ENGAGE', 'P_BREAK', 'P_DANGER_FACTOR', 'P_LOW_HP_FIGHT', 'P_WAIT_COST', 'P_LOW_HP', 'P_GOLD_W', 'P_ALTAR_W', 'P_STICKY', 'P_FULL_KILL', 'P_TANK_MARGIN', 'P_SPLASH', 'P_OVERHEAD', 'P_GEMLESS'}
 
 
 def evaluate(bot, slot, params, opps, maps):
@@ -67,9 +67,10 @@ def evaluate(bot, slot, params, opps, maps):
     return total / len(jobs), per
 
 
-def mutate(p, rng):
+def mutate(p, rng, keys=None):
     q = dict(p)
-    for k in rng.sample(list(q), rng.randint(1, 3)):
+    keys = keys or list(q)
+    for k in rng.sample(keys, min(len(keys), rng.randint(1, 3))):
         v = q[k]
         if k in FLOATS:
             q[k] = round(max(0.01, v * rng.choice([0.6, 0.75, 0.85, 1.15, 1.3, 1.6])), 4)
@@ -86,6 +87,7 @@ def main():
     ap.add_argument('--opp', nargs='+', default=['idle'])
     ap.add_argument('--maps', nargs='*')
     ap.add_argument('--seed', type=int, default=1)
+    ap.add_argument('--params', nargs='*', help='only mutate these parameters')
     a = ap.parse_args()
     rng = random.Random(a.seed)
     maps = a.maps or sorted(p.stem for p in (ROOT / 'maps').glob('*.map26a'))
@@ -95,7 +97,7 @@ def main():
     best_cost, _ = evaluate(a.bot, 0, best, a.opp, maps)
     print(f'base {best_cost:.1f} {best}', flush=True)
     for it in range(a.iters):
-        cands = [mutate(best, rng) for _ in range(a.par)]
+        cands = [mutate(best, rng, a.params) for _ in range(a.par)]
         with concurrent.futures.ThreadPoolExecutor(a.par) as ex:
             res = list(ex.map(lambda ic: evaluate(a.bot, ic[0] + 1, ic[1], a.opp, maps), enumerate(cands)))
         for c, (cost, _) in zip(cands, res):

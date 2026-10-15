@@ -1061,6 +1061,31 @@ bool Bot::fightEnemies() {
     return false;
 }
 
+bool Bot::fightBack() {
+    g_where = "fightBack";
+    mode = "fight";
+    auto& me = bc::self();
+    const vec2 p = me.position();
+    // Focus: lowest health first (carriers break ties), as every ally sees it.
+    int weakest = -1;
+    for (int i = 0; i < int(enemies.size()); ++i)
+        if (cheb(p, enemies[i].pos) <= 5 && (weakest < 0 || enemies[i].hp - enemies[i].gems * 3 < enemies[weakest].hp - enemies[weakest].gems * 3))
+            weakest = i;
+    if (weakest < 0) return false;
+    bool acted = castAbilities(true);
+    acted |= basicAttack();
+    if (acted) {
+        castAbilities(true);
+        return true;
+    }
+    // Nothing in reach: close the gap to the focus target.
+    const vec2 tp = enemies[weakest].pos;
+    stepTo(around(tp, me.attack_range()), true, false);
+    castAbilities(true);
+    basicAttack();
+    return true;
+}
+
 // Join a fight an ally announced nearby when healthy and not carrying much.
 bool Bot::assist() {
     g_where = "assist";
@@ -1180,6 +1205,13 @@ void Bot::turnInner() {
     for (const auto& e : enemies)
         if (cheb(p, e.pos) <= 6) enemyClose = true;
     const float fightHp = type == CT::cassi || type == CT::issac ? P_LOW_HP_FIGHT + 0.15f : P_LOW_HP_FIGHT;
+    // Caught: an enemy can hit us next turn. At equal speed running away only
+    // hands out free hits, so trade back on the weakest target in reach.
+    bool caught = false;
+    for (const auto& e : enemies)
+        if (cheb(p, e.pos) <= e.range + 1) caught = true;
+    if (caught && !onSpawn && fightBack()) return;
+
     if (!onSpawn && (hpFrac < P_LOW_HP || recovering || (enemyClose && hpFrac < fightHp))) {
         if (gems > 0 && dAltar <= 6 && hpFrac > 0.2f) {
             deposit();
