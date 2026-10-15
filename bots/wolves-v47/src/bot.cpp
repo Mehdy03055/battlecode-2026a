@@ -1431,8 +1431,9 @@ void Bot::turnInner() {
     if (captureThreat && localRatio(p, 6) >= 1.0f) captureThreat = false;
     // A capture that never completes (a member of the group still alive out of sight, a contested
     // tile) must not hold the whole team for hundreds of rounds: give up after P_CAPTURE_TIMEOUT.
-    if (captureGroup != captureWatched) { captureWatched = captureGroup; captureSince = round; }
-    if (captureGroup >= 0 && round - captureSince > P_CAPTURE_TIMEOUT) {
+    if (captureGroup != captureWatched) { captureWatched = captureGroup; captureStart = round; captureSince = round; }
+    if (captureGroup >= 0 && !groups[captureGroup].tiles.is_set(p)) captureSince = round;  // standing-on-the-tiles clock
+    if (captureGroup >= 0 && (round - captureSince > P_CAPTURE_TIMEOUT || round - captureStart > P_CAPTURE_TIMEOUT + 10)) {
         groups[captureGroup].stuckFail = round;
         groups[captureGroup].status = 1;
         captureGroup = -1;

@@ -116,7 +116,7 @@ private:
     bool fallBack(vec2 pursuer);
     float localRatio(vec2 at, int rad) const;
     float prevHp = 0;
-    int captureSince = -100, captureWatched = -1;
+    int captureSince = -100, captureStart = -100, captureWatched = -1;
     int lastFallback = -100;
     int fightUntil = -100, fleeUntil = -100;
     float stanceBias() const;
