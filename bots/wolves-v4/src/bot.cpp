@@ -1015,8 +1015,12 @@ bool Bot::fightEnemies() {
     bool contact = false;
     for (const auto& e : enemies)
         if (cheb(p, e.pos) <= e.range + 1) contact = true;
-    const bool beaten = ratio < P_BREAK || me.health() < me.max_health() * 0.25f;
-    if ((contact && !beaten) || ratio >= P_ENGAGE || (killable && ratio >= 0.8f)) {
+    // Cassi's death also kills Issac: she never brawls unless clearly winning.
+    const bool fragile = type == CT::cassi;
+    const float frac = me.health() / me.max_health();
+    const bool beaten = ratio < (fragile ? 1.5f : P_BREAK) || frac < (fragile ? 0.5f : 0.25f);
+    const bool fresh = frac >= 0.5f;
+    if ((contact && !beaten) || (fresh && ratio >= P_ENGAGE) || (killable && ratio >= 0.8f && !fragile)) {
         castAbilities(true);
         if (basicAttack()) {
             castAbilities(true);
@@ -1164,7 +1168,8 @@ void Bot::turnInner() {
     bool enemyClose = false;
     for (const auto& e : enemies)
         if (cheb(p, e.pos) <= 6) enemyClose = true;
-    if (!onSpawn && (hpFrac < P_LOW_HP || recovering || (enemyClose && hpFrac < P_LOW_HP_FIGHT))) {
+    const float fightHp = type == CT::cassi || type == CT::issac ? P_LOW_HP_FIGHT + 0.15f : P_LOW_HP_FIGHT;
+    if (!onSpawn && (hpFrac < P_LOW_HP || recovering || (enemyClose && hpFrac < fightHp))) {
         if (gems > 0 && dAltar <= 6 && hpFrac > 0.2f) {
             deposit();
             return;
