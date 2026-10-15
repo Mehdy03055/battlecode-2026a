@@ -18,6 +18,7 @@ US = 'Hidden Wolves ESILV'
 
 def matches(ver):
     out = []
+    seen = set()
     for gid in (ROOT / 'docs/research/server-groups' / f'{ver}groups.txt').read_text().split():
         d = get(f'/match-groups/{gid}')
         sides = d['group']['sides']
@@ -25,7 +26,10 @@ def matches(ver):
             st = m.get('statistics')
             if not st:
                 continue
-            out.append(dict(match=m['id'], map=MAPS.get(m['mapId'][:8], m['mapId']), teamA=sides[0]['teamName'], teamB=sides[1]['teamName'], champs=st['champions']))
+            if m['id'] in seen:
+                continue
+            seen.add(m['id'])
+            out.append(dict(outcome=st['outcome'], match=m['id'], map=MAPS.get(m['mapId'][:8], m['mapId']), teamA=sides[0]['teamName'], teamB=sides[1]['teamName'], champs=st['champions']))
     return out
 
 
@@ -54,7 +58,7 @@ def main():
             for key in (m['map'], 'ALL'):
                 c = per[key]
                 c['n'] += 1
-                c['win'] += d['submitted'][side] > d['submitted'][1 - side] if d.get('winner') is None else 0
+                c['win'] += m['outcome'] == ('teamA' if side == 0 else 'teamB')
                 c['gems'] += d['submitted'][side]
                 c['egems'] += d['submitted'][1 - side]
                 c['deaths'] += sum(1 for x in d['deaths'] if x[1] in champs and champs[x[1]]['team'] == side)
