@@ -774,8 +774,18 @@ int Bot::pickGroup(bool team, int exclude) {
         float score = value * share / (d + kWaitCost * wait + kill + P_OVERHEAD + P_ALTAR_W * std::min(grp.dAltar, 60));
         if (grp.dEnemy + 4 < grp.dHome) score *= 0.75f;
         // Recently seen enemies nearby: farming there gets us picked off.
-        for (const auto& sgt : sightings)
+        bool hunted = false;
+        for (const auto& sgt : sightings) {
             if (cheb(sgt.pos, grp.center) <= 8) { score *= P_DANGER_FACTOR; break; }
+            if (cheb(sgt.pos, grp.center) <= 25) hunted = true;
+        }
+        // Enemies roam this area: stay within reach of a teammate.
+        if (hunted && !team) {
+            bool buddy = false;
+            for (const auto& m : mates)
+                if (m.group >= 0 && m.group < int(groups.size()) && cheb(groups[m.group].center, grp.center) <= 10) buddy = true;
+            if (!buddy) score *= P_LONE_FACTOR;
+        }
         if (g == target) score *= P_STICKY;
         if (score > bestScore) { bestScore = score; best = g; }
     }

@@ -76,3 +76,6 @@
 #ifndef P_DANGER_FACTOR
 #define P_DANGER_FACTOR 0.4f
 #endif
+#ifndef P_LONE_FACTOR
+#define P_LONE_FACTOR 1.0f
+#endif
