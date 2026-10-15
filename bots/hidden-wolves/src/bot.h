@@ -22,16 +22,21 @@ class Bot {
     cambc::bitboard terrain, altar_goals;
     std::vector<cambc::vec2> altars;
     int shop_profile = 0;
+    int observed_task = -1, observed_task_since = 0;
     int rank = -1, target = -1, bought = 0, stuck = 0;
     cambc::vec2 last_position{-1,-1};
-    bool initialized = false, walked = false, recovering = false;
+    bool initialized = false, walked = false, recovering = false, coalition_enabled = false;
     void initialize();
     void shop();
     void claim(int group);
+    void plan_write(int offset, int value);
+    void release_capture();
+    int coalition_task();
     bool move_to(cambc::bitboard goals, bool dash = true, bool clear_jam = false);
     float danger(cambc::vec2 p);
     bool fight(int group, bool enemies);
     int select_camp();
+    int select_camp_solo();
     bool bank();
     bool retreat();
 public:

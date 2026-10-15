@@ -68,16 +68,100 @@ void Bot::initialize() {
         std::cout<<"groups="<<groups.size()<<" camp_multiplier="<<bc::self().base_stats().camp_damage_multiplier<<'\n';
         for (int i=0;i<int(groups.size());++i) std::cout<<"group="<<i<<" members="<<groups[i].object.camps().size()<<" hp="<<groups[i].base_hp<<" damage="<<groups[i].base_damage<<" gems="<<groups[i].object.gem_value()<<" gold="<<groups[i].object.gold_value()<<" altar="<<groups[i].altar_distance<<'\n';
     }
+    int heavy_groups=0;
+    for (const auto& g : groups)
+        if (g.object.camps().size()>=3 && g.base_damage>0 && g.base_damage<=90 && g.base_hp<=6000) ++heavy_groups;
+    // A formation amortizes travel and shared damage on dense monster
+    // groups. On sparse resource maps the original independent workers
+    // remain more efficient.
+    coalition_enabled=allies.size()<=6 && heavy_groups*2>=int(groups.size());
     initialized = true;
 }
 
+void Bot::plan_write(int offset, int value) {
+    const std::uint8_t byte=value>=0 && value<254 ? value+1 : 0;
+    bc::shared_memory.write(offset,std::span{&byte,1});
+}
+
 void Bot::claim(int g) {
-    wolves::phase="claim";
-    if (rank<0 || rank>=8) return;
-    // One byte per actual champion; stale claims are ignored when its owner dies.
-    // Large layouts gracefully fall back to distance-based cooperation.
-    const std::uint8_t value = g>=0 && g<254 ? g+1 : 0;
-    bc::shared_memory.write(rank,std::span{&value,1});
+    // Formation: byte0 is a durable clearing task; bytes1..6 reserve an
+    // individual capture. Otherwise use the original per-worker claims.
+    if (!coalition_enabled && rank>=0 && rank<8) plan_write(rank,g);
+}
+
+void Bot::release_capture() {
+    if (coalition_enabled && rank>=0 && rank<6) plan_write(rank+1,-1);
+}
+
+int Bot::coalition_task() {
+    wolves::phase="coalition_task";
+    if (!coalition_enabled) return select_camp_solo();
+    auto& me=bc::self();const int round=bc::round_number();
+    std::array<std::uint8_t,8> plan{};bc::shared_memory.read(0,std::span{plan});
+    for (int i=0;i<int(allies.size()) && i<6;++i)
+        if (plan[i+1] && !allies[i].is_alive()) {plan_write(i+1,-1);plan[i+1]=0;}
+    const auto visible=bc::vision::visible_tiles();
+    if (rank>=0 && rank<6 && plan[rank+1]) {
+        const int own=plan[rank+1]-1;
+        if (own>=int(groups.size())) release_capture();
+        else {
+            auto& g=groups[own];
+            if ((g.tiles&visible).is_empty()) return own;
+            const auto state=g.object.state();
+            if (std::holds_alternative<bc::map::camp_group_reward_available>(state)) return own;
+            if (const auto* respawn=std::get_if<bc::map::camp_group_respawning>(&state)) {
+                g.respawn_until=round+respawn->timer;g.was_cleared=true;
+                std::fill(g.known_dead.begin(),g.known_dead.end(),true);
+            }
+            release_capture();plan[rank+1]=0;
+        }
+    }
+    int common=plan[0] ? int(plan[0])-1 : -1;
+    if (common>=int(groups.size())) common=-1;
+    if (common!=observed_task) {observed_task=common;observed_task_since=round;}
+    if (common>=0) {
+        auto& g=groups[common];
+        if (!(g.tiles&visible).is_empty()) {
+            const auto state=g.object.state();
+            if (const auto* respawn=std::get_if<bc::map::camp_group_respawning>(&state)) {
+                g.respawn_until=round+respawn->timer;g.was_cleared=true;
+                std::fill(g.known_dead.begin(),g.known_dead.end(),true);
+            } else if (std::holds_alternative<bc::map::camp_group_alive>(state)) {
+                // A durable task does not run the allocator every turn.
+                // Refresh its old dead-member cache when the group returns.
+                if (g.was_cleared) std::fill(g.known_dead.begin(),g.known_dead.end(),false);
+                g.was_cleared=false;g.respawn_until=0;
+            } else if (std::holds_alternative<bc::map::camp_group_reward_available>(state)) {
+                // Elect the closest visible free worker. A worker can hold
+                // one capture while the rest immediately receive a new task.
+                int holder=-1,best_distance=bc::distance_field::unreachable;
+                const auto capture_tiles=g.tiles.positions();
+                for (int i=0;i<int(allies.size()) && i<6;++i) {
+                    if (plan[i+1] || !allies[i].is_alive() || !allies[i].is_visible()) continue;
+                    const auto& candidate=allies[i];
+                    if (candidate.is_recalling() || candidate.is_submitting_gems() || candidate.is_teleporting()) continue;
+                    int d=bc::distance_field::unreachable;
+                    const auto candidate_position=candidate.position();
+                    for (auto p : capture_tiles) d=std::min(d,dist(p,candidate_position));
+                    if (d<best_distance) {best_distance=d;holder=i;}
+                }
+                if (holder>=0) {
+                    plan_write(holder+1,common);plan[holder+1]=common+1;
+                    plan_write(0,-1);
+                    if (holder==rank) return common;
+                    common=-1;
+                }
+            }
+        }
+        // A failed or abandoned assignment cannot hold the team forever.
+        if (common>=0 && round-observed_task_since>180) common=-1;
+    }
+    if (common<0) {
+        plan_write(0,-1);
+        common=select_camp();
+        plan_write(0,common);observed_task=common;observed_task_since=round;
+    }
+    return common;
 }
 
 void Bot::shop() {
@@ -287,6 +371,124 @@ int Bot::select_camp() {
     wolves::phase="select_camp";
     auto& me=bc::self();const int round=bc::round_number();const auto pos=me.position();
     bc::distance_field travel;bc::bitboard reached;
+    // Camps are physical blockers for the real approach route, not a
+    // zero-cost point that a route can pass through.
+    travel.compute(terrain|bc::vision::camp_tiles(),around(pos,0),reached);
+    const auto visible=bc::vision::visible_tiles();const auto seen=bc::vision::camps();
+    const auto distances=travel.export_linear_buffer();
+    const int width=bc::map::width(), height=bc::map::height();
+    const int reach=me.attack_range();
+    auto approach_distance=[&](vec2 p) {
+        int best=bc::distance_field::unreachable;
+        for (int y=std::max(0,p.y-reach);y<=std::min(height-1,p.y+reach);++y)
+            for (int x=std::max(0,p.x-reach);x<=std::min(width-1,p.x+reach);++x)
+                best=std::min(best,int(distances[y*width+x]));
+        return best;
+    };
+    const auto type=me.champion_name(); const float health=me.health();
+    std::array<bool,8> ally_alive{};
+    for (int j=0;j<int(allies.size()) && j<8;++j) ally_alive[j]=allies[j].is_alive();
+    std::vector<bool> in_vision(width*bc::map::height(),false);
+    for (auto tile : visible.positions()) in_vision[tile.y*width+tile.x]=true;
+    std::array<std::uint8_t,8> claims{};bc::shared_memory.read(0,std::span{claims});
+    int available=0;
+    for (int j=0;j<int(allies.size()) && j<6;++j)
+        if (ally_alive[j] && claims[j+1]==0) ++available;
+    const float coalition_scale=1.0f+0.65f*std::max(0,std::min(4,available)-1);
+    float score_best=0;int chosen=-1;
+    const int remaining=std::max(1,1000-int(bc::global_submitted_gems(team::ally)));
+    const float damage=me.strength();
+    float dps=damage*1.12f;
+    for (const auto& a : me.abilities())
+        if (a.is_damage() || a.is_cc() || a.is_aoe_damage()) dps+=a.damage_amount()/8;
+    for (int i=0;i<int(groups.size());++i) {
+        if (bc::fuel_remaining()<40000) break;
+        auto& group=groups[i];
+        int d=bc::distance_field::unreachable;
+        std::vector<int> member_distance;member_distance.reserve(group.object.camps().size());
+        for (const auto& member : group.object.camps()) {
+            const int approach=approach_distance(member.spawn_position());
+            member_distance.push_back(approach);d=std::min(d,approach);
+        }
+        if (d>=bc::distance_field::unreachable) continue;
+        float hp=group.base_hp, incoming=group.base_damage, wait=0;bool reward=false;
+        const bool in_view=std::any_of(group.object.camps().begin(),group.object.camps().end(),[&](const auto& c){const auto p=c.spawn_position();return in_vision[p.y*width+p.x];});
+        if (in_view) {
+            const auto state=group.object.state();
+            if (const auto* respawn=std::get_if<bc::map::camp_group_respawning>(&state)) {
+                group.respawn_until=round+respawn->timer;group.was_cleared=true;
+                std::fill(group.known_dead.begin(),group.known_dead.end(),true);
+                wait=std::max(0,respawn->timer-d);
+            } else if (std::holds_alternative<bc::map::camp_group_reward_available>(state)) {
+                hp=0;incoming=0;reward=true;group.respawn_until=0;group.was_cleared=true;
+                std::fill(group.known_dead.begin(),group.known_dead.end(),true);
+            } else {
+                if (group.was_cleared) std::fill(group.known_dead.begin(),group.known_dead.end(),false);
+                group.was_cleared=false;group.respawn_until=0;hp=0;incoming=0;
+                int member_index=0;
+                for (const auto& member : group.object.camps()) {
+                    const auto found=std::find_if(seen.begin(),seen.end(),[&](const auto& c){return c==member;});
+                    if (found!=seen.end()) {const auto health=found->health();hp+=health;incoming+=found->strength();group.known_dead[member_index]=health<=0;}
+                    else {const auto p=member.spawn_position(); if (in_vision[p.y*width+p.x]) group.known_dead[member_index]=true;
+                    else if (!group.known_dead[member_index]) {hp+=group.member_hp[member_index];incoming+=group.base_damage/group.object.camps().size();}}
+                    ++member_index;
+                }
+            }
+        } else if (group.respawn_until>round+d+2) wait=group.respawn_until-round-d;
+        else if (group.was_cleared) {
+            // Outside vision, a completed respawn window invalidates the
+            // previous wave's corpses. Unknown members become approach goals.
+            std::fill(group.known_dead.begin(),group.known_dead.end(),false);
+            group.was_cleared=false;
+        }
+        // Do not measure progress from a defeated member at this end of
+        // a long group when the remaining engagement is further away.
+        if (!reward && hp>0) {
+            int remaining_distance=bc::distance_field::unreachable;
+            for (std::size_t j=0;j<member_distance.size();++j)
+                if (!group.known_dead[j]) remaining_distance=std::min(remaining_distance,member_distance[j]);
+            if (remaining_distance<bc::distance_field::unreachable) d=remaining_distance;
+        }
+        float coalition_dps=dps*coalition_scale;
+        if (type==bc::champion_type::varg && group.object.camps().size()>1)
+            coalition_dps+=damage*std::min(2.0f,float(group.object.camps().size()-1));
+        float combat_time=hp/std::max(coalition_dps,1.0f);
+        const float shield=type==bc::champion_type::varg ? me.focus()*2.5f*std::max(1.0f,combat_time/8) : 0;
+        // Risk is the next monster engagement, not the sum of every distant
+        // monster in a long physical group. Large groups can be cleared in stages.
+        const float engagement_hp = group.object.camps().empty() ? hp : std::min(hp,group.base_hp/group.object.camps().size());
+        const float engagement_time = engagement_hp/std::max(coalition_dps,1.0f);
+        const float local_incoming = group.local_damage;
+        const float expected_damage=std::max(0.0f,std::min(incoming,local_incoming)*engagement_time*0.55f-shield);
+        if (expected_damage>health*3.0f && incoming>=180 && hp>0) continue;
+        if (group.altar_distance>=bc::distance_field::unreachable && group.object.gem_value()>0) continue;
+        const float gold_weight=remaining<=100 ? 0.0f : type==bc::champion_type::tavi ? 0.20f : 0.11f;
+        const float useful_gems=std::min(float(group.object.gem_value()),float(remaining));
+        float value=(useful_gems+gold_weight*group.object.gold_value()) /
+            (d+wait+combat_time+6+group.altar_distance*0.55f+group.object.gem_value()*0.08f);
+        value /= 1.0f + expected_damage/std::max(health,1.0f)*0.25f;
+        if (reward) value*=1.5f;
+        if (i==target) value*=1.28f;
+        // Captures are already assigned; the coalition clears another
+        // group rather than sharing the same five-round holding task.
+        for (int j=0;j<int(allies.size()) && j<6;++j)
+            if (i<254 && claims[j+1]==i+1 && ally_alive[j]) value=0;
+        for (const auto& e : threats) {
+            const int ed=dist(e.position,group.anchor);
+            if (ed<d && ed<6) value*=0.65f;
+        }
+        // Stable tie breaking spreads initial workers before the first shared-memory write.
+        value*=1.0f+0.015f*((i+rank*7)%5);
+        if (value>score_best) {score_best=value;chosen=i;}
+    }
+    if (trace_decisions && round%80==0) std::cout<<"select rank="<<rank<<" group="<<chosen<<" score="<<score_best<<" fuel="<<bc::fuel_remaining()<<'\n';
+    return chosen;
+}
+
+int Bot::select_camp_solo() {
+    wolves::phase="select_camp";
+    auto& me=bc::self();const int round=bc::round_number();const auto pos=me.position();
+    bc::distance_field travel;bc::bitboard reached;
     travel.compute(terrain,around(pos,0),reached);
     const auto visible=bc::vision::visible_tiles();const auto seen=bc::vision::camps();
     const auto distances=travel.export_linear_buffer();
@@ -366,6 +568,7 @@ bool Bot::bank() {
     wolves::phase="bank";
     auto& me=bc::self();
     if (!me.gem_count()) return false;
+    release_capture();
     const auto locks=bc::vision::altar_locks();
     bc::bitboard goals;goals.clear();
     for (auto a : altars) {
@@ -387,6 +590,7 @@ bool Bot::bank() {
 
 bool Bot::retreat() {
     wolves::phase="retreat";
+    release_capture();
     auto& me=bc::self();const auto pos=me.position();
     auto blocked=terrain|bc::vision::champion_tiles()|bc::vision::camp_tiles()|bc::vision::teleport_tiles();
     blocked.set(pos,false);
@@ -416,7 +620,7 @@ void Bot::play_turn() {
         if (e.is_alive()) threats.push_back({e.position(),e.strength(),e.attack_range()});
     if (!initialized) initialize();
     shop();
-    if (!me.is_alive()) {claim(-1);target=-1;recovering=false;return;}
+    if (!me.is_alive()) {release_capture();claim(-1);target=-1;recovering=false;return;}
     if (me.is_recalling() || me.is_submitting_gems() || me.is_teleporting()) return;
     const bool spawn=bc::map::spawn_region(team::ally).is_set(me.position());
     if (spawn && me.health()<me.max_health()*0.97f) {claim(-1);return;}
@@ -437,7 +641,8 @@ void Bot::play_turn() {
         // Bank before starting a new fight: carried resources can complete the game.
         bank();return;
     }
-    target=select_camp();claim(target);
+    target=coalition_task();claim(target);
+    if (bc::fuel_remaining()<18000) return;
     if (target<0) {
         if (me.gem_count()) {bank();return;}
         if (!spawn && (me.health()<me.max_health()*0.8f || me.gold_count()>=150)) {retreat();return;}
@@ -447,6 +652,16 @@ void Bot::play_turn() {
     }
     auto& g=groups[target];
     const auto visible=bc::vision::visible_tiles();
+    if (coalition_enabled && !(g.tiles&visible).is_empty() &&
+        std::holds_alternative<bc::map::camp_group_respawning>(g.object.state())) {
+        // Waiting for a nearby local wave can beat crossing the entire
+        // map. Stay off every spawn tile so the wave can actually return.
+        bc::bitboard approach;approach.clear();
+        for (const auto& c : g.object.camps()) approach|=around(c.spawn_position(),me.attack_range());
+        approach &= ~g.tiles;
+        if (threat>0 && fight(-1,true)) return;
+        move_to(approach,true,true);return;
+    }
     if (!(g.tiles&visible).is_empty() && std::holds_alternative<bc::map::camp_group_reward_available>(g.object.state())) {
         // Capture must survive enemy contesting; use the turn while holding its tile.
         if (g.tiles.is_set(me.position())) {fight(-1,true);return;}

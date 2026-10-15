@@ -22,7 +22,11 @@ Le premier lot utilise les bots courants ; le second sélectionne le bot du prem
 
 ## Ce que les premiers états extraits établissent
 
-Nos 30 bundles contiennent le replay public et nos propres diagnostics. Les premiers 15 stdout sont vides : aucune exception capturée n’y apparaît. Les snapshots du parseur officiel permettent une analyse de collecte, morts, canaux et positions ; l’absence de logs ne démontre pas à elle seule l’absence de toute suspension par manque de fuel.
+Nos 30 bundles contiennent le replay public et nos propres diagnostics. Les 30 stdout sont vides : aucune exception capturée n’y apparaît. Les snapshots du parseur officiel permettent une analyse de collecte, morts, canaux et positions. Un second décodage complet vérifie aussi les raisons de fin de tour, sans les inférer des logs.
+
+**Calcul enregistré : notre bot a 59 671 fins de tour `Yielded`, zéro `FuelExhausted` et zéro `Turn rollover` sur les 30 archives.** Les adversaires ont 57 946 `Yielded`, zéro `FuelExhausted` et 17 événements distincts `Turn rollover` : hello quatre, Mite neuf, Univardisty quatre. Les noms et valeurs des raisons sont contrôlés contre l'énumération du décodeur officiel ; les rollovers ne sont pas assimilés aux raisons `FuelExhausted`. Aucun événement de ces deux types n'est enregistré pour notre équipe. Une garde interne fondée sur le budget, un trajet inutile ou une attente restent possibles et doivent être mesurés séparément.
+
+Preuves : `analysis/FUEL-30.json`, `analysis/FUEL-30.csv` et les événements par champion dans `analysis/validated-turns/`, sous le dossier local `outputs/battlecode-server-v1/`. Les empreintes du CLI, du moteur WASM, du décodeur et de l'adaptateur identifient cette extraction. Les totaux incluent les trois collisions rejouées et ne constituent pas 30 observations indépendantes.
 
 - **Collision contre Univardisty :** 20 morts de corps contre zéro, 218 gemmes acquises dont 196 perdues, six captures contre 32. La survie et le contrôle du combat dominent le déficit.
 - **Corners contre Univardisty :** 21 morts de corps contre zéro, 192 gemmes acquises dont 144 perdues, quatre captures contre 21. Le premier combat décisif se déroule aux tours 23–44. Tavi n’a plus que 20/750 PV au tour 30.
@@ -30,6 +34,8 @@ Nos 30 bundles contiennent le replay public et nos propres diagnostics. Les prem
 - **Rows contre Univardisty :** première capture au tour 135 contre 31, sept captures contre 17. Cassi, Issac et Stellar attaquent séparément, pendant que Tavi et Varg se déplacent jusqu’à la moitié ennemie sans farm précoce. Le coût de la dispersion est visible avant toute panne de dépôt.
 
 Les morts comptent les corps : la mort liée de Cassi/Issac apparaît deux fois. Les nombres de gemmes acquises, déposées, portées et perdues sont contrôlés par conservation dans l’extraction des replays.
+
+[L'audit économique d'Expanse](ECONOMIE-SERVEUR-EXPANSE.md) détaille les rotations, achats, rappels et rôles face aux trois équipes. Il distingue le déficit de ressources, les sacs non déposés et le contrôle local d'un changement d'ordre d'action.
 
 ## Adapter les tests et le bot
 

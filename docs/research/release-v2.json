@@ -1,0 +1,15 @@
+{
+  "release": "v2",
+  "status": "prepared_not_uploaded",
+  "source_sha256": "3e4f02a81b06780e77bdcf291317730286b56af74fbacccc57e84341b3c3eacd",
+  "wasm_sha256": "1fe1662a5db771e7886de07434892ba15ea8e43c26209453a2d97d17736be3de",
+  "zip": "hidden-wolves-2026a-v2.zip",
+  "zip_bytes": 11915,
+  "zip_sha256": "ef1315a99a4a8ee8f54311ef5733f77eeab970121dc93fdfaec3c9605dd84fd0",
+  "benchmarks": [
+    "20261015T052713314712Z",
+    "20261015T052747185011Z",
+    "20261015T035739876663Z"
+  ],
+  "previous_submission": "2cfe04ac-7914-4669-aca1-24dc04448edd"
+}

@@ -88,10 +88,16 @@ try{
  const prelude=`${imports}\nconst xr=(ok,code,msg)=>{if(!ok)throw Error(code+": "+msg)};const yr={};class br extends Error{constructor(code,msg){super(code+": "+msg)}};const Sr=s=>["HORIZONTAL","VERTICAL","ROTATIONAL180"].indexOf(s);const Cr=i=>["HORIZONTAL","VERTICAL","ROTATIONAL180"][i];const Dr=i=>["NONE","WOLF","ELK","GEM_CLUSTER","GOLD_CLUSTER","MONOLITH"][i+1];\n`;
  fs.writeFileSync(path.join(temp,'engine.mjs'),prelude+source.slice(start,end)+';export {Vs as Engine};\n');
  const {Engine}=await import(pathToFileURL(path.join(temp,'engine.mjs')));
- const {P:decodeSnapshot,w:host}=await import(pathToFileURL(path.join(temp,panelName)));
+ const {P:decodeSnapshot,w:host,S:endTurnReason,I:stepLabels}=await import(pathToFileURL(path.join(temp,panelName)));
+ // These values come from this exact installed official decoder, not inferred flags.
+ // Fail closed if a future asset revision changes its public timeline layout.
+ if(endTurnReason?.Yielded!==0||endTurnReason?.FuelExhausted!==1||
+    endTurnReason?.[0]!=='Yielded'||endTurnReason?.[1]!=='FuelExhausted'||
+    stepLabels?.[8]!=='End turn'||stepLabels?.[26]!=='Turn rollover')
+  throw Error('Unsupported official end-turn/timeline enum layout. Update the adapter before interpreting fuel events.');
  Engine.modules.set('v0_0_1',WebAssembly.compile(fs.readFileSync(wasm)));
  const cliExists=fs.existsSync(cliPath),version=cliExists?spawnSync(cliPath,['--version'],{encoding:'utf8'}).stdout?.trim():null;
- const provenance={method:'Installed official Cambridge Battlecode visualiser WASM and JS snapshot decoders, invoked offline; binary replay format not reimplemented.',engine_version:'v0_0_1',cli_version:version,cli_sha256:cliExists?shaFile(cliPath):null,engine_sha256:shaFile(wasm),wrapper_source_sha256:shaFile(index),snapshot_decoder_sha256:shaFile(panel),adapter_sha256:shaFile(ownFile),asset_directory:assets,licence_notice:'No general engine/visualiser licence was found in this installed CLI asset bundle. This helper does not redistribute those assets. The bundled SDK LICENSE-LLVM.txt concerns LLVM material; it is not treated as a licence for the game engine.',round_sampling:'Last sampled phase boundary in each game round. Death/deposit/capture events observed at every official replayNext microstep. Deaths count bodies, including linked Cassi/Issac.'};
+ const provenance={method:'Installed official Cambridge Battlecode visualiser WASM and JS snapshot decoders, invoked offline; binary replay format not reimplemented.',engine_version:'v0_0_1',cli_version:version,cli_sha256:cliExists?shaFile(cliPath):null,engine_sha256:shaFile(wasm),wrapper_source_sha256:shaFile(index),snapshot_decoder_sha256:shaFile(panel),adapter_sha256:shaFile(ownFile),asset_directory:assets,end_turn_decoding:{official_reason_enum:{Yielded:endTurnReason.Yielded,FuelExhausted:endTurnReason.FuelExhausted},official_step_kinds:{end_turn:8,turn_rollover:26},guard:'Named and reverse enum mappings and step labels checked against installed official decoder; unknown/missing end-turn reasons rejected.'},licence_notice:'No general engine/visualiser licence was found in this installed CLI asset bundle. This helper does not redistribute those assets. The bundled SDK LICENSE-LLVM.txt concerns LLVM material; it is not treated as a licence for the game engine.',round_sampling:'Last sampled phase boundary in each game round. Death/deposit/capture/end-turn events observed at every official replayNext microstep. Deaths count bodies, including linked Cassi/Issac.'};
  fs.mkdirSync(outDir,{recursive:true});
  const engine=new Engine();await engine.init('v0_0_1');const maps=new Map;
  if(fs.existsSync(mapDir))for(const file of fs.readdirSync(mapDir).filter(f=>f.endsWith('.map26a'))){const g=engine.Game_FromMapFileBytes(fs.readFileSync(path.join(mapDir,file))),digest=shaBytes(JSON.stringify(geometry(g)));maps.set(digest,file.replace('.map26a',''));g.destroy();}
@@ -108,6 +114,7 @@ try{
   if(record.map&&map!==record.map)throw Error('Replay geometry does not match manifest map: '+match);
   const entry={opponent:record.opponent??path.basename(path.dirname(file)),map,batch:record.batch??null,match,archive_path:file,archive_sha256:shaFile(file),map_geometry_sha256:mapHash,map_geometry_matches_official_pool:!!map,source_commit:manifest?.source_commit??null};
   const size=game.timelineInfo().size,rounds=[],deaths=[],deposits=[],gains=[],captures=[],campDamage=[];
+  const turnChampions=new Map,turnEvents=[],unattributedRollovers=[],nonChampionEndTurns=[];
   let prev=game.timelineState(),lastRound=prev.round,steps=0;
   const acquired=[0,0],bagLost=[0,0],captureCount=[0,0],deathCount=[0,0],firstDeposit=[null,null],firstCapture=[null,null];
   function fullSummary(){game.read(host);const s=decodeSnapshot(engine.memory,game.snapshotPtr);return {round:s.round,input_position:s.inputPosition,submitted_gems:s.submittedGems.map(num),champions:s.champions.map(summarizeChamp),observed_gems_acquired:[...acquired],observed_gems_lost_on_death:[...bagLost],capture_count:[...captureCount],deaths:[...deathCount]};}
@@ -115,6 +122,20 @@ try{
   while(!prev.outcome){
    if(++steps>2000000)throw Error('Microstep limit exceeded: '+match);
    game.replayNext();const now=game.timelineState(),oldById=new Map(prev.champions.map(c=>[c.entity.index,c]));
+   for(const c of now.champions)if(!turnChampions.has(c.entity.index))turnChampions.set(c.entity.index,{id:c.entity.index,team:c.team,type:c.type,end_turn_reasons:{Yielded:0,FuelExhausted:0},turn_rollovers:0});
+   if(now.step.kind===8||now.step.kind===26){
+    const actor=now.step.actor,account=actor.kind===1?turnChampions.get(actor.index):null;
+    const event={round:now.round,input_position:now.inputPosition,substep:now.step.substep,kind:stepLabels[now.step.kind],actor,team:account?.team};
+    if(now.step.kind===8){
+     const code=now.step.endTurnReason,reason=endTurnReason[code];
+     if(actor.kind!==1){nonChampionEndTurns.push(event);}
+     else{
+      if(!Number.isInteger(code)||!['Yielded','FuelExhausted'].includes(reason)||!account)throw Error('Unsupported/missing official champion end-turn reason or actor in '+match+': '+JSON.stringify(now.step));
+      event.reason_code=code;event.reason=reason;account.end_turn_reasons[reason]++;
+     }
+    }else if(account)account.turn_rollovers++;else unattributedRollovers.push(event);
+    turnEvents.push(event);
+   }
    if(now.step.actor.kind===1&&now.round<=damageUntil){const actor=oldById.get(now.step.actor.index);if(actor){const oldCamps=new Map(prev.camps.map(c=>[c.entity.index,c]));for(const c of now.camps){const old=oldCamps.get(c.entity.index);if(old&&c.health<old.health)campDamage.push({round:now.round,input_position:now.inputPosition,champion:actor.entity.index,team:actor.team,type:actor.type,champion_position:actor.position,camp:c.entity.index,camp_type:c.type,camp_position:old.position,damage:old.health-c.health,before_health:old.health,after_health:c.health,step:now.step});}}}
    for(const c of now.champions){
     const old=oldById.get(c.entity.index);if(!old)continue;const increase=num(c.gems)-num(old.gems);
@@ -127,10 +148,11 @@ try{
    if(now.round!==prev.round||now.phase!==prev.phase||now.outcome)lastSummary=fullSummary();prev=now;
   }
   lastSummary=fullSummary();rounds.push(lastSummary);const final=lastSummary;
-  const teams=[0,1].map(team=>{const cs=final.champions.filter(c=>c.team===team);return {team,submitted_gems:final.submitted_gems[team],earned_gold:cs.reduce((s,c)=>s+c.earned_gold,0),gold_left:cs.reduce((s,c)=>s+c.gold,0),carried_gems:cs.reduce((s,c)=>s+c.gems,0),kills:cs.reduce((s,c)=>s+c.kills,0),deaths:cs.reduce((s,c)=>s+c.deaths,0),observed_deaths:deathCount[team],observed_gems_acquired:acquired[team],observed_gems_lost_on_death:bagLost[team],capture_count:captureCount[team],first_capture_round:firstCapture[team],first_deposit_round:firstDeposit[team]};});
+  const teams=[0,1].map(team=>{const cs=final.champions.filter(c=>c.team===team),turns=[...turnChampions.values()].filter(c=>c.team===team);return {team,submitted_gems:final.submitted_gems[team],earned_gold:cs.reduce((s,c)=>s+c.earned_gold,0),gold_left:cs.reduce((s,c)=>s+c.gold,0),carried_gems:cs.reduce((s,c)=>s+c.gems,0),kills:cs.reduce((s,c)=>s+c.kills,0),deaths:cs.reduce((s,c)=>s+c.deaths,0),observed_deaths:deathCount[team],observed_gems_acquired:acquired[team],observed_gems_lost_on_death:bagLost[team],capture_count:captureCount[team],first_capture_round:firstCapture[team],first_deposit_round:firstDeposit[team],end_turn_reasons:{Yielded:turns.reduce((s,c)=>s+c.end_turn_reasons.Yielded,0),FuelExhausted:turns.reduce((s,c)=>s+c.end_turn_reasons.FuelExhausted,0)},turn_rollovers:turns.reduce((s,c)=>s+c.turn_rollovers,0)};});
   for(const t of teams){if(t.deaths!==t.observed_deaths)throw Error('Death conservation check failed: '+match);if(t.observed_gems_acquired!==t.submitted_gems+t.carried_gems+t.observed_gems_lost_on_death)throw Error('Gem conservation check failed: '+match);}
   if(record.rounds!==undefined&&(prev.round!==record.rounds||final.submitted_gems[0]!==record.gems||final.submitted_gems[1]!==record.enemy_gems))throw Error('Decoded final result differs from independent server manifest: '+match);
-  const data={...entry,provenance,timeline_inputs:size,microsteps:steps,outcome:prev.outcome,final_round:prev.round,drafts:prev.drafts,teams,initial_camps:initialCamps,rounds,deaths,deposits,captures,gains,camp_damage_first_rounds_limit:damageUntil,camp_damage_first_rounds:campDamage};
+  const turnAccounting={champions:[...turnChampions.values()],unattributed_rollovers:unattributedRollovers,non_champion_end_turns:nonChampionEndTurns,events:turnEvents};
+  const data={...entry,provenance,timeline_inputs:size,microsteps:steps,outcome:prev.outcome,final_round:prev.round,drafts:prev.drafts,teams,initial_camps:initialCamps,rounds,deaths,deposits,captures,gains,turn_accounting:turnAccounting,camp_damage_first_rounds_limit:damageUntil,camp_damage_first_rounds:campDamage};
   const filename=[entry.opponent,map??'unknown','b'+(entry.batch??'unknown'),match].join('-').replace(/[^a-zA-Z0-9_.-]/g,'_')+'.json',destination=path.join(outDir,filename);
   fs.writeFileSync(destination,stringify(data));all.push({...entry,timeline_path:destination,final_round:prev.round,outcome:prev.outcome,drafts:prev.drafts,teams});
   console.log(entry.opponent,map,'batch',entry.batch,'round',prev.round,'score',final.submitted_gems.join(':'),'deaths',teams.map(t=>t.deaths).join(':'));game.destroy();

@@ -4,6 +4,12 @@
 
 La référence soumise est le commit `a43dd761908a71514731fff2e00e9576b7d20dcc` ; ce document décrit ses mécanismes et les pistes de correction, sans attribuer les résultats à des changements ultérieurs. Notre bot est en C++ spécifique à Battlecode UK 2026a. Les starters officiels restent intacts. Les variantes wolves-* sont nos expériences locales, jamais le code privé des équipes adverses.
 
+## Bot principal v2
+
+Le dossier `bots/hidden-wolves` contient désormais exactement le candidat `wolves-coalition-endgame-v2`, source `3e4f02a8…`. L'ancienne version soumise est conservée dans `bots/wolves-release-v1`. Le draft, la micro et le profil d'achats restent ceux de v1 ; les changements concernent l'affectation durable des camps denses, le capturateur unique, les rotations avec attente locale et l'utilité des récompenses en fin de partie.
+
+[RELEASE-V2.md](research/RELEASE-V2.md) donne l'identité du ZIP et la validation. [COALITION-V2](research/COALITION-V2-2026-10-15.md) explique les huit octets et les conditions d'activation ; [ENDGAME-V2](research/COALITION-ENDGAME-V2-2026-10-15.md) documente la correction finale. Aucun de ces rapports n'établit encore un gain contre une équipe réelle du serveur.
+
 ## Décisions de la référence v1
 
 - Draft : Cassi & Issac, Stellar, Tavi, Varg, Ryth, avec priorité à Varg sur les petits pools de camps regroupés et peu dangereux. Les caractéristiques utilisées sont publiques, sans lecture de l'état caché adverse.

@@ -1,5 +1,17 @@
 # Vérifications — 15 octobre 2026
 
+## Candidate v2 préparée, pas encore soumise
+
+Le bot principal `bots/hidden-wolves` contient maintenant la coalition persistante validée, avec un capturateur par groupe, une attente des réapparitions locales et une valeur de récompense limitée aux gemmes nécessaires pour finir. Le draft reste celui de v1 ; les cartes dispersées conservent son farm solo. La v1 exacte est archivée dans `bots/wolves-release-v1`.
+
+- Sources : `3e4f02a81b06780e77bdcf291317730286b56af74fbacccc57e84341b3c3eacd` ; WASM compilé identique au candidat figé testé.
+- 22/36 contre les deux adversaires locaux coordonnés, contre20/36 pour v1 ; 11/18 directement contre v1.
+- 85/90 contre les anciennes références et le starter, contre86/90 pour v1. Ces références ont25 exceptions interceptées : cette série sert surtout de contrôle de régression.
+- Aucune faute moteur ni exception de la candidate sur ces144 rencontres complètes. Les16 rencontres ciblées supplémentaires sur rows sont également sans erreur de la candidate.
+- Sur le cas rows B contre v1, le dépôt gagnant passe du tour675 au502 ; le détour par les monolithes disparaît.
+
+Ces gains locaux restent modestes et ne comblent pas à eux seuls l'écart avec les leaders. [Release et limites](research/RELEASE-V2.md), [expérience endgame](research/COALITION-ENDGAME-V2-2026-10-15.md), [revue](research/REVIEW-COALITION-V2.md). La prochaine preuve nécessaire est une confrontation datée au serveur.
+
 ## Résultat serveur v1 : 0/30
 
 La v1 a été compilée et exécutée sur le serveur, puis a perdu **30/30 parties** contre hello, Mite et Univardisty of Shingtonwash dans six défis non classés. Les neuf cartes sont couvertes pour chaque adversaire ; trois replays collision répètent les mêmes résultats, soit **27 couples adversaire/carte distincts**. Le candidat joue en A dans ces replays : cette série ne couvre pas les deux côtés comme les tests locaux. Lire [SERVEUR-V1.md](research/SERVEUR-V1.md) pour les scores et les liens publics.
@@ -18,7 +30,17 @@ Le manifeste, les 30 ZIP et l'analyse hors réseau sont conservés dans le dossi
 
 Le parseur [inspect_replay.mjs](../scripts/inspect_replay.mjs) utilise le moteur WASM et les décodeurs du visualiseur officiel déjà installés avec `cambc 2.1.6`. Les 30 scores/tours concordent avec le manifeste relevé dans le navigateur ; les géométries concordent avec le pool officiel. Conservation des gemmes et correspondance morts observées/KDA vérifiées pour les 60 équipes. Les empreintes du CLI, du moteur, des décodeurs et de l'adaptateur sont enregistrées ; aucun asset officiel n'est redistribué.
 
-Les 30 fichiers stdout de notre équipe sont vides. Aucune exception capturée n'y apparaît, mais cela ne prouve pas l'absence de suspension par manque de fuel. Les diagnostics internes des adversaires ne sont pas disponibles. Les morts comptent les corps, y compris les deux membres liés Cassi/Issac.
+Les 30 fichiers stdout de notre équipe sont vides. Le contrôle de calcul repose désormais aussi sur les événements officiels de fin de tour, et pas sur cette absence de logs. Le parseur vérifie les noms et valeurs de l'énumération installée (`Yielded=0`, `FuelExhausted=1`) et les libellés `End turn`/`Turn rollover` ; il refuse une raison champion inconnue ou manquante.
+
+| Événements sur les 30 archives | Notre équipe A | Adversaires B |
+| --- | ---: | ---: |
+| Fins de tour champion `Yielded` | 59 671 | 57 946 |
+| Fins de tour champion `FuelExhausted` | 0 | 0 |
+| Événements distincts `Turn rollover` | 0 | 17 |
+
+Aucun épuisement de fuel ni rollover de notre bot n'est donc **enregistré dans ces replays**. Cela n'exclut pas qu'une garde interne sur le budget ait supprimé une action, ni les pertes de temps dues aux trajets, soins ou choix d'objectifs. Les 17 rollovers adverses sont conservés séparément : quatre chez hello, neuf chez Mite et quatre chez Univardisty. Ils ne sont pas renommés en `FuelExhausted`. Les trois collisions répétées restent incluses dans ces totaux descriptifs.
+
+Les compteurs par équipe/champion, événements et empreintes du décodeur figurent dans `analysis/FUEL-30.json`, `analysis/FUEL-30.csv` et `analysis/validated-turns/`. Le décodage des 30 archives et les vérifications de scores/cartes/conservation ont été rejoués avec cette version du parseur. Les diagnostics internes des adversaires ne sont pas disponibles. Les morts comptent les corps, y compris les deux membres liés Cassi/Issac.
 
 ## Historique local avant la soumission v1
 
