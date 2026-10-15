@@ -1060,7 +1060,12 @@ bool Bot::fightEnemies() {
             return true;
         }
         if (weakest >= 0 && (gems < 44 || ratio >= 2.0f || contact)) {
-            stepTo(around(enemies[weakest].pos, me.attack_range()), true, false);
+            bc::bitboard goal = around(enemies[weakest].pos, me.attack_range());
+            if (ranged)
+                for (const auto& e : enemies)
+                    if (e.range <= 1) goal &= ~around(e.pos, 1);
+            if (goal.is_empty()) goal = around(enemies[weakest].pos, me.attack_range());
+            stepTo(goal, true, false);
             basicAttack();
             castAbilities(true);
             return true;
@@ -1102,7 +1107,14 @@ bool Bot::fightBack() {
     }
     // Nothing in reach: close the gap to the focus target.
     const vec2 tp = enemies[weakest].pos;
-    stepTo(around(tp, me.attack_range()), true, false);
+    bc::bitboard goal = around(tp, me.attack_range());
+    if (ranged) {
+        // Keep a tile of spacing from every melee enemy.
+        for (const auto& e : enemies)
+            if (e.range <= 1) goal &= ~around(e.pos, 1);
+        if (goal.is_empty()) goal = around(tp, me.attack_range());
+    }
+    stepTo(goal, true, false);
     castAbilities(true);
     basicAttack();
     return true;
