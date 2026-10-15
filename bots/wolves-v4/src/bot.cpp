@@ -92,6 +92,10 @@ bc::item_type emblemFor(int family, bool focus) {
 }
 } // namespace
 
+// Lower is a better focus target. Killing Cassi also kills Issac, so she
+// counts at half her health; carried gems are stolen on the kill.
+float focusScore(const Enemy& e) { return e.hp * (e.linked ? 0.55f : 1.0f) - e.gems * 4.0f; }
+
 Group::Group(bc::map::camp_group g) : obj(std::move(g)) {
     const auto members = obj.camps();
     n = int(members.size());
@@ -231,7 +235,9 @@ void Bot::observe() {
     for (const auto& e : bc::vision::champions(bc::team::enemy)) {
         try {
             if (!e.is_alive()) continue;
-            enemies.push_back({e, e.position(), e.health(), e.max_health(), e.strength(), e.focus(), e.attack_range(), int(e.gem_count())});
+            const auto t = e.champion_name();
+            enemies.push_back({e, e.position(), e.health(), e.max_health(), e.strength(), e.focus(), e.attack_range(),
+                               int(e.gem_count()), t == CT::cassi});
         } catch (const std::exception&) {}
     }
     if (!typeKnown) {
@@ -478,7 +484,7 @@ bool Bot::basicAttack() {
     for (int i = 0; i < int(enemies.size()); ++i) {
         const auto& e = enemies[i];
         if (cheb(p, e.pos) > range) continue;
-        const float v = e.hp - e.gems * 5.0f;
+        const float v = focusScore(e);
         if (v < bestEV) { bestEV = v; bestE = i; }
     }
     if (bestE >= 0) {
@@ -546,6 +552,7 @@ bool Bot::castAbilities(bool enemiesFirst) {
                 const auto& e = enemies[i];
                 if (cheb(p, e.pos) > range) continue;
                 float v = std::min(dmg, e.hp) * 1.6f + (stun ? 60.0f + e.str : 0.0f);
+                if (e.linked) v *= 1.4f;
                 if (dmg >= e.hp) v += 400 + e.gems * 4.0f;
                 if (enemiesFirst) v *= 1.5f;
                 if (v > bestValue) { bestValue = v; bestSlot = s; bestKind = 1; bestIndex = i; }
@@ -1009,7 +1016,7 @@ bool Bot::fightEnemies() {
     const float ratio = (ourHp * ourDps) / std::max(1.0f, theirHp * theirDps);
     int weakest = -1;
     for (int i = 0; i < int(enemies.size()); ++i)
-        if (cheb(p, enemies[i].pos) <= 6 && (weakest < 0 || enemies[i].hp - enemies[i].gems * 5 < enemies[weakest].hp - enemies[weakest].gems * 5))
+        if (cheb(p, enemies[i].pos) <= 6 && (weakest < 0 || focusScore(enemies[i]) < focusScore(enemies[weakest])))
             weakest = i;
     bool killable = false;
     for (const auto& e : enemies)
@@ -1069,7 +1076,7 @@ bool Bot::fightBack() {
     // Focus: lowest health first (carriers break ties), as every ally sees it.
     int weakest = -1;
     for (int i = 0; i < int(enemies.size()); ++i)
-        if (cheb(p, enemies[i].pos) <= 5 && (weakest < 0 || enemies[i].hp - enemies[i].gems * 3 < enemies[weakest].hp - enemies[weakest].gems * 3))
+        if (cheb(p, enemies[i].pos) <= 5 && (weakest < 0 || focusScore(enemies[i]) < focusScore(enemies[weakest])))
             weakest = i;
     if (weakest < 0) return false;
     bool acted = castAbilities(true);
