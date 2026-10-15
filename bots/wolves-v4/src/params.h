@@ -55,3 +55,9 @@
 #ifndef P_DRAFT_MODE
 #define P_DRAFT_MODE 1
 #endif
+#ifndef P_SQUAD
+#define P_SQUAD 0
+#endif
+#ifndef P_LOW_HP_FIGHT
+#define P_LOW_HP_FIGHT 0.45f
+#endif

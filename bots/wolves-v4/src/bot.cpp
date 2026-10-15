@@ -460,6 +460,7 @@ bool Bot::basicAttack() {
     if (bestE >= 0) {
         const auto unit = enemies[bestE].unit;
         try { me.attack(unit); } catch (const std::exception&) { return false; }
+        lastAction = round;
         refresh();
         if (unit.is_visible() && unit.is_alive() && reset() && me.can_attack()) {
             try { me.attack(unit); } catch (const std::exception&) {}
@@ -488,6 +489,7 @@ bool Bot::basicAttack() {
     if (best < 0) return false;
     const auto unit = camps[best].unit;
     try { me.attack(unit); } catch (const std::exception&) { return false; }
+    lastAction = round;
     refresh();
     if (unit.is_visible() && reset() && me.can_attack()) {
         try { me.attack(unit); } catch (const std::exception&) {}
@@ -592,6 +594,7 @@ bool Bot::castAbilities(bool enemiesFirst) {
         ok = false;
     }
     if (ok && bestKind != 4 && bestKind != 5) refresh();
+    if (ok) lastAction = round;
     return ok;
 }
 
@@ -607,6 +610,7 @@ float Bot::myLife() const {
 bool Bot::usable(int g) const {
     if (g < 0 || g >= int(groups.size())) return false;
     const auto& grp = groups[g];
+    if (round - grp.stuckFail < 40) return false;
     if (grp.status == 3 && grp.respawnAt - round > 18) return false;
     if (grp.status == 2)
         for (int i = 0; i < bodies && i < 6; ++i)
@@ -618,11 +622,39 @@ bool Bot::usable(int g) const {
 // shared in proportion to damage, the time is travel plus the clear time of
 // the assumed party. Dangerous groups assume the strongest available allies
 // join until the tank survives; farm() then rallies before waking it.
+// Squad doctrine: the whole available team follows one shared target (byte 6),
+// chosen for the team's combined damage. Cohesion wins fights against
+// grouped opponents; the capturer and carriers rejoin afterwards.
+int Bot::squadTarget(bool force) {
+    int squad = mem[6] ? mem[6] - 1 : -1;
+    if (squad >= int(groups.size())) squad = -1;
+    (void)force;
+    // Follow a usable shared target: rewriting it on stale knowledge makes the
+    // team oscillate between groups.
+    if (usable(squad)) return squad;
+    lastSelect = round;
+    const int best = pickGroup(true, squad >= 0 && !usable(squad) ? squad : -1);
+    if (best != squad) {
+#ifdef WOLVES_DEBUG
+        std::cout << "SQ r" << round << " k" << rank << " " << squad << "->" << best << " usable=" << usable(squad) << " force=" << force << std::endl;
+#endif
+        const std::uint8_t v = best >= 0 ? std::uint8_t(best + 1) : 0;
+        mem[6] = v;
+        bc::shared_memory.write(6, std::span{&v, 1});
+    }
+    return best;
+}
+
 int Bot::pickTarget(bool force) {
-    g_where = "pickTarget";
-    auto& me = bc::self();
+    if (P_SQUAD) return squadTarget(force);
     if (!force && target >= 0 && usable(target) && round - lastSelect < 6) return target;
     lastSelect = round;
+    return pickGroup(false, -1);
+}
+
+int Bot::pickGroup(bool team, int exclude) {
+    g_where = "pickGroup";
+    auto& me = bc::self();
     const vec2 p = me.position();
     bc::distance_field field;
     bc::bitboard visited, root;
@@ -659,7 +691,7 @@ int Bot::pickTarget(bool force) {
         const auto& grp = groups[g];
         if (grp.gems == 0 && grp.gold == 0) continue;
         if (grp.gems > 0 && grp.dAltar >= kFar) continue;
-        if (!usable(g)) continue;
+        if (g == exclude || !usable(g)) continue;
         int d = kFar;
         for (auto s : grp.spawns) d = std::min<int>(d, field.get(s));
         if (d >= kFar) continue;
@@ -675,7 +707,14 @@ int Bot::pickTarget(bool force) {
         }
         float party = committed[g] + myDps;
         float tank = std::max(committedTank[g], melee ? life : 0.0f);
-        if (hp > 0) {
+        if (team) {
+            party = myDps;
+            for (const auto& m : mates) {
+                party += m.dps;
+                if (m.melee) tank = std::max(tank, m.life);
+            }
+            if (hp > 0 && !tankable(str, hp, party, tank > 0 ? tank : life)) continue;
+        } else if (hp > 0) {
             // Already cleared quickly without us.
             if (g != target && committed[g] > 0 && hp / committed[g] < P_FULL_KILL) continue;
             auto survives = [&]() { return tankable(str, hp, party, tank > 0 ? tank : life); };
@@ -690,7 +729,7 @@ int Bot::pickTarget(bool force) {
             if (!survives()) continue;
         }
         const float kill = hp / std::max(party, 1.0f);
-        const float share = hp > 0 ? myDps / std::max(party, 1.0f) : 1.0f;
+        const float share = team || hp <= 0 ? 1.0f : myDps / std::max(party, 1.0f);
         const float gemValue = float(std::min(grp.gems, remaining));
         float value = gemValue + goldW * grp.gold;
         if (grp.gems == 0) value *= P_GEMLESS;
@@ -792,7 +831,10 @@ bool Bot::farm(int g) {
         lastSelect = -100;
         return false;
     }
-    if (!awake) {
+    int companions = 0;
+    for (const auto& a : visAllies)
+        if (cheb(a.position(), grp.center) <= 7) ++companions;
+    if (!awake && !(P_SQUAD && companions >= 2)) {
         float present = myCampDps();
         float tankLife = melee ? myLife() : 0.0f;
         for (const auto& a : visAllies)
@@ -826,6 +868,9 @@ bool Bot::farm(int g) {
     const vec2 fp = camps[focus].pos;
     const int range = me.attack_range();
     castAbilities(false);
+#ifdef WOLVES_DEBUG
+    if (round % 10 == 0) std::cout << "A r" << round << " k" << rank << " @" << p.x << "," << p.y << " focus " << fp.x << "," << fp.y << " fuel " << bc::fuel_remaining() << std::endl;
+#endif
     if (melee) {
         if (cheb(p, fp) > 1) stepTo(around(fp, 1), true, false);
         basicAttack();
@@ -941,7 +986,7 @@ bool Bot::fightEnemies() {
         if (cheb(p, e.pos) <= std::max(me.attack_range(), 4) && e.hp <= me.strength() * 2 + me.focus() * 2) killable = true;
     // Call nearby allies to the fight.
     const std::uint8_t cell = std::uint8_t(1 + p.x / 8 + (p.y / 8) * 13);
-    if (ratio >= 0.6f && mem[6] != cell) {
+    if (!P_SQUAD && ratio >= 0.6f && mem[6] != cell) {
         mem[6] = cell;
         bc::shared_memory.write(6, std::span{&cell, 1});
     }
@@ -978,7 +1023,7 @@ bool Bot::fightEnemies() {
 bool Bot::assist() {
     g_where = "assist";
     auto& me = bc::self();
-    if (!mem[6] || me.gem_count() >= 44 || me.health() < me.max_health() * 0.55f) return false;
+    if (P_SQUAD || !mem[6] || me.gem_count() >= 44 || me.health() < me.max_health() * 0.55f) return false;
     const int cell = mem[6] - 1;
     const vec2 c{(cell % 13) * 8 + 4, (cell / 13) * 8 + 4};
     const vec2 p = me.position();
@@ -1076,7 +1121,9 @@ void Bot::turnInner() {
     }
     if (onSpawn) recovering = false;
 
-    if (captureGroup >= 0 && groups[captureGroup].tiles.is_set(p) && me.health() > me.max_health() * 0.2f) {
+    // A designated capturer finishes its capture before anything else.
+    if (captureGroup >= 0 && (groups[captureGroup].tiles.is_set(p) || groups[captureGroup].status == 2) &&
+        me.health() > me.max_health() * 0.2f) {
         capture(captureGroup);
         return;
     }
@@ -1087,7 +1134,10 @@ void Bot::turnInner() {
     const int dAltar = altarField.get(p);
 
     // Low health: bank on the way if the altar is close, otherwise go home.
-    if (!onSpawn && (hpFrac < P_LOW_HP || recovering)) {
+    bool enemyClose = false;
+    for (const auto& e : enemies)
+        if (cheb(p, e.pos) <= 6) enemyClose = true;
+    if (!onSpawn && (hpFrac < P_LOW_HP || recovering || (enemyClose && hpFrac < P_LOW_HP_FIGHT))) {
         if (gems > 0 && dAltar <= 6 && hpFrac > 0.2f) {
             deposit();
             return;
@@ -1117,8 +1167,19 @@ void Bot::turnInner() {
         return;
     }
 
-    target = pickTarget(target < 0 || stuck > 6 || !usable(target));
-    if (stuck > 6) stuck = 0;
+    // Jammed (walls, allies in a corridor): drop this target for a while.
+    if (stuck >= 8 && round - lastAction > 4 && target >= 0) {
+        groups[target].stuckFail = round;
+        stuck = 0;
+        auto blocked = terrain | bc::vision::champion_tiles() | bc::vision::camp_tiles();
+        blocked.set(p, false);
+        auto choices = blocked.reachable_tiles(p, 1).positions();
+        choices.erase(std::remove(choices.begin(), choices.end(), p), choices.end());
+        if (!choices.empty() && me.can_move()) {
+            try { me.move_absolute(choices[(round + rank) % choices.size()]); } catch (const std::exception&) {}
+        }
+    }
+    target = pickTarget(target < 0 || !usable(target));
     publishTarget();
     if (target >= 0) {
         if (farm(target)) return;

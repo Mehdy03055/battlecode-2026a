@@ -21,7 +21,7 @@ struct Group {
 
     // 0 unknown (assumed alive), 1 alive, 2 reward available, 3 respawning
     int status = 0;
-    int respawnAt = 0, seen = -1000, rallyFail = -1000;
+    int respawnAt = 0, seen = -1000, rallyFail = -1000, stuckFail = -1000;
     std::vector<float> memberHp;
     explicit Group(bc::map::camp_group g);
     float aliveHp() const;
@@ -76,7 +76,7 @@ private:
 
     // Persistent intent.
     int target = -1, lastSelect = -100, stuck = 0, captureGroup = -1;
-    int lastGems = 0, lastAnnounce = 0, rallyWait = 0, rallyGroup = -1;
+    int lastAction = 0, lastGems = 0, lastAnnounce = 0, rallyWait = 0, rallyGroup = -1;
     bool recovering = false, typeKnown = true;
     vec2 lastPos{-1, -1};
 
@@ -94,6 +94,8 @@ private:
     bool usable(int g) const;
     float myLife() const;
     int pickTarget(bool force);
+    int squadTarget(bool force);
+    int pickGroup(bool team, int exclude);
     bool farm(int g);
     bool capture(int g);
     bool deposit();
