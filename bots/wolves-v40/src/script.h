@@ -13,6 +13,7 @@ public:
 
 private:
     void setup();
+    cambc::vec2 flip(cambc::vec2 p) const;
     const SType* st = nullptr;
     const SMap* map = nullptr;
     bool inited = false, usable = false, mirror = false, desync = false;

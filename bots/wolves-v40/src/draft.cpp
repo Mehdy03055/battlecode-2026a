@@ -2,6 +2,7 @@
 #include "common.h"
 #include "params.h"
 #include <vector>
+#include "script_data.h"
 
 namespace {
 using D = bc::champion_draft;
@@ -14,7 +15,12 @@ std::vector<D> preferred() {
     const int groups = int(bc::map::camp_groups().size());
     const int size = int(bc::draft::team_size());
     std::vector<D> order;
-    if (P_DRAFT_MODE == 1) {
+    // Maps with a recorded specialist script: draft in the specialist's order,
+    // so our bodies get the same entity indices (and spawn tiles) as the recording.
+    for (int i = 0; i < kScriptMapCount; ++i)
+        if (kScriptMaps[i].w == w && kScriptMaps[i].h == h && kScriptMaps[i].groups == groups)
+            for (int k = 0; k < kScriptMaps[i].nDraft; ++k) order.push_back(static_cast<D>(kScriptMaps[i].draft[k]));
+    if (order.empty() && P_DRAFT_MODE == 1) {
         if (w == 41 && h == 41 && groups == 20) order = {D::stellar, D::ren, D::tavi};
         else if (w == 71 && h == 71 && groups == 30) order = {D::cassi_and_issac, D::stellar, D::ren, D::ryth, D::varg};
         else if (w == 30 && h == 30 && groups == 10) order = {D::cassi_and_issac, D::stellar, D::varg, D::ryth, D::ren};
@@ -38,8 +44,6 @@ std::vector<D> preferred() {
 void play_draft() {
     static std::vector<D> order;
     if (order.empty()) order = preferred();
-    if (bc::map::width()==50 && bc::map::height()==50 && bc::map::camp_groups().size()==9)
-        order={D::varg,D::ryth,D::vendetta,D::cassi_and_issac,D::stellar,D::tavi,D::ren,D::prism,D::marcella,D::willow,D::vesper_vale};
     const auto mine = bc::draft::current_draft(bc::team::ally);
     for (auto pick : order)
         if (std::find(mine.begin(), mine.end(), pick) == mine.end()) {

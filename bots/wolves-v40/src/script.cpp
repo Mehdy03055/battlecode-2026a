@@ -9,6 +9,12 @@ namespace {
 int dist(vec2 a, vec2 b) { return int(a.chebyshev_distance(b)); }
 }
 
+vec2 ScriptBot::flip(vec2 p) const {
+    const int w = bc::map::width(), h = bc::map::height();
+    const int sym = map ? map->sym : 2;
+    return vec2{sym == 1 ? p.x : w - 1 - p.x, sym == 0 ? p.y : h - 1 - p.y};
+}
+
 void ScriptBot::setup() {
     inited = true;
     const int w = bc::map::width(), h = bc::map::height(), g = int(bc::map::camp_groups().size());
@@ -28,13 +34,14 @@ void ScriptBot::setup() {
             if (int(a.champion_name()) == map->types[i].type) found = true;
         if (!found) { std::cout << "script: missing type " << map->types[i].type << std::endl; return; }
     }
+    bc::self().set_priority(20 - st->rank);  // same turn order inside the team as the recording
     // Orientation: the first recorded move starts from our spawn or its mirror.
     for (std::size_t i = 0; i < std::size_t(st->n); ++i)
-        if (st->a[i].kind == 4) {
+        if ((st->a[i].kind == 4 || st->a[i].kind == 5 || (st->a[i].kind == 6 && st->a[i].tk != 1)) && (st->a[i].fx || st->a[i].fy)) {
             const vec2 first{st->a[i].fx, st->a[i].fy};
             const vec2 here = bc::self().position();
             if (here == first) { mirror = false; usable = true; }
-            else if (here == vec2{w - 1 - first.x, h - 1 - first.y}) { mirror = true; usable = true; }
+            else if (here == flip(first)) { mirror = true; usable = true; }
             break;
         }
 }
@@ -45,7 +52,7 @@ bool ScriptBot::play_turn() {
     auto& me = bc::self();
     const int round = int(bc::round_number());
     const int w = bc::map::width(), h = bc::map::height();
-    auto tr = [&](int x, int y) { return mirror ? vec2{w - 1 - x, h - 1 - y} : vec2{x, y}; };
+    auto tr = [&](int x, int y) { return mirror ? flip(vec2{x, y}) : vec2{x, y}; };
     while (cursor < std::size_t(st->n) && st->a[cursor].r < round) ++cursor;
     if (cursor >= std::size_t(st->n)) return false;
     bool any = false;
@@ -60,19 +67,22 @@ bool ScriptBot::play_turn() {
                 if (!me.move_absolute(to)) { std::cout << "script move fail r" << round << std::endl; desync = true; return false; }
                 break;
             case 5: {
-                bool done = false;
-                for (const auto& c : bc::vision::camps())
-                    if (c.position() == to) { me.attack(c); done = true; break; }
-                if (!done) {
-                    for (const auto& e : bc::vision::champions(bc::team::enemy))
-                        if (e.position() == to) { me.attack(e); break; }
-                }
+                try {
+                    bool done = false;
+                    for (const auto& c : bc::vision::camps())
+                        if (c.position() == to) { me.attack(c); done = true; break; }
+                    if (!done) {
+                        for (const auto& e : bc::vision::champions(bc::team::enemy))
+                            if (e.position() == to) { me.attack(e); break; }
+                    }
+                } catch (const std::exception&) {}
                 break;
             }
             case 6: {
                 const auto abilities = me.abilities();
                 if (a.slot < 0 || a.slot > 1) break;
                 const auto& ab = abilities[a.slot];
+                try {
                 if (a.tk == 2) {
                     for (const auto& c : bc::vision::camps())
                         if (c.position() == to) { ab.use(c); break; }
@@ -85,11 +95,12 @@ bool ScriptBot::play_turn() {
                 } else {
                     ab.use(to);
                 }
+                } catch (const std::exception&) {}
                 break;
             }
             case 11: me.recall(); break;
             case 12: me.submit_gems(to); break;
-            case 14: me.place_ward(to); break;
+            case 14: try { me.place_ward(to); } catch (const std::exception&) {} break;
             case 100:
                 for (int k = 0; k < a.tx; ++k) {
                     const auto item = bc::item_type(std::uint32_t(a.fx));
