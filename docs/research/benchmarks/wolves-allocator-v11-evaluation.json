@@ -1,0 +1,635 @@
+{
+  "source_sha256": "c56e9cdb8ea5ed0a9c918c586c6f0c972509f6cf04e1d724fd0ea25bc1169dbd",
+  "base_source_sha256": "3e4f02a81b06780e77bdcf291317730286b56af74fbacccc57e84341b3c3eacd",
+  "binary_sha256": {
+    "bot.wasm": "1cdc8330201dd96120e47737247128272f9b55c2d1dd5af63d6d287d5999ceb1",
+    "bot-injected.wasm": "1cdc8330201dd96120e47737247128272f9b55c2d1dd5af63d6d287d5999ceb1"
+  },
+  "candidate_benchmark": "20261015T085753314616Z",
+  "baseline_benchmark": "20261015T085903774609Z",
+  "opponent_source_sha256": {
+    "hidden-wolves": "3e4f02a81b06780e77bdcf291317730286b56af74fbacccc57e84341b3c3eacd",
+    "wolves-scouted-opponent-v4": "f43c1358db8b36631ab9ac6e335de218940c60fff9927eb90a00f857564c2918",
+    "wolves-burst-opponent": "91b7f0630e4a7766b62b7a681488009d8e9eb5eece7acf8e8e56b6f18c577993",
+    "wolves-burst-caster-v1": "2498e533583dc23e794582938fd11102d9705e7766c3729d6eec38619c9760f6"
+  },
+  "candidate_wins": 14,
+  "baseline_wins": 15,
+  "candidate_non_v2_wins": 13,
+  "baseline_non_v2_wins": 12,
+  "rows": [
+    {
+      "opponent": "hidden-wolves",
+      "map": "expanse",
+      "side": "A",
+      "baseline": {
+        "win": false,
+        "gems": 846,
+        "enemy_gems": 1024,
+        "rounds": 445,
+        "deaths": 2,
+        "collected_gems": 868,
+        "carried_gems": 22
+      },
+      "allocator": {
+        "win": false,
+        "gems": 980,
+        "enemy_gems": 1068,
+        "rounds": 474,
+        "deaths": 0,
+        "collected_gems": 1028,
+        "carried_gems": 48
+      }
+    },
+    {
+      "opponent": "hidden-wolves",
+      "map": "expanse",
+      "side": "B",
+      "baseline": {
+        "win": true,
+        "gems": 1024,
+        "enemy_gems": 846,
+        "rounds": 445,
+        "deaths": 0,
+        "collected_gems": 1024,
+        "carried_gems": 0
+      },
+      "allocator": {
+        "win": false,
+        "gems": 830,
+        "enemy_gems": 1040,
+        "rounds": 460,
+        "deaths": 0,
+        "collected_gems": 878,
+        "carried_gems": 48
+      }
+    },
+    {
+      "opponent": "hidden-wolves",
+      "map": "lanes",
+      "side": "A",
+      "baseline": {
+        "win": true,
+        "gems": 1028,
+        "enemy_gems": 872,
+        "rounds": 400,
+        "deaths": 1,
+        "collected_gems": 1028,
+        "carried_gems": 0
+      },
+      "allocator": {
+        "win": false,
+        "gems": 810,
+        "enemy_gems": 1002,
+        "rounds": 409,
+        "deaths": 5,
+        "collected_gems": 870,
+        "carried_gems": 36
+      }
+    },
+    {
+      "opponent": "hidden-wolves",
+      "map": "lanes",
+      "side": "B",
+      "baseline": {
+        "win": false,
+        "gems": 872,
+        "enemy_gems": 1028,
+        "rounds": 400,
+        "deaths": 2,
+        "collected_gems": 942,
+        "carried_gems": 24
+      },
+      "allocator": {
+        "win": true,
+        "gems": 1020,
+        "enemy_gems": 882,
+        "rounds": 412,
+        "deaths": 0,
+        "collected_gems": 1056,
+        "carried_gems": 36
+      }
+    },
+    {
+      "opponent": "hidden-wolves",
+      "map": "monolith",
+      "side": "A",
+      "baseline": {
+        "win": false,
+        "gems": 806,
+        "enemy_gems": 1026,
+        "rounds": 660,
+        "deaths": 10,
+        "collected_gems": 850,
+        "carried_gems": 0
+      },
+      "allocator": {
+        "win": false,
+        "gems": 908,
+        "enemy_gems": 1004,
+        "rounds": 693,
+        "deaths": 11,
+        "collected_gems": 996,
+        "carried_gems": 0
+      }
+    },
+    {
+      "opponent": "hidden-wolves",
+      "map": "monolith",
+      "side": "B",
+      "baseline": {
+        "win": true,
+        "gems": 1026,
+        "enemy_gems": 806,
+        "rounds": 660,
+        "deaths": 7,
+        "collected_gems": 1070,
+        "carried_gems": 44
+      },
+      "allocator": {
+        "win": false,
+        "gems": 652,
+        "enemy_gems": 1032,
+        "rounds": 606,
+        "deaths": 12,
+        "collected_gems": 776,
+        "carried_gems": 0
+      }
+    },
+    {
+      "opponent": "wolves-burst-caster-v1",
+      "map": "expanse",
+      "side": "A",
+      "baseline": {
+        "win": true,
+        "gems": 1008,
+        "enemy_gems": 588,
+        "rounds": 517,
+        "deaths": 3,
+        "collected_gems": 1056,
+        "carried_gems": 0
+      },
+      "allocator": {
+        "win": true,
+        "gems": 1032,
+        "enemy_gems": 636,
+        "rounds": 534,
+        "deaths": 1,
+        "collected_gems": 1032,
+        "carried_gems": 0
+      }
+    },
+    {
+      "opponent": "wolves-burst-caster-v1",
+      "map": "expanse",
+      "side": "B",
+      "baseline": {
+        "win": true,
+        "gems": 1002,
+        "enemy_gems": 624,
+        "rounds": 484,
+        "deaths": 2,
+        "collected_gems": 1132,
+        "carried_gems": 130
+      },
+      "allocator": {
+        "win": true,
+        "gems": 1046,
+        "enemy_gems": 718,
+        "rounds": 490,
+        "deaths": 3,
+        "collected_gems": 1094,
+        "carried_gems": 48
+      }
+    },
+    {
+      "opponent": "wolves-burst-caster-v1",
+      "map": "lanes",
+      "side": "A",
+      "baseline": {
+        "win": true,
+        "gems": 1012,
+        "enemy_gems": 618,
+        "rounds": 887,
+        "deaths": 35,
+        "collected_gems": 1094,
+        "carried_gems": 0
+      },
+      "allocator": {
+        "win": true,
+        "gems": 1014,
+        "enemy_gems": 976,
+        "rounds": 893,
+        "deaths": 34,
+        "collected_gems": 1140,
+        "carried_gems": 44
+      }
+    },
+    {
+      "opponent": "wolves-burst-caster-v1",
+      "map": "lanes",
+      "side": "B",
+      "baseline": {
+        "win": true,
+        "gems": 1002,
+        "enemy_gems": 932,
+        "rounds": 796,
+        "deaths": 28,
+        "collected_gems": 1118,
+        "carried_gems": 68
+      },
+      "allocator": {
+        "win": false,
+        "gems": 798,
+        "enemy_gems": 1022,
+        "rounds": 829,
+        "deaths": 38,
+        "collected_gems": 822,
+        "carried_gems": 0
+      }
+    },
+    {
+      "opponent": "wolves-burst-caster-v1",
+      "map": "monolith",
+      "side": "A",
+      "baseline": {
+        "win": true,
+        "gems": 1024,
+        "enemy_gems": 924,
+        "rounds": 1124,
+        "deaths": 43,
+        "collected_gems": 1376,
+        "carried_gems": 44
+      },
+      "allocator": {
+        "win": false,
+        "gems": 542,
+        "enemy_gems": 1078,
+        "rounds": 1057,
+        "deaths": 43,
+        "collected_gems": 1070,
+        "carried_gems": 0
+      }
+    },
+    {
+      "opponent": "wolves-burst-caster-v1",
+      "map": "monolith",
+      "side": "B",
+      "baseline": {
+        "win": true,
+        "gems": 1032,
+        "enemy_gems": 894,
+        "rounds": 1223,
+        "deaths": 54,
+        "collected_gems": 1332,
+        "carried_gems": 0
+      },
+      "allocator": {
+        "win": true,
+        "gems": 1018,
+        "enemy_gems": 300,
+        "rounds": 999,
+        "deaths": 36,
+        "collected_gems": 1274,
+        "carried_gems": 88
+      }
+    },
+    {
+      "opponent": "wolves-burst-opponent",
+      "map": "expanse",
+      "side": "A",
+      "baseline": {
+        "win": true,
+        "gems": 1024,
+        "enemy_gems": 600,
+        "rounds": 496,
+        "deaths": 1,
+        "collected_gems": 1024,
+        "carried_gems": 0
+      },
+      "allocator": {
+        "win": true,
+        "gems": 1012,
+        "enemy_gems": 708,
+        "rounds": 528,
+        "deaths": 3,
+        "collected_gems": 1060,
+        "carried_gems": 48
+      }
+    },
+    {
+      "opponent": "wolves-burst-opponent",
+      "map": "expanse",
+      "side": "B",
+      "baseline": {
+        "win": true,
+        "gems": 1034,
+        "enemy_gems": 672,
+        "rounds": 525,
+        "deaths": 1,
+        "collected_gems": 1142,
+        "carried_gems": 108
+      },
+      "allocator": {
+        "win": true,
+        "gems": 1094,
+        "enemy_gems": 672,
+        "rounds": 516,
+        "deaths": 1,
+        "collected_gems": 1142,
+        "carried_gems": 48
+      }
+    },
+    {
+      "opponent": "wolves-burst-opponent",
+      "map": "lanes",
+      "side": "A",
+      "baseline": {
+        "win": false,
+        "gems": 856,
+        "enemy_gems": 1014,
+        "rounds": 1086,
+        "deaths": 51,
+        "collected_gems": 1000,
+        "carried_gems": 0
+      },
+      "allocator": {
+        "win": true,
+        "gems": 1012,
+        "enemy_gems": 486,
+        "rounds": 841,
+        "deaths": 28,
+        "collected_gems": 1178,
+        "carried_gems": 24
+      }
+    },
+    {
+      "opponent": "wolves-burst-opponent",
+      "map": "lanes",
+      "side": "B",
+      "baseline": {
+        "win": false,
+        "gems": 900,
+        "enemy_gems": 1004,
+        "rounds": 1313,
+        "deaths": 68,
+        "collected_gems": 996,
+        "carried_gems": 36
+      },
+      "allocator": {
+        "win": true,
+        "gems": 1004,
+        "enemy_gems": 710,
+        "rounds": 1064,
+        "deaths": 44,
+        "collected_gems": 1170,
+        "carried_gems": 24
+      }
+    },
+    {
+      "opponent": "wolves-burst-opponent",
+      "map": "monolith",
+      "side": "A",
+      "baseline": {
+        "win": false,
+        "gems": 768,
+        "enemy_gems": 1004,
+        "rounds": 1361,
+        "deaths": 63,
+        "collected_gems": 1332,
+        "carried_gems": 0
+      },
+      "allocator": {
+        "win": true,
+        "gems": 1010,
+        "enemy_gems": 836,
+        "rounds": 1044,
+        "deaths": 39,
+        "collected_gems": 1384,
+        "carried_gems": 0
+      }
+    },
+    {
+      "opponent": "wolves-burst-opponent",
+      "map": "monolith",
+      "side": "B",
+      "baseline": {
+        "win": true,
+        "gems": 1024,
+        "enemy_gems": 622,
+        "rounds": 1333,
+        "deaths": 57,
+        "collected_gems": 1404,
+        "carried_gems": 0
+      },
+      "allocator": {
+        "win": false,
+        "gems": 878,
+        "enemy_gems": 1026,
+        "rounds": 1231,
+        "deaths": 46,
+        "collected_gems": 1134,
+        "carried_gems": 0
+      }
+    },
+    {
+      "opponent": "wolves-scouted-opponent-v4",
+      "map": "expanse",
+      "side": "A",
+      "baseline": {
+        "win": true,
+        "gems": 1020,
+        "enemy_gems": 938,
+        "rounds": 472,
+        "deaths": 0,
+        "collected_gems": 1176,
+        "carried_gems": 156
+      },
+      "allocator": {
+        "win": false,
+        "gems": 872,
+        "enemy_gems": 1002,
+        "rounds": 458,
+        "deaths": 0,
+        "collected_gems": 872,
+        "carried_gems": 0
+      }
+    },
+    {
+      "opponent": "wolves-scouted-opponent-v4",
+      "map": "expanse",
+      "side": "B",
+      "baseline": {
+        "win": true,
+        "gems": 1020,
+        "enemy_gems": 832,
+        "rounds": 431,
+        "deaths": 0,
+        "collected_gems": 1128,
+        "carried_gems": 108
+      },
+      "allocator": {
+        "win": false,
+        "gems": 926,
+        "enemy_gems": 1100,
+        "rounds": 521,
+        "deaths": 0,
+        "collected_gems": 1034,
+        "carried_gems": 108
+      }
+    },
+    {
+      "opponent": "wolves-scouted-opponent-v4",
+      "map": "lanes",
+      "side": "A",
+      "baseline": {
+        "win": false,
+        "gems": 978,
+        "enemy_gems": 1012,
+        "rounds": 427,
+        "deaths": 0,
+        "collected_gems": 1002,
+        "carried_gems": 24
+      },
+      "allocator": {
+        "win": true,
+        "gems": 1010,
+        "enemy_gems": 944,
+        "rounds": 417,
+        "deaths": 2,
+        "collected_gems": 1082,
+        "carried_gems": 48
+      }
+    },
+    {
+      "opponent": "wolves-scouted-opponent-v4",
+      "map": "lanes",
+      "side": "B",
+      "baseline": {
+        "win": false,
+        "gems": 968,
+        "enemy_gems": 1020,
+        "rounds": 417,
+        "deaths": 2,
+        "collected_gems": 992,
+        "carried_gems": 0
+      },
+      "allocator": {
+        "win": true,
+        "gems": 1024,
+        "enemy_gems": 764,
+        "rounds": 396,
+        "deaths": 2,
+        "collected_gems": 1084,
+        "carried_gems": 24
+      }
+    },
+    {
+      "opponent": "wolves-scouted-opponent-v4",
+      "map": "monolith",
+      "side": "A",
+      "baseline": {
+        "win": false,
+        "gems": 878,
+        "enemy_gems": 1040,
+        "rounds": 678,
+        "deaths": 6,
+        "collected_gems": 922,
+        "carried_gems": 0
+      },
+      "allocator": {
+        "win": true,
+        "gems": 1034,
+        "enemy_gems": 520,
+        "rounds": 569,
+        "deaths": 4,
+        "collected_gems": 1078,
+        "carried_gems": 44
+      }
+    },
+    {
+      "opponent": "wolves-scouted-opponent-v4",
+      "map": "monolith",
+      "side": "B",
+      "baseline": {
+        "win": true,
+        "gems": 1018,
+        "enemy_gems": 938,
+        "rounds": 686,
+        "deaths": 10,
+        "collected_gems": 1128,
+        "carried_gems": 44
+      },
+      "allocator": {
+        "win": true,
+        "gems": 1018,
+        "enemy_gems": 894,
+        "rounds": 640,
+        "deaths": 4,
+        "collected_gems": 1062,
+        "carried_gems": 0
+      }
+    }
+  ],
+  "diagnostic_audit_only": [
+    {
+      "map": "corners",
+      "side": "A",
+      "calls": 1834,
+      "cut_calls": 6,
+      "evaluated_histogram": {
+        "(20, 30)": 1,
+        "(21, 30)": 1,
+        "(22, 30)": 4,
+        "(30, 30)": 1828
+      },
+      "end_fuel_min": 39522,
+      "faults": 0,
+      "logged_errors": 0
+    },
+    {
+      "map": "corners",
+      "side": "B",
+      "calls": 1773,
+      "cut_calls": 6,
+      "evaluated_histogram": {
+        "(20, 30)": 1,
+        "(21, 30)": 1,
+        "(22, 30)": 4,
+        "(30, 30)": 1767
+      },
+      "end_fuel_min": 39522,
+      "faults": 0,
+      "logged_errors": 0
+    },
+    {
+      "map": "expanse",
+      "side": "A",
+      "calls": 1552,
+      "cut_calls": 4,
+      "evaluated_histogram": {
+        "(0, 30)": 4,
+        "(30, 30)": 1548
+      },
+      "end_fuel_min": 24699,
+      "faults": 0,
+      "logged_errors": 0
+    },
+    {
+      "map": "expanse",
+      "side": "B",
+      "calls": 1679,
+      "cut_calls": 4,
+      "evaluated_histogram": {
+        "(0, 30)": 4,
+        "(30, 30)": 1675
+      },
+      "end_fuel_min": 24699,
+      "faults": 0,
+      "logged_errors": 0
+    }
+  ],
+  "all_inputs_stable": true,
+  "all_matches_complete": true,
+  "all_faults_and_logged_errors_zero": true
+}

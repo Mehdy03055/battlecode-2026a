@@ -1,0 +1,605 @@
+{
+  "provenance": {
+    "method": "Installed official Cambridge Battlecode visualiser WASM and JS snapshot decoders, invoked offline; binary replay format not reimplemented.",
+    "engine_version": "v0_0_1",
+    "cli_version": "cambc 2.1.6",
+    "cli_sha256": "f5337a197952b9fe83ee43f7d3d76eaf8506c54575531cc33713f971bde2b734",
+    "engine_sha256": "ce302dc6666ae43592f6936e572bc4baca92a345bff13ef7f986609ac666a0dc",
+    "wrapper_source_sha256": "d66281016cdcb96f4a7b2621f3a023c37c54123f2ef2f7da0caac8845da1d5ae",
+    "snapshot_decoder_sha256": "25219b647bffbb781aed2567546341e2f78ace9946a716c2943e06b525a1d379",
+    "adapter_sha256": "0ecd882ea66fa8a84a217b44c38024ad303e3985c2269ab4359ea55c00869d58",
+    "asset_directory": "/Users/mohameddiawara/Library/Caches/cambc/assets/b23edfda0f3c43d8b486771fb4a79fa8181fe47de8cf0c13169ffa620b455a84/visualiser/assets",
+    "end_turn_decoding": {
+      "official_reason_enum": {
+        "Yielded": 0,
+        "FuelExhausted": 1
+      },
+      "official_step_kinds": {
+        "end_turn": 8,
+        "turn_rollover": 26
+      },
+      "guard": "Named and reverse enum mappings and step labels checked against installed official decoder; unknown/missing end-turn reasons rejected."
+    },
+    "licence_notice": "No general engine/visualiser licence was found in this installed CLI asset bundle. This helper does not redistribute those assets. The bundled SDK LICENSE-LLVM.txt concerns LLVM material; it is not treated as a licence for the game engine.",
+    "round_sampling": "Last sampled phase boundary in each game round. Death/deposit/capture/end-turn events observed at every official replayNext microstep. Deaths count bodies, including linked Cassi/Issac."
+  },
+  "source_commit": null,
+  "matches": [
+    {
+      "opponent": "wolves-burst-caster-v1-elkring-0-0",
+      "map": "elkring",
+      "batch": null,
+      "match": "hidden-wolves-vs-wolves-burst-caster-v1-1792053740562",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T084218645380Z/wolves-burst-caster-v1-elkring-0-0/hidden-wolves-vs-wolves-burst-caster-v1-1792053740562.repl26a",
+      "archive_sha256": "762e3f5dd7e3a5942abab37db592802d21c2e108244f6f4edf31f5c26071b7ac",
+      "map_geometry_sha256": "6466aefc7fd7aee1e415bb01cd7435f291c3934b7d33a2ef1c8a75b61f6a96ae",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/route-v9-baseline/wolves-burst-caster-v1-elkring-0-0-elkring-bunknown-hidden-wolves-vs-wolves-burst-caster-v1-1792053740562.json",
+      "final_round": 1068,
+      "outcome": 2,
+      "drafts": [
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ],
+        [
+          0,
+          4,
+          5,
+          8,
+          10
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 522,
+          "earned_gold": 4980,
+          "gold_left": 90,
+          "carried_gems": 0,
+          "kills": 6,
+          "deaths": 60,
+          "observed_deaths": 60,
+          "observed_gems_acquired": 918,
+          "observed_gems_lost_on_death": 396,
+          "capture_count": 24,
+          "first_capture_round": 53,
+          "first_deposit_round": 76,
+          "end_turn_reasons": {
+            "Yielded": 6403,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 1008,
+          "earned_gold": 6440,
+          "gold_left": 1400,
+          "carried_gems": 72,
+          "kills": 43,
+          "deaths": 8,
+          "observed_deaths": 8,
+          "observed_gems_acquired": 1134,
+          "observed_gems_lost_on_death": 54,
+          "capture_count": 22,
+          "first_capture_round": 50,
+          "first_deposit_round": 59,
+          "end_turn_reasons": {
+            "Yielded": 5336,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    },
+    {
+      "opponent": "wolves-burst-caster-v1-elkring-1-0",
+      "map": "elkring",
+      "batch": null,
+      "match": "wolves-burst-caster-v1-vs-hidden-wolves-1792053740549",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T084218645380Z/wolves-burst-caster-v1-elkring-1-0/wolves-burst-caster-v1-vs-hidden-wolves-1792053740549.repl26a",
+      "archive_sha256": "2610a3658c2668dbf9f7dd1ab9cedd339b9c164ee32d9bc4aa136eb2f5afd9bc",
+      "map_geometry_sha256": "6466aefc7fd7aee1e415bb01cd7435f291c3934b7d33a2ef1c8a75b61f6a96ae",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/route-v9-baseline/wolves-burst-caster-v1-elkring-1-0-elkring-bunknown-wolves-burst-caster-v1-vs-hidden-wolves-1792053740549.json",
+      "final_round": 855,
+      "outcome": 2,
+      "drafts": [
+        [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 594,
+          "earned_gold": 3540,
+          "gold_left": 540,
+          "carried_gems": 72,
+          "kills": 24,
+          "deaths": 15,
+          "observed_deaths": 15,
+          "observed_gems_acquired": 756,
+          "observed_gems_lost_on_death": 90,
+          "capture_count": 12,
+          "first_capture_round": 294,
+          "first_deposit_round": 290,
+          "end_turn_reasons": {
+            "Yielded": 4273,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 1026,
+          "earned_gold": 7670,
+          "gold_left": 840,
+          "carried_gems": 36,
+          "kills": 13,
+          "deaths": 34,
+          "observed_deaths": 34,
+          "observed_gems_acquired": 1386,
+          "observed_gems_lost_on_death": 324,
+          "capture_count": 36,
+          "first_capture_round": 134,
+          "first_deposit_round": 154,
+          "end_turn_reasons": {
+            "Yielded": 5126,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    },
+    {
+      "opponent": "wolves-burst-opponent-elkring-0-0",
+      "map": "elkring",
+      "batch": null,
+      "match": "hidden-wolves-vs-wolves-burst-opponent-1792053741199",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T084218645380Z/wolves-burst-opponent-elkring-0-0/hidden-wolves-vs-wolves-burst-opponent-1792053741199.repl26a",
+      "archive_sha256": "bef355c5f28bad4a1b2f779cc7a5fd8318e85d26ef04701e67df3ed19b5c9582",
+      "map_geometry_sha256": "6466aefc7fd7aee1e415bb01cd7435f291c3934b7d33a2ef1c8a75b61f6a96ae",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/route-v9-baseline/wolves-burst-opponent-elkring-0-0-elkring-bunknown-hidden-wolves-vs-wolves-burst-opponent-1792053741199.json",
+      "final_round": 1033,
+      "outcome": 1,
+      "drafts": [
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ],
+        [
+          7,
+          8,
+          0,
+          9,
+          10
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 1026,
+          "earned_gold": 6885,
+          "gold_left": 2025,
+          "carried_gems": 36,
+          "kills": 9,
+          "deaths": 46,
+          "observed_deaths": 46,
+          "observed_gems_acquired": 1278,
+          "observed_gems_lost_on_death": 216,
+          "capture_count": 33,
+          "first_capture_round": 53,
+          "first_deposit_round": 76,
+          "end_turn_reasons": {
+            "Yielded": 6197,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 504,
+          "earned_gold": 4085,
+          "gold_left": 785,
+          "carried_gems": 90,
+          "kills": 31,
+          "deaths": 10,
+          "observed_deaths": 10,
+          "observed_gems_acquired": 684,
+          "observed_gems_lost_on_death": 90,
+          "capture_count": 13,
+          "first_capture_round": 55,
+          "first_deposit_round": 70,
+          "end_turn_reasons": {
+            "Yielded": 5165,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    },
+    {
+      "opponent": "wolves-burst-opponent-elkring-1-0",
+      "map": "elkring",
+      "batch": null,
+      "match": "wolves-burst-opponent-vs-hidden-wolves-1792053741259",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T084218645380Z/wolves-burst-opponent-elkring-1-0/wolves-burst-opponent-vs-hidden-wolves-1792053741259.repl26a",
+      "archive_sha256": "2d8fb1e936944ca3b4dc15b1ef7614c8c4d776076e9043a78c7eff1655efe39d",
+      "map_geometry_sha256": "6466aefc7fd7aee1e415bb01cd7435f291c3934b7d33a2ef1c8a75b61f6a96ae",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/route-v9-baseline/wolves-burst-opponent-elkring-1-0-elkring-bunknown-wolves-burst-opponent-vs-hidden-wolves-1792053741259.json",
+      "final_round": 1046,
+      "outcome": 2,
+      "drafts": [
+        [
+          7,
+          8,
+          0,
+          9,
+          10
+        ],
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 540,
+          "earned_gold": 4915,
+          "gold_left": 115,
+          "carried_gems": 72,
+          "kills": 32,
+          "deaths": 4,
+          "observed_deaths": 4,
+          "observed_gems_acquired": 738,
+          "observed_gems_lost_on_death": 126,
+          "capture_count": 17,
+          "first_capture_round": 92,
+          "first_deposit_round": 235,
+          "end_turn_reasons": {
+            "Yielded": 5226,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 1008,
+          "earned_gold": 6000,
+          "gold_left": 1620,
+          "carried_gems": 36,
+          "kills": 3,
+          "deaths": 42,
+          "observed_deaths": 42,
+          "observed_gems_acquired": 1170,
+          "observed_gems_lost_on_death": 126,
+          "capture_count": 30,
+          "first_capture_round": 146,
+          "first_deposit_round": 161,
+          "end_turn_reasons": {
+            "Yielded": 6271,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    },
+    {
+      "opponent": "wolves-leashed-burst-v5-elkring-0-0",
+      "map": "elkring",
+      "batch": null,
+      "match": "hidden-wolves-vs-wolves-leashed-burst-v5-1792053739950",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T084218645380Z/wolves-leashed-burst-v5-elkring-0-0/hidden-wolves-vs-wolves-leashed-burst-v5-1792053739950.repl26a",
+      "archive_sha256": "222cec0b7829e496db470b7b17371914a9fd93e76cc0cb352894d9b8ccb9fc27",
+      "map_geometry_sha256": "6466aefc7fd7aee1e415bb01cd7435f291c3934b7d33a2ef1c8a75b61f6a96ae",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/route-v9-baseline/wolves-leashed-burst-v5-elkring-0-0-elkring-bunknown-hidden-wolves-vs-wolves-leashed-burst-v5-1792053739950.json",
+      "final_round": 581,
+      "outcome": 2,
+      "drafts": [
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ],
+        [
+          0,
+          4,
+          5,
+          8,
+          10
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 378,
+          "earned_gold": 3170,
+          "gold_left": 270,
+          "carried_gems": 36,
+          "kills": 1,
+          "deaths": 25,
+          "observed_deaths": 25,
+          "observed_gems_acquired": 594,
+          "observed_gems_lost_on_death": 180,
+          "capture_count": 16,
+          "first_capture_round": 53,
+          "first_deposit_round": 76,
+          "end_turn_reasons": {
+            "Yielded": 3481,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 1026,
+          "earned_gold": 5675,
+          "gold_left": 755,
+          "carried_gems": 0,
+          "kills": 16,
+          "deaths": 3,
+          "observed_deaths": 3,
+          "observed_gems_acquired": 1044,
+          "observed_gems_lost_on_death": 18,
+          "capture_count": 25,
+          "first_capture_round": 43,
+          "first_deposit_round": 56,
+          "end_turn_reasons": {
+            "Yielded": 2900,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    },
+    {
+      "opponent": "wolves-leashed-burst-v5-elkring-1-0",
+      "map": "elkring",
+      "batch": null,
+      "match": "wolves-leashed-burst-v5-vs-hidden-wolves-1792053739970",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T084218645380Z/wolves-leashed-burst-v5-elkring-1-0/wolves-leashed-burst-v5-vs-hidden-wolves-1792053739970.repl26a",
+      "archive_sha256": "c0b330a5dc8c3e089ab75544a368f8ec2fb38e64b62cc71d735dfd3605cda71a",
+      "map_geometry_sha256": "6466aefc7fd7aee1e415bb01cd7435f291c3934b7d33a2ef1c8a75b61f6a96ae",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/route-v9-baseline/wolves-leashed-burst-v5-elkring-1-0-elkring-bunknown-wolves-leashed-burst-v5-vs-hidden-wolves-1792053739970.json",
+      "final_round": 695,
+      "outcome": 1,
+      "drafts": [
+        [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 1008,
+          "earned_gold": 5870,
+          "gold_left": 1220,
+          "carried_gems": 36,
+          "kills": 16,
+          "deaths": 8,
+          "observed_deaths": 8,
+          "observed_gems_acquired": 1080,
+          "observed_gems_lost_on_death": 36,
+          "capture_count": 26,
+          "first_capture_round": 50,
+          "first_deposit_round": 56,
+          "end_turn_reasons": {
+            "Yielded": 3472,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 720,
+          "earned_gold": 5125,
+          "gold_left": 405,
+          "carried_gems": 72,
+          "kills": 5,
+          "deaths": 24,
+          "observed_deaths": 24,
+          "observed_gems_acquired": 936,
+          "observed_gems_lost_on_death": 144,
+          "capture_count": 25,
+          "first_capture_round": 87,
+          "first_deposit_round": 144,
+          "end_turn_reasons": {
+            "Yielded": 4166,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    },
+    {
+      "opponent": "wolves-scouted-opponent-v4-elkring-0-0",
+      "map": "elkring",
+      "batch": null,
+      "match": "hidden-wolves-vs-wolves-scouted-opponent-v4-1792053739380",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T084218645380Z/wolves-scouted-opponent-v4-elkring-0-0/hidden-wolves-vs-wolves-scouted-opponent-v4-1792053739380.repl26a",
+      "archive_sha256": "5d9969f22af94fa30f243293a7532da4f1e772b58857260d234a7248e2473422",
+      "map_geometry_sha256": "6466aefc7fd7aee1e415bb01cd7435f291c3934b7d33a2ef1c8a75b61f6a96ae",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/route-v9-baseline/wolves-scouted-opponent-v4-elkring-0-0-elkring-bunknown-hidden-wolves-vs-wolves-scouted-opponent-v4-1792053739380.json",
+      "final_round": 563,
+      "outcome": 2,
+      "drafts": [
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ],
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 558,
+          "earned_gold": 3910,
+          "gold_left": 310,
+          "carried_gems": 36,
+          "kills": 8,
+          "deaths": 15,
+          "observed_deaths": 15,
+          "observed_gems_acquired": 648,
+          "observed_gems_lost_on_death": 54,
+          "capture_count": 18,
+          "first_capture_round": 46,
+          "first_deposit_round": 69,
+          "end_turn_reasons": {
+            "Yielded": 3375,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 1008,
+          "earned_gold": 5465,
+          "gold_left": 1065,
+          "carried_gems": 0,
+          "kills": 4,
+          "deaths": 9,
+          "observed_deaths": 9,
+          "observed_gems_acquired": 1008,
+          "observed_gems_lost_on_death": 0,
+          "capture_count": 27,
+          "first_capture_round": 80,
+          "first_deposit_round": 100,
+          "end_turn_reasons": {
+            "Yielded": 3374,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    },
+    {
+      "opponent": "wolves-scouted-opponent-v4-elkring-1-0",
+      "map": "elkring",
+      "batch": null,
+      "match": "wolves-scouted-opponent-v4-vs-hidden-wolves-1792053739384",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T084218645380Z/wolves-scouted-opponent-v4-elkring-1-0/wolves-scouted-opponent-v4-vs-hidden-wolves-1792053739384.repl26a",
+      "archive_sha256": "9ae14565a4be7aef0e18369f9ce2ef7f1b30ba7e357e6e522d022142678329ed",
+      "map_geometry_sha256": "6466aefc7fd7aee1e415bb01cd7435f291c3934b7d33a2ef1c8a75b61f6a96ae",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/route-v9-baseline/wolves-scouted-opponent-v4-elkring-1-0-elkring-bunknown-wolves-scouted-opponent-v4-vs-hidden-wolves-1792053739384.json",
+      "final_round": 621,
+      "outcome": 2,
+      "drafts": [
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ],
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 738,
+          "earned_gold": 4885,
+          "gold_left": 425,
+          "carried_gems": 0,
+          "kills": 8,
+          "deaths": 16,
+          "observed_deaths": 16,
+          "observed_gems_acquired": 864,
+          "observed_gems_lost_on_death": 126,
+          "capture_count": 23,
+          "first_capture_round": 45,
+          "first_deposit_round": 68,
+          "end_turn_reasons": {
+            "Yielded": 3724,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 1026,
+          "earned_gold": 5470,
+          "gold_left": 80,
+          "carried_gems": 0,
+          "kills": 8,
+          "deaths": 13,
+          "observed_deaths": 13,
+          "observed_gems_acquired": 1062,
+          "observed_gems_lost_on_death": 36,
+          "capture_count": 26,
+          "first_capture_round": 61,
+          "first_deposit_round": 76,
+          "end_turn_reasons": {
+            "Yielded": 3723,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    }
+  ]
+}

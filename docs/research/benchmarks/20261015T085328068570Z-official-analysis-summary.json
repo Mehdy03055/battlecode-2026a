@@ -1,0 +1,749 @@
+{
+  "provenance": {
+    "method": "Installed official Cambridge Battlecode visualiser WASM and JS snapshot decoders, invoked offline; binary replay format not reimplemented.",
+    "engine_version": "v0_0_1",
+    "cli_version": "cambc 2.1.6",
+    "cli_sha256": "f5337a197952b9fe83ee43f7d3d76eaf8506c54575531cc33713f971bde2b734",
+    "engine_sha256": "ce302dc6666ae43592f6936e572bc4baca92a345bff13ef7f986609ac666a0dc",
+    "wrapper_source_sha256": "d66281016cdcb96f4a7b2621f3a023c37c54123f2ef2f7da0caac8845da1d5ae",
+    "snapshot_decoder_sha256": "25219b647bffbb781aed2567546341e2f78ace9946a716c2943e06b525a1d379",
+    "adapter_sha256": "0ecd882ea66fa8a84a217b44c38024ad303e3985c2269ab4359ea55c00869d58",
+    "asset_directory": "/Users/mohameddiawara/Library/Caches/cambc/assets/b23edfda0f3c43d8b486771fb4a79fa8181fe47de8cf0c13169ffa620b455a84/visualiser/assets",
+    "end_turn_decoding": {
+      "official_reason_enum": {
+        "Yielded": 0,
+        "FuelExhausted": 1
+      },
+      "official_step_kinds": {
+        "end_turn": 8,
+        "turn_rollover": 26
+      },
+      "guard": "Named and reverse enum mappings and step labels checked against installed official decoder; unknown/missing end-turn reasons rejected."
+    },
+    "licence_notice": "No general engine/visualiser licence was found in this installed CLI asset bundle. This helper does not redistribute those assets. The bundled SDK LICENSE-LLVM.txt concerns LLVM material; it is not treated as a licence for the game engine.",
+    "round_sampling": "Last sampled phase boundary in each game round. Death/deposit/capture/end-turn events observed at every official replayNext microstep. Deaths count bodies, including linked Cassi/Issac."
+  },
+  "source_commit": null,
+  "matches": [
+    {
+      "opponent": "hidden-wolves-corners-0-0",
+      "map": "corners",
+      "batch": null,
+      "match": "wolves-hub-v9-vs-hidden-wolves-1792054409092",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T085328068570Z/hidden-wolves-corners-0-0/wolves-hub-v9-vs-hidden-wolves-1792054409092.repl26a",
+      "archive_sha256": "bcd2d70f71e7b0d0d48347699e9188e31fc049eb4bd425d78706eb6d766aac0e",
+      "map_geometry_sha256": "c9134161979b2da0b7d7675a386ddb487e9f245d5b1d663685ae3f9944bb1328",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/review-hub-control-v8/v9-all-corners/hidden-wolves-corners-0-0-corners-bunknown-wolves-hub-v9-vs-hidden-wolves-1792054409092.json",
+      "final_round": 599,
+      "outcome": 1,
+      "drafts": [
+        [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 1030,
+          "earned_gold": 1710,
+          "gold_left": 560,
+          "carried_gems": 0,
+          "kills": 15,
+          "deaths": 6,
+          "observed_deaths": 6,
+          "observed_gems_acquired": 1126,
+          "observed_gems_lost_on_death": 96,
+          "capture_count": 17,
+          "first_capture_round": 28,
+          "first_deposit_round": 36,
+          "end_turn_reasons": {
+            "Yielded": 2994,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 720,
+          "earned_gold": 290,
+          "gold_left": 10,
+          "carried_gems": 0,
+          "kills": 4,
+          "deaths": 23,
+          "observed_deaths": 23,
+          "observed_gems_acquired": 886,
+          "observed_gems_lost_on_death": 166,
+          "capture_count": 17,
+          "first_capture_round": 39,
+          "first_deposit_round": 62,
+          "end_turn_reasons": {
+            "Yielded": 3590,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 2
+        }
+      ]
+    },
+    {
+      "opponent": "hidden-wolves-corners-1-0",
+      "map": "corners",
+      "batch": null,
+      "match": "hidden-wolves-vs-wolves-hub-v9-1792054408973",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T085328068570Z/hidden-wolves-corners-1-0/hidden-wolves-vs-wolves-hub-v9-1792054408973.repl26a",
+      "archive_sha256": "bd3190f43ed93c2501d856a1f80ae5a48ecda8c598b676ab3e0dc3f437d058bc",
+      "map_geometry_sha256": "c9134161979b2da0b7d7675a386ddb487e9f245d5b1d663685ae3f9944bb1328",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/review-hub-control-v8/v9-all-corners/hidden-wolves-corners-1-0-corners-bunknown-hidden-wolves-vs-wolves-hub-v9-1792054408973.json",
+      "final_round": 351,
+      "outcome": 2,
+      "drafts": [
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ],
+        [
+          0,
+          4,
+          5,
+          8,
+          10
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 0,
+          "earned_gold": 160,
+          "gold_left": 10,
+          "carried_gems": 0,
+          "kills": 0,
+          "deaths": 12,
+          "observed_deaths": 12,
+          "observed_gems_acquired": 36,
+          "observed_gems_lost_on_death": 36,
+          "capture_count": 1,
+          "first_capture_round": 245,
+          "first_deposit_round": null,
+          "end_turn_reasons": {
+            "Yielded": 2101,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 1044,
+          "earned_gold": 350,
+          "gold_left": 160,
+          "carried_gems": 96,
+          "kills": 7,
+          "deaths": 0,
+          "observed_deaths": 0,
+          "observed_gems_acquired": 1140,
+          "observed_gems_lost_on_death": 0,
+          "capture_count": 23,
+          "first_capture_round": 27,
+          "first_deposit_round": 34,
+          "end_turn_reasons": {
+            "Yielded": 1750,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    },
+    {
+      "opponent": "wolves-burst-caster-v1-corners-0-0",
+      "map": "corners",
+      "batch": null,
+      "match": "wolves-hub-v9-vs-wolves-burst-caster-v1-1792054409196",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T085328068570Z/wolves-burst-caster-v1-corners-0-0/wolves-hub-v9-vs-wolves-burst-caster-v1-1792054409196.repl26a",
+      "archive_sha256": "73b40f40d5777181e5dc2d0312619fa51dc413335776ee0289a2b5a569e879b2",
+      "map_geometry_sha256": "c9134161979b2da0b7d7675a386ddb487e9f245d5b1d663685ae3f9944bb1328",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/review-hub-control-v8/v9-all-corners/wolves-burst-caster-v1-corners-0-0-corners-bunknown-wolves-hub-v9-vs-wolves-burst-caster-v1-1792054409196.json",
+      "final_round": 1017,
+      "outcome": 1,
+      "drafts": [
+        [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        [
+          0,
+          4,
+          5,
+          8,
+          10
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 1032,
+          "earned_gold": 1910,
+          "gold_left": 30,
+          "carried_gems": 0,
+          "kills": 19,
+          "deaths": 30,
+          "observed_deaths": 30,
+          "observed_gems_acquired": 1116,
+          "observed_gems_lost_on_death": 84,
+          "capture_count": 18,
+          "first_capture_round": 144,
+          "first_deposit_round": 172,
+          "end_turn_reasons": {
+            "Yielded": 5081,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 480,
+          "earned_gold": 1820,
+          "gold_left": 200,
+          "carried_gems": 48,
+          "kills": 30,
+          "deaths": 21,
+          "observed_deaths": 21,
+          "observed_gems_acquired": 636,
+          "observed_gems_lost_on_death": 108,
+          "capture_count": 12,
+          "first_capture_round": 120,
+          "first_deposit_round": 127,
+          "end_turn_reasons": {
+            "Yielded": 5081,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    },
+    {
+      "opponent": "wolves-burst-caster-v1-corners-1-0",
+      "map": "corners",
+      "batch": null,
+      "match": "wolves-burst-caster-v1-vs-wolves-hub-v9-1792054409856",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T085328068570Z/wolves-burst-caster-v1-corners-1-0/wolves-burst-caster-v1-vs-wolves-hub-v9-1792054409856.repl26a",
+      "archive_sha256": "fb137d7fcef465133cdb9e044dc440644f1c58aad3efcf0f062eca3735580bf6",
+      "map_geometry_sha256": "c9134161979b2da0b7d7675a386ddb487e9f245d5b1d663685ae3f9944bb1328",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/review-hub-control-v8/v9-all-corners/wolves-burst-caster-v1-corners-1-0-corners-bunknown-wolves-burst-caster-v1-vs-wolves-hub-v9-1792054409856.json",
+      "final_round": 1340,
+      "outcome": 2,
+      "drafts": [
+        [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        [
+          0,
+          4,
+          5,
+          8,
+          10
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 746,
+          "earned_gold": 4040,
+          "gold_left": 1280,
+          "carried_gems": 36,
+          "kills": 59,
+          "deaths": 9,
+          "observed_deaths": 9,
+          "observed_gems_acquired": 972,
+          "observed_gems_lost_on_death": 190,
+          "capture_count": 18,
+          "first_capture_round": 393,
+          "first_deposit_round": 254,
+          "end_turn_reasons": {
+            "Yielded": 6695,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 1008,
+          "earned_gold": 670,
+          "gold_left": 370,
+          "carried_gems": 0,
+          "kills": 7,
+          "deaths": 59,
+          "observed_deaths": 59,
+          "observed_gems_acquired": 1294,
+          "observed_gems_lost_on_death": 286,
+          "capture_count": 23,
+          "first_capture_round": 27,
+          "first_deposit_round": 232,
+          "end_turn_reasons": {
+            "Yielded": 6695,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    },
+    {
+      "opponent": "wolves-burst-opponent-corners-0-0",
+      "map": "corners",
+      "batch": null,
+      "match": "wolves-hub-v9-vs-wolves-burst-opponent-1792054409770",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T085328068570Z/wolves-burst-opponent-corners-0-0/wolves-hub-v9-vs-wolves-burst-opponent-1792054409770.repl26a",
+      "archive_sha256": "004804f4b8163fe7c1cede4f2c1d265fb15b25aaf2c8eae91bb574640b1215ee",
+      "map_geometry_sha256": "c9134161979b2da0b7d7675a386ddb487e9f245d5b1d663685ae3f9944bb1328",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/review-hub-control-v8/v9-all-corners/wolves-burst-opponent-corners-0-0-corners-bunknown-wolves-hub-v9-vs-wolves-burst-opponent-1792054409770.json",
+      "final_round": 693,
+      "outcome": 1,
+      "drafts": [
+        [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        [
+          7,
+          8,
+          0,
+          9,
+          10
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 1008,
+          "earned_gold": 50,
+          "gold_left": 20,
+          "carried_gems": 0,
+          "kills": 1,
+          "deaths": 8,
+          "observed_deaths": 8,
+          "observed_gems_acquired": 1008,
+          "observed_gems_lost_on_death": 0,
+          "capture_count": 21,
+          "first_capture_round": 31,
+          "first_deposit_round": 40,
+          "end_turn_reasons": {
+            "Yielded": 3463,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 0,
+          "earned_gold": 400,
+          "gold_left": 250,
+          "carried_gems": 0,
+          "kills": 8,
+          "deaths": 2,
+          "observed_deaths": 2,
+          "observed_gems_acquired": 0,
+          "observed_gems_lost_on_death": 0,
+          "capture_count": 0,
+          "first_capture_round": null,
+          "first_deposit_round": null,
+          "end_turn_reasons": {
+            "Yielded": 3463,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    },
+    {
+      "opponent": "wolves-burst-opponent-corners-1-0",
+      "map": "corners",
+      "batch": null,
+      "match": "wolves-burst-opponent-vs-wolves-hub-v9-1792054409776",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T085328068570Z/wolves-burst-opponent-corners-1-0/wolves-burst-opponent-vs-wolves-hub-v9-1792054409776.repl26a",
+      "archive_sha256": "7b8a58a6249ed63ca912759e795eefd23c5c16af585045e4d00d47d43c29e940",
+      "map_geometry_sha256": "c9134161979b2da0b7d7675a386ddb487e9f245d5b1d663685ae3f9944bb1328",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/review-hub-control-v8/v9-all-corners/wolves-burst-opponent-corners-1-0-corners-bunknown-wolves-burst-opponent-vs-wolves-hub-v9-1792054409776.json",
+      "final_round": 670,
+      "outcome": 2,
+      "drafts": [
+        [
+          7,
+          8,
+          0,
+          9,
+          10
+        ],
+        [
+          0,
+          4,
+          5,
+          8,
+          10
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 166,
+          "earned_gold": 1230,
+          "gold_left": 420,
+          "carried_gems": 22,
+          "kills": 21,
+          "deaths": 7,
+          "observed_deaths": 7,
+          "observed_gems_acquired": 188,
+          "observed_gems_lost_on_death": 0,
+          "capture_count": 5,
+          "first_capture_round": 299,
+          "first_deposit_round": 303,
+          "end_turn_reasons": {
+            "Yielded": 3345,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 1008,
+          "earned_gold": 670,
+          "gold_left": 60,
+          "carried_gems": 48,
+          "kills": 7,
+          "deaths": 21,
+          "observed_deaths": 21,
+          "observed_gems_acquired": 1056,
+          "observed_gems_lost_on_death": 0,
+          "capture_count": 21,
+          "first_capture_round": 30,
+          "first_deposit_round": 36,
+          "end_turn_reasons": {
+            "Yielded": 3345,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    },
+    {
+      "opponent": "wolves-leashed-burst-v5-corners-0-0",
+      "map": "corners",
+      "batch": null,
+      "match": "wolves-hub-v9-vs-wolves-leashed-burst-v5-1792054410532",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T085328068570Z/wolves-leashed-burst-v5-corners-0-0/wolves-hub-v9-vs-wolves-leashed-burst-v5-1792054410532.repl26a",
+      "archive_sha256": "0310be7867af9497b46d1da672b7502469884632d4c7778a2b8208cfe3072ae1",
+      "map_geometry_sha256": "c9134161979b2da0b7d7675a386ddb487e9f245d5b1d663685ae3f9944bb1328",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/review-hub-control-v8/v9-all-corners/wolves-leashed-burst-v5-corners-0-0-corners-bunknown-wolves-hub-v9-vs-wolves-leashed-burst-v5-1792054410532.json",
+      "final_round": 607,
+      "outcome": 2,
+      "drafts": [
+        [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        [
+          0,
+          4,
+          5,
+          8,
+          10
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 624,
+          "earned_gold": 1230,
+          "gold_left": 410,
+          "carried_gems": 0,
+          "kills": 18,
+          "deaths": 13,
+          "observed_deaths": 13,
+          "observed_gems_acquired": 768,
+          "observed_gems_lost_on_death": 144,
+          "capture_count": 15,
+          "first_capture_round": 97,
+          "first_deposit_round": 111,
+          "end_turn_reasons": {
+            "Yielded": 3031,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 1008,
+          "earned_gold": 650,
+          "gold_left": 110,
+          "carried_gems": 0,
+          "kills": 13,
+          "deaths": 18,
+          "observed_deaths": 18,
+          "observed_gems_acquired": 1008,
+          "observed_gems_lost_on_death": 0,
+          "capture_count": 18,
+          "first_capture_round": 27,
+          "first_deposit_round": 31,
+          "end_turn_reasons": {
+            "Yielded": 3030,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    },
+    {
+      "opponent": "wolves-leashed-burst-v5-corners-1-0",
+      "map": "corners",
+      "batch": null,
+      "match": "wolves-leashed-burst-v5-vs-wolves-hub-v9-1792054410903",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T085328068570Z/wolves-leashed-burst-v5-corners-1-0/wolves-leashed-burst-v5-vs-wolves-hub-v9-1792054410903.repl26a",
+      "archive_sha256": "cac2423965a496ef7671ccf7aa61a9678ab84037ee476468f2b1efe663e555b8",
+      "map_geometry_sha256": "c9134161979b2da0b7d7675a386ddb487e9f245d5b1d663685ae3f9944bb1328",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/review-hub-control-v8/v9-all-corners/wolves-leashed-burst-v5-corners-1-0-corners-bunknown-wolves-leashed-burst-v5-vs-wolves-hub-v9-1792054410903.json",
+      "final_round": 729,
+      "outcome": 2,
+      "drafts": [
+        [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        [
+          0,
+          4,
+          5,
+          8,
+          10
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 768,
+          "earned_gold": 500,
+          "gold_left": 50,
+          "carried_gems": 0,
+          "kills": 10,
+          "deaths": 27,
+          "observed_deaths": 27,
+          "observed_gems_acquired": 864,
+          "observed_gems_lost_on_death": 96,
+          "capture_count": 18,
+          "first_capture_round": 35,
+          "first_deposit_round": 39,
+          "end_turn_reasons": {
+            "Yielded": 3641,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 1008,
+          "earned_gold": 1670,
+          "gold_left": 230,
+          "carried_gems": 48,
+          "kills": 27,
+          "deaths": 10,
+          "observed_deaths": 10,
+          "observed_gems_acquired": 1056,
+          "observed_gems_lost_on_death": 0,
+          "capture_count": 19,
+          "first_capture_round": 183,
+          "first_deposit_round": 189,
+          "end_turn_reasons": {
+            "Yielded": 3640,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    },
+    {
+      "opponent": "wolves-scouted-opponent-v4-corners-0-0",
+      "map": "corners",
+      "batch": null,
+      "match": "wolves-hub-v9-vs-wolves-scouted-opponent-v4-1792054410472",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T085328068570Z/wolves-scouted-opponent-v4-corners-0-0/wolves-hub-v9-vs-wolves-scouted-opponent-v4-1792054410472.repl26a",
+      "archive_sha256": "aa4072ebf0840f74229de63f1ec4ac83988b56109a6b918e741f22aed92b8c29",
+      "map_geometry_sha256": "c9134161979b2da0b7d7675a386ddb487e9f245d5b1d663685ae3f9944bb1328",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/review-hub-control-v8/v9-all-corners/wolves-scouted-opponent-v4-corners-0-0-corners-bunknown-wolves-hub-v9-vs-wolves-scouted-opponent-v4-1792054410472.json",
+      "final_round": 407,
+      "outcome": 1,
+      "drafts": [
+        [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 1056,
+          "earned_gold": 890,
+          "gold_left": 370,
+          "carried_gems": 0,
+          "kills": 5,
+          "deaths": 1,
+          "observed_deaths": 1,
+          "observed_gems_acquired": 1056,
+          "observed_gems_lost_on_death": 0,
+          "capture_count": 18,
+          "first_capture_round": 28,
+          "first_deposit_round": 39,
+          "end_turn_reasons": {
+            "Yielded": 2031,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 288,
+          "earned_gold": 0,
+          "gold_left": 0,
+          "carried_gems": 0,
+          "kills": 0,
+          "deaths": 7,
+          "observed_deaths": 7,
+          "observed_gems_acquired": 384,
+          "observed_gems_lost_on_death": 96,
+          "capture_count": 8,
+          "first_capture_round": 43,
+          "first_deposit_round": 70,
+          "end_turn_reasons": {
+            "Yielded": 2437,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    },
+    {
+      "opponent": "wolves-scouted-opponent-v4-corners-1-0",
+      "map": "corners",
+      "batch": null,
+      "match": "wolves-scouted-opponent-v4-vs-wolves-hub-v9-1792054410479",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T085328068570Z/wolves-scouted-opponent-v4-corners-1-0/wolves-scouted-opponent-v4-vs-wolves-hub-v9-1792054410479.repl26a",
+      "archive_sha256": "f01ac8edd32b8c147b012b92994a71adb121d3dab24e23ca929fbad6c8a73e18",
+      "map_geometry_sha256": "c9134161979b2da0b7d7675a386ddb487e9f245d5b1d663685ae3f9944bb1328",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/review-hub-control-v8/v9-all-corners/wolves-scouted-opponent-v4-corners-1-0-corners-bunknown-wolves-scouted-opponent-v4-vs-wolves-hub-v9-1792054410479.json",
+      "final_round": 397,
+      "outcome": 2,
+      "drafts": [
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ],
+        [
+          0,
+          4,
+          5,
+          8,
+          10
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 96,
+          "earned_gold": 160,
+          "gold_left": 10,
+          "carried_gems": 48,
+          "kills": 0,
+          "deaths": 12,
+          "observed_deaths": 12,
+          "observed_gems_acquired": 228,
+          "observed_gems_lost_on_death": 84,
+          "capture_count": 5,
+          "first_capture_round": 160,
+          "first_deposit_round": 383,
+          "end_turn_reasons": {
+            "Yielded": 2378,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 1044,
+          "earned_gold": 670,
+          "gold_left": 350,
+          "carried_gems": 0,
+          "kills": 7,
+          "deaths": 0,
+          "observed_deaths": 0,
+          "observed_gems_acquired": 1044,
+          "observed_gems_lost_on_death": 0,
+          "capture_count": 19,
+          "first_capture_round": 27,
+          "first_deposit_round": 33,
+          "end_turn_reasons": {
+            "Yielded": 1981,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    }
+  ]
+}

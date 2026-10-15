@@ -1,5 +1,7 @@
 # Hidden Wolves — Battlecode 2026a
 
+**Candidate v3 prête, pas encore envoyée : 52/72 victoires contre 38/72 pour v2 sur les mêmes quatre contrôles locaux, les neuf cartes et les deux côtés. Sept cartes progressent, deux restent stables en nombre de victoires ; quatre configurations individuelles régressent.** Le ZIP testé contient les sources de `wolves-candidate-v3-final`. [Release et limites](docs/research/RELEASE-V3.md).
+
 **La v2 est envoyée, compilée et active. Elle perd encore les 30 défis contre hello, Mite et Univardisty of Shingtonwash.** Les versions adverses sont reprises des matchs v1 pour isoler notre changement. Les six défis couvrent les neuf cartes, soit 27 couples adversaire/carte et trois répétitions collision. [Résultats et replays v2](docs/research/SERVEUR-V2.md).
 
 La coopération améliore nettement **rows** : première capture au tour 30 contre 135 avec v1 ; zéro mort dans les trois nouveaux replays. Les scores passent de 231 à 726 contre hello, 330 à 726 contre Mite et 396 à 858 contre Univardisty, mais restent insuffisants. Les autres cartes n'ont pas de gain de score. La v1 était aussi à 0/30 contre ces versions. [Historique v1](docs/research/SERVEUR-V1.md).

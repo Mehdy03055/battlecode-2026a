@@ -1,0 +1,635 @@
+[
+  {
+    "bot": "wolves-role-audit-v5",
+    "map": "corners",
+    "side": "A",
+    "status": 0,
+    "folder": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/production-v5/allocator-audit/wolves-role-audit-v5-corners-0",
+    "calls": 1887,
+    "cut_calls": 110,
+    "evaluated_histogram": {
+      "(0, 30)": 6,
+      "(22, 30)": 1,
+      "(25, 30)": 8,
+      "(26, 30)": 8,
+      "(27, 30)": 42,
+      "(28, 30)": 10,
+      "(29, 30)": 35,
+      "(30, 30)": 1777
+    },
+    "start_fuel_min": 73159,
+    "end_fuel_min": 38515,
+    "by_method": {
+      "select_camp_solo": 1887
+    },
+    "rounds": 369,
+    "score": 1002,
+    "faults": 0,
+    "logged_errors": 0,
+    "first_cut_examples": [
+      {
+        "round": 1,
+        "rank": 0,
+        "method": "select_camp_solo",
+        "fuel_start": 73165,
+        "fuel_end": 38704,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      },
+      {
+        "round": 1,
+        "rank": 1,
+        "method": "select_camp_solo",
+        "fuel_start": 73181,
+        "fuel_end": 38895,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      },
+      {
+        "round": 1,
+        "rank": 2,
+        "method": "select_camp_solo",
+        "fuel_start": 73159,
+        "fuel_end": 38979,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      },
+      {
+        "round": 1,
+        "rank": 3,
+        "method": "select_camp_solo",
+        "fuel_start": 73169,
+        "fuel_end": 38515,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      }
+    ]
+  },
+  {
+    "bot": "wolves-role-audit-v5",
+    "map": "corners",
+    "side": "B",
+    "status": 0,
+    "folder": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/production-v5/allocator-audit/wolves-role-audit-v5-corners-1",
+    "calls": 2272,
+    "cut_calls": 334,
+    "evaluated_histogram": {
+      "(0, 30)": 6,
+      "(17, 30)": 1,
+      "(20, 30)": 1,
+      "(21, 30)": 17,
+      "(23, 30)": 5,
+      "(24, 30)": 12,
+      "(25, 30)": 33,
+      "(26, 30)": 8,
+      "(27, 30)": 27,
+      "(28, 30)": 34,
+      "(29, 30)": 190,
+      "(30, 30)": 1938
+    },
+    "start_fuel_min": 73159,
+    "end_fuel_min": 38515,
+    "by_method": {
+      "select_camp_solo": 2272
+    },
+    "rounds": 415,
+    "score": 1012,
+    "faults": 0,
+    "logged_errors": 0,
+    "first_cut_examples": [
+      {
+        "round": 1,
+        "rank": 0,
+        "method": "select_camp_solo",
+        "fuel_start": 73165,
+        "fuel_end": 38704,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      },
+      {
+        "round": 1,
+        "rank": 1,
+        "method": "select_camp_solo",
+        "fuel_start": 73181,
+        "fuel_end": 38895,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      },
+      {
+        "round": 1,
+        "rank": 2,
+        "method": "select_camp_solo",
+        "fuel_start": 73159,
+        "fuel_end": 38979,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      },
+      {
+        "round": 1,
+        "rank": 3,
+        "method": "select_camp_solo",
+        "fuel_start": 73169,
+        "fuel_end": 38515,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      }
+    ]
+  },
+  {
+    "bot": "wolves-role-audit-v5",
+    "map": "expanse",
+    "side": "A",
+    "status": 0,
+    "folder": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/production-v5/allocator-audit/wolves-role-audit-v5-expanse-0",
+    "calls": 3485,
+    "cut_calls": 1783,
+    "evaluated_histogram": {
+      "(0, 30)": 4,
+      "(23, 30)": 8,
+      "(24, 30)": 196,
+      "(25, 30)": 317,
+      "(26, 30)": 311,
+      "(27, 30)": 442,
+      "(28, 30)": 351,
+      "(29, 30)": 154,
+      "(30, 30)": 1702
+    },
+    "start_fuel_min": 55195,
+    "end_fuel_min": 18895,
+    "by_method": {
+      "select_camp_solo": 3485
+    },
+    "rounds": 957,
+    "score": 996,
+    "faults": 0,
+    "logged_errors": 1,
+    "first_cut_examples": [
+      {
+        "round": 1,
+        "rank": 0,
+        "method": "select_camp_solo",
+        "fuel_start": 55201,
+        "fuel_end": 19464,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      },
+      {
+        "round": 1,
+        "rank": 1,
+        "method": "select_camp_solo",
+        "fuel_start": 55288,
+        "fuel_end": 19385,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      },
+      {
+        "round": 1,
+        "rank": 2,
+        "method": "select_camp_solo",
+        "fuel_start": 55195,
+        "fuel_end": 19097,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      },
+      {
+        "round": 1,
+        "rank": 3,
+        "method": "select_camp_solo",
+        "fuel_start": 55205,
+        "fuel_end": 18895,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      }
+    ]
+  },
+  {
+    "bot": "wolves-role-audit-v5",
+    "map": "expanse",
+    "side": "B",
+    "status": 0,
+    "folder": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/production-v5/allocator-audit/wolves-role-audit-v5-expanse-1",
+    "calls": 3939,
+    "cut_calls": 3342,
+    "evaluated_histogram": {
+      "(0, 30)": 4,
+      "(24, 30)": 106,
+      "(25, 30)": 500,
+      "(26, 30)": 605,
+      "(27, 30)": 447,
+      "(28, 30)": 1002,
+      "(29, 30)": 678,
+      "(30, 30)": 597
+    },
+    "start_fuel_min": 55195,
+    "end_fuel_min": 18895,
+    "by_method": {
+      "select_camp_solo": 3939
+    },
+    "rounds": 1050,
+    "score": 708,
+    "faults": 0,
+    "logged_errors": 0,
+    "first_cut_examples": [
+      {
+        "round": 1,
+        "rank": 0,
+        "method": "select_camp_solo",
+        "fuel_start": 55201,
+        "fuel_end": 19464,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      },
+      {
+        "round": 1,
+        "rank": 1,
+        "method": "select_camp_solo",
+        "fuel_start": 55288,
+        "fuel_end": 19385,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      },
+      {
+        "round": 1,
+        "rank": 2,
+        "method": "select_camp_solo",
+        "fuel_start": 55195,
+        "fuel_end": 19097,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      },
+      {
+        "round": 1,
+        "rank": 3,
+        "method": "select_camp_solo",
+        "fuel_start": 55205,
+        "fuel_end": 18895,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      }
+    ]
+  },
+  {
+    "bot": "wolves-production-audit-v5",
+    "map": "corners",
+    "side": "A",
+    "status": 0,
+    "folder": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/production-v5/allocator-audit/wolves-production-audit-v5-corners-0",
+    "calls": 1909,
+    "cut_calls": 125,
+    "evaluated_histogram": {
+      "(0, 30)": 6,
+      "(22, 30)": 1,
+      "(25, 30)": 8,
+      "(26, 30)": 8,
+      "(27, 30)": 43,
+      "(28, 30)": 11,
+      "(29, 30)": 48,
+      "(30, 30)": 1784
+    },
+    "start_fuel_min": 73102,
+    "end_fuel_min": 38463,
+    "by_method": {
+      "select_camp_solo": 1909
+    },
+    "rounds": 373,
+    "score": 1002,
+    "faults": 0,
+    "logged_errors": 0,
+    "first_cut_examples": [
+      {
+        "round": 1,
+        "rank": 0,
+        "method": "select_camp_solo",
+        "fuel_start": 73108,
+        "fuel_end": 38647,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      },
+      {
+        "round": 1,
+        "rank": 1,
+        "method": "select_camp_solo",
+        "fuel_start": 73124,
+        "fuel_end": 38838,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      },
+      {
+        "round": 1,
+        "rank": 2,
+        "method": "select_camp_solo",
+        "fuel_start": 73102,
+        "fuel_end": 38922,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      },
+      {
+        "round": 1,
+        "rank": 3,
+        "method": "select_camp_solo",
+        "fuel_start": 73117,
+        "fuel_end": 38463,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      }
+    ]
+  },
+  {
+    "bot": "wolves-production-audit-v5",
+    "map": "corners",
+    "side": "B",
+    "status": 0,
+    "folder": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/production-v5/allocator-audit/wolves-production-audit-v5-corners-1",
+    "calls": 2263,
+    "cut_calls": 262,
+    "evaluated_histogram": {
+      "(0, 30)": 6,
+      "(17, 30)": 1,
+      "(21, 30)": 2,
+      "(23, 30)": 11,
+      "(24, 30)": 14,
+      "(25, 30)": 18,
+      "(26, 30)": 22,
+      "(27, 30)": 68,
+      "(28, 30)": 43,
+      "(29, 30)": 77,
+      "(30, 30)": 2001
+    },
+    "start_fuel_min": 73102,
+    "end_fuel_min": 38463,
+    "by_method": {
+      "select_camp_solo": 2263
+    },
+    "rounds": 421,
+    "score": 1002,
+    "faults": 0,
+    "logged_errors": 0,
+    "first_cut_examples": [
+      {
+        "round": 1,
+        "rank": 0,
+        "method": "select_camp_solo",
+        "fuel_start": 73108,
+        "fuel_end": 38647,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      },
+      {
+        "round": 1,
+        "rank": 1,
+        "method": "select_camp_solo",
+        "fuel_start": 73124,
+        "fuel_end": 38838,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      },
+      {
+        "round": 1,
+        "rank": 2,
+        "method": "select_camp_solo",
+        "fuel_start": 73102,
+        "fuel_end": 38922,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      },
+      {
+        "round": 1,
+        "rank": 3,
+        "method": "select_camp_solo",
+        "fuel_start": 73117,
+        "fuel_end": 38463,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      }
+    ]
+  },
+  {
+    "bot": "wolves-production-audit-v5",
+    "map": "expanse",
+    "side": "A",
+    "status": 0,
+    "folder": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/production-v5/allocator-audit/wolves-production-audit-v5-expanse-0",
+    "calls": 3397,
+    "cut_calls": 1778,
+    "evaluated_histogram": {
+      "(0, 30)": 4,
+      "(23, 30)": 1,
+      "(24, 30)": 317,
+      "(25, 30)": 228,
+      "(26, 30)": 337,
+      "(27, 30)": 518,
+      "(28, 30)": 175,
+      "(29, 30)": 198,
+      "(30, 30)": 1619
+    },
+    "start_fuel_min": 55138,
+    "end_fuel_min": 18843,
+    "by_method": {
+      "select_camp_solo": 3397
+    },
+    "rounds": 937,
+    "score": 1022,
+    "faults": 0,
+    "logged_errors": 0,
+    "first_cut_examples": [
+      {
+        "round": 1,
+        "rank": 0,
+        "method": "select_camp_solo",
+        "fuel_start": 55144,
+        "fuel_end": 19407,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      },
+      {
+        "round": 1,
+        "rank": 1,
+        "method": "select_camp_solo",
+        "fuel_start": 55231,
+        "fuel_end": 19328,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      },
+      {
+        "round": 1,
+        "rank": 2,
+        "method": "select_camp_solo",
+        "fuel_start": 55138,
+        "fuel_end": 19040,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      },
+      {
+        "round": 1,
+        "rank": 3,
+        "method": "select_camp_solo",
+        "fuel_start": 55153,
+        "fuel_end": 18843,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      }
+    ]
+  },
+  {
+    "bot": "wolves-production-audit-v5",
+    "map": "expanse",
+    "side": "B",
+    "status": 0,
+    "folder": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/production-v5/allocator-audit/wolves-production-audit-v5-expanse-1",
+    "calls": 3943,
+    "cut_calls": 3375,
+    "evaluated_histogram": {
+      "(0, 30)": 4,
+      "(24, 30)": 201,
+      "(25, 30)": 446,
+      "(26, 30)": 978,
+      "(27, 30)": 464,
+      "(28, 30)": 627,
+      "(29, 30)": 655,
+      "(30, 30)": 568
+    },
+    "start_fuel_min": 55138,
+    "end_fuel_min": 18843,
+    "by_method": {
+      "select_camp_solo": 3943
+    },
+    "rounds": 1050,
+    "score": 708,
+    "faults": 0,
+    "logged_errors": 0,
+    "first_cut_examples": [
+      {
+        "round": 1,
+        "rank": 0,
+        "method": "select_camp_solo",
+        "fuel_start": 55144,
+        "fuel_end": 19407,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      },
+      {
+        "round": 1,
+        "rank": 1,
+        "method": "select_camp_solo",
+        "fuel_start": 55231,
+        "fuel_end": 19328,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      },
+      {
+        "round": 1,
+        "rank": 2,
+        "method": "select_camp_solo",
+        "fuel_start": 55138,
+        "fuel_end": 19040,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      },
+      {
+        "round": 1,
+        "rank": 3,
+        "method": "select_camp_solo",
+        "fuel_start": 55153,
+        "fuel_end": 18843,
+        "evaluated": 0,
+        "scored": 0,
+        "total": 30,
+        "stop": 0,
+        "chosen": -1
+      }
+    ]
+  }
+]

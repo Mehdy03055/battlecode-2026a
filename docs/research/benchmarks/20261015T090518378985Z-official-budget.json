@@ -1,0 +1,2306 @@
+{
+  "candidate": "wolves-candidate-v3",
+  "matrix": "20261015T090518378985Z",
+  "source_sha256": "e2bcb47790132f1077faf7cbfad8dc8e66f046d6b422a5ea3c4348e50e6dcc99",
+  "binary_sha256": {
+    "bot.wasm": "7a7e3d24bdf20195cbf817c5d75c58c4b6b21f3b02d9f29da393fe25efaebbdc",
+    "bot-injected.wasm": "7a7e3d24bdf20195cbf817c5d75c58c4b6b21f3b02d9f29da393fe25efaebbdc"
+  },
+  "scope": "90 full matches decoded using installed official visualiser via scripts/inspect_replay.mjs. No global CPU-margin assertion.",
+  "by_map": {
+    "collision": {
+      "matches": 10,
+      "candidate_fuel_exhausted": 0,
+      "candidate_rollovers": 0,
+      "opponent_fuel_exhausted": 0,
+      "opponent_rollovers": 0
+    },
+    "corners": {
+      "matches": 10,
+      "candidate_fuel_exhausted": 0,
+      "candidate_rollovers": 0,
+      "opponent_fuel_exhausted": 0,
+      "opponent_rollovers": 2
+    },
+    "elkring": {
+      "matches": 10,
+      "candidate_fuel_exhausted": 0,
+      "candidate_rollovers": 0,
+      "opponent_fuel_exhausted": 0,
+      "opponent_rollovers": 0
+    },
+    "expanse": {
+      "matches": 10,
+      "candidate_fuel_exhausted": 0,
+      "candidate_rollovers": 0,
+      "opponent_fuel_exhausted": 0,
+      "opponent_rollovers": 9
+    },
+    "interlock": {
+      "matches": 10,
+      "candidate_fuel_exhausted": 0,
+      "candidate_rollovers": 0,
+      "opponent_fuel_exhausted": 0,
+      "opponent_rollovers": 0
+    },
+    "lanes": {
+      "matches": 10,
+      "candidate_fuel_exhausted": 0,
+      "candidate_rollovers": 0,
+      "opponent_fuel_exhausted": 0,
+      "opponent_rollovers": 2
+    },
+    "monolith": {
+      "matches": 10,
+      "candidate_fuel_exhausted": 0,
+      "candidate_rollovers": 14,
+      "opponent_fuel_exhausted": 0,
+      "opponent_rollovers": 11
+    },
+    "packs": {
+      "matches": 10,
+      "candidate_fuel_exhausted": 0,
+      "candidate_rollovers": 0,
+      "opponent_fuel_exhausted": 0,
+      "opponent_rollovers": 0
+    },
+    "rows": {
+      "matches": 10,
+      "candidate_fuel_exhausted": 0,
+      "candidate_rollovers": 0,
+      "opponent_fuel_exhausted": 0,
+      "opponent_rollovers": 0
+    }
+  },
+  "matches": [
+    {
+      "map": "collision",
+      "side": "A",
+      "opponent": "hidden-wolves",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/hidden-wolves-collision-0-0/wolves-candidate-v3-vs-hidden-wolves-1792055119710.repl26a",
+      "archive_sha256": "8b34a7b969a75c01f6c6a674e114af0a36494aedf3cce00ffa5c02c76a93c84a",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/hidden-wolves-collision-0-0-collision-bunknown-wolves-candidate-v3-vs-hidden-wolves-1792055119710.json",
+      "final_round": 523,
+      "candidate_end_turns": {
+        "Yielded": 2089,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2089,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "collision",
+      "side": "B",
+      "opponent": "hidden-wolves",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/hidden-wolves-collision-1-0/hidden-wolves-vs-wolves-candidate-v3-1792055120279.repl26a",
+      "archive_sha256": "66c25d4752737ef9227e663687078f15fbbc0a7d1e9d4e96b5cf8cbfdb2f9886",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/hidden-wolves-collision-1-0-collision-bunknown-hidden-wolves-vs-wolves-candidate-v3-1792055120279.json",
+      "final_round": 689,
+      "candidate_end_turns": {
+        "Yielded": 2754,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2755,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "corners",
+      "side": "A",
+      "opponent": "hidden-wolves",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/hidden-wolves-corners-0-0/wolves-candidate-v3-vs-hidden-wolves-1792055120280.repl26a",
+      "archive_sha256": "bcd2d70f71e7b0d0d48347699e9188e31fc049eb4bd425d78706eb6d766aac0e",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/hidden-wolves-corners-0-0-corners-bunknown-wolves-candidate-v3-vs-hidden-wolves-1792055120280.json",
+      "final_round": 599,
+      "candidate_end_turns": {
+        "Yielded": 2994,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 3590,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 2,
+      "rollover_events": [
+        {
+          "round": 29,
+          "input_position": 664,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 6
+          },
+          "team": 1
+        },
+        {
+          "round": 542,
+          "input_position": 9828,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 10
+          },
+          "team": 1
+        }
+      ]
+    },
+    {
+      "map": "corners",
+      "side": "B",
+      "opponent": "hidden-wolves",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/hidden-wolves-corners-1-0/hidden-wolves-vs-wolves-candidate-v3-1792055121054.repl26a",
+      "archive_sha256": "bd3190f43ed93c2501d856a1f80ae5a48ecda8c598b676ab3e0dc3f437d058bc",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/hidden-wolves-corners-1-0-corners-bunknown-hidden-wolves-vs-wolves-candidate-v3-1792055121054.json",
+      "final_round": 351,
+      "candidate_end_turns": {
+        "Yielded": 1750,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2101,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "elkring",
+      "side": "A",
+      "opponent": "hidden-wolves",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/hidden-wolves-elkring-0-0/wolves-candidate-v3-vs-hidden-wolves-1792055121296.repl26a",
+      "archive_sha256": "79189446bca023ab2b7e06b0bae0399c3e531c9fd4a4eec02233150ad40db4e6",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/hidden-wolves-elkring-0-0-elkring-bunknown-wolves-candidate-v3-vs-hidden-wolves-1792055121296.json",
+      "final_round": 514,
+      "candidate_end_turns": {
+        "Yielded": 3081,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 3081,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "elkring",
+      "side": "B",
+      "opponent": "hidden-wolves",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/hidden-wolves-elkring-1-0/hidden-wolves-vs-wolves-candidate-v3-1792055121345.repl26a",
+      "archive_sha256": "598692af542b88c7838f1d0c49b33b2f8e1909cb75df4357538c0950ed05fdda",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/hidden-wolves-elkring-1-0-elkring-bunknown-hidden-wolves-vs-wolves-candidate-v3-1792055121345.json",
+      "final_round": 592,
+      "candidate_end_turns": {
+        "Yielded": 3546,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 3546,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "expanse",
+      "side": "A",
+      "opponent": "hidden-wolves",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/hidden-wolves-expanse-0-0/wolves-candidate-v3-vs-hidden-wolves-1792055122187.repl26a",
+      "archive_sha256": "1a85c26d938ea0af0c0d8c9619519ab7f362883bc966929a91bd71db2cba9dde",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/hidden-wolves-expanse-0-0-expanse-bunknown-wolves-candidate-v3-vs-hidden-wolves-1792055122187.json",
+      "final_round": 502,
+      "candidate_end_turns": {
+        "Yielded": 2006,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2006,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 1,
+      "rollover_events": [
+        {
+          "round": 156,
+          "input_position": 2429,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 5
+          },
+          "team": 1
+        }
+      ]
+    },
+    {
+      "map": "interlock",
+      "side": "A",
+      "opponent": "hidden-wolves",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/hidden-wolves-interlock-0-0/wolves-candidate-v3-vs-hidden-wolves-1792055122328.repl26a",
+      "archive_sha256": "82b9c9eb8ac857714c484daf29f2975e4c5623dfaf06a5124fb458fee654f5a1",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/hidden-wolves-interlock-0-0-interlock-bunknown-wolves-candidate-v3-vs-hidden-wolves-1792055122328.json",
+      "final_round": 621,
+      "candidate_end_turns": {
+        "Yielded": 3102,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 3102,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "expanse",
+      "side": "B",
+      "opponent": "hidden-wolves",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/hidden-wolves-expanse-1-0/hidden-wolves-vs-wolves-candidate-v3-1792055122569.repl26a",
+      "archive_sha256": "d2d6e808a7f1fcc67df9441f5b08b9595b1403955eb4cc7e2d168a72be10d28c",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/hidden-wolves-expanse-1-0-expanse-bunknown-hidden-wolves-vs-wolves-candidate-v3-1792055122569.json",
+      "final_round": 449,
+      "candidate_end_turns": {
+        "Yielded": 1793,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 1794,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "interlock",
+      "side": "B",
+      "opponent": "hidden-wolves",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/hidden-wolves-interlock-1-0/hidden-wolves-vs-wolves-candidate-v3-1792055123517.repl26a",
+      "archive_sha256": "aff370f4425879761f2b6505f16c786d3c4a44c8c6817a916afe31470bd2c5b5",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/hidden-wolves-interlock-1-0-interlock-bunknown-hidden-wolves-vs-wolves-candidate-v3-1792055123517.json",
+      "final_round": 526,
+      "candidate_end_turns": {
+        "Yielded": 2629,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2629,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "lanes",
+      "side": "A",
+      "opponent": "hidden-wolves",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/hidden-wolves-lanes-0-0/wolves-candidate-v3-vs-hidden-wolves-1792055123569.repl26a",
+      "archive_sha256": "9e59a6dced0e4eb16e83ecfbb8291ecf7a41c1b5473d24d22496c6429bea03e2",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/hidden-wolves-lanes-0-0-lanes-bunknown-wolves-candidate-v3-vs-hidden-wolves-1792055123569.json",
+      "final_round": 409,
+      "candidate_end_turns": {
+        "Yielded": 2452,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2450,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 1,
+      "rollover_events": [
+        {
+          "round": 371,
+          "input_position": 8396,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 10
+          },
+          "team": 1
+        }
+      ]
+    },
+    {
+      "map": "lanes",
+      "side": "B",
+      "opponent": "hidden-wolves",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/hidden-wolves-lanes-1-0/hidden-wolves-vs-wolves-candidate-v3-1792055123781.repl26a",
+      "archive_sha256": "e984cf19b222c3b575553834d81938ab1cdbea0a6499664d7fa36ef827f60cdf",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/hidden-wolves-lanes-1-0-lanes-bunknown-hidden-wolves-vs-wolves-candidate-v3-1792055123781.json",
+      "final_round": 412,
+      "candidate_end_turns": {
+        "Yielded": 2471,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2471,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "packs",
+      "side": "A",
+      "opponent": "hidden-wolves",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/hidden-wolves-packs-0-0/wolves-candidate-v3-vs-hidden-wolves-1792055124503.repl26a",
+      "archive_sha256": "70baaae78d9e2bea48740934b74f242464f9dfdf01558bb4da09277539e89429",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/hidden-wolves-packs-0-0-packs-bunknown-wolves-candidate-v3-vs-hidden-wolves-1792055124503.json",
+      "final_round": 465,
+      "candidate_end_turns": {
+        "Yielded": 1859,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 1858,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "monolith",
+      "side": "A",
+      "opponent": "hidden-wolves",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/hidden-wolves-monolith-0-0/wolves-candidate-v3-vs-hidden-wolves-1792055124671.repl26a",
+      "archive_sha256": "9abfb76a629081ad305106aea91243634f355e5aeb4046de64caf2f1642d9da3",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/hidden-wolves-monolith-0-0-monolith-bunknown-wolves-candidate-v3-vs-hidden-wolves-1792055124671.json",
+      "final_round": 660,
+      "candidate_end_turns": {
+        "Yielded": 3955,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 3,
+      "opponent_end_turns": {
+        "Yielded": 3953,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 5,
+      "rollover_events": [
+        {
+          "round": 62,
+          "input_position": 1553,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 4
+          },
+          "team": 0
+        },
+        {
+          "round": 64,
+          "input_position": 1598,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 4
+          },
+          "team": 0
+        },
+        {
+          "round": 65,
+          "input_position": 1620,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 10
+          },
+          "team": 1
+        },
+        {
+          "round": 71,
+          "input_position": 1772,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 10
+          },
+          "team": 1
+        },
+        {
+          "round": 175,
+          "input_position": 4088,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 10
+          },
+          "team": 1
+        },
+        {
+          "round": 176,
+          "input_position": 4110,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 4
+          },
+          "team": 0
+        },
+        {
+          "round": 177,
+          "input_position": 4129,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 10
+          },
+          "team": 1
+        },
+        {
+          "round": 311,
+          "input_position": 7094,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 10
+          },
+          "team": 1
+        }
+      ]
+    },
+    {
+      "map": "monolith",
+      "side": "B",
+      "opponent": "hidden-wolves",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/hidden-wolves-monolith-1-0/hidden-wolves-vs-wolves-candidate-v3-1792055124974.repl26a",
+      "archive_sha256": "9abfb76a629081ad305106aea91243634f355e5aeb4046de64caf2f1642d9da3",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/hidden-wolves-monolith-1-0-monolith-bunknown-hidden-wolves-vs-wolves-candidate-v3-1792055124974.json",
+      "final_round": 660,
+      "candidate_end_turns": {
+        "Yielded": 3953,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 5,
+      "opponent_end_turns": {
+        "Yielded": 3955,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 3,
+      "rollover_events": [
+        {
+          "round": 62,
+          "input_position": 1553,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 4
+          },
+          "team": 0
+        },
+        {
+          "round": 64,
+          "input_position": 1598,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 4
+          },
+          "team": 0
+        },
+        {
+          "round": 65,
+          "input_position": 1620,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 10
+          },
+          "team": 1
+        },
+        {
+          "round": 71,
+          "input_position": 1772,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 10
+          },
+          "team": 1
+        },
+        {
+          "round": 175,
+          "input_position": 4088,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 10
+          },
+          "team": 1
+        },
+        {
+          "round": 176,
+          "input_position": 4110,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 4
+          },
+          "team": 0
+        },
+        {
+          "round": 177,
+          "input_position": 4129,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 10
+          },
+          "team": 1
+        },
+        {
+          "round": 311,
+          "input_position": 7094,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 10
+          },
+          "team": 1
+        }
+      ]
+    },
+    {
+      "map": "packs",
+      "side": "B",
+      "opponent": "hidden-wolves",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/hidden-wolves-packs-1-0/hidden-wolves-vs-wolves-candidate-v3-1792055125318.repl26a",
+      "archive_sha256": "70baaae78d9e2bea48740934b74f242464f9dfdf01558bb4da09277539e89429",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/hidden-wolves-packs-1-0-packs-bunknown-hidden-wolves-vs-wolves-candidate-v3-1792055125318.json",
+      "final_round": 465,
+      "candidate_end_turns": {
+        "Yielded": 1858,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 1859,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "rows",
+      "side": "A",
+      "opponent": "hidden-wolves",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/hidden-wolves-rows-0-0/wolves-candidate-v3-vs-hidden-wolves-1792055125635.repl26a",
+      "archive_sha256": "6d1d7543f31336eaf2bf1a85ddf0257596a099ed84ad37b666f59545381853de",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/hidden-wolves-rows-0-0-rows-bunknown-wolves-candidate-v3-vs-hidden-wolves-1792055125635.json",
+      "final_round": 402,
+      "candidate_end_turns": {
+        "Yielded": 2009,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2010,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "rows",
+      "side": "B",
+      "opponent": "hidden-wolves",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/hidden-wolves-rows-1-0/hidden-wolves-vs-wolves-candidate-v3-1792055125844.repl26a",
+      "archive_sha256": "1e9cce628314c90268373d16b6e05e386611df2078478333ed520c04d238ef0e",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/hidden-wolves-rows-1-0-rows-bunknown-hidden-wolves-vs-wolves-candidate-v3-1792055125844.json",
+      "final_round": 422,
+      "candidate_end_turns": {
+        "Yielded": 2109,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2109,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "collision",
+      "side": "A",
+      "opponent": "wolves-burst-caster-v1",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-caster-v1-collision-0-0/wolves-candidate-v3-vs-wolves-burst-caster-v1-1792055126319.repl26a",
+      "archive_sha256": "e8aa496b15544f6cfdc9b92215143921150fb6becd754d51508360f83150050b",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-caster-v1-collision-0-0-collision-bunknown-wolves-candidate-v3-vs-wolves-burst-caster-v1-1792055126319.json",
+      "final_round": 1055,
+      "candidate_end_turns": {
+        "Yielded": 4217,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 3162,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "collision",
+      "side": "B",
+      "opponent": "wolves-burst-caster-v1",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-caster-v1-collision-1-0/wolves-burst-caster-v1-vs-wolves-candidate-v3-1792055126484.repl26a",
+      "archive_sha256": "9e8563013ee209547973a55641089f4b8d536414f72ddad6157e468ec9188c93",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-caster-v1-collision-1-0-collision-bunknown-wolves-burst-caster-v1-vs-wolves-candidate-v3-1792055126484.json",
+      "final_round": 981,
+      "candidate_end_turns": {
+        "Yielded": 3921,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2941,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "corners",
+      "side": "A",
+      "opponent": "wolves-burst-caster-v1",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-caster-v1-corners-0-0/wolves-candidate-v3-vs-wolves-burst-caster-v1-1792055126724.repl26a",
+      "archive_sha256": "73b40f40d5777181e5dc2d0312619fa51dc413335776ee0289a2b5a569e879b2",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-caster-v1-corners-0-0-corners-bunknown-wolves-candidate-v3-vs-wolves-burst-caster-v1-1792055126724.json",
+      "final_round": 1017,
+      "candidate_end_turns": {
+        "Yielded": 5081,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 5081,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "corners",
+      "side": "B",
+      "opponent": "wolves-burst-caster-v1",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-caster-v1-corners-1-0/wolves-burst-caster-v1-vs-wolves-candidate-v3-1792055127435.repl26a",
+      "archive_sha256": "fb137d7fcef465133cdb9e044dc440644f1c58aad3efcf0f062eca3735580bf6",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-caster-v1-corners-1-0-corners-bunknown-wolves-burst-caster-v1-vs-wolves-candidate-v3-1792055127435.json",
+      "final_round": 1340,
+      "candidate_end_turns": {
+        "Yielded": 6695,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 6695,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "elkring",
+      "side": "B",
+      "opponent": "wolves-burst-caster-v1",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-caster-v1-elkring-1-0/wolves-burst-caster-v1-vs-wolves-candidate-v3-1792055127516.repl26a",
+      "archive_sha256": "202540ee50ffdf85501d97883f7d6eed63e7b2fccbb0d7ba8e4d0f2a4297bd0e",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-caster-v1-elkring-1-0-elkring-bunknown-wolves-burst-caster-v1-vs-wolves-candidate-v3-1792055127516.json",
+      "final_round": 749,
+      "candidate_end_turns": {
+        "Yielded": 4490,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 3743,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "elkring",
+      "side": "A",
+      "opponent": "wolves-burst-caster-v1",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-caster-v1-elkring-0-0/wolves-candidate-v3-vs-wolves-burst-caster-v1-1792055127597.repl26a",
+      "archive_sha256": "3f6f4b4010ad59780e805720aa84901b01ccb89526e9ce680b918a2489123e0a",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-caster-v1-elkring-0-0-elkring-bunknown-wolves-candidate-v3-vs-wolves-burst-caster-v1-1792055127597.json",
+      "final_round": 1048,
+      "candidate_end_turns": {
+        "Yielded": 6284,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 5238,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "expanse",
+      "side": "A",
+      "opponent": "wolves-burst-caster-v1",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-caster-v1-expanse-0-0/wolves-candidate-v3-vs-wolves-burst-caster-v1-1792055128450.repl26a",
+      "archive_sha256": "54d81802ae1f54f358ac3b36062c83f0430c27ef0040e2113d4548d1f3f63626",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-caster-v1-expanse-0-0-expanse-bunknown-wolves-candidate-v3-vs-wolves-burst-caster-v1-1792055128450.json",
+      "final_round": 529,
+      "candidate_end_turns": {
+        "Yielded": 2114,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 1586,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "interlock",
+      "side": "A",
+      "opponent": "wolves-burst-caster-v1",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-caster-v1-interlock-0-0/wolves-candidate-v3-vs-wolves-burst-caster-v1-1792055128460.repl26a",
+      "archive_sha256": "318488005e8d98326c0a90f3053468eb62412ec69effffa27677f18cc47c635e",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-caster-v1-interlock-0-0-interlock-bunknown-wolves-candidate-v3-vs-wolves-burst-caster-v1-1792055128460.json",
+      "final_round": 641,
+      "candidate_end_turns": {
+        "Yielded": 3202,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2561,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "expanse",
+      "side": "B",
+      "opponent": "wolves-burst-caster-v1",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-caster-v1-expanse-1-0/wolves-burst-caster-v1-vs-wolves-candidate-v3-1792055128753.repl26a",
+      "archive_sha256": "01b15eea5d01e6384f89397a35c6030705db57a38227e0c9ceb18423f82eaf36",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-caster-v1-expanse-1-0-expanse-bunknown-wolves-burst-caster-v1-vs-wolves-candidate-v3-1792055128753.json",
+      "final_round": 502,
+      "candidate_end_turns": {
+        "Yielded": 2004,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 1503,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "interlock",
+      "side": "B",
+      "opponent": "wolves-burst-caster-v1",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-caster-v1-interlock-1-0/wolves-burst-caster-v1-vs-wolves-candidate-v3-1792055129432.repl26a",
+      "archive_sha256": "485443fb44ca5050b9e8213cb027e8a546df7df65fc256f79f7be72f96886bee",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-caster-v1-interlock-1-0-interlock-bunknown-wolves-burst-caster-v1-vs-wolves-candidate-v3-1792055129432.json",
+      "final_round": 691,
+      "candidate_end_turns": {
+        "Yielded": 3453,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2763,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "lanes",
+      "side": "A",
+      "opponent": "wolves-burst-caster-v1",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-caster-v1-lanes-0-0/wolves-candidate-v3-vs-wolves-burst-caster-v1-1792055129862.repl26a",
+      "archive_sha256": "c86d440e37d8bfe61dd982ec291ba58ea220d5602c618f9238216e103d149f3a",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-caster-v1-lanes-0-0-lanes-bunknown-wolves-candidate-v3-vs-wolves-burst-caster-v1-1792055129862.json",
+      "final_round": 893,
+      "candidate_end_turns": {
+        "Yielded": 5353,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 4461,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "lanes",
+      "side": "B",
+      "opponent": "wolves-burst-caster-v1",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-caster-v1-lanes-1-0/wolves-burst-caster-v1-vs-wolves-candidate-v3-1792055129926.repl26a",
+      "archive_sha256": "c3d2951d531e44401678440e795c1e31fb4dbf9d0ad18b408cb249abc4b68005",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-caster-v1-lanes-1-0-lanes-bunknown-wolves-burst-caster-v1-vs-wolves-candidate-v3-1792055129926.json",
+      "final_round": 829,
+      "candidate_end_turns": {
+        "Yielded": 4969,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 4141,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "monolith",
+      "side": "A",
+      "opponent": "wolves-burst-caster-v1",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-caster-v1-monolith-0-0/wolves-candidate-v3-vs-wolves-burst-caster-v1-1792055130747.repl26a",
+      "archive_sha256": "018b1a40a4353f36906f31a628129115db82fe2e2a4b184422ff71e3180b7eca",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-caster-v1-monolith-0-0-monolith-bunknown-wolves-candidate-v3-vs-wolves-burst-caster-v1-1792055130747.json",
+      "final_round": 1124,
+      "candidate_end_turns": {
+        "Yielded": 6741,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 5619,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "packs",
+      "side": "A",
+      "opponent": "wolves-burst-caster-v1",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-caster-v1-packs-0-0/wolves-candidate-v3-vs-wolves-burst-caster-v1-1792055130808.repl26a",
+      "archive_sha256": "a3154dbadd43d250280b08d5115b74fd5774e03b9afa339b317f06a50aa2b9a0",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-caster-v1-packs-0-0-packs-bunknown-wolves-candidate-v3-vs-wolves-burst-caster-v1-1792055130808.json",
+      "final_round": 766,
+      "candidate_end_turns": {
+        "Yielded": 3060,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2296,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "monolith",
+      "side": "B",
+      "opponent": "wolves-burst-caster-v1",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-caster-v1-monolith-1-0/wolves-burst-caster-v1-vs-wolves-candidate-v3-1792055131591.repl26a",
+      "archive_sha256": "b2c36032a04e341e5c1fc1eca50fb8f61f9e8f8a7916ac7934ccfe9cb0b96643",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-caster-v1-monolith-1-0-monolith-bunknown-wolves-burst-caster-v1-vs-wolves-candidate-v3-1792055131591.json",
+      "final_round": 1223,
+      "candidate_end_turns": {
+        "Yielded": 7335,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 6114,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "packs",
+      "side": "B",
+      "opponent": "wolves-burst-caster-v1",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-caster-v1-packs-1-0/wolves-burst-caster-v1-vs-wolves-candidate-v3-1792055131651.repl26a",
+      "archive_sha256": "545c4d43161cd30c5e6403b0ead08b3dce5922b0f64f618f70ac5a9e99ba186c",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-caster-v1-packs-1-0-packs-bunknown-wolves-burst-caster-v1-vs-wolves-candidate-v3-1792055131651.json",
+      "final_round": 700,
+      "candidate_end_turns": {
+        "Yielded": 2799,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2100,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "rows",
+      "side": "A",
+      "opponent": "wolves-burst-caster-v1",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-caster-v1-rows-0-0/wolves-candidate-v3-vs-wolves-burst-caster-v1-1792055131794.repl26a",
+      "archive_sha256": "178125bf1412d2d4a978d008a9adbe329fae3e7de5ece36cd50750e184cb2c7e",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-caster-v1-rows-0-0-rows-bunknown-wolves-candidate-v3-vs-wolves-burst-caster-v1-1792055131794.json",
+      "final_round": 402,
+      "candidate_end_turns": {
+        "Yielded": 2009,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 1608,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "rows",
+      "side": "B",
+      "opponent": "wolves-burst-caster-v1",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-caster-v1-rows-1-0/wolves-burst-caster-v1-vs-wolves-candidate-v3-1792055132907.repl26a",
+      "archive_sha256": "0268e6331a189424f8aabfaa550a7527e81b02504609d511f652deec31e80014",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-caster-v1-rows-1-0-rows-bunknown-wolves-burst-caster-v1-vs-wolves-candidate-v3-1792055132907.json",
+      "final_round": 422,
+      "candidate_end_turns": {
+        "Yielded": 2109,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 1688,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "collision",
+      "side": "A",
+      "opponent": "wolves-burst-opponent",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-opponent-collision-0-0/wolves-candidate-v3-vs-wolves-burst-opponent-1792055133196.repl26a",
+      "archive_sha256": "70dfc430d1090fb6a08c33e5ccebd62441de93d03081d488bcfea9577e9c1534",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-opponent-collision-0-0-collision-bunknown-wolves-candidate-v3-vs-wolves-burst-opponent-1792055133196.json",
+      "final_round": 1024,
+      "candidate_end_turns": {
+        "Yielded": 4094,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 3071,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "collision",
+      "side": "B",
+      "opponent": "wolves-burst-opponent",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-opponent-collision-1-0/wolves-burst-opponent-vs-wolves-candidate-v3-1792055133567.repl26a",
+      "archive_sha256": "215b2c198d68b39f04758b3e4e35ee2b76b4f47af2af0d9a7db72781b85f32c9",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-opponent-collision-1-0-collision-bunknown-wolves-burst-opponent-vs-wolves-candidate-v3-1792055133567.json",
+      "final_round": 1161,
+      "candidate_end_turns": {
+        "Yielded": 4641,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 3481,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "corners",
+      "side": "A",
+      "opponent": "wolves-burst-opponent",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-opponent-corners-0-0/wolves-candidate-v3-vs-wolves-burst-opponent-1792055134360.repl26a",
+      "archive_sha256": "004804f4b8163fe7c1cede4f2c1d265fb15b25aaf2c8eae91bb574640b1215ee",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-opponent-corners-0-0-corners-bunknown-wolves-candidate-v3-vs-wolves-burst-opponent-1792055134360.json",
+      "final_round": 693,
+      "candidate_end_turns": {
+        "Yielded": 3463,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 3463,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "corners",
+      "side": "B",
+      "opponent": "wolves-burst-opponent",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-opponent-corners-1-0/wolves-burst-opponent-vs-wolves-candidate-v3-1792055134694.repl26a",
+      "archive_sha256": "7b8a58a6249ed63ca912759e795eefd23c5c16af585045e4d00d47d43c29e940",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-opponent-corners-1-0-corners-bunknown-wolves-burst-opponent-vs-wolves-candidate-v3-1792055134694.json",
+      "final_round": 670,
+      "candidate_end_turns": {
+        "Yielded": 3345,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 3345,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "elkring",
+      "side": "A",
+      "opponent": "wolves-burst-opponent",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-opponent-elkring-0-0/wolves-candidate-v3-vs-wolves-burst-opponent-1792055135314.repl26a",
+      "archive_sha256": "870615f58db4b93d60f36a8fa93011a210fedef5b054c521f71c8b7cc2b4f5ba",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-opponent-elkring-0-0-elkring-bunknown-wolves-candidate-v3-vs-wolves-burst-opponent-1792055135314.json",
+      "final_round": 974,
+      "candidate_end_turns": {
+        "Yielded": 5841,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 4869,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "expanse",
+      "side": "A",
+      "opponent": "wolves-burst-opponent",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-opponent-expanse-0-0/wolves-candidate-v3-vs-wolves-burst-opponent-1792055135847.repl26a",
+      "archive_sha256": "b5478533fb91fcbe08a096eceeb00b2ba1615a2c68f032ba77f692c988d1b91b",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-opponent-expanse-0-0-expanse-bunknown-wolves-candidate-v3-vs-wolves-burst-opponent-1792055135847.json",
+      "final_round": 546,
+      "candidate_end_turns": {
+        "Yielded": 2182,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 1638,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "elkring",
+      "side": "B",
+      "opponent": "wolves-burst-opponent",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-opponent-elkring-1-0/wolves-burst-opponent-vs-wolves-candidate-v3-1792055135960.repl26a",
+      "archive_sha256": "3686ee56ba3cf9e9742441be258a43017ebf50a5f10e0abdcd1987ef4fc15106",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-opponent-elkring-1-0-elkring-bunknown-wolves-burst-opponent-vs-wolves-candidate-v3-1792055135960.json",
+      "final_round": 1233,
+      "candidate_end_turns": {
+        "Yielded": 7393,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 6161,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "expanse",
+      "side": "B",
+      "opponent": "wolves-burst-opponent",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-opponent-expanse-1-0/wolves-burst-opponent-vs-wolves-candidate-v3-1792055137002.repl26a",
+      "archive_sha256": "43f38b4c30548ddebc98d5a004f7618eca33c2da7ccf4e9fc05b952887c46940",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-opponent-expanse-1-0-expanse-bunknown-wolves-burst-opponent-vs-wolves-candidate-v3-1792055137002.json",
+      "final_round": 486,
+      "candidate_end_turns": {
+        "Yielded": 1943,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 1458,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "interlock",
+      "side": "B",
+      "opponent": "wolves-burst-opponent",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-opponent-interlock-1-0/wolves-burst-opponent-vs-wolves-candidate-v3-1792055137425.repl26a",
+      "archive_sha256": "2facec37b9f411e060d3e5863143ccc8c34f1fa500f5a18053d84c83e0b8e902",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-opponent-interlock-1-0-interlock-bunknown-wolves-burst-opponent-vs-wolves-candidate-v3-1792055137425.json",
+      "final_round": 768,
+      "candidate_end_turns": {
+        "Yielded": 3836,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 3068,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "interlock",
+      "side": "A",
+      "opponent": "wolves-burst-opponent",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-opponent-interlock-0-0/wolves-candidate-v3-vs-wolves-burst-opponent-1792055137598.repl26a",
+      "archive_sha256": "6c8431704aca305cf8c240c6b4512be44d8fc0c65a11151092437d128a045c68",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-opponent-interlock-0-0-interlock-bunknown-wolves-candidate-v3-vs-wolves-burst-opponent-1792055137598.json",
+      "final_round": 1159,
+      "candidate_end_turns": {
+        "Yielded": 5793,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 4634,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "lanes",
+      "side": "A",
+      "opponent": "wolves-burst-opponent",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-opponent-lanes-0-0/wolves-candidate-v3-vs-wolves-burst-opponent-1792055138748.repl26a",
+      "archive_sha256": "c9fadb714786aab68b7ca2418e19cee2190188fe454540c172b4979ad2e06cb0",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-opponent-lanes-0-0-lanes-bunknown-wolves-candidate-v3-vs-wolves-burst-opponent-1792055138748.json",
+      "final_round": 841,
+      "candidate_end_turns": {
+        "Yielded": 5042,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 4202,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "lanes",
+      "side": "B",
+      "opponent": "wolves-burst-opponent",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-opponent-lanes-1-0/wolves-burst-opponent-vs-wolves-candidate-v3-1792055139189.repl26a",
+      "archive_sha256": "d87e3d45f160c4446a03e5bb155841adbb0d466170b22f945f5e35927385b204",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-opponent-lanes-1-0-lanes-bunknown-wolves-burst-opponent-vs-wolves-candidate-v3-1792055139189.json",
+      "final_round": 1064,
+      "candidate_end_turns": {
+        "Yielded": 6381,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 5317,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 1,
+      "rollover_events": [
+        {
+          "round": 101,
+          "input_position": 2152,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 0
+          },
+          "team": 0
+        }
+      ]
+    },
+    {
+      "map": "monolith",
+      "side": "A",
+      "opponent": "wolves-burst-opponent",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-opponent-monolith-0-0/wolves-candidate-v3-vs-wolves-burst-opponent-1792055139663.repl26a",
+      "archive_sha256": "d5ffd89bd2fc474a578d691ed0e39cae593e2462b647b77e865f534a60a1e537",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-opponent-monolith-0-0-monolith-bunknown-wolves-candidate-v3-vs-wolves-burst-opponent-1792055139663.json",
+      "final_round": 1361,
+      "candidate_end_turns": {
+        "Yielded": 8163,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 6802,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "packs",
+      "side": "A",
+      "opponent": "wolves-burst-opponent",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-opponent-packs-0-0/wolves-candidate-v3-vs-wolves-burst-opponent-1792055140214.repl26a",
+      "archive_sha256": "9e2b6f1b09060bc6e2726ceea46e72826c014be4ef1e4255a576fd90ddfaa5bb",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-opponent-packs-0-0-packs-bunknown-wolves-candidate-v3-vs-wolves-burst-opponent-1792055140214.json",
+      "final_round": 1056,
+      "candidate_end_turns": {
+        "Yielded": 4220,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 3166,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "packs",
+      "side": "B",
+      "opponent": "wolves-burst-opponent",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-opponent-packs-1-0/wolves-burst-opponent-vs-wolves-candidate-v3-1792055140683.repl26a",
+      "archive_sha256": "f7808ab40c74cfbe19b11ffbf10bd8ef69fe3b3f9f10c6ddd6bd0f056ba363ff",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-opponent-packs-1-0-packs-bunknown-wolves-burst-opponent-vs-wolves-candidate-v3-1792055140683.json",
+      "final_round": 624,
+      "candidate_end_turns": {
+        "Yielded": 2493,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 1870,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "monolith",
+      "side": "B",
+      "opponent": "wolves-burst-opponent",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-opponent-monolith-1-0/wolves-burst-opponent-vs-wolves-candidate-v3-1792055141124.repl26a",
+      "archive_sha256": "b3adca0b9ddfda23c08c53401b5b235fbd27163c4c52ed0377f9d0d5bcfed0f2",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-opponent-monolith-1-0-monolith-bunknown-wolves-burst-opponent-vs-wolves-candidate-v3-1792055141124.json",
+      "final_round": 1333,
+      "candidate_end_turns": {
+        "Yielded": 7996,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 1,
+      "opponent_end_turns": {
+        "Yielded": 6665,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": [
+        {
+          "round": 83,
+          "input_position": 1752,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 9
+          },
+          "team": 1
+        }
+      ]
+    },
+    {
+      "map": "rows",
+      "side": "A",
+      "opponent": "wolves-burst-opponent",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-opponent-rows-0-0/wolves-candidate-v3-vs-wolves-burst-opponent-1792055141748.repl26a",
+      "archive_sha256": "760f715b8bfd1a75b7c67b49cd9b13e1d04a9aae883922bba460c120140f2694",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-opponent-rows-0-0-rows-bunknown-wolves-candidate-v3-vs-wolves-burst-opponent-1792055141748.json",
+      "final_round": 402,
+      "candidate_end_turns": {
+        "Yielded": 2009,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 1608,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "rows",
+      "side": "B",
+      "opponent": "wolves-burst-opponent",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-burst-opponent-rows-1-0/wolves-burst-opponent-vs-wolves-candidate-v3-1792055142178.repl26a",
+      "archive_sha256": "db4a27e4a6a0466688015eb82b6f795aa892db1810914efb0f12c9055ad15070",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-burst-opponent-rows-1-0-rows-bunknown-wolves-burst-opponent-vs-wolves-candidate-v3-1792055142178.json",
+      "final_round": 422,
+      "candidate_end_turns": {
+        "Yielded": 2109,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 1688,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "collision",
+      "side": "A",
+      "opponent": "wolves-scouted-opponent-v4",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-scouted-opponent-v4-collision-0-0/wolves-candidate-v3-vs-wolves-scouted-opponent-v4-1792055142854.repl26a",
+      "archive_sha256": "661f45d9234cf1e2d95a8a03323539b1ac583e6213735a155a821a05c7c9b606",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-scouted-opponent-v4-collision-0-0-collision-bunknown-wolves-candidate-v3-vs-wolves-scouted-opponent-v4-1792055142854.json",
+      "final_round": 755,
+      "candidate_end_turns": {
+        "Yielded": 3019,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 3019,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "collision",
+      "side": "B",
+      "opponent": "wolves-scouted-opponent-v4",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-scouted-opponent-v4-collision-1-0/wolves-scouted-opponent-v4-vs-wolves-candidate-v3-1792055143451.repl26a",
+      "archive_sha256": "9bb2da423f6b4674972939f818358d208c1b3cc2016ae9e6565151aeae7d100e",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-scouted-opponent-v4-collision-1-0-collision-bunknown-wolves-scouted-opponent-v4-vs-wolves-candidate-v3-1792055143451.json",
+      "final_round": 724,
+      "candidate_end_turns": {
+        "Yielded": 2894,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2894,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "corners",
+      "side": "A",
+      "opponent": "wolves-scouted-opponent-v4",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-scouted-opponent-v4-corners-0-0/wolves-candidate-v3-vs-wolves-scouted-opponent-v4-1792055143676.repl26a",
+      "archive_sha256": "aa4072ebf0840f74229de63f1ec4ac83988b56109a6b918e741f22aed92b8c29",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-scouted-opponent-v4-corners-0-0-corners-bunknown-wolves-candidate-v3-vs-wolves-scouted-opponent-v4-1792055143676.json",
+      "final_round": 407,
+      "candidate_end_turns": {
+        "Yielded": 2031,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2437,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "corners",
+      "side": "B",
+      "opponent": "wolves-scouted-opponent-v4",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-scouted-opponent-v4-corners-1-0/wolves-scouted-opponent-v4-vs-wolves-candidate-v3-1792055144358.repl26a",
+      "archive_sha256": "ec3a437d7852081664ca34f39ccd4e80ca9ac099e151f97d20abc5dbdb1c6003",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-scouted-opponent-v4-corners-1-0-corners-bunknown-wolves-scouted-opponent-v4-vs-wolves-candidate-v3-1792055144358.json",
+      "final_round": 397,
+      "candidate_end_turns": {
+        "Yielded": 1983,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2380,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "elkring",
+      "side": "A",
+      "opponent": "wolves-scouted-opponent-v4",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-scouted-opponent-v4-elkring-0-0/wolves-candidate-v3-vs-wolves-scouted-opponent-v4-1792055145007.repl26a",
+      "archive_sha256": "cf37b3beaa08d87a0539c2d65e742210d7be9bf8e9347e8f38b086bfe3ddf669",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-scouted-opponent-v4-elkring-0-0-elkring-bunknown-wolves-candidate-v3-vs-wolves-scouted-opponent-v4-1792055145007.json",
+      "final_round": 727,
+      "candidate_end_turns": {
+        "Yielded": 4359,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 4359,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "elkring",
+      "side": "B",
+      "opponent": "wolves-scouted-opponent-v4",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-scouted-opponent-v4-elkring-1-0/wolves-scouted-opponent-v4-vs-wolves-candidate-v3-1792055145272.repl26a",
+      "archive_sha256": "9dbd1de6cce2aae4196a0b50e248652703daa38e6d32714896e0e614cf96f6cf",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-scouted-opponent-v4-elkring-1-0-elkring-bunknown-wolves-scouted-opponent-v4-vs-wolves-candidate-v3-1792055145272.json",
+      "final_round": 649,
+      "candidate_end_turns": {
+        "Yielded": 3891,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 3892,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "expanse",
+      "side": "A",
+      "opponent": "wolves-scouted-opponent-v4",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-scouted-opponent-v4-expanse-0-0/wolves-candidate-v3-vs-wolves-scouted-opponent-v4-1792055145872.repl26a",
+      "archive_sha256": "37ed2cc48badbc1bdcb0c3dcce7d8671efd455e63295f91db16d2e0d713988b1",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-scouted-opponent-v4-expanse-0-0-expanse-bunknown-wolves-candidate-v3-vs-wolves-scouted-opponent-v4-1792055145872.json",
+      "final_round": 463,
+      "candidate_end_turns": {
+        "Yielded": 1851,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 1847,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 4,
+      "rollover_events": [
+        {
+          "round": 1,
+          "input_position": 12,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 4
+          },
+          "team": 1
+        },
+        {
+          "round": 1,
+          "input_position": 18,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 5
+          },
+          "team": 1
+        },
+        {
+          "round": 1,
+          "input_position": 24,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 6
+          },
+          "team": 1
+        },
+        {
+          "round": 1,
+          "input_position": 30,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 7
+          },
+          "team": 1
+        }
+      ]
+    },
+    {
+      "map": "expanse",
+      "side": "B",
+      "opponent": "wolves-scouted-opponent-v4",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-scouted-opponent-v4-expanse-1-0/wolves-scouted-opponent-v4-vs-wolves-candidate-v3-1792055146405.repl26a",
+      "archive_sha256": "1d7668ce6a210c5aa6c8c5eccacdc8e8b4833fcc7f61a7054fcee5b491ff9fbc",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-scouted-opponent-v4-expanse-1-0-expanse-bunknown-wolves-scouted-opponent-v4-vs-wolves-candidate-v3-1792055146405.json",
+      "final_round": 445,
+      "candidate_end_turns": {
+        "Yielded": 1777,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 1774,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 4,
+      "rollover_events": [
+        {
+          "round": 1,
+          "input_position": 9,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 0
+          },
+          "team": 0
+        },
+        {
+          "round": 1,
+          "input_position": 15,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 1
+          },
+          "team": 0
+        },
+        {
+          "round": 1,
+          "input_position": 21,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 2
+          },
+          "team": 0
+        },
+        {
+          "round": 1,
+          "input_position": 27,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 3
+          },
+          "team": 0
+        }
+      ]
+    },
+    {
+      "map": "interlock",
+      "side": "A",
+      "opponent": "wolves-scouted-opponent-v4",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-scouted-opponent-v4-interlock-0-0/wolves-candidate-v3-vs-wolves-scouted-opponent-v4-1792055146414.repl26a",
+      "archive_sha256": "52f0c1f98bed70cfe84a950e7a6816800fe0508ed87d0e30a1948498bca11c6e",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-scouted-opponent-v4-interlock-0-0-interlock-bunknown-wolves-candidate-v3-vs-wolves-scouted-opponent-v4-1792055146414.json",
+      "final_round": 644,
+      "candidate_end_turns": {
+        "Yielded": 3216,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 3217,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "interlock",
+      "side": "B",
+      "opponent": "wolves-scouted-opponent-v4",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-scouted-opponent-v4-interlock-1-0/wolves-scouted-opponent-v4-vs-wolves-candidate-v3-1792055147162.repl26a",
+      "archive_sha256": "4d2fa6eb6a71e5b9134c78d8f884bc1b31d513e33c518369497ddbe876d7500d",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-scouted-opponent-v4-interlock-1-0-interlock-bunknown-wolves-scouted-opponent-v4-vs-wolves-candidate-v3-1792055147162.json",
+      "final_round": 489,
+      "candidate_end_turns": {
+        "Yielded": 2443,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2444,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "lanes",
+      "side": "B",
+      "opponent": "wolves-scouted-opponent-v4",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-scouted-opponent-v4-lanes-1-0/wolves-scouted-opponent-v4-vs-wolves-candidate-v3-1792055148652.repl26a",
+      "archive_sha256": "cbd48b5873cd6445a58c94cebe1114a2d4e5840ed88714c7a4fe875461ac2d53",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-scouted-opponent-v4-lanes-1-0-lanes-bunknown-wolves-scouted-opponent-v4-vs-wolves-candidate-v3-1792055148652.json",
+      "final_round": 396,
+      "candidate_end_turns": {
+        "Yielded": 2371,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2371,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "lanes",
+      "side": "A",
+      "opponent": "wolves-scouted-opponent-v4",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-scouted-opponent-v4-lanes-0-0/wolves-candidate-v3-vs-wolves-scouted-opponent-v4-1792055148703.repl26a",
+      "archive_sha256": "7cdd88d71e2f226dbbbb087e26ce2ce291cf2baf7d02c3bc57923636ceea0070",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-scouted-opponent-v4-lanes-0-0-lanes-bunknown-wolves-candidate-v3-vs-wolves-scouted-opponent-v4-1792055148703.json",
+      "final_round": 417,
+      "candidate_end_turns": {
+        "Yielded": 2499,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2499,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "monolith",
+      "side": "A",
+      "opponent": "wolves-scouted-opponent-v4",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-scouted-opponent-v4-monolith-0-0/wolves-candidate-v3-vs-wolves-scouted-opponent-v4-1792055149519.repl26a",
+      "archive_sha256": "3e439a6cd1f24928ce3b90b54575f754a7b0f3fa1cd8c09cd0545d1ccff6c2c9",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-scouted-opponent-v4-monolith-0-0-monolith-bunknown-wolves-candidate-v3-vs-wolves-scouted-opponent-v4-1792055149519.json",
+      "final_round": 678,
+      "candidate_end_turns": {
+        "Yielded": 4060,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 5,
+      "opponent_end_turns": {
+        "Yielded": 4063,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 2,
+      "rollover_events": [
+        {
+          "round": 62,
+          "input_position": 1558,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 4
+          },
+          "team": 0
+        },
+        {
+          "round": 64,
+          "input_position": 1603,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 4
+          },
+          "team": 0
+        },
+        {
+          "round": 67,
+          "input_position": 1674,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 4
+          },
+          "team": 0
+        },
+        {
+          "round": 69,
+          "input_position": 1719,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 4
+          },
+          "team": 0
+        },
+        {
+          "round": 211,
+          "input_position": 5022,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 10
+          },
+          "team": 1
+        },
+        {
+          "round": 213,
+          "input_position": 5068,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 4
+          },
+          "team": 0
+        },
+        {
+          "round": 213,
+          "input_position": 5069,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 10
+          },
+          "team": 1
+        }
+      ]
+    },
+    {
+      "map": "packs",
+      "side": "A",
+      "opponent": "wolves-scouted-opponent-v4",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-scouted-opponent-v4-packs-0-0/wolves-candidate-v3-vs-wolves-scouted-opponent-v4-1792055149600.repl26a",
+      "archive_sha256": "85e1eacde5612a6337bad0b5b71a0314d8b2f0cffa21c4fd0b6d95293eae7e37",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-scouted-opponent-v4-packs-0-0-packs-bunknown-wolves-candidate-v3-vs-wolves-scouted-opponent-v4-1792055149600.json",
+      "final_round": 521,
+      "candidate_end_turns": {
+        "Yielded": 2083,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2082,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "monolith",
+      "side": "B",
+      "opponent": "wolves-scouted-opponent-v4",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-scouted-opponent-v4-monolith-1-0/wolves-scouted-opponent-v4-vs-wolves-candidate-v3-1792055150254.repl26a",
+      "archive_sha256": "d70406481e21f91f05a2dcd005a740a2f5a45a1d488444e9aef08c3c4e181ab5",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-scouted-opponent-v4-monolith-1-0-monolith-bunknown-wolves-scouted-opponent-v4-vs-wolves-candidate-v3-1792055150254.json",
+      "final_round": 686,
+      "candidate_end_turns": {
+        "Yielded": 4110,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 4109,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 1,
+      "rollover_events": [
+        {
+          "round": 218,
+          "input_position": 5100,
+          "substep": 0,
+          "kind": "Turn rollover",
+          "actor": {
+            "kind": 1,
+            "index": 4
+          },
+          "team": 0
+        }
+      ]
+    },
+    {
+      "map": "packs",
+      "side": "B",
+      "opponent": "wolves-scouted-opponent-v4",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-scouted-opponent-v4-packs-1-0/wolves-scouted-opponent-v4-vs-wolves-candidate-v3-1792055150420.repl26a",
+      "archive_sha256": "c6448066dfc2a09c1fbf0ebf0dc311261bac890eadf0d97e85378d10289b0b1d",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-scouted-opponent-v4-packs-1-0-packs-bunknown-wolves-scouted-opponent-v4-vs-wolves-candidate-v3-1792055150420.json",
+      "final_round": 530,
+      "candidate_end_turns": {
+        "Yielded": 2116,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2116,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "rows",
+      "side": "A",
+      "opponent": "wolves-scouted-opponent-v4",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-scouted-opponent-v4-rows-0-0/wolves-candidate-v3-vs-wolves-scouted-opponent-v4-1792055150628.repl26a",
+      "archive_sha256": "2b3926cfee4a3fb50301e292402a947a5638b200d0181928062068ec82e5e818",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-scouted-opponent-v4-rows-0-0-rows-bunknown-wolves-candidate-v3-vs-wolves-scouted-opponent-v4-1792055150628.json",
+      "final_round": 402,
+      "candidate_end_turns": {
+        "Yielded": 2009,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2010,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "rows",
+      "side": "B",
+      "opponent": "wolves-scouted-opponent-v4",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-scouted-opponent-v4-rows-1-0/wolves-scouted-opponent-v4-vs-wolves-candidate-v3-1792055151345.repl26a",
+      "archive_sha256": "d04e4efd56d55bfddf4f9139a688fd8a4ba12891704c6400f0b902f589d4cbf6",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-scouted-opponent-v4-rows-1-0-rows-bunknown-wolves-scouted-opponent-v4-vs-wolves-candidate-v3-1792055151345.json",
+      "final_round": 418,
+      "candidate_end_turns": {
+        "Yielded": 2087,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2086,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "collision",
+      "side": "A",
+      "opponent": "wolves-leashed-burst-v5",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-leashed-burst-v5-collision-0-0/wolves-candidate-v3-vs-wolves-leashed-burst-v5-1792055151456.repl26a",
+      "archive_sha256": "b6e97fdd5846a3ecb0e0913c94f4790ccc7549c4c78d3be9c8e1ba228a569c9d",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-leashed-burst-v5-collision-0-0-collision-bunknown-wolves-candidate-v3-vs-wolves-leashed-burst-v5-1792055151456.json",
+      "final_round": 827,
+      "candidate_end_turns": {
+        "Yielded": 3304,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2478,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "collision",
+      "side": "B",
+      "opponent": "wolves-leashed-burst-v5",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-leashed-burst-v5-collision-1-0/wolves-leashed-burst-v5-vs-wolves-candidate-v3-1792055151596.repl26a",
+      "archive_sha256": "68febb8ff273624e686d07f450dde2a4cd0cdb53d2e73abc991ba5f16c2253d7",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-leashed-burst-v5-collision-1-0-collision-bunknown-wolves-leashed-burst-v5-vs-wolves-candidate-v3-1792055151596.json",
+      "final_round": 535,
+      "candidate_end_turns": {
+        "Yielded": 2139,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 1605,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "corners",
+      "side": "A",
+      "opponent": "wolves-leashed-burst-v5",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-leashed-burst-v5-corners-0-0/wolves-candidate-v3-vs-wolves-leashed-burst-v5-1792055152508.repl26a",
+      "archive_sha256": "0310be7867af9497b46d1da672b7502469884632d4c7778a2b8208cfe3072ae1",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-leashed-burst-v5-corners-0-0-corners-bunknown-wolves-candidate-v3-vs-wolves-leashed-burst-v5-1792055152508.json",
+      "final_round": 607,
+      "candidate_end_turns": {
+        "Yielded": 3031,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 3030,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "elkring",
+      "side": "A",
+      "opponent": "wolves-leashed-burst-v5",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-leashed-burst-v5-elkring-0-0/wolves-candidate-v3-vs-wolves-leashed-burst-v5-1792055152665.repl26a",
+      "archive_sha256": "222cec0b7829e496db470b7b17371914a9fd93e76cc0cb352894d9b8ccb9fc27",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-leashed-burst-v5-elkring-0-0-elkring-bunknown-wolves-candidate-v3-vs-wolves-leashed-burst-v5-1792055152665.json",
+      "final_round": 581,
+      "candidate_end_turns": {
+        "Yielded": 3481,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2900,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "corners",
+      "side": "B",
+      "opponent": "wolves-leashed-burst-v5",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-leashed-burst-v5-corners-1-0/wolves-leashed-burst-v5-vs-wolves-candidate-v3-1792055152876.repl26a",
+      "archive_sha256": "cac2423965a496ef7671ccf7aa61a9678ab84037ee476468f2b1efe663e555b8",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-leashed-burst-v5-corners-1-0-corners-bunknown-wolves-leashed-burst-v5-vs-wolves-candidate-v3-1792055152876.json",
+      "final_round": 729,
+      "candidate_end_turns": {
+        "Yielded": 3640,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 3641,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "elkring",
+      "side": "B",
+      "opponent": "wolves-leashed-burst-v5",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-leashed-burst-v5-elkring-1-0/wolves-leashed-burst-v5-vs-wolves-candidate-v3-1792055153566.repl26a",
+      "archive_sha256": "5f9461c498a8f84f115c19634b2fc115d164d0ed7e2e4e5d88b7048a3bf0c696",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-leashed-burst-v5-elkring-1-0-elkring-bunknown-wolves-leashed-burst-v5-vs-wolves-candidate-v3-1792055153566.json",
+      "final_round": 733,
+      "candidate_end_turns": {
+        "Yielded": 4396,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 3664,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "expanse",
+      "side": "A",
+      "opponent": "wolves-leashed-burst-v5",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-leashed-burst-v5-expanse-0-0/wolves-candidate-v3-vs-wolves-leashed-burst-v5-1792055153740.repl26a",
+      "archive_sha256": "10b9048a89fae62abca68c4eadf579d73d74c2961d351ac7beb763daab00eff0",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-leashed-burst-v5-expanse-0-0-expanse-bunknown-wolves-candidate-v3-vs-wolves-leashed-burst-v5-1792055153740.json",
+      "final_round": 533,
+      "candidate_end_turns": {
+        "Yielded": 2128,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 1596,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "expanse",
+      "side": "B",
+      "opponent": "wolves-leashed-burst-v5",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-leashed-burst-v5-expanse-1-0/wolves-leashed-burst-v5-vs-wolves-candidate-v3-1792055153890.repl26a",
+      "archive_sha256": "c21b57d17cb61e65978e98bbd62fdbae4a12d6f23ddf09a15bedf1f9074787d5",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-leashed-burst-v5-expanse-1-0-expanse-bunknown-wolves-leashed-burst-v5-vs-wolves-candidate-v3-1792055153890.json",
+      "final_round": 502,
+      "candidate_end_turns": {
+        "Yielded": 2004,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 1503,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "interlock",
+      "side": "A",
+      "opponent": "wolves-leashed-burst-v5",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-leashed-burst-v5-interlock-0-0/wolves-candidate-v3-vs-wolves-leashed-burst-v5-1792055154680.repl26a",
+      "archive_sha256": "cb209f875c76a56f3ce11139a28c042350251f62e5f2b17e23cec867fb760203",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-leashed-burst-v5-interlock-0-0-interlock-bunknown-wolves-candidate-v3-vs-wolves-leashed-burst-v5-1792055154680.json",
+      "final_round": 625,
+      "candidate_end_turns": {
+        "Yielded": 3122,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2497,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "interlock",
+      "side": "B",
+      "opponent": "wolves-leashed-burst-v5",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-leashed-burst-v5-interlock-1-0/wolves-leashed-burst-v5-vs-wolves-candidate-v3-1792055154914.repl26a",
+      "archive_sha256": "9cc4cd1d64fbf0e1172b72027106203b21946c93eacb766a6c56a862e9967ea3",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-leashed-burst-v5-interlock-1-0-interlock-bunknown-wolves-leashed-burst-v5-vs-wolves-candidate-v3-1792055154914.json",
+      "final_round": 713,
+      "candidate_end_turns": {
+        "Yielded": 3560,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2848,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "lanes",
+      "side": "A",
+      "opponent": "wolves-leashed-burst-v5",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-leashed-burst-v5-lanes-0-0/wolves-candidate-v3-vs-wolves-leashed-burst-v5-1792055155364.repl26a",
+      "archive_sha256": "43535cd880526c6c050249aa06c78060d6a1965289c94fe7386250cd6ef2f56e",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-leashed-burst-v5-lanes-0-0-lanes-bunknown-wolves-candidate-v3-vs-wolves-leashed-burst-v5-1792055155364.json",
+      "final_round": 495,
+      "candidate_end_turns": {
+        "Yielded": 2965,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2471,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "lanes",
+      "side": "B",
+      "opponent": "wolves-leashed-burst-v5",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-leashed-burst-v5-lanes-1-0/wolves-leashed-burst-v5-vs-wolves-candidate-v3-1792055155782.repl26a",
+      "archive_sha256": "ad361c367ba932c4b50ec2c3e648a8425b59095daa67ca30c0541779e3572d6f",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-leashed-burst-v5-lanes-1-0-lanes-bunknown-wolves-leashed-burst-v5-vs-wolves-candidate-v3-1792055155782.json",
+      "final_round": 489,
+      "candidate_end_turns": {
+        "Yielded": 2929,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2442,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "monolith",
+      "side": "A",
+      "opponent": "wolves-leashed-burst-v5",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-leashed-burst-v5-monolith-0-0/wolves-candidate-v3-vs-wolves-leashed-burst-v5-1792055155993.repl26a",
+      "archive_sha256": "eeab29dcce91afd3c019f1bba9931528ca3c54a6953582d604f22d78ece638d7",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-leashed-burst-v5-monolith-0-0-monolith-bunknown-wolves-candidate-v3-vs-wolves-leashed-burst-v5-1792055155993.json",
+      "final_round": 522,
+      "candidate_end_turns": {
+        "Yielded": 3129,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2608,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "monolith",
+      "side": "B",
+      "opponent": "wolves-leashed-burst-v5",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-leashed-burst-v5-monolith-1-0/wolves-leashed-burst-v5-vs-wolves-candidate-v3-1792055156420.repl26a",
+      "archive_sha256": "18d83274a5aab4cbab5fd696064e23dfb4056a57e9a62cc70d07d32bb015986e",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-leashed-burst-v5-monolith-1-0-monolith-bunknown-wolves-leashed-burst-v5-vs-wolves-candidate-v3-1792055156420.json",
+      "final_round": 575,
+      "candidate_end_turns": {
+        "Yielded": 3446,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 2872,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "packs",
+      "side": "A",
+      "opponent": "wolves-leashed-burst-v5",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-leashed-burst-v5-packs-0-0/wolves-candidate-v3-vs-wolves-leashed-burst-v5-1792055156456.repl26a",
+      "archive_sha256": "fb311fa485dab75b65d064f4e37aa5b340671eaecccf238302955ca0e4cbf223",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-leashed-burst-v5-packs-0-0-packs-bunknown-wolves-candidate-v3-vs-wolves-leashed-burst-v5-1792055156456.json",
+      "final_round": 602,
+      "candidate_end_turns": {
+        "Yielded": 2407,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 1806,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "packs",
+      "side": "B",
+      "opponent": "wolves-leashed-burst-v5",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-leashed-burst-v5-packs-1-0/wolves-leashed-burst-v5-vs-wolves-candidate-v3-1792055156988.repl26a",
+      "archive_sha256": "ed8b7c17bd4013f06205afd20ce9394c770dda3f6a4bf57cd08e464e745ba7da",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-leashed-burst-v5-packs-1-0-packs-bunknown-wolves-leashed-burst-v5-vs-wolves-candidate-v3-1792055156988.json",
+      "final_round": 647,
+      "candidate_end_turns": {
+        "Yielded": 2584,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 1939,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "rows",
+      "side": "A",
+      "opponent": "wolves-leashed-burst-v5",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-leashed-burst-v5-rows-0-0/wolves-candidate-v3-vs-wolves-leashed-burst-v5-1792055157229.repl26a",
+      "archive_sha256": "178125bf1412d2d4a978d008a9adbe329fae3e7de5ece36cd50750e184cb2c7e",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-leashed-burst-v5-rows-0-0-rows-bunknown-wolves-candidate-v3-vs-wolves-leashed-burst-v5-1792055157229.json",
+      "final_round": 402,
+      "candidate_end_turns": {
+        "Yielded": 2009,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 1608,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    },
+    {
+      "map": "rows",
+      "side": "B",
+      "opponent": "wolves-leashed-burst-v5",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090518378985Z/wolves-leashed-burst-v5-rows-1-0/wolves-leashed-burst-v5-vs-wolves-candidate-v3-1792055157249.repl26a",
+      "archive_sha256": "0268e6331a189424f8aabfaa550a7527e81b02504609d511f652deec31e80014",
+      "analysis_json": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/work/candidate-v3-analysis/decoded/wolves-leashed-burst-v5-rows-1-0-rows-bunknown-wolves-leashed-burst-v5-vs-wolves-candidate-v3-1792055157249.json",
+      "final_round": 422,
+      "candidate_end_turns": {
+        "Yielded": 2109,
+        "FuelExhausted": 0
+      },
+      "candidate_rollovers": 0,
+      "opponent_end_turns": {
+        "Yielded": 1688,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0,
+      "rollover_events": []
+    }
+  ]
+}

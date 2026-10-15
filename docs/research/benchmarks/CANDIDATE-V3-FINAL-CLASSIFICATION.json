@@ -1,0 +1,95 @@
+{
+  "method": "Static map geometry decoded with installed official engine. Raw group layout may omit mirrored copies; the heavy-group ratio is preserved by mirroring. Base HP/strength from docs/official/GameRules.md. Same ordered classifier as final candidate.",
+  "rows": [
+    {
+      "map": "collision",
+      "map_sha256": "688199fc0e7673fb731be0946afa2eab0873298c103bc595901a035409925600",
+      "raw_groups": 10,
+      "heavy_raw_groups": 1,
+      "altars": 2,
+      "hub_predicate": false,
+      "dominant_predicate": false,
+      "selected_policy": "bank"
+    },
+    {
+      "map": "corners",
+      "map_sha256": "35a749b76bf756c09e9f3165d73e69357db560804fc32fff9a49a64bf4ead54e",
+      "raw_groups": 15,
+      "heavy_raw_groups": 0,
+      "altars": 5,
+      "hub_predicate": true,
+      "dominant_predicate": false,
+      "selected_policy": "hub"
+    },
+    {
+      "map": "elkring",
+      "map_sha256": "37b8ace8d2ae29b8d7dcedc7ce5107e9ef3c5d8868fb8d42e2e1293cdc04939e",
+      "raw_groups": 5,
+      "heavy_raw_groups": 0,
+      "altars": 2,
+      "hub_predicate": false,
+      "dominant_predicate": false,
+      "selected_policy": "bank"
+    },
+    {
+      "map": "expanse",
+      "map_sha256": "62630c258647621e2dfa687e721382b8b9ca2cb170aba331ca4dcd53ff4129fc",
+      "raw_groups": 15,
+      "heavy_raw_groups": 3,
+      "altars": 10,
+      "hub_predicate": false,
+      "dominant_predicate": false,
+      "selected_policy": "bank"
+    },
+    {
+      "map": "interlock",
+      "map_sha256": "a6556f1fe2eb02d8de1afa53305e1b0defe63b0e3b4a4fb5335feeff88efcac5",
+      "raw_groups": 8,
+      "heavy_raw_groups": 0,
+      "altars": 4,
+      "hub_predicate": false,
+      "dominant_predicate": false,
+      "selected_policy": "bank"
+    },
+    {
+      "map": "lanes",
+      "map_sha256": "322914beda81d0a38e87c4ec058c1d1b5c96113cc4e07125d3b41a2ad424e6c3",
+      "raw_groups": 21,
+      "heavy_raw_groups": 0,
+      "altars": 18,
+      "hub_predicate": false,
+      "dominant_predicate": false,
+      "selected_policy": "wide"
+    },
+    {
+      "map": "monolith",
+      "map_sha256": "61bcbc25b93c80091ab59ebfd8a087847880f54cb0dfaa2c39e2fe0ef3cedb2e",
+      "raw_groups": 11,
+      "heavy_raw_groups": 0,
+      "altars": 6,
+      "hub_predicate": false,
+      "dominant_predicate": true,
+      "selected_policy": "dominant"
+    },
+    {
+      "map": "packs",
+      "map_sha256": "d6b390d394e698db8805e46528be35b9a4945b56cfbecdf3b9c42d3d4beae19a",
+      "raw_groups": 4,
+      "heavy_raw_groups": 0,
+      "altars": 6,
+      "hub_predicate": false,
+      "dominant_predicate": false,
+      "selected_policy": "baseline"
+    },
+    {
+      "map": "rows",
+      "map_sha256": "50365c961d1f85234220239211a5b526e70522f30c145160a46c0ea6e1cf757a",
+      "raw_groups": 5,
+      "heavy_raw_groups": 3,
+      "altars": 2,
+      "hub_predicate": false,
+      "dominant_predicate": false,
+      "selected_policy": "dense"
+    }
+  ]
+}

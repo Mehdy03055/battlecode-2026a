@@ -1,0 +1,106 @@
+[
+  {
+    "bot": "wolves-production-v5",
+    "source_sha256": "20d80796e5dbedadddd29f62c09015e9f247db435c9aa260bcc38e87a6f7f7c4",
+    "source_archive": "wolves-production-v5-20d80796e5db-source.zip",
+    "archive_sha256": "45bb0b09b594d671bb52baef4cfe96611255b50c8bf385cbf58ba510c7cb6668",
+    "file_count": 7,
+    "contents": "src only; no build, WASM, SDK or third-party engine assets"
+  },
+  {
+    "bot": "wolves-allocator-v11",
+    "source_sha256": "c56e9cdb8ea5ed0a9c918c586c6f0c972509f6cf04e1d724fd0ea25bc1169dbd",
+    "source_archive": "wolves-allocator-v11-c56e9cdb8ea5-source.zip",
+    "archive_sha256": "a75f206d453bc787527fad1cbf6c28f4f2410270ce73b751712f7cf84ff898e1",
+    "file_count": 7,
+    "contents": "src only; no build, WASM, SDK or third-party engine assets"
+  },
+  {
+    "bot": "hidden-wolves",
+    "source_sha256": "3e4f02a81b06780e77bdcf291317730286b56af74fbacccc57e84341b3c3eacd",
+    "source_archive": "hidden-wolves-3e4f02a81b06-source.zip",
+    "archive_sha256": "83f223bcaf0ddf48766a8afa3a1adba278acc9fd387987a9130fd2759f0d0877",
+    "file_count": 7,
+    "contents": "src only; no build, WASM, SDK or third-party engine assets"
+  },
+  {
+    "bot": "wolves-role-invest-v4",
+    "source_sha256": "ba9931ba81eaa76876bda13118eba02a7fef6773b1fee674c043f220e88f14da",
+    "source_archive": "wolves-role-invest-v4-ba9931ba81ea-source.zip",
+    "archive_sha256": "29bcd8b9abe725d830a9f53e4bc35bd6bfe6e75acc61a56af26ce802049677e4",
+    "file_count": 7,
+    "contents": "src only; no build, WASM, SDK or third-party engine assets"
+  },
+  {
+    "bot": "wolves-scouted-opponent-v4",
+    "source_sha256": "f43c1358db8b36631ab9ac6e335de218940c60fff9927eb90a00f857564c2918",
+    "source_archive": "wolves-scouted-opponent-v4-f43c1358db8b-source.zip",
+    "archive_sha256": "e7afcac368fe9a2d0c51c7cb4e1b7633ecc5306990bc9f493fc2c15bd0918f00",
+    "file_count": 7,
+    "contents": "src only; no build, WASM, SDK or third-party engine assets"
+  },
+  {
+    "bot": "wolves-burst-opponent",
+    "source_sha256": "91b7f0630e4a7766b62b7a681488009d8e9eb5eece7acf8e8e56b6f18c577993",
+    "source_archive": "wolves-burst-opponent-91b7f0630e4a-source.zip",
+    "archive_sha256": "bcb8b3648c1f4dcb6b72b8bf6decc580f6a9a10a71f8421b7b886ea94f63dde7",
+    "file_count": 7,
+    "contents": "src only; no build, WASM, SDK or third-party engine assets"
+  },
+  {
+    "bot": "wolves-burst-caster-v1",
+    "source_sha256": "2498e533583dc23e794582938fd11102d9705e7766c3729d6eec38619c9760f6",
+    "source_archive": "wolves-burst-caster-v1-2498e533583d-source.zip",
+    "archive_sha256": "af0797d06d1e7c88b400e9d0b68a56c2f88cb872db609bb3b2536c39de7a1153",
+    "file_count": 7,
+    "contents": "src only; no build, WASM, SDK or third-party engine assets"
+  },
+  {
+    "bot": "wolves-leashed-burst-v5",
+    "source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+    "source_archive": "wolves-leashed-burst-v5-89f847b6ce29-source.zip",
+    "archive_sha256": "59ed5b98f542792b281c3e2e0997680c05731a012278b1b11cce7cefc29cbe7d",
+    "file_count": 7,
+    "contents": "src only; no build, WASM, SDK or third-party engine assets"
+  },
+  {
+    "bot": "wolves-candidate-v3",
+    "source_sha256": "e2bcb47790132f1077faf7cbfad8dc8e66f046d6b422a5ea3c4348e50e6dcc99",
+    "source_archive": "wolves-candidate-v3-e2bcb4779013-source.zip",
+    "archive_sha256": "b337fe7d7db131f81bc475223a71b81396291a70e2e6696ab094c2909516f49c",
+    "file_count": 18,
+    "contents": "src only; no build, WASM, SDK or third-party engine assets"
+  },
+  {
+    "bot": "wolves-candidate-v3-final",
+    "source_sha256": "67373432e5ee20ba9f486ee84d76bb4e81c42a15236417f3aa9700a0bfdeece7",
+    "source_archive": "wolves-candidate-v3-final-67373432e5ee-source.zip",
+    "archive_sha256": "8602be868cddd847f166323fee1b7ba80f64d15e46f569c474724d859ee0216d",
+    "file_count": 20,
+    "contents": "src only; no build, WASM, SDK or third-party engine assets"
+  },
+  {
+    "bot": "wolves-role-audit-v5",
+    "source_sha256": "68f3d8281f871d1070913cd724f82560844b5aa15c7f653ff70e478535c3708c",
+    "source_archive": "wolves-role-audit-v5-68f3d8281f87-source.zip",
+    "archive_sha256": "2c6d23d9643cc65e97082305b59f18dc6213b55639be39849a67963871af7485",
+    "file_count": 7,
+    "contents": "src only; no build, WASM, SDK or third-party engine assets"
+  },
+  {
+    "bot": "wolves-production-audit-v5",
+    "source_sha256": "96e210d80cdd0ac5be204e27d7ec81e14c91a6d05603ea4399b5efccad74e3c3",
+    "source_archive": "wolves-production-audit-v5-96e210d80cdd-source.zip",
+    "archive_sha256": "6b717fda2ae75353bd3424955c36973d12f641b1e977155179c9bdddf951b311",
+    "file_count": 7,
+    "contents": "src only; no build, WASM, SDK or third-party engine assets"
+  },
+  {
+    "bot": "wolves-allocator-audit-v11",
+    "source_sha256": "ef6b9496a7398bb177fb1ef8ccac5c61ec2a48b187631286840270d7cb61d558",
+    "source_archive": "wolves-allocator-audit-v11-ef6b9496a739-source.zip",
+    "archive_sha256": "deb2776232028c7397e45c466a0526de827a80ac50a2ecdb7ab4dc09bad2676a",
+    "file_count": 7,
+    "contents": "src only; no build, WASM, SDK or third-party engine assets"
+  }
+]

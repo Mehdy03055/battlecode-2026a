@@ -1,0 +1,749 @@
+{
+  "provenance": {
+    "method": "Installed official Cambridge Battlecode visualiser WASM and JS snapshot decoders, invoked offline; binary replay format not reimplemented.",
+    "engine_version": "v0_0_1",
+    "cli_version": "cambc 2.1.6",
+    "cli_sha256": "f5337a197952b9fe83ee43f7d3d76eaf8506c54575531cc33713f971bde2b734",
+    "engine_sha256": "ce302dc6666ae43592f6936e572bc4baca92a345bff13ef7f986609ac666a0dc",
+    "wrapper_source_sha256": "d66281016cdcb96f4a7b2621f3a023c37c54123f2ef2f7da0caac8845da1d5ae",
+    "snapshot_decoder_sha256": "25219b647bffbb781aed2567546341e2f78ace9946a716c2943e06b525a1d379",
+    "adapter_sha256": "0ecd882ea66fa8a84a217b44c38024ad303e3985c2269ab4359ea55c00869d58",
+    "asset_directory": "/Users/mohameddiawara/Library/Caches/cambc/assets/b23edfda0f3c43d8b486771fb4a79fa8181fe47de8cf0c13169ffa620b455a84/visualiser/assets",
+    "end_turn_decoding": {
+      "official_reason_enum": {
+        "Yielded": 0,
+        "FuelExhausted": 1
+      },
+      "official_step_kinds": {
+        "end_turn": 8,
+        "turn_rollover": 26
+      },
+      "guard": "Named and reverse enum mappings and step labels checked against installed official decoder; unknown/missing end-turn reasons rejected."
+    },
+    "licence_notice": "No general engine/visualiser licence was found in this installed CLI asset bundle. This helper does not redistribute those assets. The bundled SDK LICENSE-LLVM.txt concerns LLVM material; it is not treated as a licence for the game engine.",
+    "round_sampling": "Last sampled phase boundary in each game round. Death/deposit/capture/end-turn events observed at every official replayNext microstep. Deaths count bodies, including linked Cassi/Issac."
+  },
+  "source_commit": null,
+  "matches": [
+    {
+      "opponent": "hidden-wolves-monolith-0-0",
+      "map": "monolith",
+      "batch": null,
+      "match": "wolves-dominant-efficient-v13-vs-hidden-wolves-1792055190170",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090629208240Z/hidden-wolves-monolith-0-0/wolves-dominant-efficient-v13-vs-hidden-wolves-1792055190170.repl26a",
+      "archive_sha256": "ad005c7dd756070e13fb21e0663820cfc9579c5cf50ce70851c79154d0d96b0e",
+      "map_geometry_sha256": "246a54fe2d4874a0fa40f5ab6b70456351f394579f6d3f9626d9f45360b9998b",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/review-dominant-efficient-v13/hidden-wolves-monolith-0-0-monolith-bunknown-wolves-dominant-efficient-v13-vs-hidden-wolves-1792055190170.json",
+      "final_round": 683,
+      "outcome": 1,
+      "drafts": [
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ],
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 1026,
+          "earned_gold": 4440,
+          "gold_left": 480,
+          "carried_gems": 0,
+          "kills": 10,
+          "deaths": 9,
+          "observed_deaths": 9,
+          "observed_gems_acquired": 1026,
+          "observed_gems_lost_on_death": 0,
+          "capture_count": 24,
+          "first_capture_round": 39,
+          "first_deposit_round": 57,
+          "end_turn_reasons": {
+            "Yielded": 4093,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 2
+        },
+        {
+          "team": 1,
+          "submitted_gems": 908,
+          "earned_gold": 4295,
+          "gold_left": 35,
+          "carried_gems": 0,
+          "kills": 5,
+          "deaths": 14,
+          "observed_deaths": 14,
+          "observed_gems_acquired": 974,
+          "observed_gems_lost_on_death": 66,
+          "capture_count": 27,
+          "first_capture_round": 29,
+          "first_deposit_round": 54,
+          "end_turn_reasons": {
+            "Yielded": 4093,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 2
+        }
+      ]
+    },
+    {
+      "opponent": "hidden-wolves-monolith-1-0",
+      "map": "monolith",
+      "batch": null,
+      "match": "hidden-wolves-vs-wolves-dominant-efficient-v13-1792055190137",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090629208240Z/hidden-wolves-monolith-1-0/hidden-wolves-vs-wolves-dominant-efficient-v13-1792055190137.repl26a",
+      "archive_sha256": "7ef8c45c0052ac879e098d8c122865595ed839a05232f18f1be59d7a907019a6",
+      "map_geometry_sha256": "246a54fe2d4874a0fa40f5ab6b70456351f394579f6d3f9626d9f45360b9998b",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/review-dominant-efficient-v13/hidden-wolves-monolith-1-0-monolith-bunknown-hidden-wolves-vs-wolves-dominant-efficient-v13-1792055190137.json",
+      "final_round": 625,
+      "outcome": 2,
+      "drafts": [
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ],
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 814,
+          "earned_gold": 3850,
+          "gold_left": 310,
+          "carried_gems": 22,
+          "kills": 5,
+          "deaths": 13,
+          "observed_deaths": 13,
+          "observed_gems_acquired": 1056,
+          "observed_gems_lost_on_death": 220,
+          "capture_count": 23,
+          "first_capture_round": 39,
+          "first_deposit_round": 57,
+          "end_turn_reasons": {
+            "Yielded": 3748,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 1010,
+          "earned_gold": 4490,
+          "gold_left": 540,
+          "carried_gems": 0,
+          "kills": 10,
+          "deaths": 8,
+          "observed_deaths": 8,
+          "observed_gems_acquired": 1186,
+          "observed_gems_lost_on_death": 176,
+          "capture_count": 26,
+          "first_capture_round": 29,
+          "first_deposit_round": 55,
+          "end_turn_reasons": {
+            "Yielded": 3747,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    },
+    {
+      "opponent": "wolves-burst-caster-v1-monolith-0-0",
+      "map": "monolith",
+      "batch": null,
+      "match": "wolves-dominant-efficient-v13-vs-wolves-burst-caster-v1-1792055190217",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090629208240Z/wolves-burst-caster-v1-monolith-0-0/wolves-dominant-efficient-v13-vs-wolves-burst-caster-v1-1792055190217.repl26a",
+      "archive_sha256": "755ab1004771b83496c94fb156a03479295568dbbb3858a516a004a1a971cdda",
+      "map_geometry_sha256": "246a54fe2d4874a0fa40f5ab6b70456351f394579f6d3f9626d9f45360b9998b",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/review-dominant-efficient-v13/wolves-burst-caster-v1-monolith-0-0-monolith-bunknown-wolves-dominant-efficient-v13-vs-wolves-burst-caster-v1-1792055190217.json",
+      "final_round": 1015,
+      "outcome": 1,
+      "drafts": [
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ],
+        [
+          0,
+          4,
+          5,
+          8,
+          10
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 1004,
+          "earned_gold": 5820,
+          "gold_left": 1380,
+          "carried_gems": 44,
+          "kills": 6,
+          "deaths": 35,
+          "observed_deaths": 35,
+          "observed_gems_acquired": 1406,
+          "observed_gems_lost_on_death": 358,
+          "capture_count": 35,
+          "first_capture_round": 39,
+          "first_deposit_round": 106,
+          "end_turn_reasons": {
+            "Yielded": 6087,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 1
+        },
+        {
+          "team": 1,
+          "submitted_gems": 872,
+          "earned_gold": 3920,
+          "gold_left": 560,
+          "carried_gems": 36,
+          "kills": 28,
+          "deaths": 6,
+          "observed_deaths": 6,
+          "observed_gems_acquired": 974,
+          "observed_gems_lost_on_death": 66,
+          "capture_count": 14,
+          "first_capture_round": 97,
+          "first_deposit_round": 72,
+          "end_turn_reasons": {
+            "Yielded": 5074,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    },
+    {
+      "opponent": "wolves-burst-caster-v1-monolith-1-0",
+      "map": "monolith",
+      "batch": null,
+      "match": "wolves-burst-caster-v1-vs-wolves-dominant-efficient-v13-1792055191273",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090629208240Z/wolves-burst-caster-v1-monolith-1-0/wolves-burst-caster-v1-vs-wolves-dominant-efficient-v13-1792055191273.repl26a",
+      "archive_sha256": "561eb928b04edbca6871aedf9e2070b180909ce3bc12e920deeb6e39a70d6084",
+      "map_geometry_sha256": "246a54fe2d4874a0fa40f5ab6b70456351f394579f6d3f9626d9f45360b9998b",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/review-dominant-efficient-v13/wolves-burst-caster-v1-monolith-1-0-monolith-bunknown-wolves-burst-caster-v1-vs-wolves-dominant-efficient-v13-1792055191273.json",
+      "final_round": 1242,
+      "outcome": 2,
+      "drafts": [
+        [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 886,
+          "earned_gold": 5290,
+          "gold_left": 940,
+          "carried_gems": 0,
+          "kills": 45,
+          "deaths": 12,
+          "observed_deaths": 12,
+          "observed_gems_acquired": 974,
+          "observed_gems_lost_on_death": 88,
+          "capture_count": 17,
+          "first_capture_round": 71,
+          "first_deposit_round": 244,
+          "end_turn_reasons": {
+            "Yielded": 6206,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 1032,
+          "earned_gold": 5470,
+          "gold_left": 190,
+          "carried_gems": 0,
+          "kills": 12,
+          "deaths": 58,
+          "observed_deaths": 58,
+          "observed_gems_acquired": 1266,
+          "observed_gems_lost_on_death": 234,
+          "capture_count": 32,
+          "first_capture_round": 29,
+          "first_deposit_round": 63,
+          "end_turn_reasons": {
+            "Yielded": 7446,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 1
+        }
+      ]
+    },
+    {
+      "opponent": "wolves-burst-opponent-monolith-0-0",
+      "map": "monolith",
+      "batch": null,
+      "match": "wolves-dominant-efficient-v13-vs-wolves-burst-opponent-1792055191342",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090629208240Z/wolves-burst-opponent-monolith-0-0/wolves-dominant-efficient-v13-vs-wolves-burst-opponent-1792055191342.repl26a",
+      "archive_sha256": "9b574a00753975c5552531ee600a5a8d493f89599a5bdd3ab48a38f7c7d17f94",
+      "map_geometry_sha256": "246a54fe2d4874a0fa40f5ab6b70456351f394579f6d3f9626d9f45360b9998b",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/review-dominant-efficient-v13/wolves-burst-opponent-monolith-0-0-monolith-bunknown-wolves-dominant-efficient-v13-vs-wolves-burst-opponent-1792055191342.json",
+      "final_round": 1301,
+      "outcome": 1,
+      "drafts": [
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ],
+        [
+          7,
+          8,
+          0,
+          9,
+          10
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 1016,
+          "earned_gold": 6340,
+          "gold_left": 200,
+          "carried_gems": 0,
+          "kills": 10,
+          "deaths": 56,
+          "observed_deaths": 56,
+          "observed_gems_acquired": 1522,
+          "observed_gems_lost_on_death": 506,
+          "capture_count": 37,
+          "first_capture_round": 39,
+          "first_deposit_round": 139,
+          "end_turn_reasons": {
+            "Yielded": 7801,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 3
+        },
+        {
+          "team": 1,
+          "submitted_gems": 902,
+          "earned_gold": 4670,
+          "gold_left": 410,
+          "carried_gems": 88,
+          "kills": 43,
+          "deaths": 12,
+          "observed_deaths": 12,
+          "observed_gems_acquired": 1122,
+          "observed_gems_lost_on_death": 132,
+          "capture_count": 16,
+          "first_capture_round": 307,
+          "first_deposit_round": 64,
+          "end_turn_reasons": {
+            "Yielded": 6504,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    },
+    {
+      "opponent": "wolves-burst-opponent-monolith-1-0",
+      "map": "monolith",
+      "batch": null,
+      "match": "wolves-burst-opponent-vs-wolves-dominant-efficient-v13-1792055191340",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090629208240Z/wolves-burst-opponent-monolith-1-0/wolves-burst-opponent-vs-wolves-dominant-efficient-v13-1792055191340.repl26a",
+      "archive_sha256": "3982f61304154dd6d24bb04dbcd120abcdcc26687c206823ea0e05774f98eac8",
+      "map_geometry_sha256": "246a54fe2d4874a0fa40f5ab6b70456351f394579f6d3f9626d9f45360b9998b",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/review-dominant-efficient-v13/wolves-burst-opponent-monolith-1-0-monolith-bunknown-wolves-burst-opponent-vs-wolves-dominant-efficient-v13-1792055191340.json",
+      "final_round": 1224,
+      "outcome": 2,
+      "drafts": [
+        [
+          7,
+          8,
+          0,
+          9,
+          10
+        ],
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 848,
+          "earned_gold": 4650,
+          "gold_left": 1380,
+          "carried_gems": 88,
+          "kills": 39,
+          "deaths": 5,
+          "observed_deaths": 5,
+          "observed_gems_acquired": 958,
+          "observed_gems_lost_on_death": 22,
+          "capture_count": 17,
+          "first_capture_round": 78,
+          "first_deposit_round": 88,
+          "end_turn_reasons": {
+            "Yielded": 6117,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 1004,
+          "earned_gold": 5550,
+          "gold_left": 460,
+          "carried_gems": 0,
+          "kills": 5,
+          "deaths": 53,
+          "observed_deaths": 53,
+          "observed_gems_acquired": 1302,
+          "observed_gems_lost_on_death": 298,
+          "capture_count": 34,
+          "first_capture_round": 29,
+          "first_deposit_round": 63,
+          "end_turn_reasons": {
+            "Yielded": 7339,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 1
+        }
+      ]
+    },
+    {
+      "opponent": "wolves-leashed-burst-v5-monolith-0-0",
+      "map": "monolith",
+      "batch": null,
+      "match": "wolves-dominant-efficient-v13-vs-wolves-leashed-burst-v5-1792055192356",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090629208240Z/wolves-leashed-burst-v5-monolith-0-0/wolves-dominant-efficient-v13-vs-wolves-leashed-burst-v5-1792055192356.repl26a",
+      "archive_sha256": "3fa1667604a3a345c8e460fce41a15355b0794100acb2450808add4fb9ebd89e",
+      "map_geometry_sha256": "246a54fe2d4874a0fa40f5ab6b70456351f394579f6d3f9626d9f45360b9998b",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/review-dominant-efficient-v13/wolves-leashed-burst-v5-monolith-0-0-monolith-bunknown-wolves-dominant-efficient-v13-vs-wolves-leashed-burst-v5-1792055192356.json",
+      "final_round": 629,
+      "outcome": 2,
+      "drafts": [
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ],
+        [
+          0,
+          4,
+          5,
+          8,
+          10
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 652,
+          "earned_gold": 2970,
+          "gold_left": 390,
+          "carried_gems": 0,
+          "kills": 4,
+          "deaths": 21,
+          "observed_deaths": 21,
+          "observed_gems_acquired": 696,
+          "observed_gems_lost_on_death": 44,
+          "capture_count": 19,
+          "first_capture_round": 39,
+          "first_deposit_round": 57,
+          "end_turn_reasons": {
+            "Yielded": 3770,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 1004,
+          "earned_gold": 5000,
+          "gold_left": 1010,
+          "carried_gems": 44,
+          "kills": 14,
+          "deaths": 5,
+          "observed_deaths": 5,
+          "observed_gems_acquired": 1070,
+          "observed_gems_lost_on_death": 22,
+          "capture_count": 24,
+          "first_capture_round": 52,
+          "first_deposit_round": 74,
+          "end_turn_reasons": {
+            "Yielded": 3141,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    },
+    {
+      "opponent": "wolves-leashed-burst-v5-monolith-1-0",
+      "map": "monolith",
+      "batch": null,
+      "match": "wolves-leashed-burst-v5-vs-wolves-dominant-efficient-v13-1792055192837",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090629208240Z/wolves-leashed-burst-v5-monolith-1-0/wolves-leashed-burst-v5-vs-wolves-dominant-efficient-v13-1792055192837.repl26a",
+      "archive_sha256": "c8f0d56262657e25f79cfc3253a541ff8b8a36a6d09d6136d889e2bbfddf17cb",
+      "map_geometry_sha256": "246a54fe2d4874a0fa40f5ab6b70456351f394579f6d3f9626d9f45360b9998b",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/review-dominant-efficient-v13/wolves-leashed-burst-v5-monolith-1-0-monolith-bunknown-wolves-leashed-burst-v5-vs-wolves-dominant-efficient-v13-1792055192837.json",
+      "final_round": 628,
+      "outcome": 1,
+      "drafts": [
+        [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 1034,
+          "earned_gold": 5250,
+          "gold_left": 1050,
+          "carried_gems": 66,
+          "kills": 15,
+          "deaths": 6,
+          "observed_deaths": 6,
+          "observed_gems_acquired": 1144,
+          "observed_gems_lost_on_death": 44,
+          "capture_count": 26,
+          "first_capture_round": 56,
+          "first_deposit_round": 96,
+          "end_turn_reasons": {
+            "Yielded": 3136,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 622,
+          "earned_gold": 2870,
+          "gold_left": 220,
+          "carried_gems": 0,
+          "kills": 6,
+          "deaths": 21,
+          "observed_deaths": 21,
+          "observed_gems_acquired": 666,
+          "observed_gems_lost_on_death": 44,
+          "capture_count": 18,
+          "first_capture_round": 29,
+          "first_deposit_round": 54,
+          "end_turn_reasons": {
+            "Yielded": 3764,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    },
+    {
+      "opponent": "wolves-scouted-opponent-v4-monolith-0-0",
+      "map": "monolith",
+      "batch": null,
+      "match": "wolves-dominant-efficient-v13-vs-wolves-scouted-opponent-v4-1792055192410",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090629208240Z/wolves-scouted-opponent-v4-monolith-0-0/wolves-dominant-efficient-v13-vs-wolves-scouted-opponent-v4-1792055192410.repl26a",
+      "archive_sha256": "b4b571101e74ea54ef836db4d33756229fdaef7541c9bff4120ac54a9aa9a301",
+      "map_geometry_sha256": "246a54fe2d4874a0fa40f5ab6b70456351f394579f6d3f9626d9f45360b9998b",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/review-dominant-efficient-v13/wolves-scouted-opponent-v4-monolith-0-0-monolith-bunknown-wolves-dominant-efficient-v13-vs-wolves-scouted-opponent-v4-1792055192410.json",
+      "final_round": 648,
+      "outcome": 1,
+      "drafts": [
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ],
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 1026,
+          "earned_gold": 4780,
+          "gold_left": 1120,
+          "carried_gems": 44,
+          "kills": 6,
+          "deaths": 8,
+          "observed_deaths": 8,
+          "observed_gems_acquired": 1158,
+          "observed_gems_lost_on_death": 88,
+          "capture_count": 27,
+          "first_capture_round": 39,
+          "first_deposit_round": 57,
+          "end_turn_reasons": {
+            "Yielded": 3880,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 3
+        },
+        {
+          "team": 1,
+          "submitted_gems": 806,
+          "earned_gold": 3555,
+          "gold_left": 15,
+          "carried_gems": 0,
+          "kills": 6,
+          "deaths": 8,
+          "observed_deaths": 8,
+          "observed_gems_acquired": 872,
+          "observed_gems_lost_on_death": 66,
+          "capture_count": 23,
+          "first_capture_round": 29,
+          "first_deposit_round": 54,
+          "end_turn_reasons": {
+            "Yielded": 3884,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    },
+    {
+      "opponent": "wolves-scouted-opponent-v4-monolith-1-0",
+      "map": "monolith",
+      "batch": null,
+      "match": "wolves-scouted-opponent-v4-vs-wolves-dominant-efficient-v13-1792055192397",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/benchmarks/20261015T090629208240Z/wolves-scouted-opponent-v4-monolith-1-0/wolves-scouted-opponent-v4-vs-wolves-dominant-efficient-v13-1792055192397.repl26a",
+      "archive_sha256": "e56e365f7a637325f58fe2ecb73d5c7438deef9a8895ec76ec2c4da5677aa014",
+      "map_geometry_sha256": "246a54fe2d4874a0fa40f5ab6b70456351f394579f6d3f9626d9f45360b9998b",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-2026a/replays/review-dominant-efficient-v13/wolves-scouted-opponent-v4-monolith-1-0-monolith-bunknown-wolves-scouted-opponent-v4-vs-wolves-dominant-efficient-v13-1792055192397.json",
+      "final_round": 664,
+      "outcome": 1,
+      "drafts": [
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ],
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 1018,
+          "earned_gold": 4580,
+          "gold_left": 440,
+          "carried_gems": 0,
+          "kills": 11,
+          "deaths": 9,
+          "observed_deaths": 9,
+          "observed_gems_acquired": 1106,
+          "observed_gems_lost_on_death": 88,
+          "capture_count": 24,
+          "first_capture_round": 39,
+          "first_deposit_round": 57,
+          "end_turn_reasons": {
+            "Yielded": 3979,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 792,
+          "earned_gold": 3880,
+          "gold_left": 390,
+          "carried_gems": 0,
+          "kills": 6,
+          "deaths": 18,
+          "observed_deaths": 18,
+          "observed_gems_acquired": 916,
+          "observed_gems_lost_on_death": 124,
+          "capture_count": 22,
+          "first_capture_round": 29,
+          "first_deposit_round": 55,
+          "end_turn_reasons": {
+            "Yielded": 3980,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    }
+  ]
+}

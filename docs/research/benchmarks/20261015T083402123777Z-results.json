@@ -1,0 +1,99 @@
+{
+  "schema_version": 2,
+  "candidate": "wolves-production-v5",
+  "cli": "cambc 2.1.6",
+  "git_head": "ba1827c07435e290b227c59b30be099d37ae633e",
+  "source_sha256": {
+    "wolves-production-v5": "950c802cfa5ab7889741f7ce492701d0c4b13c43b7f68ef6b50de6ec667bb899",
+    "starter-cpp": "c2ca88fd1f63e31d4168396d89d02f074a4f407102c2b1a146aa9d65ce0f3197"
+  },
+  "binary_sha256": {
+    "wolves-production-v5": {
+      "bot.wasm": "e8534bda04c5059cdd386cd7d3e28336cf0157d563bb103ee0666e49bcd92ca4",
+      "bot-injected.wasm": "e8534bda04c5059cdd386cd7d3e28336cf0157d563bb103ee0666e49bcd92ca4"
+    },
+    "starter-cpp": {
+      "bot.wasm": "f1d5211e52a3e3a28b1f431b45dc03d969cab90b1a51e77c61436f0e7a5ab3c8",
+      "bot-injected.wasm": "f1d5211e52a3e3a28b1f431b45dc03d969cab90b1a51e77c61436f0e7a5ab3c8"
+    }
+  },
+  "toolchain_sha256": {
+    "sdk/cpp/cambc.h": "90f4242686f22305b28d76d4fa2297187931b3c974f96faf324199e93979203d",
+    "sdk/cpp/imports.h": "0945b55e8c313532560674aff9fa9215e5dbf4d0e4bc0ae283184f6bc9142eff",
+    "cmake/CMakeLists.txt": "a7a3de9c56eb4c36c9414875c1525c6cce272c3667235114ee66c33294a5d773"
+  },
+  "expected_matches": 2,
+  "inputs_stable": true,
+  "results": [
+    {
+      "opponent": "starter-cpp",
+      "map": "rows",
+      "side": "B",
+      "repeat": 0,
+      "map_sha256": "50365c961d1f85234220239211a5b526e70522f30c145160a46c0ea6e1cf757a",
+      "status": "complete",
+      "seconds": 0.524,
+      "artifacts": "replays/benchmarks/20261015T083402123777Z/starter-cpp-rows-1-0",
+      "win": true,
+      "rounds": 415,
+      "gems": 1056,
+      "enemy_gems": 330,
+      "faults": 0,
+      "enemy_faults": 0,
+      "draft": [
+        3,
+        4,
+        10,
+        9
+      ],
+      "deaths": 0,
+      "gold": 4860,
+      "collected_gems": 1188,
+      "carried_gems": 132,
+      "kills": 0,
+      "monster_damage": 72900.0,
+      "monster_damage_taken": 7294.4,
+      "gems_per_round": 2.545,
+      "conversion": 0.889,
+      "stalled": false,
+      "reached_goal": true,
+      "logged_errors": 0,
+      "enemy_logged_errors": 0
+    },
+    {
+      "opponent": "starter-cpp",
+      "map": "rows",
+      "side": "A",
+      "repeat": 0,
+      "map_sha256": "50365c961d1f85234220239211a5b526e70522f30c145160a46c0ea6e1cf757a",
+      "status": "complete",
+      "seconds": 0.526,
+      "artifacts": "replays/benchmarks/20261015T083402123777Z/starter-cpp-rows-0-0",
+      "win": true,
+      "rounds": 398,
+      "gems": 1023,
+      "enemy_gems": 330,
+      "faults": 0,
+      "enemy_faults": 0,
+      "draft": [
+        3,
+        4,
+        10,
+        9
+      ],
+      "deaths": 0,
+      "gold": 4590,
+      "collected_gems": 1122,
+      "carried_gems": 99,
+      "kills": 0,
+      "monster_damage": 72900.0,
+      "monster_damage_taken": 7614.4,
+      "gems_per_round": 2.57,
+      "conversion": 0.912,
+      "stalled": false,
+      "reached_goal": true,
+      "logged_errors": 0,
+      "enemy_logged_errors": 0
+    }
+  ]
+}

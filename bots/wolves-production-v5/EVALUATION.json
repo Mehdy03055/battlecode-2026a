@@ -1,0 +1,673 @@
+{
+  "source_sha256": "20d80796e5dbedadddd29f62c09015e9f247db435c9aa260bcc38e87a6f7f7c4",
+  "base_source_sha256": "ba9931ba81eaa76876bda13118eba02a7fef6773b1fee674c043f220e88f14da",
+  "binary_sha256": {
+    "bot.wasm": "5b19f3ab33f7773d3460845ce722baaa9b805d8ecf06030cf74a7f96a1286f4d",
+    "bot-injected.wasm": "5b19f3ab33f7773d3460845ce722baaa9b805d8ecf06030cf74a7f96a1286f4d"
+  },
+  "cli": "cambc 2.1.6",
+  "engine": "normal cambc CLI; no game-engine modifications",
+  "full_comparison": {
+    "production_benchmark": "20261015T083919751563Z",
+    "baseline_benchmark": "20261015T083949740545Z",
+    "baseline_wins": 36,
+    "production_wins": 38,
+    "matches_each": 54,
+    "all_inputs_stable": true,
+    "new_wins": [
+      {
+        "opponent": "hidden-wolves",
+        "map": "corners",
+        "side": "B"
+      },
+      {
+        "opponent": "wolves-scouted-opponent-v4",
+        "map": "lanes",
+        "side": "A"
+      },
+      {
+        "opponent": "wolves-scouted-opponent-v4",
+        "map": "rows",
+        "side": "A"
+      }
+    ],
+    "new_losses": [
+      {
+        "opponent": "wolves-scouted-opponent-v4",
+        "map": "corners",
+        "side": "A"
+      }
+    ],
+    "changes": [
+      {
+        "opponent": "hidden-wolves",
+        "map": "corners",
+        "side": "A",
+        "baseline": {
+          "win": true,
+          "gems": 1032,
+          "enemy_gems": 408,
+          "rounds": 540
+        },
+        "production": {
+          "win": true,
+          "gems": 1006,
+          "enemy_gems": 708,
+          "rounds": 616
+        }
+      },
+      {
+        "opponent": "hidden-wolves",
+        "map": "corners",
+        "side": "B",
+        "baseline": {
+          "win": false,
+          "gems": 408,
+          "enemy_gems": 1032,
+          "rounds": 540
+        },
+        "production": {
+          "win": true,
+          "gems": 1018,
+          "enemy_gems": 780,
+          "rounds": 594
+        }
+      },
+      {
+        "opponent": "hidden-wolves",
+        "map": "lanes",
+        "side": "B",
+        "baseline": {
+          "win": false,
+          "gems": 872,
+          "enemy_gems": 1028,
+          "rounds": 400
+        },
+        "production": {
+          "win": false,
+          "gems": 836,
+          "enemy_gems": 1006,
+          "rounds": 395
+        }
+      },
+      {
+        "opponent": "hidden-wolves",
+        "map": "rows",
+        "side": "A",
+        "baseline": {
+          "win": true,
+          "gems": 1056,
+          "enemy_gems": 858,
+          "rounds": 430
+        },
+        "production": {
+          "win": true,
+          "gems": 1056,
+          "enemy_gems": 726,
+          "rounds": 402
+        }
+      },
+      {
+        "opponent": "hidden-wolves",
+        "map": "rows",
+        "side": "B",
+        "baseline": {
+          "win": true,
+          "gems": 1056,
+          "enemy_gems": 858,
+          "rounds": 444
+        },
+        "production": {
+          "win": true,
+          "gems": 1056,
+          "enemy_gems": 858,
+          "rounds": 422
+        }
+      },
+      {
+        "opponent": "starter-cpp",
+        "map": "corners",
+        "side": "B",
+        "baseline": {
+          "win": true,
+          "gems": 1072,
+          "enemy_gems": 80,
+          "rounds": 377
+        },
+        "production": {
+          "win": true,
+          "gems": 1072,
+          "enemy_gems": 128,
+          "rounds": 378
+        }
+      },
+      {
+        "opponent": "starter-cpp",
+        "map": "rows",
+        "side": "A",
+        "baseline": {
+          "win": true,
+          "gems": 1056,
+          "enemy_gems": 330,
+          "rounds": 430
+        },
+        "production": {
+          "win": true,
+          "gems": 1056,
+          "enemy_gems": 330,
+          "rounds": 402
+        }
+      },
+      {
+        "opponent": "starter-cpp",
+        "map": "rows",
+        "side": "B",
+        "baseline": {
+          "win": true,
+          "gems": 1056,
+          "enemy_gems": 330,
+          "rounds": 444
+        },
+        "production": {
+          "win": true,
+          "gems": 1056,
+          "enemy_gems": 330,
+          "rounds": 422
+        }
+      },
+      {
+        "opponent": "wolves-scouted-opponent-v4",
+        "map": "corners",
+        "side": "A",
+        "baseline": {
+          "win": true,
+          "gems": 1018,
+          "enemy_gems": 672,
+          "rounds": 590
+        },
+        "production": {
+          "win": false,
+          "gems": 636,
+          "enemy_gems": 1008,
+          "rounds": 586
+        }
+      },
+      {
+        "opponent": "wolves-scouted-opponent-v4",
+        "map": "corners",
+        "side": "B",
+        "baseline": {
+          "win": true,
+          "gems": 1020,
+          "enemy_gems": 862,
+          "rounds": 627
+        },
+        "production": {
+          "win": true,
+          "gems": 1020,
+          "enemy_gems": 864,
+          "rounds": 659
+        }
+      },
+      {
+        "opponent": "wolves-scouted-opponent-v4",
+        "map": "lanes",
+        "side": "A",
+        "baseline": {
+          "win": false,
+          "gems": 978,
+          "enemy_gems": 1012,
+          "rounds": 427
+        },
+        "production": {
+          "win": true,
+          "gems": 1002,
+          "enemy_gems": 952,
+          "rounds": 423
+        }
+      },
+      {
+        "opponent": "wolves-scouted-opponent-v4",
+        "map": "rows",
+        "side": "A",
+        "baseline": {
+          "win": false,
+          "gems": 924,
+          "enemy_gems": 1056,
+          "rounds": 411
+        },
+        "production": {
+          "win": true,
+          "gems": 1056,
+          "enemy_gems": 990,
+          "rounds": 402
+        }
+      }
+    ]
+  },
+  "rows_economy": [
+    {
+      "version": "baseline",
+      "side": "A",
+      "final_round": 430,
+      "team": {
+        "team": 0,
+        "submitted_gems": 1056,
+        "earned_gold": 4590,
+        "gold_left": 1080,
+        "carried_gems": 66,
+        "kills": 0,
+        "deaths": 0,
+        "observed_deaths": 0,
+        "observed_gems_acquired": 1122,
+        "observed_gems_lost_on_death": 0,
+        "capture_count": 17,
+        "first_capture_round": 30,
+        "first_deposit_round": 48,
+        "end_turn_reasons": {
+          "Yielded": 2145,
+          "FuelExhausted": 0
+        },
+        "turn_rollovers": 0
+      },
+      "round_375": {
+        "submitted_gems": 858,
+        "observed_gems_acquired": 924,
+        "capture_count": 14,
+        "deaths": 0
+      },
+      "captures": [
+        {
+          "round": 30,
+          "group": 0
+        },
+        {
+          "round": 61,
+          "group": 2
+        },
+        {
+          "round": 96,
+          "group": 4
+        },
+        {
+          "round": 107,
+          "group": 0
+        },
+        {
+          "round": 145,
+          "group": 2
+        },
+        {
+          "round": 168,
+          "group": 0
+        },
+        {
+          "round": 192,
+          "group": 4
+        },
+        {
+          "round": 220,
+          "group": 2
+        },
+        {
+          "round": 232,
+          "group": 0
+        },
+        {
+          "round": 277,
+          "group": 4
+        },
+        {
+          "round": 286,
+          "group": 0
+        },
+        {
+          "round": 297,
+          "group": 2
+        },
+        {
+          "round": 343,
+          "group": 0
+        },
+        {
+          "round": 355,
+          "group": 4
+        },
+        {
+          "round": 394,
+          "group": 0
+        },
+        {
+          "round": 399,
+          "group": 2
+        },
+        {
+          "round": 426,
+          "group": 4
+        }
+      ]
+    },
+    {
+      "version": "baseline",
+      "side": "B",
+      "final_round": 444,
+      "team": {
+        "team": 1,
+        "submitted_gems": 1056,
+        "earned_gold": 4590,
+        "gold_left": 1620,
+        "carried_gems": 66,
+        "kills": 0,
+        "deaths": 0,
+        "observed_deaths": 0,
+        "observed_gems_acquired": 1122,
+        "observed_gems_lost_on_death": 0,
+        "capture_count": 17,
+        "first_capture_round": 30,
+        "first_deposit_round": 48,
+        "end_turn_reasons": {
+          "Yielded": 2219,
+          "FuelExhausted": 0
+        },
+        "turn_rollovers": 0
+      },
+      "round_375": {
+        "submitted_gems": 858,
+        "observed_gems_acquired": 924,
+        "capture_count": 14,
+        "deaths": 0
+      },
+      "captures": [
+        {
+          "round": 30,
+          "group": 1
+        },
+        {
+          "round": 60,
+          "group": 3
+        },
+        {
+          "round": 94,
+          "group": 5
+        },
+        {
+          "round": 107,
+          "group": 1
+        },
+        {
+          "round": 142,
+          "group": 3
+        },
+        {
+          "round": 172,
+          "group": 5
+        },
+        {
+          "round": 184,
+          "group": 1
+        },
+        {
+          "round": 233,
+          "group": 3
+        },
+        {
+          "round": 248,
+          "group": 1
+        },
+        {
+          "round": 269,
+          "group": 5
+        },
+        {
+          "round": 306,
+          "group": 3
+        },
+        {
+          "round": 312,
+          "group": 1
+        },
+        {
+          "round": 338,
+          "group": 5
+        },
+        {
+          "round": 369,
+          "group": 1
+        },
+        {
+          "round": 377,
+          "group": 3
+        },
+        {
+          "round": 412,
+          "group": 5
+        },
+        {
+          "round": 426,
+          "group": 1
+        }
+      ]
+    },
+    {
+      "version": "final",
+      "side": "A",
+      "final_round": 402,
+      "team": {
+        "team": 0,
+        "submitted_gems": 1056,
+        "earned_gold": 4860,
+        "gold_left": 1620,
+        "carried_gems": 132,
+        "kills": 0,
+        "deaths": 0,
+        "observed_deaths": 0,
+        "observed_gems_acquired": 1188,
+        "observed_gems_lost_on_death": 0,
+        "capture_count": 18,
+        "first_capture_round": 30,
+        "first_deposit_round": 48,
+        "end_turn_reasons": {
+          "Yielded": 2009,
+          "FuelExhausted": 0
+        },
+        "turn_rollovers": 0
+      },
+      "round_375": {
+        "submitted_gems": 990,
+        "observed_gems_acquired": 990,
+        "capture_count": 15,
+        "deaths": 0
+      },
+      "captures": [
+        {
+          "round": 30,
+          "group": 0
+        },
+        {
+          "round": 61,
+          "group": 2
+        },
+        {
+          "round": 96,
+          "group": 4
+        },
+        {
+          "round": 103,
+          "group": 0
+        },
+        {
+          "round": 143,
+          "group": 2
+        },
+        {
+          "round": 162,
+          "group": 0
+        },
+        {
+          "round": 178,
+          "group": 4
+        },
+        {
+          "round": 212,
+          "group": 2
+        },
+        {
+          "round": 221,
+          "group": 0
+        },
+        {
+          "round": 257,
+          "group": 4
+        },
+        {
+          "round": 273,
+          "group": 0
+        },
+        {
+          "round": 287,
+          "group": 2
+        },
+        {
+          "round": 321,
+          "group": 4
+        },
+        {
+          "round": 328,
+          "group": 0
+        },
+        {
+          "round": 345,
+          "group": 2
+        },
+        {
+          "round": 383,
+          "group": 0
+        },
+        {
+          "round": 388,
+          "group": 4
+        },
+        {
+          "round": 401,
+          "group": 2
+        }
+      ]
+    },
+    {
+      "version": "final",
+      "side": "B",
+      "final_round": 422,
+      "team": {
+        "team": 1,
+        "submitted_gems": 1056,
+        "earned_gold": 4860,
+        "gold_left": 1350,
+        "carried_gems": 132,
+        "kills": 0,
+        "deaths": 0,
+        "observed_deaths": 0,
+        "observed_gems_acquired": 1188,
+        "observed_gems_lost_on_death": 0,
+        "capture_count": 18,
+        "first_capture_round": 30,
+        "first_deposit_round": 48,
+        "end_turn_reasons": {
+          "Yielded": 2109,
+          "FuelExhausted": 0
+        },
+        "turn_rollovers": 0
+      },
+      "round_375": {
+        "submitted_gems": 990,
+        "observed_gems_acquired": 990,
+        "capture_count": 15,
+        "deaths": 0
+      },
+      "captures": [
+        {
+          "round": 30,
+          "group": 1
+        },
+        {
+          "round": 60,
+          "group": 3
+        },
+        {
+          "round": 94,
+          "group": 5
+        },
+        {
+          "round": 103,
+          "group": 1
+        },
+        {
+          "round": 143,
+          "group": 3
+        },
+        {
+          "round": 175,
+          "group": 5
+        },
+        {
+          "round": 176,
+          "group": 1
+        },
+        {
+          "round": 217,
+          "group": 3
+        },
+        {
+          "round": 235,
+          "group": 1
+        },
+        {
+          "round": 262,
+          "group": 5
+        },
+        {
+          "round": 287,
+          "group": 3
+        },
+        {
+          "round": 294,
+          "group": 1
+        },
+        {
+          "round": 324,
+          "group": 5
+        },
+        {
+          "round": 342,
+          "group": 3
+        },
+        {
+          "round": 349,
+          "group": 1
+        },
+        {
+          "round": 387,
+          "group": 5
+        },
+        {
+          "round": 401,
+          "group": 3
+        },
+        {
+          "round": 404,
+          "group": 1
+        }
+      ]
+    }
+  ],
+  "six_final_rows_decoded_end_turns": {
+    "Yielded": 12332,
+    "FuelExhausted": 0,
+    "Turn rollover": 0
+  },
+  "target_before_375_met": false,
+  "invalid_batch": {
+    "id": "20261015T083754699758Z",
+    "binary_sha256": "a6c8818dcf0e3a8849255a9bce79416e141acce010008b19054baf703ceb0b98",
+    "reason": "stale incremental object cache after restoring source timestamps; invalidated after a clean rebuild and identical second clean rebuild"
+  }
+}

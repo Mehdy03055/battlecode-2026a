@@ -1,0 +1,30 @@
+{
+  "status": "tested_local_not_submitted",
+  "candidate": "wolves-candidate-v3-final",
+  "source_sha256": "67373432e5ee20ba9f486ee84d76bb4e81c42a15236417f3aa9700a0bfdeece7",
+  "binary_sha256": {
+    "bot.wasm": "fcd0c2e68f09b0eaafae8493a48abab969c16ad731ec5d5f205a79aca01ca20c",
+    "bot-injected.wasm": "fcd0c2e68f09b0eaafae8493a48abab969c16ad731ec5d5f205a79aca01ca20c"
+  },
+  "archive_sha256": "2a3b9f21b20ccc64fbe7495cd99d149ee550119768e03cbaa8f9e5e093845ead",
+  "archive_size": 67036,
+  "source_files_verified": 20,
+  "clean_build_reproduces_tested_module": true,
+  "benchmark": "20261015T090823227884Z",
+  "full_matches": 90,
+  "wins": 66,
+  "wins_vs_four_controls": 52,
+  "baseline_wins_vs_same_controls": 38,
+  "baseline_full_matches": 72,
+  "server_submission": null,
+  "server_match_results": null,
+  "official_replay_budget": {
+    "inspected_matches": 90,
+    "candidate_fuel_exhausted_events": 0,
+    "candidate_turn_rollover_events": 11,
+    "rollovers_by_map": {
+      "monolith": 11
+    },
+    "file": "benchmarks/20261015T090823227884Z-official-budget.json"
+  }
+}

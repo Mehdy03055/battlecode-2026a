@@ -1,0 +1,58 @@
+[
+  {
+    "map": "corners",
+    "side": "A",
+    "calls": 1834,
+    "cut_calls": 6,
+    "evaluated_histogram": {
+      "(20, 30)": 1,
+      "(21, 30)": 1,
+      "(22, 30)": 4,
+      "(30, 30)": 1828
+    },
+    "end_fuel_min": 39522,
+    "faults": 0,
+    "logged_errors": 0
+  },
+  {
+    "map": "corners",
+    "side": "B",
+    "calls": 1773,
+    "cut_calls": 6,
+    "evaluated_histogram": {
+      "(20, 30)": 1,
+      "(21, 30)": 1,
+      "(22, 30)": 4,
+      "(30, 30)": 1767
+    },
+    "end_fuel_min": 39522,
+    "faults": 0,
+    "logged_errors": 0
+  },
+  {
+    "map": "expanse",
+    "side": "A",
+    "calls": 1552,
+    "cut_calls": 4,
+    "evaluated_histogram": {
+      "(0, 30)": 4,
+      "(30, 30)": 1548
+    },
+    "end_fuel_min": 24699,
+    "faults": 0,
+    "logged_errors": 0
+  },
+  {
+    "map": "expanse",
+    "side": "B",
+    "calls": 1679,
+    "cut_calls": 4,
+    "evaluated_histogram": {
+      "(0, 30)": 4,
+      "(30, 30)": 1675
+    },
+    "end_fuel_min": 24699,
+    "faults": 0,
+    "logged_errors": 0
+  }
+]

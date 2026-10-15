@@ -1,0 +1,389 @@
+{
+  "provenance": {
+    "method": "Installed official Cambridge Battlecode visualiser WASM and JS snapshot decoders, invoked offline; binary replay format not reimplemented.",
+    "engine_version": "v0_0_1",
+    "cli_version": "cambc 2.1.6",
+    "cli_sha256": "f5337a197952b9fe83ee43f7d3d76eaf8506c54575531cc33713f971bde2b734",
+    "engine_sha256": "ce302dc6666ae43592f6936e572bc4baca92a345bff13ef7f986609ac666a0dc",
+    "wrapper_source_sha256": "d66281016cdcb96f4a7b2621f3a023c37c54123f2ef2f7da0caac8845da1d5ae",
+    "snapshot_decoder_sha256": "25219b647bffbb781aed2567546341e2f78ace9946a716c2943e06b525a1d379",
+    "adapter_sha256": "0ecd882ea66fa8a84a217b44c38024ad303e3985c2269ab4359ea55c00869d58",
+    "asset_directory": "/Users/mohameddiawara/Library/Caches/cambc/assets/b23edfda0f3c43d8b486771fb4a79fa8181fe47de8cf0c13169ffa620b455a84/visualiser/assets",
+    "end_turn_decoding": {
+      "official_reason_enum": {
+        "Yielded": 0,
+        "FuelExhausted": 1
+      },
+      "official_step_kinds": {
+        "end_turn": 8,
+        "turn_rollover": 26
+      },
+      "guard": "Named and reverse enum mappings and step labels checked against installed official decoder; unknown/missing end-turn reasons rejected."
+    },
+    "licence_notice": "No general engine/visualiser licence was found in this installed CLI asset bundle. This helper does not redistribute those assets. The bundled SDK LICENSE-LLVM.txt concerns LLVM material; it is not treated as a licence for the game engine.",
+    "round_sampling": "Last sampled phase boundary in each game round. Death/deposit/capture/end-turn events observed at every official replayNext microstep. Deaths count bodies, including linked Cassi/Issac."
+  },
+  "source_commit": null,
+  "matches": [
+    {
+      "opponent": "hello-univ",
+      "map": "rows",
+      "batch": 1,
+      "match": "4655e74a-7ba4-4fed-a8c9-52becd88b026",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-top-scouting-v4/hello-univ/4655e74a-7ba4-4fed-a8c9-52becd88b026.zip",
+      "archive_sha256": "56db087953526948fff82c277c770a116ef7b7b7678a8cee8dba04cbe658b2c9",
+      "map_geometry_sha256": "63d0511a2cc0a7d00afd9f3d65e841495b5ec92caf9b2c5f71f0d54fb07c497c",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-top-scouting-v4/analysis/validated/hello-univ-rows-b1-4655e74a-7ba4-4fed-a8c9-52becd88b026.json",
+      "final_round": 352,
+      "outcome": 1,
+      "drafts": [
+        [
+          3,
+          10,
+          9,
+          4,
+          -1
+        ],
+        [
+          3,
+          9,
+          4,
+          10,
+          -1
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 1056,
+          "earned_gold": 4320,
+          "gold_left": 270,
+          "carried_gems": 0,
+          "kills": 0,
+          "deaths": 0,
+          "observed_deaths": 0,
+          "observed_gems_acquired": 1056,
+          "observed_gems_lost_on_death": 0,
+          "capture_count": 16,
+          "first_capture_round": 30,
+          "first_deposit_round": 47,
+          "end_turn_reasons": {
+            "Yielded": 1758,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 858,
+          "earned_gold": 3834,
+          "gold_left": 324,
+          "carried_gems": 66,
+          "kills": 0,
+          "deaths": 0,
+          "observed_deaths": 0,
+          "observed_gems_acquired": 924,
+          "observed_gems_lost_on_death": 0,
+          "capture_count": 14,
+          "first_capture_round": 30,
+          "first_deposit_round": 70,
+          "end_turn_reasons": {
+            "Yielded": 1759,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    },
+    {
+      "opponent": "hello-univ",
+      "map": "corners",
+      "batch": 1,
+      "match": "6531d64e-549f-49e9-b9b7-2a576d6d9cb9",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-top-scouting-v4/hello-univ/6531d64e-549f-49e9-b9b7-2a576d6d9cb9.zip",
+      "archive_sha256": "630ab80e8e89fbce744294d2e75e04269219375931c22ebfa9957cef1205e30e",
+      "map_geometry_sha256": "c9134161979b2da0b7d7675a386ddb487e9f245d5b1d663685ae3f9944bb1328",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-top-scouting-v4/analysis/validated/hello-univ-corners-b1-6531d64e-549f-49e9-b9b7-2a576d6d9cb9.json",
+      "final_round": 838,
+      "outcome": 1,
+      "drafts": [
+        [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        [
+          7,
+          10,
+          0,
+          4,
+          8
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 1008,
+          "earned_gold": 1050,
+          "gold_left": 130,
+          "carried_gems": 0,
+          "kills": 21,
+          "deaths": 8,
+          "observed_deaths": 8,
+          "observed_gems_acquired": 1236,
+          "observed_gems_lost_on_death": 228,
+          "capture_count": 20,
+          "first_capture_round": 64,
+          "first_deposit_round": 100,
+          "end_turn_reasons": {
+            "Yielded": 4187,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 152,
+          "earned_gold": 1220,
+          "gold_left": 40,
+          "carried_gems": 276,
+          "kills": 8,
+          "deaths": 21,
+          "observed_deaths": 21,
+          "observed_gems_acquired": 704,
+          "observed_gems_lost_on_death": 276,
+          "capture_count": 12,
+          "first_capture_round": 22,
+          "first_deposit_round": 48,
+          "end_turn_reasons": {
+            "Yielded": 4188,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    },
+    {
+      "opponent": "hello-univ",
+      "map": "collision",
+      "batch": 1,
+      "match": "a08a59cd-9092-4d1f-afb7-07996ecacaed",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-top-scouting-v4/hello-univ/a08a59cd-9092-4d1f-afb7-07996ecacaed.zip",
+      "archive_sha256": "8cb99d1025a9e60fe905ffba8c93ad8308c41ee27420550e43607e5ae4ea0594",
+      "map_geometry_sha256": "9b6f1c51b0dd02694ca33672dd35016a88ce3cfa6025021bd974d381ae1c7013",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-top-scouting-v4/analysis/validated/hello-univ-collision-b1-a08a59cd-9092-4d1f-afb7-07996ecacaed.json",
+      "final_round": 760,
+      "outcome": 1,
+      "drafts": [
+        [
+          3,
+          4,
+          8,
+          -1,
+          -1
+        ],
+        [
+          4,
+          8,
+          10,
+          -1,
+          -1
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 1010,
+          "earned_gold": 4295,
+          "gold_left": 775,
+          "carried_gems": 0,
+          "kills": 8,
+          "deaths": 3,
+          "observed_deaths": 3,
+          "observed_gems_acquired": 1032,
+          "observed_gems_lost_on_death": 22,
+          "capture_count": 48,
+          "first_capture_round": 15,
+          "first_deposit_round": 33,
+          "end_turn_reasons": {
+            "Yielded": 3037,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 692,
+          "earned_gold": 2740,
+          "gold_left": 30,
+          "carried_gems": 0,
+          "kills": 2,
+          "deaths": 8,
+          "observed_deaths": 8,
+          "observed_gems_acquired": 780,
+          "observed_gems_lost_on_death": 88,
+          "capture_count": 26,
+          "first_capture_round": 16,
+          "first_deposit_round": 92,
+          "end_turn_reasons": {
+            "Yielded": 2279,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    },
+    {
+      "opponent": "hello-univ",
+      "map": "monolith",
+      "batch": 1,
+      "match": "c28cef3d-14b3-4fe3-aea9-f8c2d5bd0d7e",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-top-scouting-v4/hello-univ/c28cef3d-14b3-4fe3-aea9-f8c2d5bd0d7e.zip",
+      "archive_sha256": "7f0071a19db0dd82a33fa3bdb2aac817256c31b6894daf9bce76242e4d26631a",
+      "map_geometry_sha256": "246a54fe2d4874a0fa40f5ab6b70456351f394579f6d3f9626d9f45360b9998b",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-top-scouting-v4/analysis/validated/hello-univ-monolith-b1-c28cef3d-14b3-4fe3-aea9-f8c2d5bd0d7e.json",
+      "final_round": 460,
+      "outcome": 1,
+      "drafts": [
+        [
+          3,
+          4,
+          10,
+          9,
+          0
+        ],
+        [
+          3,
+          9,
+          2,
+          6,
+          10
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 1004,
+          "earned_gold": 4220,
+          "gold_left": 390,
+          "carried_gems": 44,
+          "kills": 2,
+          "deaths": 3,
+          "observed_deaths": 3,
+          "observed_gems_acquired": 1070,
+          "observed_gems_lost_on_death": 22,
+          "capture_count": 31,
+          "first_capture_round": 20,
+          "first_deposit_round": 64,
+          "end_turn_reasons": {
+            "Yielded": 2757,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 740,
+          "earned_gold": 3366,
+          "gold_left": 186,
+          "carried_gems": 0,
+          "kills": 2,
+          "deaths": 3,
+          "observed_deaths": 3,
+          "observed_gems_acquired": 806,
+          "observed_gems_lost_on_death": 66,
+          "capture_count": 26,
+          "first_capture_round": 19,
+          "first_deposit_round": 79,
+          "end_turn_reasons": {
+            "Yielded": 2758,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    },
+    {
+      "opponent": "hello-univ",
+      "map": "packs",
+      "batch": 1,
+      "match": "cad23ea9-00b9-4ad6-822b-132f05b3fc88",
+      "archive_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-top-scouting-v4/hello-univ/cad23ea9-00b9-4ad6-822b-132f05b3fc88.zip",
+      "archive_sha256": "75c86de1d46369a2b6e38a5fc1e3655c70c95cba91b97d9721c9161fd2361b4c",
+      "map_geometry_sha256": "38872481b3fa8fbf3605642c16b6ee12d50b501f4288da5e8ca4d0e52752ad9c",
+      "map_geometry_matches_official_pool": true,
+      "source_commit": null,
+      "timeline_path": "/Users/mohameddiawara/Documents/Codex/2026-10-15/je-x20/outputs/battlecode-top-scouting-v4/analysis/validated/hello-univ-packs-b1-cad23ea9-00b9-4ad6-822b-132f05b3fc88.json",
+      "final_round": 479,
+      "outcome": 2,
+      "drafts": [
+        [
+          3,
+          4,
+          8,
+          -1,
+          -1
+        ],
+        [
+          4,
+          8,
+          9,
+          -1,
+          -1
+        ]
+      ],
+      "teams": [
+        {
+          "team": 0,
+          "submitted_gems": 404,
+          "earned_gold": 1500,
+          "gold_left": 0,
+          "carried_gems": 0,
+          "kills": 2,
+          "deaths": 7,
+          "observed_deaths": 7,
+          "observed_gems_acquired": 404,
+          "observed_gems_lost_on_death": 0,
+          "capture_count": 9,
+          "first_capture_round": 22,
+          "first_deposit_round": 31,
+          "end_turn_reasons": {
+            "Yielded": 1913,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        },
+        {
+          "team": 1,
+          "submitted_gems": 1000,
+          "earned_gold": 3330,
+          "gold_left": 100,
+          "carried_gems": 0,
+          "kills": 5,
+          "deaths": 2,
+          "observed_deaths": 2,
+          "observed_gems_acquired": 1000,
+          "observed_gems_lost_on_death": 0,
+          "capture_count": 22,
+          "first_capture_round": 20,
+          "first_deposit_round": 34,
+          "end_turn_reasons": {
+            "Yielded": 1434,
+            "FuelExhausted": 0
+          },
+          "turn_rollovers": 0
+        }
+      ]
+    }
+  ]
+}

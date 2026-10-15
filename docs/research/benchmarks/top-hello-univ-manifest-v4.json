@@ -1,0 +1,68 @@
+{
+  "version": "top-scouting",
+  "source_commit": null,
+  "note": "Public top-vs-top replays; candidate team is not playing; no assumptions about submission equality with prior tests.",
+  "group": "01bf313a-f6bb-4db0-ae75-82efffa63035",
+  "matches": [
+    {
+      "opponent": "hello-univ",
+      "batch": 1,
+      "map": "monolith",
+      "rounds": 460,
+      "gems": 1004,
+      "enemy_gems": 740,
+      "match_id": "c28cef3d-14b3-4fe3-aea9-f8c2d5bd0d7e",
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/c28cef3d-14b3-4fe3-aea9-f8c2d5bd0d7e",
+      "team_a": "hello",
+      "team_b": "Univardisty of Shingtonwash"
+    },
+    {
+      "opponent": "hello-univ",
+      "batch": 1,
+      "map": "packs",
+      "rounds": 479,
+      "gems": 404,
+      "enemy_gems": 1000,
+      "match_id": "cad23ea9-00b9-4ad6-822b-132f05b3fc88",
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/cad23ea9-00b9-4ad6-822b-132f05b3fc88",
+      "team_a": "hello",
+      "team_b": "Univardisty of Shingtonwash"
+    },
+    {
+      "opponent": "hello-univ",
+      "batch": 1,
+      "map": "rows",
+      "rounds": 352,
+      "gems": 1056,
+      "enemy_gems": 858,
+      "match_id": "4655e74a-7ba4-4fed-a8c9-52becd88b026",
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/4655e74a-7ba4-4fed-a8c9-52becd88b026",
+      "team_a": "hello",
+      "team_b": "Univardisty of Shingtonwash"
+    },
+    {
+      "opponent": "hello-univ",
+      "batch": 1,
+      "map": "collision",
+      "rounds": 760,
+      "gems": 1010,
+      "enemy_gems": 692,
+      "match_id": "a08a59cd-9092-4d1f-afb7-07996ecacaed",
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/a08a59cd-9092-4d1f-afb7-07996ecacaed",
+      "team_a": "hello",
+      "team_b": "Univardisty of Shingtonwash"
+    },
+    {
+      "opponent": "hello-univ",
+      "batch": 1,
+      "map": "corners",
+      "rounds": 838,
+      "gems": 1008,
+      "enemy_gems": 152,
+      "match_id": "6531d64e-549f-49e9-b9b7-2a576d6d9cb9",
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/6531d64e-549f-49e9-b9b7-2a576d6d9cb9",
+      "team_a": "hello",
+      "team_b": "Univardisty of Shingtonwash"
+    }
+  ]
+}
