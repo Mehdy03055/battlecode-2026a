@@ -85,3 +85,6 @@
 #ifndef P_LOW_HP_VARG
 #define P_LOW_HP_VARG 0.7f
 #endif
+#ifndef P_CASSI_FOLLOW
+#define P_CASSI_FOLLOW 1
+#endif

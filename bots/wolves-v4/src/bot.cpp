@@ -693,6 +693,15 @@ int Bot::squadTarget(bool force) {
 
 int Bot::pickTarget(bool force) {
     if (P_SQUAD) return squadTarget(force);
+    // Cassi farms behind Issac: he tanks the camp, and they die together anyway.
+    if (type == CT::cassi && P_CASSI_FOLLOW) {
+        for (int i = 0; i < bodies && i < 6; ++i)
+            if (allyTypes[i] == CT::issac) {
+                const auto v = mem[i];
+                const int g = groupOf(v);
+                if (!isAway(v) && !isCapturing(v) && g >= 0 && usable(g)) return g;
+            }
+    }
     if (!force && target >= 0 && usable(target) && round - lastSelect < 6) return target;
     lastSelect = round;
     return pickGroup(false, -1);
