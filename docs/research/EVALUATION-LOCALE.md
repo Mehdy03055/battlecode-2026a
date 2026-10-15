@@ -2,7 +2,15 @@
 
 Analyse du 15 octobre 2026. Chaque résultat désigne une version figée de `hidden-wolves`, avec `cambc 2.1.6`, les neuf cartes officielles et les deux côtés A/B. Les variantes adverses sont nos bots locaux ; elles ne reproduisent pas le code privé des équipes du classement.
 
-## Preuve courante : navigation intégrée, série de 72 matchs
+## Résultat réel après ces tests : v1 à 0/30 sur le serveur
+
+La version issue des tests ci-dessous, commit `a43dd761908a71514731fff2e00e9576b7d20dcc`, a ensuite perdu les trente défis contre hello, Mite et Univardisty of Shingtonwash. Les neuf cartes sont couvertes face à chaque équipe ; collision est rejouée, soit 27 couples adversaire/carte distincts. Les trente replays placent notre bot en A. [SERVEUR-V1.md](SERVEUR-V1.md) conserve les résultats, les liens et les causes observées.
+
+**Les 69/72 victoires locales ne validaient pas la force face aux meilleures équipes.** Elles restent des preuves d'exécution et des régressions utiles contre des adversaires identifiés. Sur le serveur, rows montre une première capture au tour 135 contre 31 avec des farmers dispersés ; expanse montre un déficit de collecte sans aucune mort ; collision et corners exposent de lourdes pertes en combat. Ces cas conduisent à revoir coordination, coût des trajets et estimation de menace, puis à refaire une validation réelle. Les modifications ultérieures à la v1 n'héritent d'aucun de ces résultats.
+
+La provenance exacte de la soumission et des trente archives figure dans [VALIDATION.md](../VALIDATION.md). Les sources SHA-256 de la v1 sont bien celles de la série de 72 ci-dessous ; le ZIP soumis porte le SHA-256 `7b691608530eb10c38818d65ebbdd460995071520533c8a2c5bd0565d426cc34`.
+
+## Historique local : navigation intégrée, série de 72 matchs
 
 La série **`20261014T233054680274Z`** gagne **69/72 matchs**, dont **18/18 contre le starter officiel** et **51/54 contre les trois références figées**. Toutes les victoires atteignent au moins 1000 dépôts. Aucun match n'arrive au plafond de 2000 tours, aucun score du candidat n'est nul, aucune faute moteur ni exception capturée n'est enregistrée. Les anciennes pannes de dépôt sont corrigées dans ces scénarios ; ce n'est pas une preuve de supériorité sur les équipes du serveur.
 
@@ -46,7 +54,7 @@ Sur l'ensemble des 72 matchs, **73 404 déposées / 78 366 collectées = 93,7 %*
 
 **Identité de la preuve :** source candidat SHA-256 `55d4986567f7c0f8b860b78b5365c0da53daee97b0897c68af451cbeb5176677`. Résultats, statistiques, empreintes de cartes et copies des sources sont conservés dans le dossier local `replays/benchmarks/20261014T233054680274Z/`. Le hash de source est l'identifiant de cette preuve ; une modification ultérieure, même issue du même commit Git, exige une nouvelle validation.
 
-**Suite de validation :** garder la matrice de 72 comme régression ; isoler les changements de combat et de dépôt ; figer de nouvelles politiques adverses qui n'ont pas servi au réglage ; confronter ensuite la version retenue aux bots réels du serveur. Les mêmes cartes ont déjà servi à régler le bot et ne constituent pas un holdout.
+**Suite après l'échec serveur :** garder la matrice de 72 comme régression ; isoler les changements de coordination, de combat et de dépôt ; figer de nouvelles politiques adverses qui n'ont pas servi au réglage ; confronter ensuite la nouvelle version aux bots réels du serveur. Les mêmes cartes ont déjà servi à régler le bot et ne constituent pas un holdout.
 
 ## Étape historique : 39/54 avant cette preuve
 

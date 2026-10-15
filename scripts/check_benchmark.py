@@ -13,6 +13,11 @@ def main():
     data = json.loads(args.results.read_text())
     rows = data['results']
     failures = []
+    if data.get('schema_version', 1) >= 2:
+        if len(rows) != data.get('expected_matches'):
+            failures.append('Benchmark has missing matches')
+        if data.get('inputs_stable') is not True:
+            failures.append('Source/module stability was not verified at completion')
     if not rows:
         failures.append('No match results')
     for r in rows:

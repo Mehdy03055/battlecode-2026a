@@ -1,6 +1,26 @@
 # Vérifications — 15 octobre 2026
 
-## Version proposée pour un premier test serveur
+## Résultat serveur v1 : 0/30
+
+La v1 a été compilée et exécutée sur le serveur, puis a perdu **30/30 parties** contre hello, Mite et Univardisty of Shingtonwash dans six défis non classés. Les neuf cartes sont couvertes pour chaque adversaire ; trois replays collision répètent les mêmes résultats, soit **27 couples adversaire/carte distincts**. Le candidat joue en A dans ces replays : cette série ne couvre pas les deux côtés comme les tests locaux. Lire [SERVEUR-V1.md](research/SERVEUR-V1.md) pour les scores et les liens publics.
+
+Les anciennes victoires locales vérifiaient le fonctionnement contre nos références, mais n'établissaient pas le niveau compétitif. Les replays réels montrent des retards de première capture, une dispersion des champions et une survie insuffisante. Les modifications de code postérieures à la v1 restent à évaluer ; leurs résultats ne peuvent pas être attribués à la version soumise.
+
+| Identité de la v1 | Valeur vérifiée |
+| --- | --- |
+| Commit source | `a43dd761908a71514731fff2e00e9576b7d20dcc` |
+| SHA-256 des sources, méthode du benchmark | `55d4986567f7c0f8b860b78b5365c0da53daee97b0897c68af451cbeb5176677` |
+| Soumission serveur | `2cfe04ac-7914-4669-aca1-24dc04448edd` |
+| ZIP soumis | `hidden-wolves-2026a-v1.zip`, 9924 octets |
+| SHA-256 du ZIP | `7b691608530eb10c38818d65ebbdd460995071520533c8a2c5bd0565d426cc34` |
+
+Le manifeste, les 30 ZIP et l'analyse hors réseau sont conservés dans le dossier `outputs/battlecode-server-v1/` de la conversation, à côté du dépôt. `analysis/MATCHES-30.csv`, `analysis/MATCHES-30.json` et `analysis/VALIDATION.json` donnent les mesures et leur provenance ; `analysis/validated/` contient les événements et états temporels. Ces fichiers locaux ne sont pas inclus dans le dépôt Git.
+
+Le parseur [inspect_replay.mjs](../scripts/inspect_replay.mjs) utilise le moteur WASM et les décodeurs du visualiseur officiel déjà installés avec `cambc 2.1.6`. Les 30 scores/tours concordent avec le manifeste relevé dans le navigateur ; les géométries concordent avec le pool officiel. Conservation des gemmes et correspondance morts observées/KDA vérifiées pour les 60 équipes. Les empreintes du CLI, du moteur, des décodeurs et de l'adaptateur sont enregistrées ; aucun asset officiel n'est redistribué.
+
+Les 30 fichiers stdout de notre équipe sont vides. Aucune exception capturée n'y apparaît, mais cela ne prouve pas l'absence de suspension par manque de fuel. Les diagnostics internes des adversaires ne sont pas disponibles. Les morts comptent les corps, y compris les deux membres liés Cassi/Issac.
+
+## Historique local avant la soumission v1
 
 - CLI officiel `cambc==2.1.6` dans `.venv`, WASI SDK 33 sur macOS ARM64.
 - Compilation WASM réussie. Le compilateur signale un argument inutilisé `-mllvm -wasm-use-legacy-eh=false`.
@@ -10,15 +30,15 @@
 - Les snapshots, empreintes de source/cartes et logs détaillés sont conservés dans `replays/benchmarks/`. Résultats et tableaux exportés dans `docs/research/benchmarks/`.
 - `git diff --check` et syntaxe Python des scripts vérifiées.
 
-ZIP proposé : `outputs/hidden-wolves-2026a-v1.zip`, 9924 octets. SHA-256 : `7b691608530eb10c38818d65ebbdd460995071520533c8a2c5bd0565d426cc34`. Il contient seulement les sept fichiers de source du bot. L'intégrité ZIP est vérifiée.
+ZIP ensuite soumis : `outputs/hidden-wolves-2026a-v1.zip`, identifié dans le tableau ci-dessus. Il contient seulement les sept fichiers de source du bot. L'intégrité ZIP est vérifiée.
 
 Le chemin ZIP est donné relativement au dossier de cette conversation ; il n'est pas versionné dans ce dépôt. L'identité source exacte figure dans les manifestes JSON ; le code a été testé avant son commit Git.
 
-## Ce qui reste à démontrer
+## Ce qui reste à démontrer après ces tests
 
-Aucun de ces adversaires locaux n'est le code privé de hello, Mite ou Univardisty. Les défaites restantes indiquent respectivement pertes en combat, sac non déposé à temps et cadence de collecte insuffisante. Lire `docs/research/EVALUATION-LOCALE.md` pour le détail.
+Aucun de ces adversaires locaux n'est le code privé de hello, Mite ou Univardisty. Les trois défaites de la série locale de 72 matchs indiquaient respectivement pertes en combat, sac non déposé à temps et cadence de collecte insuffisante. Elles ne décrivent pas à elles seules les trente défaites serveur. Lire [EVALUATION-LOCALE.md](research/EVALUATION-LOCALE.md) pour conserver la distinction.
 
-Le bot n'a pas encore été téléversé au moment de cette validation. Le site indique que le nouvel envoi devient immédiatement actif dans le classement. La réussite d'une compilation locale ne confirme pas encore la compilation sur le serveur. Le ZIP et la version seront associés à tout test serveur ultérieur.
+Toute correction doit améliorer les cas problématiques sans réintroduire les blocages locaux, puis être confrontée aux équipes réelles sur plusieurs cartes et, lorsque possible, des deux côtés. Une compilation réussie et une nouvelle hausse contre nos variantes ne suffisent pas à conclure que l'écart serveur est comblé. Chaque résultat doit rester associé à son ZIP et à son identité source.
 
 ## Chaîne initiale
 
