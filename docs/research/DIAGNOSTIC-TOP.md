@@ -59,3 +59,11 @@ Les tests locaux en miroir (nos versions entre elles) ne prédisent pas le serve
 Sur rows et expanse la partie est une course sans combat : les tops y jouent exactement la même partie à chaque fois (Shawn termine rows au round 351 dans 34 parties sur 35, expanse en 317). `scripts/topdb_script.py` extrait d'un replay les actions de chaque champion (déplacements, attaques, sorts, recall, tribut, balises, achats) ; `bots/wolves-v40/src/script.cpp` les rejoue (miroir si on apparaît côté B), dans l'ordre de draft et de tour du replay. En local, avec un adversaire passif : rows 351 et expanse 313 des deux côtés, identique aux originaux. Au premier écart (case occupée, position différente) le champion repasse au bot adaptatif.
 
 Les autres cartes ne se copient pas : la partie dépend de l'adversaire (le script lanes de Mite reste exact jusqu'au round 85 puis diverge).
+
+## Immobilisations (v47/v48)
+
+Les parties à 0 gemme et plus de 1000 rounds (collision, elkring, interlock, lanes) venaient d'un bug : des champions restaient 30 à 340 rounds sans rien faire, debout sur une case de capture ou à côté, en attente d'une capture qui ne se termine jamais (un monstre du groupe encore vivant hors de vue, case disputée). `scripts/find_freezes.py` les détecte dans un replay, `scripts/freeze_scan.sh BOT` les compte sur 56 parties locales : v44 17 parties touchées (35 immobilisations), v47/v48 0 à 1. Correctif : abandon de la capture après 12 rounds sur les cases (22 au total depuis la désignation), le groupe est écarté 40 rounds. v48 ajoute : si aucun groupe n'est prenable seul (camps tardifs trop forts pour Cassi/Issac), suivre l'allié qui travaille déjà un groupe plutôt que rester au spawn.
+
+## Tactiques par carte (v46)
+
+`bots/wolves-v46/src/maps/<carte>.h` : un fichier par carte (dépôt, soin, fuite, zone du milieu, buddy), chargé par `tactics()`. Les scripts exacts de course (rows, expanse) sont dans `script_data.h`.
