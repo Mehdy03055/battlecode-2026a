@@ -24,20 +24,24 @@ def best_game(mp, team, maxpvp=15):
     cands = []
     for f in (ROOT / 'work/topdb/decoded').glob('*.json'):
         r = cat.get(f.stem)
-        if not r or r['map'] != mp or r['winner'] != 'A' or (team and r['teamA'] != team):
+        if not r or r['map'] != mp:
             continue
-        d = json.loads(f.read_text())
-        champs = {c['id']: c for c in d['champs']}
-        pvp = sum(1 for a in d['acts'] if a[2] in (5, 6) and a[8] == 1 and a[1] in champs and a[9] in champs
+        for side in (0, 1):
+          tn = r['teamA'] if side == 0 else r['teamB']
+          if (r['winner'] == 'A') != (side == 0) or (team and tn != team):
+            continue
+          d = json.loads(f.read_text())
+          champs = {c['id']: c for c in d['champs']}
+          pvp = sum(1 for a in d['acts'] if a[2] in (5, 6) and a[8] == 1 and a[1] in champs and a[9] in champs
                   and champs[a[1]]['team'] != champs[a[9]]['team'])
-        if pvp <= maxpvp:
-            cands.append((d['final_round'], pvp, f.stem, r['teamA']))
+          if pvp <= maxpvp:
+            cands.append((d['final_round'], pvp, f.stem, tn, side))
     cands.sort()
     print(mp, 'best candidates', cands[:3])
-    return cands[0][0], 0, cands[0][2]
+    return cands[0][0], cands[0][4], cands[0][2]
 
 
-def extract(match, side):
+def extract(match, side, mi=None):
     d = json.loads(next((ROOT / 'work/topdb/decoded').glob(match + '*.json')).read_text())
     champs = {c['id']: c for c in d['champs']}
     mine = {cid for cid, c in champs.items() if c['team'] == side}
@@ -68,6 +72,12 @@ def extract(match, side):
             for i, n in buys.get((rnd, actor), []):
                 out[t].append((rnd, 100, -1, i, 0, n, 0, 0))
             continue
+        if side == 1 and mi is not None:
+            # Record in spawn-A coordinates: mirror every position the action refers to.
+            if (fx, fy) != (0, 0):
+                fx, fy = mi.mirror((fx, fy))
+            if kind in (4, 5, 6, 12, 14):
+                tx, ty = mi.mirror((tx, ty))
         out[t].append((rnd, kind, slot, fx, fy, tx, ty, tk))
     return d, out
 
@@ -86,7 +96,9 @@ def main():
     for spec in a.map:
         mp, _, tm = spec.partition(':')
         final, side, match = best_game(mp, tm or a.team)
-        d, out = extract(match, side)
+        sys.path.insert(0, str(ROOT / 'scripts'))
+        from topdb_analyze import MapInfo as _MI
+        d, out = extract(match, side, _MI(mp))
         print(mp, tm, 'match', match[:8], 'final', final, 'side', side, {CT[t]: len(v) for t, v in out.items()})
         sys.path.insert(0, str(ROOT / 'scripts'))
         from topdb_analyze import MapInfo
