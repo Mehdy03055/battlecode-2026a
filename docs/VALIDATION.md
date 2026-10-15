@@ -1,16 +1,18 @@
 # Vérifications — 15 octobre 2026
 
-## Candidate v2 préparée, pas encore soumise
+## V2 soumise et testée : 0/30, gain limité à rows
 
-Le bot principal `bots/hidden-wolves` contient maintenant la coalition persistante validée, avec un capturateur par groupe, une attente des réapparitions locales et une valeur de récompense limitée aux gemmes nécessaires pour finir. Le draft reste celui de v1 ; les cartes dispersées conservent son farm solo. La v1 exacte est archivée dans `bots/wolves-release-v1`.
+La v2 du commit `2468b569c107057c5e6b2a9a186f9c1e7fe504e5` est la soumission active `d44b187b-33e5-4aff-841d-93332b65e455`, état **Ready** vérifié après les matchs. ZIP `hidden-wolves-2026a-v2.zip` de 11915 octets, SHA `ef1315a99a4a8ee8f54311ef5733f77eeab970121dc93fdfaec3c9605dd84fd0`. Sources `3e4f02a81b06780e77bdcf291317730286b56af74fbacccc57e84341b3c3eacd`, WASM `1fe1662a5db771e7886de07434892ba15ea8e43c26209453a2d97d17736be3de`.
 
-- Sources : `3e4f02a81b06780e77bdcf291317730286b56af74fbacccc57e84341b3c3eacd` ; WASM compilé identique au candidat figé testé.
-- 22/36 contre les deux adversaires locaux coordonnés, contre20/36 pour v1 ; 11/18 directement contre v1.
-- 85/90 contre les anciennes références et le starter, contre86/90 pour v1. Ces références ont25 exceptions interceptées : cette série sert surtout de contrôle de régression.
-- Aucune faute moteur ni exception de la candidate sur ces144 rencontres complètes. Les16 rencontres ciblées supplémentaires sur rows sont également sans erreur de la candidate.
-- Sur le cas rows B contre v1, le dépôt gagnant passe du tour675 au502 ; le détour par les monolithes disparaît.
+Les 30 nouveaux défis sont tous perdus, avec notre équipe en A, en réutilisant les versions adverses via **Previous match**. Les neuf cartes sont couvertes pour chacun des trois adversaires ; collision est répétée, soit 27 paires distinctes. L'envoi a été explicitement autorisé ; il active aussi les matchs classés automatiques. Les six défis sont non classés et n'affectent pas l'Elo.
 
-Ces gains locaux restent modestes et ne comblent pas à eux seuls l'écart avec les leaders. [Release et limites](research/RELEASE-V2.md), [expérience endgame](research/COALITION-ENDGAME-V2-2026-10-15.md), [revue](research/REVIEW-COALITION-V2.md). La prochaine preuve nécessaire est une confrontation datée au serveur.
+Sur rows, première capture 135→30 dans les trois comparaisons ; morts 4/8/5→0/0/0. Les scores déposés passent de 231/330/396 à 726/726/858. Sur les autres cartes, le score final ne progresse pas. Les durées et les trajectoires ne sont pas toutes identiques : corners contre Univardisty finit au 374 plutôt qu'au 333, sans gain de score.
+
+Les 30 ZIP sont téléchargés et contrôlés : intégrité valide, stdout de notre équipe vide. Les 30 replays sont décodés avec le moteur officiel ; géométries, scores/tours et conservation des gemmes/morts concordent. Le décodeur officiel enregistre 59438 fins de tour **Yielded**, aucune **FuelExhausted** ni **Turn rollover** pour notre équipe. Il ne faut donc pas attribuer ces défaites à des suspensions de fuel observées. [Analyse et comparaisons](research/SERVEUR-V2.md).
+
+Avant envoi, le même SHA source/WASM a terminé 144 matchs locaux complets sans faute ni exception de la candidate : 33/54 contre v1 et les deux références coordonnées, 85/90 contre starter et anciennes références. Sur les 36 matchs contre références coordonnées, 22 victoires contre 20 pour v1. Les anciennes références ont 25 exceptions dans la série 90 ; ces taux ne prédisaient pas le niveau réel.
+
+[Release v2](research/RELEASE-V2.md), [coalition](research/COALITION-V2-2026-10-15.md), [fin de partie](research/COALITION-ENDGAME-V2-2026-10-15.md) et [revue](research/REVIEW-COALITION-V2.md) conservent les mécanismes et les limites. La v1 exacte reste dans `bots/wolves-release-v1`.
 
 ## Résultat serveur v1 : 0/30
 

@@ -1,6 +1,6 @@
 # Bot Hidden Wolves
 
-**La v1 a perdu les 30 parties serveur contre hello, Mite et Univardisty of Shingtonwash.** Les performances locales antérieures ne démontraient donc pas le niveau des véritables équipes. [Les replays serveur](research/SERVEUR-V1.md) documentent les retards de capture, la dispersion et les pertes en combat.
+**Les versions v1 et v2 ont chacune perdu leurs 30 défis serveur contre hello, Mite et Univardisty of Shingtonwash.** Les performances locales antérieures ne démontraient donc pas le niveau des véritables équipes. [Les replays serveur](research/SERVEUR-V1.md) documentent les retards de capture, la dispersion et les pertes en combat.
 
 La référence soumise est le commit `a43dd761908a71514731fff2e00e9576b7d20dcc` ; ce document décrit ses mécanismes et les pistes de correction, sans attribuer les résultats à des changements ultérieurs. Notre bot est en C++ spécifique à Battlecode UK 2026a. Les starters officiels restent intacts. Les variantes wolves-* sont nos expériences locales, jamais le code privé des équipes adverses.
 
@@ -8,7 +8,7 @@ La référence soumise est le commit `a43dd761908a71514731fff2e00e9576b7d20dcc` 
 
 Le dossier `bots/hidden-wolves` contient désormais exactement le candidat `wolves-coalition-endgame-v2`, source `3e4f02a8…`. L'ancienne version soumise est conservée dans `bots/wolves-release-v1`. Le draft, la micro et le profil d'achats restent ceux de v1 ; les changements concernent l'affectation durable des camps denses, le capturateur unique, les rotations avec attente locale et l'utilité des récompenses en fin de partie.
 
-[RELEASE-V2.md](research/RELEASE-V2.md) donne l'identité du ZIP et la validation. [COALITION-V2](research/COALITION-V2-2026-10-15.md) explique les huit octets et les conditions d'activation ; [ENDGAME-V2](research/COALITION-ENDGAME-V2-2026-10-15.md) documente la correction finale. Aucun de ces rapports n'établit encore un gain contre une équipe réelle du serveur.
+[RELEASE-V2.md](research/RELEASE-V2.md) donne l'identité du ZIP et la validation. [COALITION-V2](research/COALITION-V2-2026-10-15.md) explique les huit octets et les conditions d'activation ; [ENDGAME-V2](research/COALITION-ENDGAME-V2-2026-10-15.md) documente la correction finale. La [validation serveur v2](research/SERVEUR-V2.md) établit une ouverture et un score meilleurs sur rows, sans victoire. Les limites de combat et la couverture des camps restent déterminantes.
 
 ## Décisions de la référence v1
 

@@ -1,6 +1,6 @@
-# Hidden Wolves v2 — candidate du 15 octobre 2026
+# Hidden Wolves v2 — release du 15 octobre 2026
 
-**Prête pour un essai serveur ; aucun résultat serveur v2 à ce stade.** Le ZIP est construit depuis les sources du bot principal, identiques octet pour octet au candidat figé `wolves-coalition-endgame-v2`. La v1 soumise reste archivée dans `bots/wolves-release-v1`.
+**Envoyée, compilée et active ; résultat serveur : 0/30.** Le ZIP est construit depuis les sources du bot principal, identiques octet pour octet au candidat figé `wolves-coalition-endgame-v2`. La v1 soumise reste archivée dans `bots/wolves-release-v1`.
 
 ## Identité
 
@@ -44,4 +44,4 @@ La v1 n’a gagné aucune des 30 confrontations serveur : le problème PvP demeu
 - [Économie réelle sur expanse](ECONOMIE-SERVEUR-EXPANSE.md)
 - [30 défis réels v1](SERVEUR-V1.md)
 
-Le serveur sélectionne immédiatement un nouveau ZIP pour les matchs classés et non classés. Aucun upload v2 n'a été effectué lors de cette préparation.
+La v2 a été envoyée avec autorisation explicite sur Hidden Wolves ESILV, soumission `d44b187b-33e5-4aff-841d-93332b65e455`, depuis le commit `2468b569c107057c5e6b2a9a186f9c1e7fe504e5`. L’état Ready et la version active 2 sont vérifiés après les six défis. Elle joue les matchs classés et non classés. [Les 30 résultats réels](SERVEUR-V2.md) donnent les scores, replays et comparaisons v1/v2. Sur rows, le gain économique est confirmé ; aucune carte n’est encore gagnée contre ces leaders.

@@ -1,6 +1,6 @@
 {
   "release": "v2",
-  "status": "prepared_not_uploaded",
+  "status": "active_tested",
   "source_sha256": "3e4f02a81b06780e77bdcf291317730286b56af74fbacccc57e84341b3c3eacd",
   "wasm_sha256": "1fe1662a5db771e7886de07434892ba15ea8e43c26209453a2d97d17736be3de",
   "zip": "hidden-wolves-2026a-v2.zip",
@@ -11,5 +11,13 @@
     "20261015T052747185011Z",
     "20261015T035739876663Z"
   ],
-  "previous_submission": "2cfe04ac-7914-4669-aca1-24dc04448edd"
+  "previous_submission": "2cfe04ac-7914-4669-aca1-24dc04448edd",
+  "submission_id": "d44b187b-33e5-4aff-841d-93332b65e455",
+  "source_commit": "2468b569c107057c5e6b2a9a186f9c1e7fe504e5",
+  "upload_authorized": true,
+  "server_matches": 30,
+  "server_wins": 0,
+  "server_unique_opponent_map_pairs": 27,
+  "opponent_versions_frozen": true,
+  "server_report": "SERVEUR-V2.md"
 }

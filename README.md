@@ -1,10 +1,10 @@
 # Hidden Wolves — Battlecode 2026a
 
-**Dernier résultat serveur documenté : v1 perd les 30 parties contre hello, Mite et Univardisty of Shingtonwash.** Les six défis non classés couvrent 27 couples adversaire/carte distincts ; collision est rejouée pour chaque équipe avec les mêmes résultats. Les victoires locales antérieures ne prédisaient pas ce niveau. Voir [les replays et l'analyse serveur](docs/research/SERVEUR-V1.md).
+**La v2 est envoyée, compilée et active. Elle perd encore les 30 défis contre hello, Mite et Univardisty of Shingtonwash.** Les versions adverses sont reprises des matchs v1 pour isoler notre changement. Les six défis couvrent les neuf cartes, soit 27 couples adversaire/carte et trois répétitions collision. [Résultats et replays v2](docs/research/SERVEUR-V2.md).
 
-La **v2 locale est préparée, pas encore envoyée** : coalition persistante sur les groupes adaptés, un capturateur, rotation locale et priorité aux dernières gemmes nécessaires. Elle gagne22/36 contre nos deux adversaires coordonnés contre20/36 pour v1 ; ce progrès ne démontre pas encore une victoire contre les leaders. [Version exacte, validation et ZIP](docs/research/RELEASE-V2.md).
+La coopération améliore nettement **rows** : première capture au tour 30 contre 135 avec v1 ; zéro mort dans les trois nouveaux replays. Les scores passent de 231 à 726 contre hello, 330 à 726 contre Mite et 396 à 858 contre Univardisty, mais restent insuffisants. Les autres cartes n'ont pas de gain de score. La v1 était aussi à 0/30 contre ces versions. [Historique v1](docs/research/SERVEUR-V1.md).
 
-La v1 testée est le commit `a43dd761908a71514731fff2e00e9576b7d20dcc`. Les modifications ultérieures doivent être validées séparément. Les replays montrent une dispersion des farmers, des retards de capture et des pertes face aux sorts adverses ; une meilleure composition seule ne suffit pas à expliquer ni à corriger cet écart.
+La source v2 soumise est le commit `2468b569c107057c5e6b2a9a186f9c1e7fe504e5`, SHA source `3e4f02a8…`. Le bot principal garde ce code ; les futures expériences restent séparées. [Identité de la release et validation locale](docs/research/RELEASE-V2.md).
 
 Bot expérimental C++ pour Hidden Wolves ESILV. Les starters officiels restent intacts. [La validation](docs/VALIDATION.md) distingue sources testées, tests locaux et preuves serveur ; [BOT.md](docs/BOT.md) décrit les mécanismes et les hypothèses à vérifier.
 
@@ -59,7 +59,7 @@ Le test de 50 rounds vérifie l'exécution, pas la qualité de la stratégie. É
 cambc bundle hidden-wolves --output submissions/hidden-wolves-2026a-v2.zip
 ```
 
-Téléverser le ZIP obtenu depuis la page Submissions, ou utiliser explicitement `cambc login` puis `cambc submit hidden-wolves`. La v1 a déjà été soumise et testée ; cette commande prépare un nouvel envoi à identifier séparément. Un envoi active le bot pour le classement automatique. Les ZIP, replays, caches, environnements et secrets ne sont pas versionnés.
+Téléverser le ZIP obtenu depuis la page Submissions, ou utiliser explicitement `cambc login` puis `cambc submit hidden-wolves`. La v2 est déjà soumise et testée ; cette commande prépare un nouveau ZIP à identifier séparément. Un envoi active le bot pour le classement automatique. Les ZIP, replays, caches, environnements et secrets ne sont pas versionnés.
 
 ## Travail en équipe
 

@@ -1,0 +1,449 @@
+{
+  "version": 2,
+  "source_commit": "2468b569c107057c5e6b2a9a186f9c1e7fe504e5",
+  "source_sha256": "3e4f02a81b06780e77bdcf291317730286b56af74fbacccc57e84341b3c3eacd",
+  "zip_sha256": "ef1315a99a4a8ee8f54311ef5733f77eeab970121dc93fdfaec3c9605dd84fd0",
+  "submission_id": "d44b187b-33e5-4aff-841d-93332b65e455",
+  "matches": [
+    {
+      "opponent": "hello",
+      "batch": 1,
+      "map": "collision",
+      "rounds": 430,
+      "gems": 22,
+      "enemy_gems": 1008,
+      "match_id": "15bd377a-0383-46b0-9051-c938dffa3012",
+      "group_id": "3f6c1a68-d9cd-4bfe-b7da-b9fbd8ef8ade",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/15bd377a-0383-46b0-9051-c938dffa3012"
+    },
+    {
+      "opponent": "hello",
+      "batch": 1,
+      "map": "corners",
+      "rounds": 425,
+      "gems": 0,
+      "enemy_gems": 1030,
+      "match_id": "b6c3d9f7-d0b5-4057-92d9-976e730a3a63",
+      "group_id": "3f6c1a68-d9cd-4bfe-b7da-b9fbd8ef8ade",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/b6c3d9f7-d0b5-4057-92d9-976e730a3a63"
+    },
+    {
+      "opponent": "hello",
+      "batch": 1,
+      "map": "expanse",
+      "rounds": 362,
+      "gems": 536,
+      "enemy_gems": 1010,
+      "match_id": "a0eced0a-5678-44b9-a7ad-17ffc19a327e",
+      "group_id": "3f6c1a68-d9cd-4bfe-b7da-b9fbd8ef8ade",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/a0eced0a-5678-44b9-a7ad-17ffc19a327e"
+    },
+    {
+      "opponent": "hello",
+      "batch": 1,
+      "map": "lanes",
+      "rounds": 350,
+      "gems": 610,
+      "enemy_gems": 1022,
+      "match_id": "b326887a-e927-4e80-a025-aaaa6de26fbc",
+      "group_id": "3f6c1a68-d9cd-4bfe-b7da-b9fbd8ef8ade",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/b326887a-e927-4e80-a025-aaaa6de26fbc"
+    },
+    {
+      "opponent": "hello",
+      "batch": 1,
+      "map": "rows",
+      "rounds": 352,
+      "gems": 726,
+      "enemy_gems": 1056,
+      "match_id": "197ed37c-28ea-4a09-a13a-09b61fc5029a",
+      "group_id": "3f6c1a68-d9cd-4bfe-b7da-b9fbd8ef8ade",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/197ed37c-28ea-4a09-a13a-09b61fc5029a"
+    },
+    {
+      "opponent": "hello",
+      "batch": 2,
+      "map": "collision",
+      "rounds": 430,
+      "gems": 22,
+      "enemy_gems": 1008,
+      "match_id": "738a8cfa-9f41-405b-9104-80c501825165",
+      "group_id": "a816502e-2454-4a6f-b812-a38b73ae6080",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/738a8cfa-9f41-405b-9104-80c501825165"
+    },
+    {
+      "opponent": "hello",
+      "batch": 2,
+      "map": "elkring",
+      "rounds": 455,
+      "gems": 108,
+      "enemy_gems": 1008,
+      "match_id": "4d64611f-f212-4fa3-b2d3-0ec4a51c8ba4",
+      "group_id": "a816502e-2454-4a6f-b812-a38b73ae6080",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/4d64611f-f212-4fa3-b2d3-0ec4a51c8ba4"
+    },
+    {
+      "opponent": "hello",
+      "batch": 2,
+      "map": "interlock",
+      "rounds": 375,
+      "gems": 22,
+      "enemy_gems": 1088,
+      "match_id": "8eced458-1af6-4603-ae5f-7b2f99762703",
+      "group_id": "a816502e-2454-4a6f-b812-a38b73ae6080",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/8eced458-1af6-4603-ae5f-7b2f99762703"
+    },
+    {
+      "opponent": "hello",
+      "batch": 2,
+      "map": "monolith",
+      "rounds": 411,
+      "gems": 322,
+      "enemy_gems": 1004,
+      "match_id": "5ea3e87f-a4b8-4433-8da6-97fd7f0207b5",
+      "group_id": "a816502e-2454-4a6f-b812-a38b73ae6080",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/5ea3e87f-a4b8-4433-8da6-97fd7f0207b5"
+    },
+    {
+      "opponent": "hello",
+      "batch": 2,
+      "map": "packs",
+      "rounds": 394,
+      "gems": 308,
+      "enemy_gems": 1004,
+      "match_id": "48e083bc-3e02-452d-bcaa-5963f385b27a",
+      "group_id": "a816502e-2454-4a6f-b812-a38b73ae6080",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/48e083bc-3e02-452d-bcaa-5963f385b27a"
+    },
+    {
+      "opponent": "mite",
+      "batch": 1,
+      "map": "collision",
+      "rounds": 462,
+      "gems": 0,
+      "enemy_gems": 1010,
+      "match_id": "c9a330e9-0ea3-4b22-822f-afc85c6b8fcc",
+      "group_id": "a7aad836-2882-454f-b2f5-a6bf07652f0c",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/c9a330e9-0ea3-4b22-822f-afc85c6b8fcc"
+    },
+    {
+      "opponent": "mite",
+      "batch": 1,
+      "map": "corners",
+      "rounds": 330,
+      "gems": 0,
+      "enemy_gems": 1034,
+      "match_id": "49f83f6d-a378-4f0b-bb39-d6a6ebff873a",
+      "group_id": "a7aad836-2882-454f-b2f5-a6bf07652f0c",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/49f83f6d-a378-4f0b-bb39-d6a6ebff873a"
+    },
+    {
+      "opponent": "mite",
+      "batch": 1,
+      "map": "expanse",
+      "rounds": 373,
+      "gems": 702,
+      "enemy_gems": 1016,
+      "match_id": "13a31857-4238-4a7e-9d57-e8d7479a564c",
+      "group_id": "a7aad836-2882-454f-b2f5-a6bf07652f0c",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/13a31857-4238-4a7e-9d57-e8d7479a564c"
+    },
+    {
+      "opponent": "mite",
+      "batch": 1,
+      "map": "lanes",
+      "rounds": 361,
+      "gems": 524,
+      "enemy_gems": 1016,
+      "match_id": "e3606748-f936-4e90-aaa9-9b4fd41ef60f",
+      "group_id": "a7aad836-2882-454f-b2f5-a6bf07652f0c",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/e3606748-f936-4e90-aaa9-9b4fd41ef60f"
+    },
+    {
+      "opponent": "mite",
+      "batch": 1,
+      "map": "rows",
+      "rounds": 380,
+      "gems": 726,
+      "enemy_gems": 1056,
+      "match_id": "6f6e8f1d-939c-42be-b91b-aa74fe08a782",
+      "group_id": "a7aad836-2882-454f-b2f5-a6bf07652f0c",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/6f6e8f1d-939c-42be-b91b-aa74fe08a782"
+    },
+    {
+      "opponent": "mite",
+      "batch": 2,
+      "map": "collision",
+      "rounds": 462,
+      "gems": 0,
+      "enemy_gems": 1010,
+      "match_id": "bf8c74f0-1a75-43b7-b3da-a5c50a6cbb18",
+      "group_id": "0a6d54e9-75f3-409a-b8ad-6d3ecc53aa65",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/bf8c74f0-1a75-43b7-b3da-a5c50a6cbb18"
+    },
+    {
+      "opponent": "mite",
+      "batch": 2,
+      "map": "elkring",
+      "rounds": 473,
+      "gems": 72,
+      "enemy_gems": 1026,
+      "match_id": "f0f46bc0-6ce5-49a9-8d70-fb7c9f415f9b",
+      "group_id": "0a6d54e9-75f3-409a-b8ad-6d3ecc53aa65",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/f0f46bc0-6ce5-49a9-8d70-fb7c9f415f9b"
+    },
+    {
+      "opponent": "mite",
+      "batch": 2,
+      "map": "interlock",
+      "rounds": 401,
+      "gems": 232,
+      "enemy_gems": 1008,
+      "match_id": "90713181-6cec-423d-8a9c-6c8fd1fe6378",
+      "group_id": "0a6d54e9-75f3-409a-b8ad-6d3ecc53aa65",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/90713181-6cec-423d-8a9c-6c8fd1fe6378"
+    },
+    {
+      "opponent": "mite",
+      "batch": 2,
+      "map": "monolith",
+      "rounds": 366,
+      "gems": 198,
+      "enemy_gems": 1010,
+      "match_id": "1b6f283e-8477-4960-a079-a9d49e8f767f",
+      "group_id": "0a6d54e9-75f3-409a-b8ad-6d3ecc53aa65",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/1b6f283e-8477-4960-a079-a9d49e8f767f"
+    },
+    {
+      "opponent": "mite",
+      "batch": 2,
+      "map": "packs",
+      "rounds": 402,
+      "gems": 396,
+      "enemy_gems": 1008,
+      "match_id": "4293ab4e-635d-4299-a670-055239c64f36",
+      "group_id": "0a6d54e9-75f3-409a-b8ad-6d3ecc53aa65",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/4293ab4e-635d-4299-a670-055239c64f36"
+    },
+    {
+      "opponent": "univardisty",
+      "batch": 1,
+      "map": "collision",
+      "rounds": 469,
+      "gems": 22,
+      "enemy_gems": 1020,
+      "match_id": "9ba21579-fb6d-4ff4-80da-72b587414e0a",
+      "group_id": "0fdf2930-df20-40b3-bee0-92210b1222e2",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/9ba21579-fb6d-4ff4-80da-72b587414e0a"
+    },
+    {
+      "opponent": "univardisty",
+      "batch": 1,
+      "map": "corners",
+      "rounds": 374,
+      "gems": 48,
+      "enemy_gems": 1012,
+      "match_id": "40844e6d-c42e-4988-b8cb-56a7dcde66b7",
+      "group_id": "0fdf2930-df20-40b3-bee0-92210b1222e2",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/40844e6d-c42e-4988-b8cb-56a7dcde66b7"
+    },
+    {
+      "opponent": "univardisty",
+      "batch": 1,
+      "map": "expanse",
+      "rounds": 352,
+      "gems": 654,
+      "enemy_gems": 1016,
+      "match_id": "a0257e80-58c9-465e-944f-46f3df94e111",
+      "group_id": "0fdf2930-df20-40b3-bee0-92210b1222e2",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/a0257e80-58c9-465e-944f-46f3df94e111"
+    },
+    {
+      "opponent": "univardisty",
+      "batch": 1,
+      "map": "lanes",
+      "rounds": 363,
+      "gems": 454,
+      "enemy_gems": 1002,
+      "match_id": "2ac6cab8-7f95-43e9-8429-00c51110d7bf",
+      "group_id": "0fdf2930-df20-40b3-bee0-92210b1222e2",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/2ac6cab8-7f95-43e9-8429-00c51110d7bf"
+    },
+    {
+      "opponent": "univardisty",
+      "batch": 1,
+      "map": "rows",
+      "rounds": 409,
+      "gems": 858,
+      "enemy_gems": 1023,
+      "match_id": "563b4837-a493-45c7-8670-28dffc44f813",
+      "group_id": "0fdf2930-df20-40b3-bee0-92210b1222e2",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/563b4837-a493-45c7-8670-28dffc44f813"
+    },
+    {
+      "opponent": "univardisty",
+      "batch": 2,
+      "map": "collision",
+      "rounds": 469,
+      "gems": 22,
+      "enemy_gems": 1020,
+      "match_id": "8c24eace-773b-48f4-b135-f66d8a92e8c5",
+      "group_id": "53e55e42-e95d-4119-bc47-632b69d1d43f",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/8c24eace-773b-48f4-b135-f66d8a92e8c5"
+    },
+    {
+      "opponent": "univardisty",
+      "batch": 2,
+      "map": "elkring",
+      "rounds": 369,
+      "gems": 0,
+      "enemy_gems": 1008,
+      "match_id": "a9c4b7bf-02fd-4fa1-8ae9-05fd23f9cc13",
+      "group_id": "53e55e42-e95d-4119-bc47-632b69d1d43f",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/a9c4b7bf-02fd-4fa1-8ae9-05fd23f9cc13"
+    },
+    {
+      "opponent": "univardisty",
+      "batch": 2,
+      "map": "interlock",
+      "rounds": 334,
+      "gems": 22,
+      "enemy_gems": 1036,
+      "match_id": "353666f3-5767-4774-bbc3-2857e1278531",
+      "group_id": "53e55e42-e95d-4119-bc47-632b69d1d43f",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/353666f3-5767-4774-bbc3-2857e1278531"
+    },
+    {
+      "opponent": "univardisty",
+      "batch": 2,
+      "map": "monolith",
+      "rounds": 423,
+      "gems": 242,
+      "enemy_gems": 1004,
+      "match_id": "b6dcf60d-d612-4e3a-bac5-d72f4a76fbe8",
+      "group_id": "53e55e42-e95d-4119-bc47-632b69d1d43f",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/b6dcf60d-d612-4e3a-bac5-d72f4a76fbe8"
+    },
+    {
+      "opponent": "univardisty",
+      "batch": 2,
+      "map": "packs",
+      "rounds": 410,
+      "gems": 444,
+      "enemy_gems": 1000,
+      "match_id": "8db8a38c-8141-46db-9fe0-71cf7978da46",
+      "group_id": "53e55e42-e95d-4119-bc47-632b69d1d43f",
+      "opponent_version_frozen_from_v1": true,
+      "replay_url": "https://2026a.battlecode.co.uk/game/visualiser/8db8a38c-8141-46db-9fe0-71cf7978da46"
+    }
+  ],
+  "challenge_groups": [
+    {
+      "opponent": "hello",
+      "batch": 1,
+      "group_id": "3f6c1a68-d9cd-4bfe-b7da-b9fbd8ef8ade",
+      "source_group_v1": "54db449b-c891-4cc2-bdc6-67c9e12a7187",
+      "maps": [
+        "collision",
+        "corners",
+        "expanse",
+        "lanes",
+        "rows"
+      ]
+    },
+    {
+      "opponent": "hello",
+      "batch": 2,
+      "group_id": "a816502e-2454-4a6f-b812-a38b73ae6080",
+      "source_group_v2": "3f6c1a68-d9cd-4bfe-b7da-b9fbd8ef8ade",
+      "maps": [
+        "collision",
+        "elkring",
+        "interlock",
+        "monolith",
+        "packs"
+      ]
+    },
+    {
+      "opponent": "mite",
+      "batch": 1,
+      "group_id": "a7aad836-2882-454f-b2f5-a6bf07652f0c",
+      "source_group_v1": "9c82e849-22b5-4630-8d96-609aaae0c628",
+      "maps": [
+        "collision",
+        "corners",
+        "expanse",
+        "lanes",
+        "rows"
+      ]
+    },
+    {
+      "opponent": "mite",
+      "batch": 2,
+      "group_id": "0a6d54e9-75f3-409a-b8ad-6d3ecc53aa65",
+      "source_group_v2": "a7aad836-2882-454f-b2f5-a6bf07652f0c",
+      "maps": [
+        "collision",
+        "elkring",
+        "interlock",
+        "monolith",
+        "packs"
+      ]
+    },
+    {
+      "opponent": "univardisty",
+      "batch": 1,
+      "group_id": "0fdf2930-df20-40b3-bee0-92210b1222e2",
+      "source_group_v1": "b9841b41-a1b3-474a-87f7-00f5fdfbb127",
+      "maps": [
+        "collision",
+        "corners",
+        "expanse",
+        "lanes",
+        "rows"
+      ]
+    },
+    {
+      "opponent": "univardisty",
+      "batch": 2,
+      "group_id": "53e55e42-e95d-4119-bc47-632b69d1d43f",
+      "source_group_v2": "0fdf2930-df20-40b3-bee0-92210b1222e2",
+      "maps": [
+        "collision",
+        "elkring",
+        "interlock",
+        "monolith",
+        "packs"
+      ]
+    }
+  ]
+}
