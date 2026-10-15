@@ -984,14 +984,14 @@ bool Bot::fightEnemies() {
     bool killable = false;
     for (const auto& e : enemies)
         if (cheb(p, e.pos) <= std::max(me.attack_range(), 4) && e.hp <= me.strength() * 2 + me.focus() * 2) killable = true;
-    // Call nearby allies to the fight.
+    // Call nearby allies whenever enemies are in sight.
     const std::uint8_t cell = std::uint8_t(1 + p.x / 8 + (p.y / 8) * 13);
-    if (!P_SQUAD && ratio >= 0.6f && mem[6] != cell) {
+    if (!P_SQUAD && mem[6] != cell) {
         mem[6] = cell;
         bc::shared_memory.write(6, std::span{&cell, 1});
     }
     const int gems = int(me.gem_count());
-    if (ratio >= 1.3f || (killable && ratio >= 0.7f)) {
+    if (ratio >= P_ENGAGE || (killable && ratio >= 0.8f)) {
         castAbilities(true);
         if (basicAttack()) return true;
         if (weakest >= 0 && (gems < 44 || ratio >= 2.0f)) {
@@ -1000,23 +1000,24 @@ bool Bot::fightEnemies() {
             castAbilities(true);
             return true;
         }
-        return closestD <= 4;
+        return false;
     }
-    if (ratio >= 0.75f && gems < 44) {
-        // Even fight: trade what is in range, do not advance.
-        const bool cast = castAbilities(true);
-        const bool hit = basicAttack();
-        if (cast || hit) return true;
-        return closestD <= enemies[closest].range + 1;
-    }
+    // Not dominant: hit what is in range, otherwise fall back on allies.
+    const bool cast = castAbilities(true);
+    const bool hit = basicAttack();
+    if (ratio >= 0.8f && gems < 44) return cast || hit;
     if (closestD <= enemies[closest].range + 3) {
-        castAbilities(true);
-        if (ranged && me.can_attack()) basicAttack();
         mode = "flee";
-        if (!stepTo(homeTiles, true, true)) basicAttack();
+        bc::bitboard refuge;
+        refuge.clear();
+        for (const auto& a : visAllies)
+            if (cheb(a.position(), enemies[closest].pos) > cheb(p, enemies[closest].pos)) refuge |= around(a.position(), 1);
+        refuge &= ~terrain;
+        if (refuge.is_empty()) refuge = homeTiles;
+        if (!stepTo(refuge, true, true) && !hit) basicAttack();
         return true;
     }
-    return false;
+    return cast || hit;
 }
 
 // Join a fight an ally announced nearby when healthy and not carrying much.
@@ -1027,7 +1028,7 @@ bool Bot::assist() {
     const int cell = mem[6] - 1;
     const vec2 c{(cell % 13) * 8 + 4, (cell / 13) * 8 + 4};
     const vec2 p = me.position();
-    if (cheb(p, c) > 16) return false;
+    if (cheb(p, c) > 20) return false;
     if (cheb(p, c) <= 3) {
         // Nothing here any more: clear the call.
         if (enemies.empty()) {

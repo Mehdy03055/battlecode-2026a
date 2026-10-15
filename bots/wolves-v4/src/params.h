@@ -61,3 +61,6 @@
 #ifndef P_LOW_HP_FIGHT
 #define P_LOW_HP_FIGHT 0.45f
 #endif
+#ifndef P_ENGAGE
+#define P_ENGAGE 1.4f
+#endif
