@@ -37,6 +37,11 @@ struct CampView {
     int group;
 };
 
+struct Sighting {
+    vec2 pos;
+    int round;
+};
+
 struct Enemy {
     bc::champion unit;
     vec2 pos;
@@ -72,6 +77,7 @@ private:
     std::vector<CampView> camps;
     std::vector<Enemy> enemies;
     std::vector<bc::champion> visAllies;
+    std::vector<Sighting> sightings;
     std::array<std::uint8_t, 8> mem{};
 
     // Persistent intent.

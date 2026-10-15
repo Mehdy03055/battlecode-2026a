@@ -244,6 +244,11 @@ void Bot::observe() {
             }
         }
     }
+    const auto& enemyHome = bc::map::spawn_region(bc::team::enemy);
+    for (const auto& e : enemies)
+        if (!enemyHome.is_set(e.pos)) sightings.push_back({e.pos, round});
+    sightings.erase(std::remove_if(sightings.begin(), sightings.end(), [&](const Sighting& s) { return round - s.round > P_DANGER_MEMORY; }), sightings.end());
+    if (sightings.size() > 40) sightings.erase(sightings.begin(), sightings.end() - 40);
     visAllies.clear();
     for (const auto& a : bc::vision::champions(bc::team::ally)) {
         try {
@@ -756,6 +761,9 @@ int Bot::pickGroup(bool team, int exclude) {
         // Waiting is idle time; the group stays available for later anyway.
         float score = value * share / (d + kWaitCost * wait + kill + P_OVERHEAD + P_ALTAR_W * std::min(grp.dAltar, 60));
         if (grp.dEnemy + 4 < grp.dHome) score *= 0.75f;
+        // Recently seen enemies nearby: farming there gets us picked off.
+        for (const auto& sgt : sightings)
+            if (cheb(sgt.pos, grp.center) <= 8) { score *= P_DANGER_FACTOR; break; }
         if (g == target) score *= P_STICKY;
         if (score > bestScore) { bestScore = score; best = g; }
     }

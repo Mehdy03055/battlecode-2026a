@@ -70,3 +70,9 @@
 #ifndef P_CAPTURE_PREF
 #define P_CAPTURE_PREF 1
 #endif
+#ifndef P_DANGER_MEMORY
+#define P_DANGER_MEMORY 30
+#endif
+#ifndef P_DANGER_FACTOR
+#define P_DANGER_FACTOR 0.4f
+#endif
