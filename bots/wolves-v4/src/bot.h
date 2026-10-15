@@ -77,7 +77,7 @@ private:
     // Persistent intent.
     int target = -1, lastSelect = -100, stuck = 0, captureGroup = -1;
     int lastGems = 0, lastAnnounce = 0, rallyWait = 0, rallyGroup = -1;
-    bool recovering = false;
+    bool recovering = false, typeKnown = true;
     vec2 lastPos{-1, -1};
 
     void turnInner();

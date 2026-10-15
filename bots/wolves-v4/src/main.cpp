@@ -13,7 +13,7 @@ int main() {
             else
                 bot.turn();
         } catch (const std::exception& error) {
-            std::cout << "bot error: " << error.what() << " round=" << cambc::round_number() << std::endl;
+            std::cout << "bot error: " << error.what() << " in " << g_where << " round=" << cambc::round_number() << std::endl;
         } catch (...) {
             std::cout << "bot error: unknown" << std::endl;
         }

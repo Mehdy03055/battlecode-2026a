@@ -18,3 +18,4 @@ compile_commands.json
 bots/*-dbg/
 bots/tune-*/
 bots/tunebase/
+bots/v4-*/

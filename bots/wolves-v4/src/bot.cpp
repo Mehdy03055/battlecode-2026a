@@ -130,6 +130,7 @@ float Group::aliveStr() const {
 }
 
 void Bot::init() {
+    g_where = "init";
     auto& me = bc::self();
     W = bc::map::width();
     H = bc::map::height();
@@ -178,8 +179,15 @@ void Bot::init() {
     allies = bc::champions(bc::team::ally);
     std::sort(allies.begin(), allies.end(), [](const auto& a, const auto& b) { return handleId(a) < handleId(b); });
     bodies = int(allies.size());
+    // An ally standing in a bush is not visible: its type is filled in later.
     for (int i = 0; i < bodies; ++i) {
-        allyTypes.push_back(allies[i].champion_name());
+        CT t = CT::issac;
+        try {
+            t = allies[i].champion_name();
+        } catch (const std::exception&) {
+            typeKnown = false;
+        }
+        allyTypes.push_back(t);
         if (allies[i] == me) rank = i;
     }
     me.set_priority(20 - rank);
@@ -207,6 +215,7 @@ void Bot::announceCapture(int group) {
 }
 
 void Bot::observe() {
+    g_where = "observe";
     auto& me = bc::self();
     const auto pos = me.position();
     visible = bc::vision::visible_tiles();
@@ -220,12 +229,30 @@ void Bot::observe() {
     }
     enemies.clear();
     for (const auto& e : bc::vision::champions(bc::team::enemy)) {
-        if (!e.is_alive()) continue;
-        enemies.push_back({e, e.position(), e.health(), e.max_health(), e.strength(), e.focus(), e.attack_range(), int(e.gem_count())});
+        try {
+            if (!e.is_alive()) continue;
+            enemies.push_back({e, e.position(), e.health(), e.max_health(), e.strength(), e.focus(), e.attack_range(), int(e.gem_count())});
+        } catch (const std::exception&) {}
+    }
+    if (!typeKnown) {
+        typeKnown = true;
+        for (int i = 0; i < bodies; ++i) {
+            try {
+                allyTypes[i] = allies[i].champion_name();
+            } catch (const std::exception&) {
+                typeKnown = false;
+            }
+        }
     }
     visAllies.clear();
-    for (const auto& a : bc::vision::champions(bc::team::ally))
-        if (a.is_alive() && !(a == me)) visAllies.push_back(a);
+    for (const auto& a : bc::vision::champions(bc::team::ally)) {
+        try {
+            if (a.is_alive() && !(a == me)) {
+                (void)a.focus();
+                visAllies.push_back(a);
+            }
+        } catch (const std::exception&) {}
+    }
     bc::shared_memory.read(0, std::span{mem});
 
     // Capture announcements fix respawn timers outside vision.
@@ -277,6 +304,7 @@ void Bot::observe() {
 }
 
 void Bot::refresh() {
+    g_where = "refresh";
     for (auto& c : camps) c.hp = c.unit.is_visible() ? c.unit.health() : 0.0f;
     for (auto& e : enemies) e.hp = e.unit.is_visible() ? e.unit.health() : 0.0f;
     camps.erase(std::remove_if(camps.begin(), camps.end(), [](const auto& c) { return c.hp <= 0; }), camps.end());
@@ -284,6 +312,7 @@ void Bot::refresh() {
 }
 
 void Bot::shop() {
+    g_where = "shop";
     auto& me = bc::self();
     if (me.gold_count() < 30) return;
     // Emblem passives only arrive with five shards; afterwards power emblems
@@ -340,6 +369,7 @@ float Bot::tileDanger(vec2 p) const {
 }
 
 bool Bot::stepTo(const bc::bitboard& goalsIn, bool allowDash, bool safe) {
+    g_where = "stepTo";
     auto& me = bc::self();
     if (bc::fuel_remaining() < 15000) return false;
     const vec2 p = me.position();
@@ -404,6 +434,7 @@ bool Bot::stepTo(const bc::bitboard& goalsIn, bool allowDash, bool safe) {
 }
 
 bool Bot::basicAttack() {
+    g_where = "basicAttack";
     auto& me = bc::self();
     if (!me.can_attack()) return false;
     const vec2 p = me.position();
@@ -466,6 +497,7 @@ bool Bot::basicAttack() {
 }
 
 bool Bot::castAbilities(bool enemiesFirst) {
+    g_where = "castAbilities";
     auto& me = bc::self();
     if (!me.can_cast() || bc::fuel_remaining() < 10000) return false;
     const vec2 p = me.position();
@@ -535,7 +567,7 @@ bool Bot::castAbilities(bool enemiesFirst) {
             }
         } else if (a.is_heal()) {
             for (const auto& ally : visAllies) {
-                if (cheb(p, ally.position()) > range) continue;
+                if (!ally.is_visible() || cheb(p, ally.position()) > range) continue;
                 const float missing = ally.max_health() - ally.health();
                 const float v = std::min(missing, a.heal_amount());
                 if (v > bestValue && missing > a.heal_amount() * 0.5f) {
@@ -587,6 +619,7 @@ bool Bot::usable(int g) const {
 // the assumed party. Dangerous groups assume the strongest available allies
 // join until the tank survives; farm() then rallies before waking it.
 int Bot::pickTarget(bool force) {
+    g_where = "pickTarget";
     auto& me = bc::self();
     if (!force && target >= 0 && usable(target) && round - lastSelect < 6) return target;
     lastSelect = round;
@@ -672,6 +705,7 @@ int Bot::pickTarget(bool force) {
 }
 
 bool Bot::capture(int g) {
+    g_where = "capture";
     mode = "capture";
     auto& me = bc::self();
     const vec2 p = me.position();
@@ -712,6 +746,7 @@ bool Bot::capture(int g) {
 }
 
 bool Bot::farm(int g) {
+    g_where = "farm";
     auto& me = bc::self();
     auto& grp = groups[g];
     const vec2 p = me.position();
@@ -811,6 +846,7 @@ bool Bot::farm(int g) {
 }
 
 bool Bot::deposit() {
+    g_where = "deposit";
     mode = "deposit";
     auto& me = bc::self();
     const vec2 p = me.position();
@@ -845,6 +881,7 @@ bool Bot::deposit() {
 }
 
 bool Bot::retreat() {
+    g_where = "retreat";
     mode = "retreat";
     auto& me = bc::self();
     const vec2 p = me.position();
@@ -871,6 +908,7 @@ bool Bot::retreat() {
 // Lanchester-style local balance: total damage per turn times total health,
 // counting spells as focus-scaled burst every eight turns.
 bool Bot::fightEnemies() {
+    g_where = "fightEnemies";
     auto& me = bc::self();
     if (enemies.empty()) return false;
     const vec2 p = me.position();
@@ -938,6 +976,7 @@ bool Bot::fightEnemies() {
 
 // Join a fight an ally announced nearby when healthy and not carrying much.
 bool Bot::assist() {
+    g_where = "assist";
     auto& me = bc::self();
     if (!mem[6] || me.gem_count() >= 44 || me.health() < me.max_health() * 0.55f) return false;
     const int cell = mem[6] - 1;
@@ -974,6 +1013,7 @@ void Bot::turn() {
 }
 
 void Bot::turnInner() {
+    g_where = "turnInner";
     auto& me = bc::self();
     round = int(bc::round_number());
     walked = false;

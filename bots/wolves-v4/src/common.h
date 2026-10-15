@@ -14,3 +14,6 @@ inline bc::bitboard around(vec2 p, int radius) {
     b.draw_chebyshev(p, float(radius));
     return b;
 }
+
+// Last entered routine, reported when a turn throws.
+inline const char* g_where = "";

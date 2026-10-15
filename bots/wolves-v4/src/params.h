@@ -52,3 +52,6 @@
 #ifndef P_GEMLESS
 #define P_GEMLESS 0.805f
 #endif
+#ifndef P_DRAFT_MODE
+#define P_DRAFT_MODE 1
+#endif
