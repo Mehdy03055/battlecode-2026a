@@ -311,30 +311,49 @@ void Bot::refresh() {
     enemies.erase(std::remove_if(enemies.begin(), enemies.end(), [](const auto& e) { return e.hp <= 0; }), enemies.end());
 }
 
+// Build orders copied from the top teams' purchases: main-stat power emblems,
+// one durability-health emblem early (less damage, more health for fights)
+// and power-health on frontliners. Each step is five shards (an emblem).
 void Bot::shop() {
     g_where = "shop";
     auto& me = bc::self();
     if (me.gold_count() < 30) return;
-    // Emblem passives only arrive with five shards; afterwards power emblems
-    // give the most stats. Every family adds the champion's main stat.
-    std::vector<int> families;
-    if (isVarg) families = {4, 2, 0};
-    else if (type == CT::tavi) families = {0, 4};
-    else if (focusMain) families = {0, 4};
-    else families = {4, 0};
+    enum { MON = 0, POW = 1, DUR = 2, TRE = 3, JUN = 4, HOM = 5, BRU = 6 };
+    enum { STR = 0, FOC = 1, HP = 2 };
+    struct Step { int family, stat; };
+    std::vector<Step> plan, tail;
+    switch (type) {
+    case CT::varg: plan = {{JUN, STR}, {DUR, HP}, {POW, STR}}; tail = {{POW, STR}, {POW, STR}, {POW, HP}}; break;
+    case CT::issac: case CT::vendetta: case CT::marcella:
+        plan = {{POW, STR}, {DUR, HP}, {JUN, STR}}; tail = {{POW, STR}, {POW, STR}, {POW, HP}}; break;
+    case CT::ryth: plan = {{POW, STR}, {DUR, HP}, {POW, HP}}; tail = {{POW, STR}, {POW, HP}}; break;
+    case CT::ren: plan = {{POW, FOC}, {DUR, HP}}; tail = {{POW, FOC}, {POW, FOC}, {POW, HP}}; break;
+    case CT::tavi: plan = {{MON, STR}, {POW, STR}, {DUR, HP}}; tail = {{POW, STR}, {POW, FOC}}; break;
+    case CT::willow: case CT::vesper_vale: plan = {{POW, STR}, {DUR, HP}}; tail = {{POW, STR}}; break;
+    default: plan = {{POW, FOC}, {DUR, HP}}; tail = {{POW, FOC}, {POW, FOC}, {POW, HP}}; break;
+    }
     const auto counts = me.item_count();
-    std::array<int, 6> owned{};
-    for (int f = 0; f < 6; ++f)
-        owned[f] = int(counts[shardFor(f, focusMain)]) + 5 * int(counts[emblemFor(f, focusMain)]);
+    auto shard = [](int f, int st) { return bc::item_type(std::uint32_t(f * 6 + st * 2)); };
+    auto emblem = [](int f, int st) { return bc::item_type(std::uint32_t(f * 6 + st * 2 + 1)); };
+    std::array<int, 21> owned{};
+    for (int f = 0; f < 7; ++f)
+        for (int st = 0; st < 3; ++st)
+            owned[f * 3 + st] = int(counts[shard(f, st)]) + 5 * int(counts[emblem(f, st)]);
     int gold = int(me.gold_count());
     for (int guard = 0; guard < 60 && gold >= 30; ++guard) {
-        int family = 1;
-        for (int f : families)
-            if (owned[f] < 5) { family = f; break; }
-        const auto item = shardFor(family, focusMain);
+        std::array<int, 21> required{};
+        int pick = -1;
+        for (int i = 0; pick < 0 && i < 40; ++i) {
+            const Step st = i < int(plan.size()) ? plan[i] : tail[(i - plan.size()) % tail.size()];
+            const int k = st.family * 3 + st.stat;
+            required[k] += 5;
+            if (owned[k] < required[k]) pick = k;
+        }
+        if (pick < 0) return;
+        const auto item = shard(pick / 3, pick % 3);
         if (!me.can_buy(item)) return;
         me.buy(item);
-        ++owned[family];
+        ++owned[pick];
         gold -= 30;
         if (bc::fuel_remaining() < 15000) return;
     }
@@ -991,33 +1010,40 @@ bool Bot::fightEnemies() {
         bc::shared_memory.write(6, std::span{&cell, 1});
     }
     const int gems = int(me.gem_count());
-    if (ratio >= P_ENGAGE || (killable && ratio >= 0.8f)) {
+    // In contact: an enemy can hit us next turn. Commit fully unless clearly
+    // beaten; backing off under fire only hands out free damage.
+    bool contact = false;
+    for (const auto& e : enemies)
+        if (cheb(p, e.pos) <= e.range + 1) contact = true;
+    const bool beaten = ratio < P_BREAK || me.health() < me.max_health() * 0.25f;
+    if ((contact && !beaten) || ratio >= P_ENGAGE || (killable && ratio >= 0.8f)) {
         castAbilities(true);
-        if (basicAttack()) return true;
-        if (weakest >= 0 && (gems < 44 || ratio >= 2.0f)) {
+        if (basicAttack()) {
+            castAbilities(true);
+            return true;
+        }
+        if (weakest >= 0 && (gems < 44 || ratio >= 2.0f || contact)) {
             stepTo(around(enemies[weakest].pos, me.attack_range()), true, false);
             basicAttack();
             castAbilities(true);
             return true;
         }
-        return false;
+        return contact;
     }
-    // Not dominant: hit what is in range, otherwise fall back on allies.
-    const bool cast = castAbilities(true);
-    const bool hit = basicAttack();
-    if (ratio >= 0.8f && gems < 44) return cast || hit;
-    if (closestD <= enemies[closest].range + 3) {
+    if (contact || closestD <= enemies[closest].range + 3) {
+        // Beaten or not dominant while closing in: leave decisively.
         mode = "flee";
+        const bool cast = castAbilities(true);
         bc::bitboard refuge;
         refuge.clear();
         for (const auto& a : visAllies)
             if (cheb(a.position(), enemies[closest].pos) > cheb(p, enemies[closest].pos)) refuge |= around(a.position(), 1);
         refuge &= ~terrain;
-        if (refuge.is_empty()) refuge = homeTiles;
-        if (!stepTo(refuge, true, true) && !hit) basicAttack();
+        if (refuge.is_empty() || beaten) refuge = homeTiles;
+        if (!stepTo(refuge, true, true) && !cast) basicAttack();
         return true;
     }
-    return cast || hit;
+    return false;
 }
 
 // Join a fight an ally announced nearby when healthy and not carrying much.

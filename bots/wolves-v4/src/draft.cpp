@@ -21,9 +21,9 @@ std::vector<D> preferred() {
         else if (w == 80 && h == 80 && groups == 30) order = {D::cassi_and_issac, D::varg, D::vendetta};
         else if (w == 40 && h == 40 && groups == 16) order = {D::cassi_and_issac, D::ren, D::ryth, D::stellar};
         else if (w == 90 && h == 30 && groups == 42) order = {D::cassi_and_issac, D::ren, D::stellar, D::varg, D::tavi};
-        else if (w == 50 && h == 50 && groups == 22) order = {D::cassi_and_issac, D::varg, D::ren, D::ryth, D::vendetta};
+        else if (w == 50 && h == 50 && groups == 22) order = {D::cassi_and_issac, D::varg, D::stellar, D::tavi, D::ren};
         else if (w == 31 && h == 31 && groups == 8) order = {D::cassi_and_issac, D::stellar, D::ren};
-        else if (w == 50 && h == 50 && groups == 9) order = {D::cassi_and_issac, D::varg, D::vendetta, D::willow};
+        else if (w == 50 && h == 50 && groups == 9) order = {D::cassi_and_issac, D::varg, D::stellar, D::tavi};
     }
     // General order: two bodies first, then packed-camp clearers and stunners.
     const std::vector<D> general{D::cassi_and_issac, D::varg, D::stellar, D::tavi, D::ren,

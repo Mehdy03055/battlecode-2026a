@@ -19,3 +19,5 @@ bots/*-dbg/
 bots/tune-*/
 bots/tunebase/
 bots/v4-*/
+bots/brawler/
+bots/v6ref/

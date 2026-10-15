@@ -38,7 +38,7 @@
 #define P_FULL_KILL 5.0f
 #endif
 #ifndef P_TANK_MARGIN
-#define P_TANK_MARGIN 1.36f
+#define P_TANK_MARGIN 1.0f
 #endif
 #ifndef P_RALLY_MAX
 #define P_RALLY_MAX 8
@@ -63,4 +63,7 @@
 #endif
 #ifndef P_ENGAGE
 #define P_ENGAGE 1.4f
+#endif
+#ifndef P_BREAK
+#define P_BREAK 0.55f
 #endif
