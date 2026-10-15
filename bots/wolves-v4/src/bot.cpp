@@ -790,7 +790,10 @@ bool Bot::capture(int g) {
         if (a.is_recalling() || a.is_submitting_gems()) continue;
         // Capturing idles a body for five turns and starts a deposit trip:
         // prefer Tavi (shops on the spot), carriers, then ranged champions.
-        auto pref = [](CT t, int gems) { return (t == CT::tavi ? 3 : 0) + (gems > 0 ? 2 : 0) + (isRangedType(t) ? 1 : 0); };
+        auto pref = [](CT t, int gems) {
+            if (P_CAPTURE_PREF == 1) return (t == CT::varg ? 4 : 0) + (t == CT::tavi ? 3 : 0) + (gems > 0 ? 2 : 0);
+            return (t == CT::tavi ? 3 : 0) + (gems > 0 ? 2 : 0) + (isRangedType(t) ? 1 : 0);
+        };
         const int mine = pref(type, int(me.gem_count())), theirs = pref(a.champion_name(), int(a.gem_count()));
         if (d + 2 < myD || (d <= myD + 2 && theirs > mine) || (d < myD && theirs == mine)) return false;
     }

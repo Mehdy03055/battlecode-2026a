@@ -67,3 +67,6 @@
 #ifndef P_BREAK
 #define P_BREAK 0.55f
 #endif
+#ifndef P_CAPTURE_PREF
+#define P_CAPTURE_PREF 1
+#endif
