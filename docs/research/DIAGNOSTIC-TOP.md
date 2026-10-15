@@ -36,9 +36,14 @@ Rappel important : les matchs serveur sont **déterministes** et toujours joués
 | wolves-v4 (v11) | v11 | 0/60 | 7,8 | 1,2 | |
 | wolves-v17 | v13 | 5/60 | 8,9 | 1,4 | soutien d'un allié engagé |
 | wolves-v19 | v14 | 4/60 | 7,8 | 1,6 | fuite si combat perdu, pas de camps sous le feu, pas de recall sous le feu |
-| wolves-v22 | v15 (lot A) | 3/30 | **6,8** | **2,1** | fuite à moins de 30 % PV |
+| wolves-v22 | v15 (lot A) | 3/30 | 6,8 | 2,1 | fuite à moins de 30 % PV |
+| wolves-v31 | v17 | **5/55** | **5,9** | **2,7** | v25 (appels d'aide, hystérésis) + fuite à 40 %, abandon de capture menacée, dépôt après chaque capture |
 
 Sur le lot A (cartes de combat + expanse) : morts 10,4 → 9,1 → 6,8, kills 1,6 → 2,1, corners 14 → 8 morts.
+
+## Dépôts
+
+Le top dépose après chaque capture (22–48 gemmes) sur toutes les cartes sauf rows ; nous attendions 60–120 gemmes et les perdions en mourant (collision : 0,8 dépôt par partie). v31 dépose dès 44 gemmes, ou dès 22 si l'autel est à moins de 30 cases ; v32 garde les gros sacs sur expanse, qui est une course sans combat.
 
 ## Ce qui reste
 

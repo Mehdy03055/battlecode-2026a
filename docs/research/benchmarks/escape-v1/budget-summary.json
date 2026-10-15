@@ -1,0 +1,296 @@
+{
+  "matches": [
+    {
+      "map": "collision",
+      "side": "A",
+      "own": {
+        "Yielded": 3507,
+        "FuelExhausted": 0
+      },
+      "own_rollovers": 1,
+      "opponent": {
+        "Yielded": 3507,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0
+    },
+    {
+      "map": "collision",
+      "side": "B",
+      "own": {
+        "Yielded": 3878,
+        "FuelExhausted": 0
+      },
+      "own_rollovers": 1,
+      "opponent": {
+        "Yielded": 3878,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 1
+    },
+    {
+      "map": "corners",
+      "side": "A",
+      "own": {
+        "Yielded": 5214,
+        "FuelExhausted": 0
+      },
+      "own_rollovers": 15,
+      "opponent": {
+        "Yielded": 5217,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 13
+    },
+    {
+      "map": "corners",
+      "side": "B",
+      "own": {
+        "Yielded": 3959,
+        "FuelExhausted": 0
+      },
+      "own_rollovers": 21,
+      "opponent": {
+        "Yielded": 3969,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 10
+    },
+    {
+      "map": "elkring",
+      "side": "A",
+      "own": {
+        "Yielded": 4943,
+        "FuelExhausted": 0
+      },
+      "own_rollovers": 0,
+      "opponent": {
+        "Yielded": 4944,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0
+    },
+    {
+      "map": "elkring",
+      "side": "B",
+      "own": {
+        "Yielded": 4606,
+        "FuelExhausted": 0
+      },
+      "own_rollovers": 0,
+      "opponent": {
+        "Yielded": 4605,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0
+    },
+    {
+      "map": "expanse",
+      "side": "A",
+      "own": {
+        "Yielded": 1465,
+        "FuelExhausted": 0
+      },
+      "own_rollovers": 4,
+      "opponent": {
+        "Yielded": 1466,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 4
+    },
+    {
+      "map": "expanse",
+      "side": "B",
+      "own": {
+        "Yielded": 1533,
+        "FuelExhausted": 0
+      },
+      "own_rollovers": 4,
+      "opponent": {
+        "Yielded": 1533,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 4
+    },
+    {
+      "map": "interlock",
+      "side": "A",
+      "own": {
+        "Yielded": 4356,
+        "FuelExhausted": 0
+      },
+      "own_rollovers": 0,
+      "opponent": {
+        "Yielded": 4357,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0
+    },
+    {
+      "map": "interlock",
+      "side": "B",
+      "own": {
+        "Yielded": 3027,
+        "FuelExhausted": 0
+      },
+      "own_rollovers": 0,
+      "opponent": {
+        "Yielded": 3025,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 2
+    },
+    {
+      "map": "lanes",
+      "side": "A",
+      "own": {
+        "Yielded": 4128,
+        "FuelExhausted": 0
+      },
+      "own_rollovers": 11,
+      "opponent": {
+        "Yielded": 4128,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 12
+    },
+    {
+      "map": "lanes",
+      "side": "B",
+      "own": {
+        "Yielded": 5400,
+        "FuelExhausted": 0
+      },
+      "own_rollovers": 23,
+      "opponent": {
+        "Yielded": 5415,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 8
+    },
+    {
+      "map": "monolith",
+      "side": "A",
+      "own": {
+        "Yielded": 2603,
+        "FuelExhausted": 0
+      },
+      "own_rollovers": 6,
+      "opponent": {
+        "Yielded": 2603,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 6
+    },
+    {
+      "map": "monolith",
+      "side": "B",
+      "own": {
+        "Yielded": 3482,
+        "FuelExhausted": 0
+      },
+      "own_rollovers": 6,
+      "opponent": {
+        "Yielded": 3482,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 6
+    },
+    {
+      "map": "packs",
+      "side": "A",
+      "own": {
+        "Yielded": 4390,
+        "FuelExhausted": 0
+      },
+      "own_rollovers": 0,
+      "opponent": {
+        "Yielded": 4390,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0
+    },
+    {
+      "map": "packs",
+      "side": "B",
+      "own": {
+        "Yielded": 3370,
+        "FuelExhausted": 0
+      },
+      "own_rollovers": 0,
+      "opponent": {
+        "Yielded": 3371,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0
+    },
+    {
+      "map": "rows",
+      "side": "A",
+      "own": {
+        "Yielded": 2009,
+        "FuelExhausted": 0
+      },
+      "own_rollovers": 0,
+      "opponent": {
+        "Yielded": 2010,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0
+    },
+    {
+      "map": "rows",
+      "side": "B",
+      "own": {
+        "Yielded": 2010,
+        "FuelExhausted": 0
+      },
+      "own_rollovers": 0,
+      "opponent": {
+        "Yielded": 2009,
+        "FuelExhausted": 0
+      },
+      "opponent_rollovers": 0
+    }
+  ],
+  "own": {
+    "Yielded": 63880,
+    "FuelExhausted": 0,
+    "rollovers": 92
+  },
+  "server_v17": {
+    "Yielded": 63909,
+    "FuelExhausted": 0,
+    "rollovers": 66
+  },
+  "provenance": {
+    "method": "Installed official Cambridge Battlecode visualiser WASM and JS snapshot decoders, invoked offline; binary replay format not reimplemented.",
+    "engine_version": "v0_0_1",
+    "cli_version": "cambc 2.1.6",
+    "cli_sha256": "f5337a197952b9fe83ee43f7d3d76eaf8506c54575531cc33713f971bde2b734",
+    "engine_sha256": "ce302dc6666ae43592f6936e572bc4baca92a345bff13ef7f986609ac666a0dc",
+    "wrapper_source_sha256": "d66281016cdcb96f4a7b2621f3a023c37c54123f2ef2f7da0caac8845da1d5ae",
+    "snapshot_decoder_sha256": "25219b647bffbb781aed2567546341e2f78ace9946a716c2943e06b525a1d379",
+    "adapter_sha256": "e920832681264a7512919767163c5149aa63bf8c3a72cad47ba9d8c63cd96dd4",
+    "asset_directory": "/Users/mohameddiawara/Library/Caches/cambc/assets/b23edfda0f3c43d8b486771fb4a79fa8181fe47de8cf0c13169ffa620b455a84/visualiser/assets",
+    "end_turn_decoding": {
+      "official_reason_enum": {
+        "Yielded": 0,
+        "FuelExhausted": 1
+      },
+      "official_step_kinds": {
+        "end_turn": 8,
+        "turn_rollover": 26
+      },
+      "guard": "Named and reverse enum mappings and step labels checked against installed official decoder; unknown/missing end-turn reasons rejected."
+    },
+    "licence_notice": "No general engine/visualiser licence was found in this installed CLI asset bundle. This helper does not redistribute those assets. The bundled SDK LICENSE-LLVM.txt concerns LLVM material; it is not treated as a licence for the game engine.",
+    "round_sampling": "Last sampled phase boundary in each game round. Death/deposit/capture/end-turn events observed at every official replayNext microstep. Deaths count bodies, including linked Cassi/Issac."
+  },
+  "rollover_periods": {
+    "own-later": 48,
+    "opponent-later": 22,
+    "own-startup": 44,
+    "opponent-startup": 44
+  }
+}
