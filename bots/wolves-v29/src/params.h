@@ -1,0 +1,111 @@
+#pragma once
+// Tunable constants. A tuning run drops a tune.h next to this file.
+#if __has_include("tune.h")
+#include "tune.h"
+#endif
+
+#ifndef P_WAIT_COST
+#define P_WAIT_COST 1.7f
+#endif
+#ifndef P_DEP_GEMS
+#define P_DEP_GEMS 120
+#endif
+#ifndef P_DEP_NEAR
+#define P_DEP_NEAR 5
+#endif
+#ifndef P_DEP_MID_GEMS
+#define P_DEP_MID_GEMS 60
+#endif
+#ifndef P_DEP_MID_DIST
+#define P_DEP_MID_DIST 15
+#endif
+#ifndef P_SHOP_GOLD
+#define P_SHOP_GOLD 150
+#endif
+#ifndef P_LOW_HP
+#define P_LOW_HP 0.55f
+#endif
+#ifndef P_GOLD_W
+#define P_GOLD_W 0.1875f
+#endif
+#ifndef P_ALTAR_W
+#define P_ALTAR_W 0.3f
+#endif
+#ifndef P_STICKY
+#define P_STICKY 1.25f
+#endif
+#ifndef P_FULL_KILL
+#define P_FULL_KILL 5.0f
+#endif
+#ifndef P_TANK_MARGIN
+#define P_TANK_MARGIN 1.0f
+#endif
+#ifndef P_RALLY_MAX
+#define P_RALLY_MAX 8
+#endif
+#ifndef P_SPLASH
+#define P_SPLASH 2.0f
+#endif
+#ifndef P_OVERHEAD
+#define P_OVERHEAD 4.0f
+#endif
+#ifndef P_GEMLESS
+#define P_GEMLESS 0.6038f
+#endif
+#ifndef P_DRAFT_MODE
+#define P_DRAFT_MODE 1
+#endif
+#ifndef P_SQUAD
+#define P_SQUAD 0
+#endif
+#ifndef P_LOW_HP_FIGHT
+#define P_LOW_HP_FIGHT 0.45f
+#endif
+#ifndef P_ENGAGE
+#define P_ENGAGE 1.4f
+#endif
+#ifndef P_BREAK
+#define P_BREAK 0.55f
+#endif
+#ifndef P_CAPTURE_PREF
+#define P_CAPTURE_PREF 1
+#endif
+#ifndef P_DANGER_MEMORY
+#define P_DANGER_MEMORY 30
+#endif
+#ifndef P_DANGER_FACTOR
+#define P_DANGER_FACTOR 0.4f
+#endif
+#ifndef P_LONE_FACTOR
+#define P_LONE_FACTOR 1.0f
+#endif
+#ifndef P_FIGHT_LOG
+#define P_FIGHT_LOG 1
+#endif
+#ifndef P_LOW_HP_VARG
+#define P_LOW_HP_VARG 0.7f
+#endif
+#ifndef P_CASSI_FOLLOW
+#define P_CASSI_FOLLOW 1
+#endif
+#ifndef P_SUPPORT
+#define P_SUPPORT 0.7f
+#endif
+#ifndef P_SUPPORT_RAD
+#define P_SUPPORT_RAD 9
+#endif
+#ifndef P_DIVE
+#define P_DIVE 1.0f
+#endif
+#ifndef P_CAUGHT_FLEE
+#define P_CAUGHT_FLEE 0.6f
+#endif
+#ifndef P_ESCAPE_HP
+#define P_ESCAPE_HP 0.3f
+#endif
+#ifndef P_AVOID_ROUNDS
+#define P_AVOID_ROUNDS 10
+#endif
+#ifndef P_AVOID_RAD
+#define P_AVOID_RAD 8
+#endif
