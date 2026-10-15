@@ -1,0 +1,146 @@
+{
+  "inputs_stable": true,
+  "executed": 1008,
+  "expected": 1008,
+  "candidate": "wolves-v13",
+  "splits": {
+    "all": {
+      "wins": 804,
+      "games": 1008,
+      "clean_wins": 768,
+      "clean_games": 957,
+      "faults": 0,
+      "logged_errors": 7,
+      "per_map": {
+        "collision": {
+          "wins": 100,
+          "games": 112
+        },
+        "corners": {
+          "wins": 63,
+          "games": 112
+        },
+        "elkring": {
+          "wins": 82,
+          "games": 112
+        },
+        "expanse": {
+          "wins": 107,
+          "games": 112
+        },
+        "interlock": {
+          "wins": 86,
+          "games": 112
+        },
+        "lanes": {
+          "wins": 76,
+          "games": 112
+        },
+        "monolith": {
+          "wins": 100,
+          "games": 112
+        },
+        "packs": {
+          "wins": 81,
+          "games": 112
+        },
+        "rows": {
+          "wins": 109,
+          "games": 112
+        }
+      }
+    },
+    "training": {
+      "wins": 600,
+      "games": 756,
+      "clean_wins": 577,
+      "clean_games": 722,
+      "faults": 0,
+      "logged_errors": 5,
+      "per_map": {
+        "collision": {
+          "wins": 72,
+          "games": 84
+        },
+        "corners": {
+          "wins": 46,
+          "games": 84
+        },
+        "elkring": {
+          "wins": 61,
+          "games": 84
+        },
+        "expanse": {
+          "wins": 79,
+          "games": 84
+        },
+        "interlock": {
+          "wins": 69,
+          "games": 84
+        },
+        "lanes": {
+          "wins": 54,
+          "games": 84
+        },
+        "monolith": {
+          "wins": 73,
+          "games": 84
+        },
+        "packs": {
+          "wins": 64,
+          "games": 84
+        },
+        "rows": {
+          "wins": 82,
+          "games": 84
+        }
+      }
+    },
+    "validation": {
+      "wins": 204,
+      "games": 252,
+      "clean_wins": 191,
+      "clean_games": 235,
+      "faults": 0,
+      "logged_errors": 2,
+      "per_map": {
+        "collision": {
+          "wins": 28,
+          "games": 28
+        },
+        "corners": {
+          "wins": 17,
+          "games": 28
+        },
+        "elkring": {
+          "wins": 21,
+          "games": 28
+        },
+        "expanse": {
+          "wins": 28,
+          "games": 28
+        },
+        "interlock": {
+          "wins": 17,
+          "games": 28
+        },
+        "lanes": {
+          "wins": 22,
+          "games": 28
+        },
+        "monolith": {
+          "wins": 27,
+          "games": 28
+        },
+        "packs": {
+          "wins": 17,
+          "games": 28
+        },
+        "rows": {
+          "wins": 27,
+          "games": 28
+        }
+      }
+    }
+  }
+}

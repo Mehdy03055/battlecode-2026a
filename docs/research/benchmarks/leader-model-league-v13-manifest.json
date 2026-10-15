@@ -1,0 +1,3837 @@
+{
+  "candidate": "wolves-v13",
+  "source_sha256": "445131278e2591cfd2e65429022704010c666db31639a43739ae189cfeed7dde",
+  "injected_wasm_sha256": "6bee6a973781af04c44cc0026ded482126cf69c145abd44878deaeaa8065df18",
+  "original_league_manifest_sha256": "54a123f86a1fa8f52cd7443feb442eb82b1e7a514b4b236b4125ff97796793c7",
+  "expected_matches": 1008,
+  "warning": "Synthetic local policies using public observed drafts. NOT private leader code; NOT evidence of wins against actual leaders.",
+  "models": [
+    {
+      "name": "league-economic-0-0",
+      "family": "economic",
+      "observed_draft_team": "Intercontinental Fish",
+      "profile": 0,
+      "split": "training",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "46658a4f8bf0edb58e8b34177066b5d5def51415c09478b743df2e50b53dc9f2",
+      "draft_picks_by_map": {
+        "collision": [
+          8,
+          4,
+          3
+        ],
+        "corners": [
+          8,
+          4,
+          3,
+          0,
+          9
+        ],
+        "elkring": [
+          8,
+          4,
+          3,
+          0,
+          9
+        ],
+        "expanse": [
+          3,
+          4,
+          9
+        ],
+        "interlock": [
+          8,
+          4,
+          3,
+          0
+        ],
+        "lanes": [
+          3,
+          4,
+          9,
+          8,
+          0
+        ],
+        "monolith": [
+          8,
+          4,
+          3,
+          0,
+          9
+        ],
+        "packs": [
+          8,
+          4,
+          3
+        ],
+        "rows": [
+          3,
+          4,
+          9,
+          8
+        ]
+      }
+    },
+    {
+      "name": "league-economic-0-1",
+      "family": "economic",
+      "observed_draft_team": "Intercontinental Fish",
+      "profile": 1,
+      "split": "training",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "aa288d3bdb376d8cb7ccf72d6d68ebafc1332999ddff2e69a79ea8e5d793b2f0",
+      "draft_picks_by_map": {
+        "collision": [
+          8,
+          4,
+          3
+        ],
+        "corners": [
+          8,
+          4,
+          3,
+          0,
+          9
+        ],
+        "elkring": [
+          8,
+          4,
+          3,
+          0,
+          9
+        ],
+        "expanse": [
+          3,
+          4,
+          9
+        ],
+        "interlock": [
+          8,
+          4,
+          3,
+          0
+        ],
+        "lanes": [
+          3,
+          4,
+          9,
+          8,
+          0
+        ],
+        "monolith": [
+          8,
+          4,
+          3,
+          0,
+          9
+        ],
+        "packs": [
+          8,
+          4,
+          3
+        ],
+        "rows": [
+          3,
+          4,
+          9,
+          8
+        ]
+      }
+    },
+    {
+      "name": "league-economic-0-2",
+      "family": "economic",
+      "observed_draft_team": "Intercontinental Fish",
+      "profile": 2,
+      "split": "training",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "ef3b2e820ca1029a6af4204a0af38c5ae73f8de16f969f8d60c5910eb118b47c",
+      "draft_picks_by_map": {
+        "collision": [
+          8,
+          4,
+          3
+        ],
+        "corners": [
+          8,
+          4,
+          3,
+          0,
+          9
+        ],
+        "elkring": [
+          8,
+          4,
+          3,
+          0,
+          9
+        ],
+        "expanse": [
+          3,
+          4,
+          9
+        ],
+        "interlock": [
+          8,
+          4,
+          3,
+          0
+        ],
+        "lanes": [
+          3,
+          4,
+          9,
+          8,
+          0
+        ],
+        "monolith": [
+          8,
+          4,
+          3,
+          0,
+          9
+        ],
+        "packs": [
+          8,
+          4,
+          3
+        ],
+        "rows": [
+          3,
+          4,
+          9,
+          8
+        ]
+      }
+    },
+    {
+      "name": "league-economic-0-3",
+      "family": "economic",
+      "observed_draft_team": "Intercontinental Fish",
+      "profile": 3,
+      "split": "validation",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "12c67205ac00614fc3563e21d05e540724d5e784e78706b1e2a8bc3857cb4771",
+      "draft_picks_by_map": {
+        "collision": [
+          8,
+          4,
+          3
+        ],
+        "corners": [
+          8,
+          4,
+          3,
+          0,
+          9
+        ],
+        "elkring": [
+          8,
+          4,
+          3,
+          0,
+          9
+        ],
+        "expanse": [
+          3,
+          4,
+          9
+        ],
+        "interlock": [
+          8,
+          4,
+          3,
+          0
+        ],
+        "lanes": [
+          3,
+          4,
+          9,
+          8,
+          0
+        ],
+        "monolith": [
+          8,
+          4,
+          3,
+          0,
+          9
+        ],
+        "packs": [
+          8,
+          4,
+          3
+        ],
+        "rows": [
+          3,
+          4,
+          9,
+          8
+        ]
+      }
+    },
+    {
+      "name": "league-economic-1-0",
+      "family": "economic",
+      "observed_draft_team": "Mite",
+      "profile": 0,
+      "split": "training",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "83b2da095bd6a30ea97a11a558114ef796294f16c4d49f7e8e61b4118874725f",
+      "draft_picks_by_map": {
+        "collision": [
+          9,
+          0,
+          3
+        ],
+        "corners": [
+          9,
+          4,
+          3,
+          0,
+          8
+        ],
+        "elkring": [
+          9,
+          4,
+          3,
+          0,
+          8
+        ],
+        "expanse": [
+          8,
+          4,
+          3
+        ],
+        "interlock": [
+          9,
+          0,
+          3,
+          8
+        ],
+        "lanes": [
+          9,
+          4,
+          3,
+          10,
+          8
+        ],
+        "monolith": [
+          9,
+          4,
+          3,
+          0,
+          8
+        ],
+        "packs": [
+          8,
+          4,
+          3
+        ],
+        "rows": [
+          9,
+          0,
+          3,
+          8
+        ]
+      }
+    },
+    {
+      "name": "league-economic-1-1",
+      "family": "economic",
+      "observed_draft_team": "Mite",
+      "profile": 1,
+      "split": "training",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "9fc451914c187bac69e4d9b5d62b9271a97213e7b480ef3c8b7798481b592cea",
+      "draft_picks_by_map": {
+        "collision": [
+          9,
+          0,
+          3
+        ],
+        "corners": [
+          9,
+          4,
+          3,
+          0,
+          8
+        ],
+        "elkring": [
+          9,
+          4,
+          3,
+          0,
+          8
+        ],
+        "expanse": [
+          8,
+          4,
+          3
+        ],
+        "interlock": [
+          9,
+          0,
+          3,
+          8
+        ],
+        "lanes": [
+          9,
+          4,
+          3,
+          10,
+          8
+        ],
+        "monolith": [
+          9,
+          4,
+          3,
+          0,
+          8
+        ],
+        "packs": [
+          8,
+          4,
+          3
+        ],
+        "rows": [
+          9,
+          0,
+          3,
+          8
+        ]
+      }
+    },
+    {
+      "name": "league-economic-1-2",
+      "family": "economic",
+      "observed_draft_team": "Mite",
+      "profile": 2,
+      "split": "training",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "a163f3d582dd071349f6cd6b4adf1d4684810a34ec699bba36a353c7e6bf70f0",
+      "draft_picks_by_map": {
+        "collision": [
+          9,
+          0,
+          3
+        ],
+        "corners": [
+          9,
+          4,
+          3,
+          0,
+          8
+        ],
+        "elkring": [
+          9,
+          4,
+          3,
+          0,
+          8
+        ],
+        "expanse": [
+          8,
+          4,
+          3
+        ],
+        "interlock": [
+          9,
+          0,
+          3,
+          8
+        ],
+        "lanes": [
+          9,
+          4,
+          3,
+          10,
+          8
+        ],
+        "monolith": [
+          9,
+          4,
+          3,
+          0,
+          8
+        ],
+        "packs": [
+          8,
+          4,
+          3
+        ],
+        "rows": [
+          9,
+          0,
+          3,
+          8
+        ]
+      }
+    },
+    {
+      "name": "league-economic-1-3",
+      "family": "economic",
+      "observed_draft_team": "Mite",
+      "profile": 3,
+      "split": "validation",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "d116970dbb5b4eb78d176b6a81fdc16eff3a4f9e25f2d1f07f4bae93c1d2b66b",
+      "draft_picks_by_map": {
+        "collision": [
+          9,
+          0,
+          3
+        ],
+        "corners": [
+          9,
+          4,
+          3,
+          0,
+          8
+        ],
+        "elkring": [
+          9,
+          4,
+          3,
+          0,
+          8
+        ],
+        "expanse": [
+          8,
+          4,
+          3
+        ],
+        "interlock": [
+          9,
+          0,
+          3,
+          8
+        ],
+        "lanes": [
+          9,
+          4,
+          3,
+          10,
+          8
+        ],
+        "monolith": [
+          9,
+          4,
+          3,
+          0,
+          8
+        ],
+        "packs": [
+          8,
+          4,
+          3
+        ],
+        "rows": [
+          9,
+          0,
+          3,
+          8
+        ]
+      }
+    },
+    {
+      "name": "league-economic-2-0",
+      "family": "economic",
+      "observed_draft_team": "Shawn",
+      "profile": 0,
+      "split": "training",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "369e95b42ed607c20c92ebdbc751fc9d45fb5bd4a7f1825d87c1aecde766a527",
+      "draft_picks_by_map": {
+        "collision": [
+          3,
+          4,
+          8
+        ],
+        "corners": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "elkring": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "expanse": [
+          9,
+          3,
+          2
+        ],
+        "interlock": [
+          0,
+          4,
+          5,
+          8
+        ],
+        "lanes": [
+          3,
+          0,
+          4,
+          10,
+          8
+        ],
+        "monolith": [
+          9,
+          0,
+          2,
+          8,
+          6
+        ],
+        "packs": [
+          3,
+          0,
+          4
+        ],
+        "rows": [
+          9,
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "league-economic-2-1",
+      "family": "economic",
+      "observed_draft_team": "Shawn",
+      "profile": 1,
+      "split": "training",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "9d8e6ba44e387c07b78983d5b3ad84f7c0124707fd2f0a5a70beafc183bc3637",
+      "draft_picks_by_map": {
+        "collision": [
+          3,
+          4,
+          8
+        ],
+        "corners": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "elkring": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "expanse": [
+          9,
+          3,
+          2
+        ],
+        "interlock": [
+          0,
+          4,
+          5,
+          8
+        ],
+        "lanes": [
+          3,
+          0,
+          4,
+          10,
+          8
+        ],
+        "monolith": [
+          9,
+          0,
+          2,
+          8,
+          6
+        ],
+        "packs": [
+          3,
+          0,
+          4
+        ],
+        "rows": [
+          9,
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "league-economic-2-2",
+      "family": "economic",
+      "observed_draft_team": "Shawn",
+      "profile": 2,
+      "split": "training",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "e6ae77f093c2407e7dd51252f8767ed79adb42b42666d2ac488487253cf6fdbc",
+      "draft_picks_by_map": {
+        "collision": [
+          3,
+          4,
+          8
+        ],
+        "corners": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "elkring": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "expanse": [
+          9,
+          3,
+          2
+        ],
+        "interlock": [
+          0,
+          4,
+          5,
+          8
+        ],
+        "lanes": [
+          3,
+          0,
+          4,
+          10,
+          8
+        ],
+        "monolith": [
+          9,
+          0,
+          2,
+          8,
+          6
+        ],
+        "packs": [
+          3,
+          0,
+          4
+        ],
+        "rows": [
+          9,
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "league-economic-2-3",
+      "family": "economic",
+      "observed_draft_team": "Shawn",
+      "profile": 3,
+      "split": "validation",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "a530075fc5607e7ac9f12830019dc233be778cd23caedf84a137f9aff2e921e1",
+      "draft_picks_by_map": {
+        "collision": [
+          3,
+          4,
+          8
+        ],
+        "corners": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "elkring": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "expanse": [
+          9,
+          3,
+          2
+        ],
+        "interlock": [
+          0,
+          4,
+          5,
+          8
+        ],
+        "lanes": [
+          3,
+          0,
+          4,
+          10,
+          8
+        ],
+        "monolith": [
+          9,
+          0,
+          2,
+          8,
+          6
+        ],
+        "packs": [
+          3,
+          0,
+          4
+        ],
+        "rows": [
+          9,
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "league-economic-3-0",
+      "family": "economic",
+      "observed_draft_team": "Univardisty of Shingtonwash",
+      "profile": 0,
+      "split": "training",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "20cedc98018fc3dfb43febfee131a55a2e953e38cf8d07a03ad82a775e3d0387",
+      "draft_picks_by_map": {
+        "collision": [
+          4,
+          8,
+          10
+        ],
+        "corners": [
+          7,
+          8,
+          0,
+          9,
+          10
+        ],
+        "elkring": [
+          4,
+          3,
+          0,
+          5,
+          8
+        ],
+        "expanse": [
+          3,
+          2,
+          9
+        ],
+        "interlock": [
+          0,
+          3,
+          8,
+          10
+        ],
+        "lanes": [
+          0,
+          3,
+          4,
+          6,
+          10
+        ],
+        "monolith": [
+          3,
+          9,
+          8,
+          0,
+          10
+        ],
+        "packs": [
+          4,
+          8,
+          9
+        ],
+        "rows": [
+          3,
+          9,
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "name": "league-economic-3-1",
+      "family": "economic",
+      "observed_draft_team": "Univardisty of Shingtonwash",
+      "profile": 1,
+      "split": "training",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "a270342dcd9d8377bac006b33723fd8ba28e5ef9b8162eb0b6268e63100f12ab",
+      "draft_picks_by_map": {
+        "collision": [
+          4,
+          8,
+          10
+        ],
+        "corners": [
+          7,
+          8,
+          0,
+          9,
+          10
+        ],
+        "elkring": [
+          4,
+          3,
+          0,
+          5,
+          8
+        ],
+        "expanse": [
+          3,
+          2,
+          9
+        ],
+        "interlock": [
+          0,
+          3,
+          8,
+          10
+        ],
+        "lanes": [
+          0,
+          3,
+          4,
+          6,
+          10
+        ],
+        "monolith": [
+          3,
+          9,
+          8,
+          0,
+          10
+        ],
+        "packs": [
+          4,
+          8,
+          9
+        ],
+        "rows": [
+          3,
+          9,
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "name": "league-economic-3-2",
+      "family": "economic",
+      "observed_draft_team": "Univardisty of Shingtonwash",
+      "profile": 2,
+      "split": "training",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "7fbf7af7cbe4bef498247d60fdb4abf03331a653f699bdf881fede3175e3b7fa",
+      "draft_picks_by_map": {
+        "collision": [
+          4,
+          8,
+          10
+        ],
+        "corners": [
+          7,
+          8,
+          0,
+          9,
+          10
+        ],
+        "elkring": [
+          4,
+          3,
+          0,
+          5,
+          8
+        ],
+        "expanse": [
+          3,
+          2,
+          9
+        ],
+        "interlock": [
+          0,
+          3,
+          8,
+          10
+        ],
+        "lanes": [
+          0,
+          3,
+          4,
+          6,
+          10
+        ],
+        "monolith": [
+          3,
+          9,
+          8,
+          0,
+          10
+        ],
+        "packs": [
+          4,
+          8,
+          9
+        ],
+        "rows": [
+          3,
+          9,
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "name": "league-economic-3-3",
+      "family": "economic",
+      "observed_draft_team": "Univardisty of Shingtonwash",
+      "profile": 3,
+      "split": "validation",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "c228a5a958e58cb3a9010ff6c987e00ec5455e2c99cecc704fb627dbb0ea213d",
+      "draft_picks_by_map": {
+        "collision": [
+          4,
+          8,
+          10
+        ],
+        "corners": [
+          7,
+          8,
+          0,
+          9,
+          10
+        ],
+        "elkring": [
+          4,
+          3,
+          0,
+          5,
+          8
+        ],
+        "expanse": [
+          3,
+          2,
+          9
+        ],
+        "interlock": [
+          0,
+          3,
+          8,
+          10
+        ],
+        "lanes": [
+          0,
+          3,
+          4,
+          6,
+          10
+        ],
+        "monolith": [
+          3,
+          9,
+          8,
+          0,
+          10
+        ],
+        "packs": [
+          4,
+          8,
+          9
+        ],
+        "rows": [
+          3,
+          9,
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "name": "league-economic-4-0",
+      "family": "economic",
+      "observed_draft_team": "VeryGood",
+      "profile": 0,
+      "split": "training",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "f90cfb8e4058109424d92798d69a530fcd60640ff1a1c1412c581fd9dda5888a",
+      "draft_picks_by_map": {
+        "collision": [
+          3,
+          4,
+          8
+        ],
+        "corners": [
+          4,
+          10,
+          3,
+          7,
+          5
+        ],
+        "elkring": [
+          4,
+          10,
+          3,
+          7,
+          8
+        ],
+        "expanse": [
+          3,
+          4,
+          9
+        ],
+        "interlock": [
+          4,
+          10,
+          3,
+          8
+        ],
+        "lanes": [
+          4,
+          10,
+          3,
+          7,
+          5
+        ],
+        "monolith": [
+          0,
+          3,
+          4,
+          8,
+          9
+        ],
+        "packs": [
+          4,
+          10,
+          3
+        ],
+        "rows": [
+          9,
+          4,
+          3,
+          7
+        ]
+      }
+    },
+    {
+      "name": "league-economic-4-1",
+      "family": "economic",
+      "observed_draft_team": "VeryGood",
+      "profile": 1,
+      "split": "training",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "e5a0be6decb8556f58e3fefa459d27dfc059e2d5e693f14275c5eb36e28645f3",
+      "draft_picks_by_map": {
+        "collision": [
+          3,
+          4,
+          8
+        ],
+        "corners": [
+          4,
+          10,
+          3,
+          7,
+          5
+        ],
+        "elkring": [
+          4,
+          10,
+          3,
+          7,
+          8
+        ],
+        "expanse": [
+          3,
+          4,
+          9
+        ],
+        "interlock": [
+          4,
+          10,
+          3,
+          8
+        ],
+        "lanes": [
+          4,
+          10,
+          3,
+          7,
+          5
+        ],
+        "monolith": [
+          0,
+          3,
+          4,
+          8,
+          9
+        ],
+        "packs": [
+          4,
+          10,
+          3
+        ],
+        "rows": [
+          9,
+          4,
+          3,
+          7
+        ]
+      }
+    },
+    {
+      "name": "league-economic-4-2",
+      "family": "economic",
+      "observed_draft_team": "VeryGood",
+      "profile": 2,
+      "split": "training",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "09fa347c796d983ab6df8617d08c2c491690f9cab29e4454b490dac6f2442240",
+      "draft_picks_by_map": {
+        "collision": [
+          3,
+          4,
+          8
+        ],
+        "corners": [
+          4,
+          10,
+          3,
+          7,
+          5
+        ],
+        "elkring": [
+          4,
+          10,
+          3,
+          7,
+          8
+        ],
+        "expanse": [
+          3,
+          4,
+          9
+        ],
+        "interlock": [
+          4,
+          10,
+          3,
+          8
+        ],
+        "lanes": [
+          4,
+          10,
+          3,
+          7,
+          5
+        ],
+        "monolith": [
+          0,
+          3,
+          4,
+          8,
+          9
+        ],
+        "packs": [
+          4,
+          10,
+          3
+        ],
+        "rows": [
+          9,
+          4,
+          3,
+          7
+        ]
+      }
+    },
+    {
+      "name": "league-economic-4-3",
+      "family": "economic",
+      "observed_draft_team": "VeryGood",
+      "profile": 3,
+      "split": "validation",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "5d880dbc4ab6d19f78b6a63b8f3fe68f5e38714f951b0a4776bb2562d1ee8131",
+      "draft_picks_by_map": {
+        "collision": [
+          3,
+          4,
+          8
+        ],
+        "corners": [
+          4,
+          10,
+          3,
+          7,
+          5
+        ],
+        "elkring": [
+          4,
+          10,
+          3,
+          7,
+          8
+        ],
+        "expanse": [
+          3,
+          4,
+          9
+        ],
+        "interlock": [
+          4,
+          10,
+          3,
+          8
+        ],
+        "lanes": [
+          4,
+          10,
+          3,
+          7,
+          5
+        ],
+        "monolith": [
+          0,
+          3,
+          4,
+          8,
+          9
+        ],
+        "packs": [
+          4,
+          10,
+          3
+        ],
+        "rows": [
+          9,
+          4,
+          3,
+          7
+        ]
+      }
+    },
+    {
+      "name": "league-economic-5-0",
+      "family": "economic",
+      "observed_draft_team": "caster-reference",
+      "profile": 0,
+      "split": "training",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "e66dfa6ed8b7950a7867325a4e1e9cb7702a05017e1402adf6020a1ec587ed64",
+      "draft_picks_by_map": {
+        "collision": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "corners": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "elkring": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "expanse": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "interlock": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "lanes": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "monolith": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "packs": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "rows": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "name": "league-economic-5-1",
+      "family": "economic",
+      "observed_draft_team": "caster-reference",
+      "profile": 1,
+      "split": "training",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "cba1fad55ef488be7fe5896ff1436fbab16b8df2aca7a4ab7a47683202d67390",
+      "draft_picks_by_map": {
+        "collision": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "corners": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "elkring": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "expanse": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "interlock": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "lanes": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "monolith": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "packs": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "rows": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "name": "league-economic-5-2",
+      "family": "economic",
+      "observed_draft_team": "caster-reference",
+      "profile": 2,
+      "split": "training",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "d7362e2f32969cfed0822923fd869c4cc1a20af1f829f7cf370b5146442b82c9",
+      "draft_picks_by_map": {
+        "collision": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "corners": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "elkring": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "expanse": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "interlock": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "lanes": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "monolith": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "packs": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "rows": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "name": "league-economic-5-3",
+      "family": "economic",
+      "observed_draft_team": "caster-reference",
+      "profile": 3,
+      "split": "validation",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "f7d2f1ae9b7b519d8e897db7835856f13cb067e55ed34f8d0b5ceaf36c21ebbf",
+      "draft_picks_by_map": {
+        "collision": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "corners": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "elkring": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "expanse": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "interlock": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "lanes": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "monolith": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "packs": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "rows": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "name": "league-economic-6-0",
+      "family": "economic",
+      "observed_draft_team": "hello",
+      "profile": 0,
+      "split": "training",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "2b7d7fb12368fcd5c815f7e045a5d94510b65f2d74b0c11888bb2c0362c3c296",
+      "draft_picks_by_map": {
+        "collision": [
+          3,
+          4,
+          8
+        ],
+        "corners": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "elkring": [
+          3,
+          5,
+          8,
+          0,
+          4
+        ],
+        "expanse": [
+          3,
+          4,
+          10
+        ],
+        "interlock": [
+          3,
+          0,
+          4,
+          10
+        ],
+        "lanes": [
+          3,
+          4,
+          0,
+          8,
+          5
+        ],
+        "monolith": [
+          3,
+          4,
+          10,
+          9,
+          0
+        ],
+        "packs": [
+          3,
+          4,
+          8
+        ],
+        "rows": [
+          3,
+          10,
+          9,
+          4
+        ]
+      }
+    },
+    {
+      "name": "league-economic-6-1",
+      "family": "economic",
+      "observed_draft_team": "hello",
+      "profile": 1,
+      "split": "training",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "323fc3b8b5009abc1414c5f9269cea4d37d4d6dc0b9d69076fe3a2158f419281",
+      "draft_picks_by_map": {
+        "collision": [
+          3,
+          4,
+          8
+        ],
+        "corners": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "elkring": [
+          3,
+          5,
+          8,
+          0,
+          4
+        ],
+        "expanse": [
+          3,
+          4,
+          10
+        ],
+        "interlock": [
+          3,
+          0,
+          4,
+          10
+        ],
+        "lanes": [
+          3,
+          4,
+          0,
+          8,
+          5
+        ],
+        "monolith": [
+          3,
+          4,
+          10,
+          9,
+          0
+        ],
+        "packs": [
+          3,
+          4,
+          8
+        ],
+        "rows": [
+          3,
+          10,
+          9,
+          4
+        ]
+      }
+    },
+    {
+      "name": "league-economic-6-2",
+      "family": "economic",
+      "observed_draft_team": "hello",
+      "profile": 2,
+      "split": "training",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "9101a94b33ae708608b01de5e56f79118506dd06d5ca1fa976e8f70d2cbf2c16",
+      "draft_picks_by_map": {
+        "collision": [
+          3,
+          4,
+          8
+        ],
+        "corners": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "elkring": [
+          3,
+          5,
+          8,
+          0,
+          4
+        ],
+        "expanse": [
+          3,
+          4,
+          10
+        ],
+        "interlock": [
+          3,
+          0,
+          4,
+          10
+        ],
+        "lanes": [
+          3,
+          4,
+          0,
+          8,
+          5
+        ],
+        "monolith": [
+          3,
+          4,
+          10,
+          9,
+          0
+        ],
+        "packs": [
+          3,
+          4,
+          8
+        ],
+        "rows": [
+          3,
+          10,
+          9,
+          4
+        ]
+      }
+    },
+    {
+      "name": "league-economic-6-3",
+      "family": "economic",
+      "observed_draft_team": "hello",
+      "profile": 3,
+      "split": "validation",
+      "base": "wolves-v4",
+      "base_source_sha256": "8e89ed0993be3d9e391d4852590769e4fc4ce7ebc957b9884d1f0ee9f2909f78",
+      "source_sha256": "170f1d1e2f916d7a7a672f8997e0524c628353a5979f870be8c5a7a596db4b4c",
+      "draft_picks_by_map": {
+        "collision": [
+          3,
+          4,
+          8
+        ],
+        "corners": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "elkring": [
+          3,
+          5,
+          8,
+          0,
+          4
+        ],
+        "expanse": [
+          3,
+          4,
+          10
+        ],
+        "interlock": [
+          3,
+          0,
+          4,
+          10
+        ],
+        "lanes": [
+          3,
+          4,
+          0,
+          8,
+          5
+        ],
+        "monolith": [
+          3,
+          4,
+          10,
+          9,
+          0
+        ],
+        "packs": [
+          3,
+          4,
+          8
+        ],
+        "rows": [
+          3,
+          10,
+          9,
+          4
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-0-0",
+      "family": "focus-leashed",
+      "observed_draft_team": "Intercontinental Fish",
+      "profile": 0,
+      "split": "training",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "9176d6e8a01cef3806e2548fdf36b6402155cb58cd28101473149621ff98c718",
+      "draft_picks_by_map": {
+        "collision": [
+          8,
+          4,
+          3
+        ],
+        "corners": [
+          8,
+          4,
+          3,
+          0,
+          9
+        ],
+        "elkring": [
+          8,
+          4,
+          3,
+          0,
+          9
+        ],
+        "expanse": [
+          3,
+          4,
+          9
+        ],
+        "interlock": [
+          8,
+          4,
+          3,
+          0
+        ],
+        "lanes": [
+          3,
+          4,
+          9,
+          8,
+          0
+        ],
+        "monolith": [
+          8,
+          4,
+          3,
+          0,
+          9
+        ],
+        "packs": [
+          8,
+          4,
+          3
+        ],
+        "rows": [
+          3,
+          4,
+          9,
+          8
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-0-1",
+      "family": "focus-leashed",
+      "observed_draft_team": "Intercontinental Fish",
+      "profile": 1,
+      "split": "training",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "2cb50f42ed614b35a9ede71204e9d2e15dac10e19ae8c35e3da6b648706870b0",
+      "draft_picks_by_map": {
+        "collision": [
+          8,
+          4,
+          3
+        ],
+        "corners": [
+          8,
+          4,
+          3,
+          0,
+          9
+        ],
+        "elkring": [
+          8,
+          4,
+          3,
+          0,
+          9
+        ],
+        "expanse": [
+          3,
+          4,
+          9
+        ],
+        "interlock": [
+          8,
+          4,
+          3,
+          0
+        ],
+        "lanes": [
+          3,
+          4,
+          9,
+          8,
+          0
+        ],
+        "monolith": [
+          8,
+          4,
+          3,
+          0,
+          9
+        ],
+        "packs": [
+          8,
+          4,
+          3
+        ],
+        "rows": [
+          3,
+          4,
+          9,
+          8
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-0-2",
+      "family": "focus-leashed",
+      "observed_draft_team": "Intercontinental Fish",
+      "profile": 2,
+      "split": "training",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "2a12ff14e49ca417bdad4124cc7fdc65a1da37a8b1bcfd4f69c928091198d58d",
+      "draft_picks_by_map": {
+        "collision": [
+          8,
+          4,
+          3
+        ],
+        "corners": [
+          8,
+          4,
+          3,
+          0,
+          9
+        ],
+        "elkring": [
+          8,
+          4,
+          3,
+          0,
+          9
+        ],
+        "expanse": [
+          3,
+          4,
+          9
+        ],
+        "interlock": [
+          8,
+          4,
+          3,
+          0
+        ],
+        "lanes": [
+          3,
+          4,
+          9,
+          8,
+          0
+        ],
+        "monolith": [
+          8,
+          4,
+          3,
+          0,
+          9
+        ],
+        "packs": [
+          8,
+          4,
+          3
+        ],
+        "rows": [
+          3,
+          4,
+          9,
+          8
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-0-3",
+      "family": "focus-leashed",
+      "observed_draft_team": "Intercontinental Fish",
+      "profile": 3,
+      "split": "validation",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "4b994fc63d5cec3af51a79b98ad89d17291024ec7cc8da77ac1f20a63285a542",
+      "draft_picks_by_map": {
+        "collision": [
+          8,
+          4,
+          3
+        ],
+        "corners": [
+          8,
+          4,
+          3,
+          0,
+          9
+        ],
+        "elkring": [
+          8,
+          4,
+          3,
+          0,
+          9
+        ],
+        "expanse": [
+          3,
+          4,
+          9
+        ],
+        "interlock": [
+          8,
+          4,
+          3,
+          0
+        ],
+        "lanes": [
+          3,
+          4,
+          9,
+          8,
+          0
+        ],
+        "monolith": [
+          8,
+          4,
+          3,
+          0,
+          9
+        ],
+        "packs": [
+          8,
+          4,
+          3
+        ],
+        "rows": [
+          3,
+          4,
+          9,
+          8
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-1-0",
+      "family": "focus-leashed",
+      "observed_draft_team": "Mite",
+      "profile": 0,
+      "split": "training",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "be01b05de44696b4d239b525d606a66143f9ea7052415dd1a6b60bc06fbd91ff",
+      "draft_picks_by_map": {
+        "collision": [
+          9,
+          0,
+          3
+        ],
+        "corners": [
+          9,
+          4,
+          3,
+          0,
+          8
+        ],
+        "elkring": [
+          9,
+          4,
+          3,
+          0,
+          8
+        ],
+        "expanse": [
+          8,
+          4,
+          3
+        ],
+        "interlock": [
+          9,
+          0,
+          3,
+          8
+        ],
+        "lanes": [
+          9,
+          4,
+          3,
+          10,
+          8
+        ],
+        "monolith": [
+          9,
+          4,
+          3,
+          0,
+          8
+        ],
+        "packs": [
+          8,
+          4,
+          3
+        ],
+        "rows": [
+          9,
+          0,
+          3,
+          8
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-1-1",
+      "family": "focus-leashed",
+      "observed_draft_team": "Mite",
+      "profile": 1,
+      "split": "training",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "e813f8deae9fd16ca8470ba673a820f8cf13816285199ef0e2763e52fb31a188",
+      "draft_picks_by_map": {
+        "collision": [
+          9,
+          0,
+          3
+        ],
+        "corners": [
+          9,
+          4,
+          3,
+          0,
+          8
+        ],
+        "elkring": [
+          9,
+          4,
+          3,
+          0,
+          8
+        ],
+        "expanse": [
+          8,
+          4,
+          3
+        ],
+        "interlock": [
+          9,
+          0,
+          3,
+          8
+        ],
+        "lanes": [
+          9,
+          4,
+          3,
+          10,
+          8
+        ],
+        "monolith": [
+          9,
+          4,
+          3,
+          0,
+          8
+        ],
+        "packs": [
+          8,
+          4,
+          3
+        ],
+        "rows": [
+          9,
+          0,
+          3,
+          8
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-1-2",
+      "family": "focus-leashed",
+      "observed_draft_team": "Mite",
+      "profile": 2,
+      "split": "training",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "344c2581b5e1590dc0d29994ff0da291386390ae5cae160bf94d764f248374e8",
+      "draft_picks_by_map": {
+        "collision": [
+          9,
+          0,
+          3
+        ],
+        "corners": [
+          9,
+          4,
+          3,
+          0,
+          8
+        ],
+        "elkring": [
+          9,
+          4,
+          3,
+          0,
+          8
+        ],
+        "expanse": [
+          8,
+          4,
+          3
+        ],
+        "interlock": [
+          9,
+          0,
+          3,
+          8
+        ],
+        "lanes": [
+          9,
+          4,
+          3,
+          10,
+          8
+        ],
+        "monolith": [
+          9,
+          4,
+          3,
+          0,
+          8
+        ],
+        "packs": [
+          8,
+          4,
+          3
+        ],
+        "rows": [
+          9,
+          0,
+          3,
+          8
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-1-3",
+      "family": "focus-leashed",
+      "observed_draft_team": "Mite",
+      "profile": 3,
+      "split": "validation",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "d33063b4e9a4daf181a9c3935fa005bd2074dbe09e7ca4386ef879ead8f0b420",
+      "draft_picks_by_map": {
+        "collision": [
+          9,
+          0,
+          3
+        ],
+        "corners": [
+          9,
+          4,
+          3,
+          0,
+          8
+        ],
+        "elkring": [
+          9,
+          4,
+          3,
+          0,
+          8
+        ],
+        "expanse": [
+          8,
+          4,
+          3
+        ],
+        "interlock": [
+          9,
+          0,
+          3,
+          8
+        ],
+        "lanes": [
+          9,
+          4,
+          3,
+          10,
+          8
+        ],
+        "monolith": [
+          9,
+          4,
+          3,
+          0,
+          8
+        ],
+        "packs": [
+          8,
+          4,
+          3
+        ],
+        "rows": [
+          9,
+          0,
+          3,
+          8
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-2-0",
+      "family": "focus-leashed",
+      "observed_draft_team": "Shawn",
+      "profile": 0,
+      "split": "training",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "3cad4e6da4bb39a9bf568d13b0f72e0cd69ef46ec15f29d5df7d455a8a444507",
+      "draft_picks_by_map": {
+        "collision": [
+          3,
+          4,
+          8
+        ],
+        "corners": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "elkring": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "expanse": [
+          9,
+          3,
+          2
+        ],
+        "interlock": [
+          0,
+          4,
+          5,
+          8
+        ],
+        "lanes": [
+          3,
+          0,
+          4,
+          10,
+          8
+        ],
+        "monolith": [
+          9,
+          0,
+          2,
+          8,
+          6
+        ],
+        "packs": [
+          3,
+          0,
+          4
+        ],
+        "rows": [
+          9,
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-2-1",
+      "family": "focus-leashed",
+      "observed_draft_team": "Shawn",
+      "profile": 1,
+      "split": "training",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "a8f0d0c205cfd5b9dae4b196edfb63b49a26a617aac163b2892f9a23e3138458",
+      "draft_picks_by_map": {
+        "collision": [
+          3,
+          4,
+          8
+        ],
+        "corners": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "elkring": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "expanse": [
+          9,
+          3,
+          2
+        ],
+        "interlock": [
+          0,
+          4,
+          5,
+          8
+        ],
+        "lanes": [
+          3,
+          0,
+          4,
+          10,
+          8
+        ],
+        "monolith": [
+          9,
+          0,
+          2,
+          8,
+          6
+        ],
+        "packs": [
+          3,
+          0,
+          4
+        ],
+        "rows": [
+          9,
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-2-2",
+      "family": "focus-leashed",
+      "observed_draft_team": "Shawn",
+      "profile": 2,
+      "split": "training",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "831f98b23702e47a655d7d849d24f14f05527e8f4188e38ff86beb25a93a1266",
+      "draft_picks_by_map": {
+        "collision": [
+          3,
+          4,
+          8
+        ],
+        "corners": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "elkring": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "expanse": [
+          9,
+          3,
+          2
+        ],
+        "interlock": [
+          0,
+          4,
+          5,
+          8
+        ],
+        "lanes": [
+          3,
+          0,
+          4,
+          10,
+          8
+        ],
+        "monolith": [
+          9,
+          0,
+          2,
+          8,
+          6
+        ],
+        "packs": [
+          3,
+          0,
+          4
+        ],
+        "rows": [
+          9,
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-2-3",
+      "family": "focus-leashed",
+      "observed_draft_team": "Shawn",
+      "profile": 3,
+      "split": "validation",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "09a5f6b663ee648c7c28e7d4398f1c6bf77402bc5cdb85445641d1b48511e61e",
+      "draft_picks_by_map": {
+        "collision": [
+          3,
+          4,
+          8
+        ],
+        "corners": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "elkring": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "expanse": [
+          9,
+          3,
+          2
+        ],
+        "interlock": [
+          0,
+          4,
+          5,
+          8
+        ],
+        "lanes": [
+          3,
+          0,
+          4,
+          10,
+          8
+        ],
+        "monolith": [
+          9,
+          0,
+          2,
+          8,
+          6
+        ],
+        "packs": [
+          3,
+          0,
+          4
+        ],
+        "rows": [
+          9,
+          0,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-3-0",
+      "family": "focus-leashed",
+      "observed_draft_team": "Univardisty of Shingtonwash",
+      "profile": 0,
+      "split": "training",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "7370e60be10ef81bd69cbb6044ff83c1efd024fd5dd28ded0dabf29864d9e0b7",
+      "draft_picks_by_map": {
+        "collision": [
+          4,
+          8,
+          10
+        ],
+        "corners": [
+          7,
+          8,
+          0,
+          9,
+          10
+        ],
+        "elkring": [
+          4,
+          3,
+          0,
+          5,
+          8
+        ],
+        "expanse": [
+          3,
+          2,
+          9
+        ],
+        "interlock": [
+          0,
+          3,
+          8,
+          10
+        ],
+        "lanes": [
+          0,
+          3,
+          4,
+          6,
+          10
+        ],
+        "monolith": [
+          3,
+          9,
+          8,
+          0,
+          10
+        ],
+        "packs": [
+          4,
+          8,
+          9
+        ],
+        "rows": [
+          3,
+          9,
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-3-1",
+      "family": "focus-leashed",
+      "observed_draft_team": "Univardisty of Shingtonwash",
+      "profile": 1,
+      "split": "training",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "2b9140cd7c8b988fcfbd32fea91f734c51ab3d3a019879fa0ab029016beac20a",
+      "draft_picks_by_map": {
+        "collision": [
+          4,
+          8,
+          10
+        ],
+        "corners": [
+          7,
+          8,
+          0,
+          9,
+          10
+        ],
+        "elkring": [
+          4,
+          3,
+          0,
+          5,
+          8
+        ],
+        "expanse": [
+          3,
+          2,
+          9
+        ],
+        "interlock": [
+          0,
+          3,
+          8,
+          10
+        ],
+        "lanes": [
+          0,
+          3,
+          4,
+          6,
+          10
+        ],
+        "monolith": [
+          3,
+          9,
+          8,
+          0,
+          10
+        ],
+        "packs": [
+          4,
+          8,
+          9
+        ],
+        "rows": [
+          3,
+          9,
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-3-2",
+      "family": "focus-leashed",
+      "observed_draft_team": "Univardisty of Shingtonwash",
+      "profile": 2,
+      "split": "training",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "13010a6525326bb0ab7ab26abdd1e448d5d41aeeb55285cb52ce9db3636c819e",
+      "draft_picks_by_map": {
+        "collision": [
+          4,
+          8,
+          10
+        ],
+        "corners": [
+          7,
+          8,
+          0,
+          9,
+          10
+        ],
+        "elkring": [
+          4,
+          3,
+          0,
+          5,
+          8
+        ],
+        "expanse": [
+          3,
+          2,
+          9
+        ],
+        "interlock": [
+          0,
+          3,
+          8,
+          10
+        ],
+        "lanes": [
+          0,
+          3,
+          4,
+          6,
+          10
+        ],
+        "monolith": [
+          3,
+          9,
+          8,
+          0,
+          10
+        ],
+        "packs": [
+          4,
+          8,
+          9
+        ],
+        "rows": [
+          3,
+          9,
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-3-3",
+      "family": "focus-leashed",
+      "observed_draft_team": "Univardisty of Shingtonwash",
+      "profile": 3,
+      "split": "validation",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "aa5a4b4022bfbb0336e5a381c5117fd12e34ba358b94bd4e47f095fee3c2401c",
+      "draft_picks_by_map": {
+        "collision": [
+          4,
+          8,
+          10
+        ],
+        "corners": [
+          7,
+          8,
+          0,
+          9,
+          10
+        ],
+        "elkring": [
+          4,
+          3,
+          0,
+          5,
+          8
+        ],
+        "expanse": [
+          3,
+          2,
+          9
+        ],
+        "interlock": [
+          0,
+          3,
+          8,
+          10
+        ],
+        "lanes": [
+          0,
+          3,
+          4,
+          6,
+          10
+        ],
+        "monolith": [
+          3,
+          9,
+          8,
+          0,
+          10
+        ],
+        "packs": [
+          4,
+          8,
+          9
+        ],
+        "rows": [
+          3,
+          9,
+          4,
+          2
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-4-0",
+      "family": "focus-leashed",
+      "observed_draft_team": "VeryGood",
+      "profile": 0,
+      "split": "training",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "2171e0cc4da2414ff82828d529f3f41b0dc860b0fbff55095ea7b198e9891b78",
+      "draft_picks_by_map": {
+        "collision": [
+          3,
+          4,
+          8
+        ],
+        "corners": [
+          4,
+          10,
+          3,
+          7,
+          5
+        ],
+        "elkring": [
+          4,
+          10,
+          3,
+          7,
+          8
+        ],
+        "expanse": [
+          3,
+          4,
+          9
+        ],
+        "interlock": [
+          4,
+          10,
+          3,
+          8
+        ],
+        "lanes": [
+          4,
+          10,
+          3,
+          7,
+          5
+        ],
+        "monolith": [
+          0,
+          3,
+          4,
+          8,
+          9
+        ],
+        "packs": [
+          4,
+          10,
+          3
+        ],
+        "rows": [
+          9,
+          4,
+          3,
+          7
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-4-1",
+      "family": "focus-leashed",
+      "observed_draft_team": "VeryGood",
+      "profile": 1,
+      "split": "training",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "2269a6ed9c9c993824f08c5e3db45fce0473e652772e0fc61f434bd93461d41e",
+      "draft_picks_by_map": {
+        "collision": [
+          3,
+          4,
+          8
+        ],
+        "corners": [
+          4,
+          10,
+          3,
+          7,
+          5
+        ],
+        "elkring": [
+          4,
+          10,
+          3,
+          7,
+          8
+        ],
+        "expanse": [
+          3,
+          4,
+          9
+        ],
+        "interlock": [
+          4,
+          10,
+          3,
+          8
+        ],
+        "lanes": [
+          4,
+          10,
+          3,
+          7,
+          5
+        ],
+        "monolith": [
+          0,
+          3,
+          4,
+          8,
+          9
+        ],
+        "packs": [
+          4,
+          10,
+          3
+        ],
+        "rows": [
+          9,
+          4,
+          3,
+          7
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-4-2",
+      "family": "focus-leashed",
+      "observed_draft_team": "VeryGood",
+      "profile": 2,
+      "split": "training",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "d8e96fb41975954846e4c088184387a51c287f473685985f237ca717113491c4",
+      "draft_picks_by_map": {
+        "collision": [
+          3,
+          4,
+          8
+        ],
+        "corners": [
+          4,
+          10,
+          3,
+          7,
+          5
+        ],
+        "elkring": [
+          4,
+          10,
+          3,
+          7,
+          8
+        ],
+        "expanse": [
+          3,
+          4,
+          9
+        ],
+        "interlock": [
+          4,
+          10,
+          3,
+          8
+        ],
+        "lanes": [
+          4,
+          10,
+          3,
+          7,
+          5
+        ],
+        "monolith": [
+          0,
+          3,
+          4,
+          8,
+          9
+        ],
+        "packs": [
+          4,
+          10,
+          3
+        ],
+        "rows": [
+          9,
+          4,
+          3,
+          7
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-4-3",
+      "family": "focus-leashed",
+      "observed_draft_team": "VeryGood",
+      "profile": 3,
+      "split": "validation",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "9ed215c6cef8340081e495a7211538e4207f2cea3664d1ae0aa7270aba213f46",
+      "draft_picks_by_map": {
+        "collision": [
+          3,
+          4,
+          8
+        ],
+        "corners": [
+          4,
+          10,
+          3,
+          7,
+          5
+        ],
+        "elkring": [
+          4,
+          10,
+          3,
+          7,
+          8
+        ],
+        "expanse": [
+          3,
+          4,
+          9
+        ],
+        "interlock": [
+          4,
+          10,
+          3,
+          8
+        ],
+        "lanes": [
+          4,
+          10,
+          3,
+          7,
+          5
+        ],
+        "monolith": [
+          0,
+          3,
+          4,
+          8,
+          9
+        ],
+        "packs": [
+          4,
+          10,
+          3
+        ],
+        "rows": [
+          9,
+          4,
+          3,
+          7
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-5-0",
+      "family": "focus-leashed",
+      "observed_draft_team": "caster-reference",
+      "profile": 0,
+      "split": "training",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "ede448476ace1795636dbd505c38f0030668d46b01bc2248a9b2dbd5190d6521",
+      "draft_picks_by_map": {
+        "collision": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "corners": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "elkring": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "expanse": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "interlock": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "lanes": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "monolith": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "packs": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "rows": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-5-1",
+      "family": "focus-leashed",
+      "observed_draft_team": "caster-reference",
+      "profile": 1,
+      "split": "training",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "11667a6030208694fa351717967c03a57480bdb8d50e3131a70e8081ac838186",
+      "draft_picks_by_map": {
+        "collision": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "corners": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "elkring": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "expanse": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "interlock": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "lanes": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "monolith": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "packs": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "rows": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-5-2",
+      "family": "focus-leashed",
+      "observed_draft_team": "caster-reference",
+      "profile": 2,
+      "split": "training",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "d5f9d0b81c35de651e03a9f236f87828ccea11277c91495a32980f1695bc8d79",
+      "draft_picks_by_map": {
+        "collision": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "corners": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "elkring": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "expanse": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "interlock": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "lanes": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "monolith": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "packs": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "rows": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-5-3",
+      "family": "focus-leashed",
+      "observed_draft_team": "caster-reference",
+      "profile": 3,
+      "split": "validation",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "1dc9b30b71f0bc0a64553c35c73e781a5bc037c51fdb8ad89817de19cd06f211",
+      "draft_picks_by_map": {
+        "collision": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "corners": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "elkring": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "expanse": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "interlock": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "lanes": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "monolith": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "packs": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "rows": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-6-0",
+      "family": "focus-leashed",
+      "observed_draft_team": "hello",
+      "profile": 0,
+      "split": "training",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "4487088991ac239cb0a64a2c435969dbae2e5f87c288d8451b0c5a4085b80cab",
+      "draft_picks_by_map": {
+        "collision": [
+          3,
+          4,
+          8
+        ],
+        "corners": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "elkring": [
+          3,
+          5,
+          8,
+          0,
+          4
+        ],
+        "expanse": [
+          3,
+          4,
+          10
+        ],
+        "interlock": [
+          3,
+          0,
+          4,
+          10
+        ],
+        "lanes": [
+          3,
+          4,
+          0,
+          8,
+          5
+        ],
+        "monolith": [
+          3,
+          4,
+          10,
+          9,
+          0
+        ],
+        "packs": [
+          3,
+          4,
+          8
+        ],
+        "rows": [
+          3,
+          10,
+          9,
+          4
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-6-1",
+      "family": "focus-leashed",
+      "observed_draft_team": "hello",
+      "profile": 1,
+      "split": "training",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "0021dce4b1139cc15108d55709e088ff1f678b263b1f2eb0ad4909e35be411f6",
+      "draft_picks_by_map": {
+        "collision": [
+          3,
+          4,
+          8
+        ],
+        "corners": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "elkring": [
+          3,
+          5,
+          8,
+          0,
+          4
+        ],
+        "expanse": [
+          3,
+          4,
+          10
+        ],
+        "interlock": [
+          3,
+          0,
+          4,
+          10
+        ],
+        "lanes": [
+          3,
+          4,
+          0,
+          8,
+          5
+        ],
+        "monolith": [
+          3,
+          4,
+          10,
+          9,
+          0
+        ],
+        "packs": [
+          3,
+          4,
+          8
+        ],
+        "rows": [
+          3,
+          10,
+          9,
+          4
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-6-2",
+      "family": "focus-leashed",
+      "observed_draft_team": "hello",
+      "profile": 2,
+      "split": "training",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "35d2bc1bb36e8e20e3a54cfb72d417e42e02f295f68d9d3d8c43db2417e8e0d9",
+      "draft_picks_by_map": {
+        "collision": [
+          3,
+          4,
+          8
+        ],
+        "corners": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "elkring": [
+          3,
+          5,
+          8,
+          0,
+          4
+        ],
+        "expanse": [
+          3,
+          4,
+          10
+        ],
+        "interlock": [
+          3,
+          0,
+          4,
+          10
+        ],
+        "lanes": [
+          3,
+          4,
+          0,
+          8,
+          5
+        ],
+        "monolith": [
+          3,
+          4,
+          10,
+          9,
+          0
+        ],
+        "packs": [
+          3,
+          4,
+          8
+        ],
+        "rows": [
+          3,
+          10,
+          9,
+          4
+        ]
+      }
+    },
+    {
+      "name": "league-focus-leashed-6-3",
+      "family": "focus-leashed",
+      "observed_draft_team": "hello",
+      "profile": 3,
+      "split": "validation",
+      "base": "wolves-leashed-burst-v5",
+      "base_source_sha256": "89f847b6ce2977ef18a930f28110b4e357d890a78e7729047f7f8939d2e7763d",
+      "source_sha256": "37605e4fe9a33138a53ba6d7900206948853d4b716edf567538de44312be4817",
+      "draft_picks_by_map": {
+        "collision": [
+          3,
+          4,
+          8
+        ],
+        "corners": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "elkring": [
+          3,
+          5,
+          8,
+          0,
+          4
+        ],
+        "expanse": [
+          3,
+          4,
+          10
+        ],
+        "interlock": [
+          3,
+          0,
+          4,
+          10
+        ],
+        "lanes": [
+          3,
+          4,
+          0,
+          8,
+          5
+        ],
+        "monolith": [
+          3,
+          4,
+          10,
+          9,
+          0
+        ],
+        "packs": [
+          3,
+          4,
+          8
+        ],
+        "rows": [
+          3,
+          10,
+          9,
+          4
+        ]
+      }
+    }
+  ],
+  "map_sha256": {
+    "collision": "688199fc0e7673fb731be0946afa2eab0873298c103bc595901a035409925600",
+    "corners": "35a749b76bf756c09e9f3165d73e69357db560804fc32fff9a49a64bf4ead54e",
+    "elkring": "37b8ace8d2ae29b8d7dcedc7ce5107e9ef3c5d8868fb8d42e2e1293cdc04939e",
+    "expanse": "62630c258647621e2dfa687e721382b8b9ca2cb170aba331ca4dcd53ff4129fc",
+    "interlock": "a6556f1fe2eb02d8de1afa53305e1b0defe63b0e3b4a4fb5335feeff88efcac5",
+    "lanes": "322914beda81d0a38e87c4ec058c1d1b5c96113cc4e07125d3b41a2ad424e6c3",
+    "monolith": "61bcbc25b93c80091ab59ebfd8a087847880f54cb0dfaa2c39e2fe0ef3cedb2e",
+    "packs": "d6b390d394e698db8805e46528be35b9a4945b56cfbecdf3b9c42d3d4beae19a",
+    "rows": "50365c961d1f85234220239211a5b526e70522f30c145160a46c0ea6e1cf757a"
+  }
+}

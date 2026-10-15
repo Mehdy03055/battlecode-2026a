@@ -16,6 +16,8 @@ import {pathToFileURL,fileURLToPath} from 'node:url';
 const ownFile=fileURLToPath(import.meta.url);
 const repo=path.resolve(path.dirname(ownFile),'..');
 const args=process.argv.slice(2);
+const budgetOnly=args.includes('--budget-only');
+if(budgetOnly)args.splice(args.indexOf('--budget-only'),1);
 function option(name,fallback){const i=args.indexOf(name);if(i<0)return fallback;if(i+1>=args.length)throw Error('Missing value for '+name);return args.splice(i,2)[1];}
 const outDir=path.resolve(option('--out-dir',path.join(repo,'replays','inspected')));
 const manifestPath=option('--manifest',null);
@@ -24,7 +26,8 @@ const mapDir=path.resolve(option('--map-dir',path.join(repo,'maps')));
 const cliPath=option('--cli-bin',path.join(repo,'.venv','bin','cambc'));
 const damageUntil=Number(option('--damage-rounds','200'));
 if(args.includes('--help')||args.length!==1){
- console.log('Usage: node scripts/inspect_replay.mjs REPLAY_OR_DIRECTORY [--out-dir DIR] [--manifest SERVER_MANIFEST.json] [--asset-dir CLI_ASSET_DIRECTORY] [--map-dir DIR] [--cli-bin CAMBC] [--damage-rounds 200]');
+ console.log('Usage: node scripts/inspect_replay.mjs REPLAY_OR_DIRECTORY [--out-dir DIR] [--manifest SERVER_MANIFEST.json] [--asset-dir CLI_ASSET_DIRECTORY] [--map-dir DIR] [--cli-bin CAMBC] [--damage-rounds 200] [--budget-only]');
+ console.log('--budget-only retains official turn accounting when gem accounting fails; records the discrepancy explicitly. Gem-derived metrics in such a replay are not validated.');
  console.log('Reads local ZIP/.repl26a files only. A server manifest validates map, score and final round against the independently recorded results.');
  process.exit(args.includes('--help')?0:2);
 }
@@ -150,10 +153,11 @@ try{
   }
   lastSummary=fullSummary();rounds.push(lastSummary);const final=lastSummary;
   const teams=[0,1].map(team=>{const cs=final.champions.filter(c=>c.team===team),turns=[...turnChampions.values()].filter(c=>c.team===team);return {team,submitted_gems:final.submitted_gems[team],earned_gold:cs.reduce((s,c)=>s+c.earned_gold,0),gold_left:cs.reduce((s,c)=>s+c.gold,0),carried_gems:cs.reduce((s,c)=>s+c.gems,0),kills:cs.reduce((s,c)=>s+c.kills,0),deaths:cs.reduce((s,c)=>s+c.deaths,0),observed_deaths:deathCount[team],observed_gems_acquired:acquired[team],observed_gems_lost_on_death:bagLost[team],capture_count:captureCount[team],first_capture_round:firstCapture[team],first_deposit_round:firstDeposit[team],end_turn_reasons:{Yielded:turns.reduce((s,c)=>s+c.end_turn_reasons.Yielded,0),FuelExhausted:turns.reduce((s,c)=>s+c.end_turn_reasons.FuelExhausted,0)},turn_rollovers:turns.reduce((s,c)=>s+c.turn_rollovers,0)};});
-  for(const t of teams){if(t.deaths!==t.observed_deaths)throw Error('Death conservation check failed: '+match);if(t.observed_gems_acquired!==t.submitted_gems+t.carried_gems+t.observed_gems_lost_on_death)throw Error('Gem conservation check failed: '+match);}
+  const accountingChecks=teams.map(t=>({team:t.team,deaths_verified:t.deaths===t.observed_deaths,gem_difference:t.observed_gems_acquired-t.submitted_gems-t.carried_gems-t.observed_gems_lost_on_death}));
+  for(const check of accountingChecks){if(!check.deaths_verified)throw Error('Death conservation check failed: '+match);if(check.gem_difference!==0&&!budgetOnly)throw Error('Gem conservation check failed: '+match);}
   if(record.rounds!==undefined&&(prev.round!==record.rounds||final.submitted_gems[0]!==record.gems||final.submitted_gems[1]!==record.enemy_gems))throw Error('Decoded final result differs from independent server manifest: '+match);
   const turnAccounting={champions:[...turnChampions.values()],unattributed_rollovers:unattributedRollovers,non_champion_end_turns:nonChampionEndTurns,events:turnEvents};
-  const data={...entry,provenance,timeline_inputs:size,microsteps:steps,outcome:prev.outcome,final_round:prev.round,drafts:prev.drafts,teams,initial_camps:initialCamps,rounds,deaths,deposits,captures,gains,turn_accounting:turnAccounting,camp_damage_first_rounds_limit:damageUntil,camp_damage_first_rounds:campDamage,champion_damage:champDamage};
+  const data={...entry,provenance,analysis_scope:budgetOnly?'turn_budget_only':'full_accounting',accounting_checks:accountingChecks,timeline_inputs:size,microsteps:steps,outcome:prev.outcome,final_round:prev.round,drafts:prev.drafts,teams,initial_camps:initialCamps,rounds,deaths,deposits,captures,gains,turn_accounting:turnAccounting,camp_damage_first_rounds_limit:damageUntil,camp_damage_first_rounds:campDamage,champion_damage:champDamage};
   const filename=[entry.opponent,map??'unknown','b'+(entry.batch??'unknown'),match].join('-').replace(/[^a-zA-Z0-9_.-]/g,'_')+'.json',destination=path.join(outDir,filename);
   fs.writeFileSync(destination,stringify(data));all.push({...entry,timeline_path:destination,final_round:prev.round,outcome:prev.outcome,drafts:prev.drafts,teams});
   console.log(entry.opponent,map,'batch',entry.batch,'round',prev.round,'score',final.submitted_gems.join(':'),'deaths',teams.map(t=>t.deaths).join(':'));game.destroy();

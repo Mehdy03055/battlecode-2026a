@@ -1,0 +1,93 @@
+{
+  "rule": "Training profiles only; choose old only with >=30 jointly clean fixtures, >=4 additional wins, and nonnegative gain on both sides. New is the default.",
+  "policies": {
+    "collision": {
+      "policy": "wolves-v4",
+      "clean_training_pairs": 77,
+      "old_minus_new_training_wins": 5,
+      "side_gains": {
+        "A": 1,
+        "B": 4
+      }
+    },
+    "corners": {
+      "policy": "wolves-v12",
+      "clean_training_pairs": 66,
+      "old_minus_new_training_wins": -14,
+      "side_gains": {
+        "A": -6,
+        "B": -8
+      }
+    },
+    "elkring": {
+      "policy": "wolves-v12",
+      "clean_training_pairs": 74,
+      "old_minus_new_training_wins": -1,
+      "side_gains": {
+        "A": 0,
+        "B": -1
+      }
+    },
+    "expanse": {
+      "policy": "wolves-v12",
+      "clean_training_pairs": 83,
+      "old_minus_new_training_wins": -17,
+      "side_gains": {
+        "A": -11,
+        "B": -6
+      }
+    },
+    "interlock": {
+      "policy": "wolves-v12",
+      "clean_training_pairs": 73,
+      "old_minus_new_training_wins": 0,
+      "side_gains": {
+        "A": 1,
+        "B": -1
+      }
+    },
+    "lanes": {
+      "policy": "wolves-v4",
+      "clean_training_pairs": 65,
+      "old_minus_new_training_wins": 10,
+      "side_gains": {
+        "A": 1,
+        "B": 9
+      }
+    },
+    "monolith": {
+      "policy": "wolves-v12",
+      "clean_training_pairs": 80,
+      "old_minus_new_training_wins": -3,
+      "side_gains": {
+        "A": -4,
+        "B": 1
+      }
+    },
+    "packs": {
+      "policy": "wolves-v12",
+      "clean_training_pairs": 72,
+      "old_minus_new_training_wins": -6,
+      "side_gains": {
+        "A": -5,
+        "B": -1
+      }
+    },
+    "rows": {
+      "policy": "wolves-v12",
+      "clean_training_pairs": 79,
+      "old_minus_new_training_wins": -14,
+      "side_gains": {
+        "A": -8,
+        "B": -6
+      }
+    }
+  },
+  "validation": {
+    "wins": 207,
+    "games": 252,
+    "clean_wins": 192,
+    "clean_games": 235
+  },
+  "caveat": "Mixed-policy score is an offline selection of fixed fixture results, not a newly compiled bot test."
+}

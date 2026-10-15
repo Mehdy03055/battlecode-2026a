@@ -1,0 +1,10 @@
+{
+  "candidate": "wolves-v14",
+  "submitted": false,
+  "source_sha256": "8088c87a88bc75d499be1e279b70cbc90d1cf85044b6360dff1cfbb0c6d07db8",
+  "zip_path": "submissions/hidden-wolves-2026a-v14.zip",
+  "zip_sha256": "7826fbffe35cc91c367ac197503052a9dfcbafe549cb805798506b31e64465d0",
+  "wasm_sha256": "322c8b0bc3688b9acf5b931d713138c2bd1e065a1e54cf4580a991a521fde8f8",
+  "zip_matches_tested_source": true,
+  "note": "Local candidate. A high local win rate is not a win-rate claim against private leaderboard bots."
+}

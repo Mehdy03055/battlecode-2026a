@@ -1,0 +1,17 @@
+{
+  "matches": 72,
+  "candidate": "wolves-v12",
+  "end_turn_fuel_exhausted": 0,
+  "startup_rollovers": 176,
+  "later_rollovers": 21,
+  "accounting_discrepancies": [
+    {
+      "match": "wolves-v12-vs-wolves-v4-1792074572704",
+      "map": "corners",
+      "team": 0,
+      "deaths_verified": true,
+      "gem_difference": -36
+    }
+  ],
+  "note": "Official turn enum checked; budget-only mode records gem accounting discrepancies, so unverified acquired-gem measures are not used."
+}

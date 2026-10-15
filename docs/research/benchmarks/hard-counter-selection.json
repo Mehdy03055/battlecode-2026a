@@ -1,0 +1,234 @@
+[
+  {
+    "name": "hard-model-economic",
+    "base": "wolves-v4",
+    "source_sha256": "5c300e160b328c18d0560fd4d89b5c05057a81398800baa4dcd76b947ceef87d",
+    "selections": {
+      "collision": {
+        "model": "league-economic-3-1",
+        "profile": 1,
+        "draft": [
+          4,
+          8,
+          10
+        ],
+        "candidate_wins": 2,
+        "games": 4
+      },
+      "corners": {
+        "model": "league-economic-3-1",
+        "profile": 1,
+        "draft": [
+          7,
+          8,
+          0,
+          9,
+          10
+        ],
+        "candidate_wins": 0,
+        "games": 4
+      },
+      "elkring": {
+        "model": "league-economic-2-0",
+        "profile": 0,
+        "draft": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "candidate_wins": 1,
+        "games": 4
+      },
+      "expanse": {
+        "model": "league-economic-3-1",
+        "profile": 1,
+        "draft": [
+          3,
+          2,
+          9
+        ],
+        "candidate_wins": 1,
+        "games": 4
+      },
+      "interlock": {
+        "model": "league-economic-2-0",
+        "profile": 0,
+        "draft": [
+          0,
+          4,
+          5,
+          8
+        ],
+        "candidate_wins": 0,
+        "games": 4
+      },
+      "lanes": {
+        "model": "league-economic-6-1",
+        "profile": 1,
+        "draft": [
+          3,
+          4,
+          0,
+          8,
+          5
+        ],
+        "candidate_wins": 1,
+        "games": 4
+      },
+      "monolith": {
+        "model": "league-economic-6-0",
+        "profile": 0,
+        "draft": [
+          3,
+          4,
+          10,
+          9,
+          0
+        ],
+        "candidate_wins": 1,
+        "games": 4
+      },
+      "packs": {
+        "model": "league-economic-3-2",
+        "profile": 2,
+        "draft": [
+          4,
+          8,
+          9
+        ],
+        "candidate_wins": 0,
+        "games": 4
+      },
+      "rows": {
+        "model": "league-economic-1-1",
+        "profile": 1,
+        "draft": [
+          9,
+          0,
+          3,
+          8
+        ],
+        "candidate_wins": 2,
+        "games": 4
+      }
+    }
+  },
+  {
+    "name": "hard-model-focus-leashed",
+    "base": "wolves-leashed-burst-v5",
+    "source_sha256": "f63393855c715320ab17d6472e2c33f6dedce4e9694df31b55840f211fc3e6e0",
+    "selections": {
+      "collision": {
+        "model": "league-focus-leashed-3-1",
+        "profile": 1,
+        "draft": [
+          4,
+          8,
+          10
+        ],
+        "candidate_wins": 4,
+        "games": 4
+      },
+      "corners": {
+        "model": "league-focus-leashed-2-2",
+        "profile": 2,
+        "draft": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "candidate_wins": 0,
+        "games": 4
+      },
+      "elkring": {
+        "model": "league-focus-leashed-1-2",
+        "profile": 2,
+        "draft": [
+          9,
+          4,
+          3,
+          0,
+          8
+        ],
+        "candidate_wins": 3,
+        "games": 4
+      },
+      "expanse": {
+        "model": "league-focus-leashed-6-0",
+        "profile": 0,
+        "draft": [
+          3,
+          4,
+          10
+        ],
+        "candidate_wins": 4,
+        "games": 4
+      },
+      "interlock": {
+        "model": "league-focus-leashed-4-1",
+        "profile": 1,
+        "draft": [
+          4,
+          10,
+          3,
+          8
+        ],
+        "candidate_wins": 4,
+        "games": 4
+      },
+      "lanes": {
+        "model": "league-focus-leashed-2-0",
+        "profile": 0,
+        "draft": [
+          3,
+          0,
+          4,
+          10,
+          8
+        ],
+        "candidate_wins": 3,
+        "games": 4
+      },
+      "monolith": {
+        "model": "league-focus-leashed-5-2",
+        "profile": 2,
+        "draft": [
+          0,
+          4,
+          5,
+          8,
+          10
+        ],
+        "candidate_wins": 3,
+        "games": 4
+      },
+      "packs": {
+        "model": "league-focus-leashed-3-2",
+        "profile": 2,
+        "draft": [
+          4,
+          8,
+          9
+        ],
+        "candidate_wins": 3,
+        "games": 4
+      },
+      "rows": {
+        "model": "league-focus-leashed-3-2",
+        "profile": 2,
+        "draft": [
+          3,
+          9,
+          4,
+          2
+        ],
+        "candidate_wins": 4,
+        "games": 4
+      }
+    }
+  }
+]

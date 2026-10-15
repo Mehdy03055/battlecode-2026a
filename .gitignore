@@ -21,3 +21,7 @@ bots/tunebase/
 bots/v4-*/
 bots/brawler/
 bots/v6ref/
+
+# Generated local league artifacts and reconstructible opponent models.
+/work/
+/bots/league-*/

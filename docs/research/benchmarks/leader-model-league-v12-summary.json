@@ -1,0 +1,287 @@
+{
+  "inputs_stable": true,
+  "executed": 2016,
+  "expected": 2016,
+  "candidates": {
+    "wolves-v4": {
+      "all": {
+        "wins": 766,
+        "games": 1008,
+        "clean_wins": 698,
+        "clean_games": 922,
+        "faults": 0,
+        "logged_errors": 44,
+        "per_map": {
+          "collision": {
+            "wins": 100,
+            "games": 112
+          },
+          "corners": {
+            "wins": 52,
+            "games": 112
+          },
+          "elkring": {
+            "wins": 77,
+            "games": 112
+          },
+          "expanse": {
+            "wins": 88,
+            "games": 112
+          },
+          "interlock": {
+            "wins": 86,
+            "games": 112
+          },
+          "lanes": {
+            "wins": 91,
+            "games": 112
+          },
+          "monolith": {
+            "wins": 97,
+            "games": 112
+          },
+          "packs": {
+            "wins": 80,
+            "games": 112
+          },
+          "rows": {
+            "wins": 95,
+            "games": 112
+          }
+        }
+      },
+      "training": {
+        "wins": 562,
+        "games": 756,
+        "clean_wins": 513,
+        "clean_games": 693,
+        "faults": 0,
+        "logged_errors": 36,
+        "per_map": {
+          "collision": {
+            "wins": 72,
+            "games": 84
+          },
+          "corners": {
+            "wins": 40,
+            "games": 84
+          },
+          "elkring": {
+            "wins": 58,
+            "games": 84
+          },
+          "expanse": {
+            "wins": 60,
+            "games": 84
+          },
+          "interlock": {
+            "wins": 68,
+            "games": 84
+          },
+          "lanes": {
+            "wins": 66,
+            "games": 84
+          },
+          "monolith": {
+            "wins": 69,
+            "games": 84
+          },
+          "packs": {
+            "wins": 62,
+            "games": 84
+          },
+          "rows": {
+            "wins": 67,
+            "games": 84
+          }
+        }
+      },
+      "validation": {
+        "wins": 204,
+        "games": 252,
+        "clean_wins": 185,
+        "clean_games": 229,
+        "faults": 0,
+        "logged_errors": 8,
+        "per_map": {
+          "collision": {
+            "wins": 28,
+            "games": 28
+          },
+          "corners": {
+            "wins": 12,
+            "games": 28
+          },
+          "elkring": {
+            "wins": 19,
+            "games": 28
+          },
+          "expanse": {
+            "wins": 28,
+            "games": 28
+          },
+          "interlock": {
+            "wins": 18,
+            "games": 28
+          },
+          "lanes": {
+            "wins": 25,
+            "games": 28
+          },
+          "monolith": {
+            "wins": 28,
+            "games": 28
+          },
+          "packs": {
+            "wins": 18,
+            "games": 28
+          },
+          "rows": {
+            "wins": 28,
+            "games": 28
+          }
+        }
+      }
+    },
+    "wolves-v12": {
+      "all": {
+        "wins": 800,
+        "games": 1008,
+        "clean_wins": 758,
+        "clean_games": 954,
+        "faults": 0,
+        "logged_errors": 8,
+        "per_map": {
+          "collision": {
+            "wins": 92,
+            "games": 112
+          },
+          "corners": {
+            "wins": 60,
+            "games": 112
+          },
+          "elkring": {
+            "wins": 82,
+            "games": 112
+          },
+          "expanse": {
+            "wins": 105,
+            "games": 112
+          },
+          "interlock": {
+            "wins": 86,
+            "games": 112
+          },
+          "lanes": {
+            "wins": 85,
+            "games": 112
+          },
+          "monolith": {
+            "wins": 100,
+            "games": 112
+          },
+          "packs": {
+            "wins": 81,
+            "games": 112
+          },
+          "rows": {
+            "wins": 109,
+            "games": 112
+          }
+        }
+      },
+      "training": {
+        "wins": 594,
+        "games": 756,
+        "clean_wins": 566,
+        "clean_games": 718,
+        "faults": 0,
+        "logged_errors": 7,
+        "per_map": {
+          "collision": {
+            "wins": 67,
+            "games": 84
+          },
+          "corners": {
+            "wins": 43,
+            "games": 84
+          },
+          "elkring": {
+            "wins": 61,
+            "games": 84
+          },
+          "expanse": {
+            "wins": 77,
+            "games": 84
+          },
+          "interlock": {
+            "wins": 69,
+            "games": 84
+          },
+          "lanes": {
+            "wins": 58,
+            "games": 84
+          },
+          "monolith": {
+            "wins": 73,
+            "games": 84
+          },
+          "packs": {
+            "wins": 64,
+            "games": 84
+          },
+          "rows": {
+            "wins": 82,
+            "games": 84
+          }
+        }
+      },
+      "validation": {
+        "wins": 206,
+        "games": 252,
+        "clean_wins": 192,
+        "clean_games": 236,
+        "faults": 0,
+        "logged_errors": 1,
+        "per_map": {
+          "collision": {
+            "wins": 25,
+            "games": 28
+          },
+          "corners": {
+            "wins": 17,
+            "games": 28
+          },
+          "elkring": {
+            "wins": 21,
+            "games": 28
+          },
+          "expanse": {
+            "wins": 28,
+            "games": 28
+          },
+          "interlock": {
+            "wins": 17,
+            "games": 28
+          },
+          "lanes": {
+            "wins": 27,
+            "games": 28
+          },
+          "monolith": {
+            "wins": 27,
+            "games": 28
+          },
+          "packs": {
+            "wins": 17,
+            "games": 28
+          },
+          "rows": {
+            "wins": 27,
+            "games": 28
+          }
+        }
+      }
+    }
+  }
+}

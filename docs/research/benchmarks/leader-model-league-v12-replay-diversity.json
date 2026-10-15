@@ -1,0 +1,13 @@
+{
+  "description": "Deduplication of the official replay.repl26a bytes inside local archives; distinct fixtures may produce identical deterministic games. Distinct traces still are not statistically independent.",
+  "by_candidate": {
+    "wolves-v4": {
+      "fixtures": 1008,
+      "unique_raw_replay_sha256": 879
+    },
+    "wolves-v12": {
+      "fixtures": 1008,
+      "unique_raw_replay_sha256": 878
+    }
+  }
+}
