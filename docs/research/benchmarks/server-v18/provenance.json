@@ -1,0 +1,12 @@
+{
+  "server_version": 18,
+  "submission_id": "22c76226-0ab5-4d05-96bc-0bdfb94ca397",
+  "downloaded_archive_sha256": "e5b1d246c5417b1bc0946234353f99b6317d439b99796af85ccd77e60905f8fb",
+  "identical_local_source": "bots/wolves-v32/src",
+  "source_commit": "4161ce6b60041541708b442b458ee8e346d86cde",
+  "frozen_source": "bots/wolves-server-v18/src",
+  "benchmark": "20261015T171645800100Z",
+  "ranked_results_pending": false,
+  "ranked_version_verified_on_site": 18,
+  "ranked_group": "45fd65c4-b495-428d-a4cc-e056eaf78f7c"
+}

@@ -1,0 +1,290 @@
+{
+  "matches": [
+    {
+      "map": "collision",
+      "side": 0,
+      "v18": {
+        "Yielded": 4522,
+        "FuelExhausted": 0
+      },
+      "v18_rollovers": 1,
+      "v17": {
+        "Yielded": 4523,
+        "FuelExhausted": 0
+      },
+      "v17_rollovers": 0
+    },
+    {
+      "map": "collision",
+      "side": 1,
+      "v18": {
+        "Yielded": 4523,
+        "FuelExhausted": 0
+      },
+      "v18_rollovers": 0,
+      "v17": {
+        "Yielded": 4522,
+        "FuelExhausted": 0
+      },
+      "v17_rollovers": 1
+    },
+    {
+      "map": "corners",
+      "side": 0,
+      "v18": {
+        "Yielded": 6233,
+        "FuelExhausted": 0
+      },
+      "v18_rollovers": 12,
+      "v17": {
+        "Yielded": 6223,
+        "FuelExhausted": 0
+      },
+      "v17_rollovers": 21
+    },
+    {
+      "map": "corners",
+      "side": 1,
+      "v18": {
+        "Yielded": 6223,
+        "FuelExhausted": 0
+      },
+      "v18_rollovers": 21,
+      "v17": {
+        "Yielded": 6233,
+        "FuelExhausted": 0
+      },
+      "v17_rollovers": 12
+    },
+    {
+      "map": "elkring",
+      "side": 0,
+      "v18": {
+        "Yielded": 5248,
+        "FuelExhausted": 0
+      },
+      "v18_rollovers": 0,
+      "v17": {
+        "Yielded": 5248,
+        "FuelExhausted": 0
+      },
+      "v17_rollovers": 0
+    },
+    {
+      "map": "elkring",
+      "side": 1,
+      "v18": {
+        "Yielded": 5248,
+        "FuelExhausted": 0
+      },
+      "v18_rollovers": 0,
+      "v17": {
+        "Yielded": 5248,
+        "FuelExhausted": 0
+      },
+      "v17_rollovers": 0
+    },
+    {
+      "map": "expanse",
+      "side": 0,
+      "v18": {
+        "Yielded": 1465,
+        "FuelExhausted": 0
+      },
+      "v18_rollovers": 4,
+      "v17": {
+        "Yielded": 1466,
+        "FuelExhausted": 0
+      },
+      "v17_rollovers": 4
+    },
+    {
+      "map": "expanse",
+      "side": 1,
+      "v18": {
+        "Yielded": 1533,
+        "FuelExhausted": 0
+      },
+      "v18_rollovers": 4,
+      "v17": {
+        "Yielded": 1533,
+        "FuelExhausted": 0
+      },
+      "v17_rollovers": 4
+    },
+    {
+      "map": "interlock",
+      "side": 0,
+      "v18": {
+        "Yielded": 4867,
+        "FuelExhausted": 0
+      },
+      "v18_rollovers": 0,
+      "v17": {
+        "Yielded": 4867,
+        "FuelExhausted": 0
+      },
+      "v17_rollovers": 0
+    },
+    {
+      "map": "interlock",
+      "side": 1,
+      "v18": {
+        "Yielded": 4867,
+        "FuelExhausted": 0
+      },
+      "v18_rollovers": 0,
+      "v17": {
+        "Yielded": 4867,
+        "FuelExhausted": 0
+      },
+      "v17_rollovers": 0
+    },
+    {
+      "map": "lanes",
+      "side": 0,
+      "v18": {
+        "Yielded": 3705,
+        "FuelExhausted": 0
+      },
+      "v18_rollovers": 10,
+      "v17": {
+        "Yielded": 3706,
+        "FuelExhausted": 0
+      },
+      "v17_rollovers": 9
+    },
+    {
+      "map": "lanes",
+      "side": 1,
+      "v18": {
+        "Yielded": 3706,
+        "FuelExhausted": 0
+      },
+      "v18_rollovers": 9,
+      "v17": {
+        "Yielded": 3705,
+        "FuelExhausted": 0
+      },
+      "v17_rollovers": 10
+    },
+    {
+      "map": "monolith",
+      "side": 0,
+      "v18": {
+        "Yielded": 3744,
+        "FuelExhausted": 0
+      },
+      "v18_rollovers": 6,
+      "v17": {
+        "Yielded": 3743,
+        "FuelExhausted": 0
+      },
+      "v17_rollovers": 6
+    },
+    {
+      "map": "monolith",
+      "side": 1,
+      "v18": {
+        "Yielded": 3743,
+        "FuelExhausted": 0
+      },
+      "v18_rollovers": 6,
+      "v17": {
+        "Yielded": 3744,
+        "FuelExhausted": 0
+      },
+      "v17_rollovers": 6
+    },
+    {
+      "map": "packs",
+      "side": 0,
+      "v18": {
+        "Yielded": 3024,
+        "FuelExhausted": 0
+      },
+      "v18_rollovers": 0,
+      "v17": {
+        "Yielded": 3024,
+        "FuelExhausted": 0
+      },
+      "v17_rollovers": 0
+    },
+    {
+      "map": "packs",
+      "side": 1,
+      "v18": {
+        "Yielded": 3024,
+        "FuelExhausted": 0
+      },
+      "v18_rollovers": 0,
+      "v17": {
+        "Yielded": 3024,
+        "FuelExhausted": 0
+      },
+      "v17_rollovers": 0
+    },
+    {
+      "map": "rows",
+      "side": 0,
+      "v18": {
+        "Yielded": 2009,
+        "FuelExhausted": 0
+      },
+      "v18_rollovers": 0,
+      "v17": {
+        "Yielded": 2010,
+        "FuelExhausted": 0
+      },
+      "v17_rollovers": 0
+    },
+    {
+      "map": "rows",
+      "side": 1,
+      "v18": {
+        "Yielded": 2010,
+        "FuelExhausted": 0
+      },
+      "v18_rollovers": 0,
+      "v17": {
+        "Yielded": 2009,
+        "FuelExhausted": 0
+      },
+      "v17_rollovers": 0
+    }
+  ],
+  "v18": {
+    "Yielded": 69694,
+    "FuelExhausted": 0,
+    "rollovers": 73
+  },
+  "v17": {
+    "Yielded": 69695,
+    "FuelExhausted": 0,
+    "rollovers": 73
+  },
+  "provenance": {
+    "method": "Installed official Cambridge Battlecode visualiser WASM and JS snapshot decoders, invoked offline; binary replay format not reimplemented.",
+    "engine_version": "v0_0_1",
+    "cli_version": "cambc 2.1.6",
+    "cli_sha256": "f5337a197952b9fe83ee43f7d3d76eaf8506c54575531cc33713f971bde2b734",
+    "engine_sha256": "ce302dc6666ae43592f6936e572bc4baca92a345bff13ef7f986609ac666a0dc",
+    "wrapper_source_sha256": "d66281016cdcb96f4a7b2621f3a023c37c54123f2ef2f7da0caac8845da1d5ae",
+    "snapshot_decoder_sha256": "25219b647bffbb781aed2567546341e2f78ace9946a716c2943e06b525a1d379",
+    "adapter_sha256": "e920832681264a7512919767163c5149aa63bf8c3a72cad47ba9d8c63cd96dd4",
+    "asset_directory": "/Users/mohameddiawara/Library/Caches/cambc/assets/b23edfda0f3c43d8b486771fb4a79fa8181fe47de8cf0c13169ffa620b455a84/visualiser/assets",
+    "end_turn_decoding": {
+      "official_reason_enum": {
+        "Yielded": 0,
+        "FuelExhausted": 1
+      },
+      "official_step_kinds": {
+        "end_turn": 8,
+        "turn_rollover": 26
+      },
+      "guard": "Named and reverse enum mappings and step labels checked against installed official decoder; unknown/missing end-turn reasons rejected."
+    },
+    "licence_notice": "No general engine/visualiser licence was found in this installed CLI asset bundle. This helper does not redistribute those assets. The bundled SDK LICENSE-LLVM.txt concerns LLVM material; it is not treated as a licence for the game engine.",
+    "round_sampling": "Last sampled phase boundary in each game round. Death/deposit/capture/end-turn events observed at every official replayNext microstep. Deaths count bodies, including linked Cassi/Issac."
+  }
+}

@@ -6,7 +6,7 @@
 - Nos 360 matchs contre le top y sont aussi, ainsi que chaque série de défis serveur (`docs/research/server-groups/<version>groups.txt`).
 - Évaluation d'une version serveur : `python3 scripts/server_eval.py v15` (victoires, gemmes, morts, kills, taux de soutien, dégâts aux champions, or).
 
-Rappel important : les matchs serveur sont **déterministes** et toujours joués du côté A. Les deux lots de défis répètent corners ; une série de 60 matchs ne contient que 30 situations distinctes.
+Rappel important : les matchs serveur sont **déterministes** et toujours joués du côté A. Les deux lots de défis répètent corners ; une série de 60 comprend 54 couples adversaire/carte et six répétitions de corners. Un lot A de 30 couvre six adversaires sur cinq cartes. Les répétitions déterministes ne sont pas des tirages indépendants.
 
 ## Ce qui ne va pas (mesuré)
 
