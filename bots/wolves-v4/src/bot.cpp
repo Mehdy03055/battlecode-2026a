@@ -551,7 +551,12 @@ bool Bot::castAbilities(bool enemiesFirst) {
             for (int i = 0; i < int(enemies.size()); ++i) {
                 const auto& e = enemies[i];
                 if (cheb(p, e.pos) > range) continue;
-                float v = std::min(dmg, e.hp) * 1.6f + (stun ? 60.0f + e.str : 0.0f);
+                // Stunning an already stunned enemy wastes the control.
+                bool stunned = false;
+                if (stun) {
+                    try { stunned = e.unit.buffs().has_stun(); } catch (const std::exception&) {}
+                }
+                float v = std::min(dmg, e.hp) * 1.6f + (stun && !stunned ? 60.0f + e.str : 0.0f);
                 if (e.linked) v *= 1.4f;
                 if (dmg >= e.hp) v += 400 + e.gems * 4.0f;
                 if (enemiesFirst) v *= 1.5f;

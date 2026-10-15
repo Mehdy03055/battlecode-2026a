@@ -50,7 +50,7 @@
 #define P_OVERHEAD 4.0f
 #endif
 #ifndef P_GEMLESS
-#define P_GEMLESS 0.805f
+#define P_GEMLESS 0.6038f
 #endif
 #ifndef P_DRAFT_MODE
 #define P_DRAFT_MODE 1
