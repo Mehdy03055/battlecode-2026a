@@ -16,9 +16,9 @@ Toutes les séries jouent les neuf cartes officielles des deux côtés. Le contr
 | --- | ---: | ---: | ---: | ---: |
 | v1 | 11/18 | 9/18 | — | 0 |
 | Économie isolée | 9/18 | 11/18 | 9/18 | 1 |
-| Composition avec soigneur, farm v1 | 7/18 | 11/18 | 10/18 | 1 |
+| Composition avec soigneur, farm v1 | 6/18 | 13/18 | 9/18 | 1 |
 
-La priorité à l'or et les retours pour acheter les premiers emblems améliorent certaines cartes, sans gain global contre les deux contrôles (20/36 comme v1). La composition avec Willow améliore certains combats contre le groupe avec soigneur, mais recule contre le groupe de lanceurs de sorts (18/36 au total). **Aucune fusion globale n'est justifiée par ces deux matrices.** Les variantes comportant une exception ne sont pas des versions soumissibles.
+La priorité à l'or et les retours pour acheter les premiers emblems améliorent certaines cartes, sans gain global contre les deux contrôles (20/36 comme v1). La composition avec Willow améliore certains combats contre le groupe avec soigneur, mais recule contre le groupe de lanceurs de sorts (19/36 au total). **Aucune fusion globale n'est justifiée par ces deux matrices.** Les variantes comportant une exception ne sont pas des versions soumissibles.
 
 L'économie isolée garde le calcul de distance de v1 ; elle monte la valeur de l'or avant dix achats, ne facture pas un détour à l'autel aux groupes sans gemmes et rappelle un champion sans gemmes pour dépenser 150 puis au moins300 or. Elle met aussi en cache la liste des camps dans la retraite.
 
