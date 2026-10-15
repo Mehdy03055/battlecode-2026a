@@ -52,3 +52,10 @@ Le top dépose après chaque capture (22–48 gemmes) sur toutes les cartes sauf
 - Rows et expanse : gagner 20 rounds de rythme ferait basculer 3–4 parties par série.
 
 Les tests locaux en miroir (nos versions entre elles) ne prédisent pas le serveur : v11 battait les « modèles de leaders » locaux à 76 % et faisait 0/60 sur serveur. Seule la série de défis serveur tranche.
+
+
+## Scripts de course (v40)
+
+Sur rows et expanse la partie est une course sans combat : les tops y jouent exactement la même partie à chaque fois (Shawn termine rows au round 351 dans 34 parties sur 35, expanse en 317). `scripts/topdb_script.py` extrait d'un replay les actions de chaque champion (déplacements, attaques, sorts, recall, tribut, balises, achats) ; `bots/wolves-v40/src/script.cpp` les rejoue (miroir si on apparaît côté B), dans l'ordre de draft et de tour du replay. En local, avec un adversaire passif : rows 351 et expanse 313 des deux côtés, identique aux originaux. Au premier écart (case occupée, position différente) le champion repasse au bot adaptatif.
+
+Les autres cartes ne se copient pas : la partie dépend de l'adversaire (le script lanes de Mite reste exact jusqu'au round 85 puis diverge).
