@@ -122,6 +122,7 @@ private:
     int shardsBought = 0;
     std::array<vec2, 20> posHist{};
     int posHistN = 0, lastOscRound = -100;
+    std::array<std::string, 8> modeHist{};
     int depositBlocked = 0, depositSkipUntil = -100;
     bool forceStepOk = true;
     bool deferredCapture = false, noSquadWrite = false;

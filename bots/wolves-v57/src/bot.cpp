@@ -1425,6 +1425,7 @@ void Bot::turn() {
     mode = "other";
     enemies.clear();
     turnInner();
+    modeHist[round % 8] = mode;
     // Stall trace: a champion that has neither moved nor acted for a while says why (read from the
     // server diagnostics). One line per 10 rounds, only while stalled.
     {
@@ -1530,7 +1531,9 @@ void Bot::turnInner() {
             recovering = false;
             depositSkipUntil = round + 30;
             publish(0);
-            std::cout << "OSC " << round << " k" << rank << " @" << p.x << ',' << p.y << " g" << me.gem_count() << std::endl;
+            std::cout << "OSC " << round << " k" << rank << " @" << p.x << ',' << p.y << " g" << me.gem_count() << " hist";
+            for (int i = 8; i >= 1; --i) std::cout << ' ' << modeHist[(round - i + 16) % 8];
+            std::cout << " tgt " << target << " en " << enemies.size() << std::endl;
         }
     }
 
