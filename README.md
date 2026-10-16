@@ -1,6 +1,6 @@
 # Hidden Wolves — Battlecode 2026a
 
-Le travail de Claude est conservé dans `bots/wolves-v4` et son historique Git. Sa dernière série récupérée, v11, perd les 60 défis contre six équipes du haut du classement. [Résultats serveur récupérés](docs/research/benchmarks/claude-v11-public-results.json).
+Le travail est conservé dans `bots/wolves-v4` et son historique Git. Sa dernière série récupérée, v11, perd les 60 défis contre six équipes du haut du classement. [Résultats serveur récupérés](docs/research/benchmarks/claude-v11-public-results.json).
 
 La candidate retenue est **`bots/wolves-v14`**. La campagne de **4 032 configurations locales** compare v11, v12, v13 et v14 sur 56 modèles adverses : v14 gagne **803/1 008**, contre **766/1 008** pour v11, avec zéro exception interceptée pour v14. Sur les profils réservés, les deux sont à **204/252** : le gain contre de nouveaux adversaires n'est donc pas démontré. Les contre-bots plus difficiles donnent **24/36** à v14 contre **17/36** à v11. Ces programmes locaux ne sont pas le code privé des leaders. [Résultats, méthode et limites](docs/research/RECOVERY-V12.md).
 
