@@ -53,7 +53,7 @@ function assetDirectory(){
   const pools=[path.join(root,'assets'),root];
   for(const pool of pools)if(fs.existsSync(pool))for(const e of fs.readdirSync(pool,{withFileTypes:true}))if(e.isDirectory())direct.push(path.join(pool,e.name,'visualiser','assets'));
   for(const d of direct)if(fs.existsSync(d)&&fs.statSync(d).isDirectory()){
-   const names=fs.readdirSync(d);if(names.some(n=>/^index-.*\.js$/.test(n))&&names.some(n=>/^v0_0_1-.*\.wasm$/.test(n)))candidates.push(d);
+   const names=fs.readdirSync(d);if(names.some(n=>/^index-.*\.js$/.test(n))&&names.some(n=>/^v\d+_\d+_\d+-.*\.wasm$/.test(n)))candidates.push(d);
   }
  }
  if(!candidates.length)throw Error('No installed official visualiser assets found. Run cambc locally once, or pass --asset-dir /path/to/visualiser/assets.');
@@ -82,29 +82,55 @@ try{
  if(!panelName)throw Error('Unsupported official visualiser import layout.');
  const panel=path.join(assets,panelName),panelText=fs.readFileSync(panel,'utf8');
  const imports=source.match(/import\{[^;]+\}from"\.\/PanelChrome-[^"]+\.js";/)?.[0];
- const start=source.indexOf('var Es='),end=source.indexOf('},Hs=[',start)+1;
- if(!imports||start<0||end<=start||!source.slice(start,end).includes('Game_FromReplayFileBytes'))throw Error('Unsupported official engine wrapper layout. Update the adapter for this CLI asset revision.');
- const wasm=path.join(assets,names.find(n=>/^v0_0_1-.*\.wasm$/.test(n)));
+ // The engine wrapper runs from the first WASM URL declaration to the end of the class
+ // that defines Game_FromReplayFileBytes. Minified names change between CLI revisions,
+ // so the wrapper class and the helpers it needs are located by their code, not their names.
+ const start=source.search(/var [\w$]+=``\+new URL\(`v\d+_\d+_\d+-[^`]+\.wasm`/);
+ const replayAt=start<0?-1:source.indexOf('Game_FromReplayFileBytes(e){',start),end=replayAt<0?-1:source.indexOf('}}',replayAt)+2;
+ const wrapper=end>start&&start>=0?source.slice(start,end):'';
+ const classes=[...source.slice(start,replayAt).matchAll(/([\w$]+)=class\b/g)],engineName=classes.at(-1)?.[1];
+ const helper=re=>wrapper.match(re)?.[1];
+ const helpers={assert:helper(/readCString\(t\)\{if\(([\w$]+)\(this\.memory,`NO_MEMORY_EXPORT`/),
+  codes:helper(/if\(([\w$]+)\[t\]===`e_ErrorCode_api_notFound`/),
+  error:helper(/throw new ([\w$]+)\(`INVALID_ENUM_VALUE`/),
+  symmetryIn:helper(/MapBuilder_Create\(e,t,([\w$]+)\(n\)/),
+  symmetryOut:helper(/Game_GetSymmetry\(this\.state\.handle,this\.engine\.outBuf\)\),([\w$]+)\(/),
+  camp:helper(/\{camp:([\w$]+)\(/)};
+ if(!imports||!wrapper||!engineName||Object.values(helpers).some(v=>!v))throw Error('Unsupported official engine wrapper layout. Update the adapter for this CLI asset revision.');
+ const wasmFiles=new Map(names.map(n=>[n.match(/^(v\d+_\d+_\d+)-.*\.wasm$/)?.[1],n]).filter(([v])=>v));
+ const defaultVersion=wrapper.match(/,[\w$]+=`(v\d+_\d+_\d+)`,[\w$]+=class/)?.[1]??[...wasmFiles.keys()].sort().at(-1);
  temp=fs.mkdtempSync(path.join(os.tmpdir(),'cambc-inspect-'));
  fs.writeFileSync(path.join(temp,'package.json'),' {"type":"module"}\n');
  fs.copyFileSync(panel,path.join(temp,panelName));
  for(const m of panelText.matchAll(/from"\.\/([^"/]+\.js)"/g))fs.copyFileSync(path.join(assets,m[1]),path.join(temp,m[1]));
- const prelude=`${imports}\nconst xr=(ok,code,msg)=>{if(!ok)throw Error(code+": "+msg)};const yr={};class br extends Error{constructor(code,msg){super(code+": "+msg)}};const Sr=s=>["HORIZONTAL","VERTICAL","ROTATIONAL180"].indexOf(s);const Cr=i=>["HORIZONTAL","VERTICAL","ROTATIONAL180"][i];const Dr=i=>["NONE","WOLF","ELK","GEM_CLUSTER","GOLD_CLUSTER","MONOLITH"][i+1];\n`;
- fs.writeFileSync(path.join(temp,'engine.mjs'),prelude+source.slice(start,end)+';export {Vs as Engine};\n');
+ const h=helpers;
+ const prelude=`${imports}\nconst ${h.assert}=(ok,code,msg)=>{if(!ok)throw Error(code+": "+msg)};const ${h.codes}={};class ${h.error} extends Error{constructor(code,msg){super(code+": "+msg);this.code=code}};const ${h.symmetryIn}=s=>["HORIZONTAL","VERTICAL","ROTATIONAL180"].indexOf(s);const ${h.symmetryOut}=i=>["HORIZONTAL","VERTICAL","ROTATIONAL180"][i];const ${h.camp}=i=>["NONE","WOLF","ELK","GEM_CLUSTER","GOLD_CLUSTER","MONOLITH"][i+1];\n`;
+ fs.writeFileSync(path.join(temp,'engine.mjs'),prelude+wrapper+`;export {${engineName} as Engine};\n`);
  const {Engine}=await import(pathToFileURL(path.join(temp,'engine.mjs')));
- const {P:decodeSnapshot,w:host,S:endTurnReason,I:stepLabels}=await import(pathToFileURL(path.join(temp,panelName)));
+ const exported=await import(pathToFileURL(path.join(temp,panelName)));
+ // Snapshot decoder, host perspective and timeline enums are identified by content as well.
+ const pick=test=>Object.values(exported).filter(v=>{try{return test(v)}catch{return false}});
+ const [decodeSnapshot]=pick(v=>typeof v==='function'&&/^function [\w$]+\(e,t,n\)\{let r=n=>e\.getUint32\(t\+n,!0\),i=n=>e\.getInt32\(t\+n,!0\),a=n=>e\.getFloat32\(/.test(String(v)));
+ const [host]=pick(v=>v&&typeof v==='object'&&Object.keys(v).join()==='team,champion');
+ const [endTurnReason]=pick(v=>v&&typeof v==='object'&&'Yielded' in v&&'FuelExhausted' in v);
+ const [stepLabels]=pick(v=>Array.isArray(v)&&v[8]==='End turn');
+ if(!decodeSnapshot||!host)throw Error('Unsupported official snapshot decoder layout. Update the adapter for this CLI asset revision.');
  // These values come from this exact installed official decoder, not inferred flags.
  // Fail closed if a future asset revision changes its public timeline layout.
  if(endTurnReason?.Yielded!==0||endTurnReason?.FuelExhausted!==1||
     endTurnReason?.[0]!=='Yielded'||endTurnReason?.[1]!=='FuelExhausted'||
     stepLabels?.[8]!=='End turn'||stepLabels?.[26]!=='Turn rollover')
   throw Error('Unsupported official end-turn/timeline enum layout. Update the adapter before interpreting fuel events.');
- Engine.modules.set('v0_0_1',WebAssembly.compile(fs.readFileSync(wasm)));
+ for(const [v,n] of wasmFiles)Engine.modules.set(v,WebAssembly.compile(fs.readFileSync(path.join(assets,n))));
  const cliExists=fs.existsSync(cliPath),version=cliExists?spawnSync(cliPath,['--version'],{encoding:'utf8'}).stdout?.trim():null;
- const provenance={method:'Installed official Cambridge Battlecode visualiser WASM and JS snapshot decoders, invoked offline; binary replay format not reimplemented.',engine_version:'v0_0_1',cli_version:version,cli_sha256:cliExists?shaFile(cliPath):null,engine_sha256:shaFile(wasm),wrapper_source_sha256:shaFile(index),snapshot_decoder_sha256:shaFile(panel),adapter_sha256:shaFile(ownFile),asset_directory:assets,end_turn_decoding:{official_reason_enum:{Yielded:endTurnReason.Yielded,FuelExhausted:endTurnReason.FuelExhausted},official_step_kinds:{end_turn:8,turn_rollover:26},guard:'Named and reverse enum mappings and step labels checked against installed official decoder; unknown/missing end-turn reasons rejected.'},licence_notice:'No general engine/visualiser licence was found in this installed CLI asset bundle. This helper does not redistribute those assets. The bundled SDK LICENSE-LLVM.txt concerns LLVM material; it is not treated as a licence for the game engine.',round_sampling:'Last sampled phase boundary in each game round. Death/deposit/capture/end-turn events observed at every official replayNext microstep. Deaths count bodies, including linked Cassi/Issac.'};
+ const provenance={method:'Installed official Cambridge Battlecode visualiser WASM and JS snapshot decoders, invoked offline; binary replay format not reimplemented.',engine_versions:Object.fromEntries([...wasmFiles].map(([v,n])=>[v,shaFile(path.join(assets,n))])),cli_version:version,cli_sha256:cliExists?shaFile(cliPath):null,wrapper_source_sha256:shaFile(index),snapshot_decoder_sha256:shaFile(panel),adapter_sha256:shaFile(ownFile),asset_directory:assets,end_turn_decoding:{official_reason_enum:{Yielded:endTurnReason.Yielded,FuelExhausted:endTurnReason.FuelExhausted},official_step_kinds:{end_turn:8,turn_rollover:26},guard:'Named and reverse enum mappings and step labels checked against installed official decoder; unknown/missing end-turn reasons rejected.'},licence_notice:'No general engine/visualiser licence was found in this installed CLI asset bundle. This helper does not redistribute those assets. The bundled SDK LICENSE-LLVM.txt concerns LLVM material; it is not treated as a licence for the game engine.',round_sampling:'Last sampled phase boundary in each game round. Death/deposit/capture/end-turn events observed at every official replayNext microstep. Deaths count bodies, including linked Cassi/Issac.'};
  fs.mkdirSync(outDir,{recursive:true});
- const engine=new Engine();await engine.init('v0_0_1');const maps=new Map;
- if(fs.existsSync(mapDir))for(const file of fs.readdirSync(mapDir).filter(f=>f.endsWith('.map26a'))){const g=engine.Game_FromMapFileBytes(fs.readFileSync(path.join(mapDir,file))),digest=shaBytes(JSON.stringify(geometry(g)));maps.set(digest,file.replace('.map26a',''));g.destroy();}
+ // One engine per release: a replay names its engine release in its header (bytes 8-10).
+ const engines=new Map;
+ const engineFor=async v=>{if(!engines.has(v)){if(!wasmFiles.has(v))throw Error('replay requires engine '+v+', not in the installed assets');const e=new Engine();await e.init(v);engines.set(v,e);}return engines.get(v);};
+ const replayVersion=b=>b.length>=11&&b.readBigUInt64LE(0)===125779999602273n?`v${b[8]}_${b[9]}_${b[10]}`:defaultVersion;
+ const engine=await engineFor(defaultVersion);const maps=new Map;
+ if(fs.existsSync(mapDir))for(const file of fs.readdirSync(mapDir).filter(f=>f.endsWith('.map26a'))){try{const g=engine.Game_FromMapFileBytes(fs.readFileSync(path.join(mapDir,file))),digest=shaBytes(JSON.stringify(geometry(g)));maps.set(digest,file.replace('.map26a',''));g.destroy();}catch{}}
  const decodedDir=path.resolve(decodedOpt??path.join(repo,'work','topdb','decoded'));
  fs.mkdirSync(decodedDir,{recursive:true});
  const files=walk(input).filter(p=>/\.zip$/.test(p)).filter(p=>!fs.existsSync(path.join(decodedDir,path.basename(p).replace('.zip','.json'))));
@@ -112,7 +138,8 @@ try{
  for(const file of files){
   const match=path.basename(file).replace('.zip','');
   let game;
-  try{game=engine.Game_FromReplayFileBytes(unpack(file));}catch(e){console.error('bad replay',match,e.message);continue;}
+  let engine;
+  try{const bytes=unpack(file);engine=await engineFor(replayVersion(bytes));game=engine.Game_FromReplayFileBytes(bytes);}catch(e){console.error('bad replay',match,e.message);continue;}
   let prev=game.timelineState();
   const champs=[];const order=new Map();
   const register=list=>{for(const c of list){if(!order.has(c.entity.index)){order.set(c.entity.index,champs.length);champs.push({id:c.entity.index,team:c.team,type:c.type});}}};
@@ -150,6 +177,6 @@ try{
   game.destroy();done++;
   if(done%25===0)console.log('decoded',done,'/',files.length);
  }
- engine.destroy();console.log('decoded total',done);
+ for(const e of engines.values())e.destroy();console.log('decoded total',done);
 }catch(error){console.error('decode failed:',error.message);process.exitCode=1;}
 finally{if(temp)fs.rmSync(temp,{recursive:true,force:true});}
