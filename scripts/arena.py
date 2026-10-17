@@ -4,11 +4,12 @@
 Usage: python3 scripts/arena.py CANDIDATE OPP [OPP ...] [--maps rows packs] [--jobs 8] [--keep]
 Prints one line per match and a per-opponent summary. Replays go to /tmp unless --keep.
 """
-import argparse, concurrent.futures, json, subprocess, tempfile, time
+import argparse, concurrent.futures, json, subprocess, sys, tempfile, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CLI = ROOT / '.venv/bin/cambc'
+sys.path.insert(0, str(ROOT / 'scripts'))
 
 
 def build(name):
@@ -22,11 +23,12 @@ def run(cand, opp, mp, side, out):
     d = Path(out) / f'{opp}-{mp}-{side}'
     d.mkdir(parents=True, exist_ok=True)
     stats = d / 'stats.json'
-    r = subprocess.run([str(CLI), 'run', a, b, '--map', f'maps/{mp}.map26a', '--statistics', str(stats), '--out-dir', str(d)],
+    r = subprocess.run([str(CLI), 'run', a, b, '--map', str(ROOT / 'work/pool' / f'{mp}.map26a'), '--statistics', str(stats), '--json', '--release', '--out-dir', str(d)],
                        cwd=ROOT, capture_output=True, text=True, timeout=600)
     if r.returncode or not stats.exists():
         return dict(opp=opp, map=mp, side='AB'[side], error=(r.stdout + r.stderr)[-300:])
-    s = json.loads(stats.read_text())
+    from statsjson import load
+    s = load(stats)
     t = s['teams']
     me, them = t[side], t[1 - side]
     champs = [c for c in s['champions'] if c['team'] == side]
@@ -54,7 +56,7 @@ def main():
     a = ap.parse_args()
     for n in dict.fromkeys([a.candidate] + a.opponents):
         build(n)
-    maps = a.maps or sorted(p.stem for p in (ROOT / 'maps').glob('*.map26a'))
+    maps = a.maps or sorted(p.stem for p in (ROOT / 'work/pool').glob('*.map26a'))
     out = a.out or tempfile.mkdtemp(prefix='arena-', dir='/private/tmp/claude-501/bc')
     jobs = [(o, m, s) for o in a.opponents for m in maps for s in (0, 1)]
     t0 = time.time()

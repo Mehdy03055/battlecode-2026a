@@ -12,7 +12,7 @@ from pathlib import Path
 
 API = 'https://2026a.battlecode.co.uk/api/v1'
 MAPS = {'3bf50c50': 'collision', '8b48383d': 'corners', 'bb12893c': 'elkring', '4705f2c8': 'expanse',
-        '49a6f0b9': 'interlock', 'df106d8d': 'lanes', '3991a8b3': 'monolith', '81824dd7': 'packs', '25d81311': 'rows'}
+        '49a6f0b9': 'interlock', 'df106d8d': 'lanes', '3991a8b3': 'monolith', '81824dd7': 'packs', '25d81311': 'rows', '699c96a0': 'ambush', '2e9820ee': 'collision2', '3a5c2468': 'contest', 'e3c29b68': 'corners2', '3e2df5be': 'eight', '81929320': 'expanse2', '9925f416': 'fragment', 'b777c8c8': 'interlock2', '93852276': 'lanes2', 'b135e0fc': 'packs2', '7bfc2edd': 'pilgrimage', 'df22386f': 'rushbait_v2', 'f2b6903f': 'stampede', 'f930f43f': 'swirl'}
 
 
 def get(path, retries=4):
@@ -99,6 +99,17 @@ def main():
             sides = d['group']['sides']
             for m in d['matches']:
                 st = m.get('statistics')
+                if not st and m.get('status') == 'finished' and m.get('sides'):
+                    # Format since the 17 October patch: per-side result, score and draft on the match itself.
+                    ms = m['sides']
+                    rows.append({'group': g['id'], 'kind': g['kind'], 'created': g['createdAt'], 'match': m['id'],
+                                 'map': MAPS.get(m['mapId'][:8], m.get('map') or m['mapId']), 'patch': m.get('patchId'),
+                                 'teamA': ms[0]['teamName'], 'teamB': ms[1]['teamName'],
+                                 'versionA': ms[0].get('version'), 'versionB': ms[1].get('version'),
+                                 'draftA': [int(x) for x in ms[0]['draft']], 'draftB': [int(x) for x in ms[1]['draft']],
+                                 'gemsA': ms[0]['score'], 'gemsB': ms[1]['score'], 'round': m['rounds'],
+                                 'winner': 'A' if ms[0]['result'] == 'win' else 'B', 'stats': []})
+                    continue
                 if not st:
                     continue
                 t = st['teams']
