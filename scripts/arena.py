@@ -13,9 +13,10 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 
 
 def build(name):
-    r = subprocess.run([str(CLI), 'build', name], cwd=ROOT, capture_output=True, text=True)
-    if r.returncode:
-        raise SystemExit(r.stdout + r.stderr)
+    for extra in ([], ['--release']):
+        r = subprocess.run([str(CLI), 'build', *extra, name], cwd=ROOT, capture_output=True, text=True)
+        if r.returncode:
+            raise SystemExit(r.stdout + r.stderr)
 
 
 def run(cand, opp, mp, side, out):
