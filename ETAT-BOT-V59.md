@@ -80,8 +80,28 @@ Le jeu était différent (robots constructeurs, convoyeurs, tourelles), mais plu
 - **Performance :** ils mesurent où part le temps de calcul. Nos replays contiennent un fichier `team-*.fuel` qui permettrait de vérifier qu'on reste sous le budget (100 000 de fuel par tour en C++).
 - **Méthode :** plusieurs réécritures complètes ; leur plus gros gain (une stratégie d'attaque) est arrivé **la veille de la finale**. Tester beaucoup et ne garder que ce qui gagne.
 
+## Ce que montre le dépôt de Pantheon
+
+Leur code est public : [HerbertTheBird/Cambridge-Battlecode](https://github.com/HerbertTheBird/Cambridge-Battlecode). Ils ont soumis `bots/Lethe` pour la qualification internationale et `bots/Khaos` pour la finale. Le code du bot n'apporte pas grand-chose de plus que le PDF, mais le dépôt montre **comment ils testaient**, et c'est là que nous avons le plus à apprendre.
+
+- **Un outil de test rigoureux (`gauntlet.py`).** Leur bot affronte chaque adversaire sur toutes les cartes, des deux côtés, avec plusieurs graines aléatoires. Les résultats sont groupés **par paire** (même carte, un match de chaque côté : 2-0, 1-1 ou 0-2), ce qui neutralise l'avantage d'un côté. Chaque comparaison est accompagnée d'une **valeur p** (test binomial) et de la **probabilité de gagner une série**. Exemple dans leurs journaux : Hades contre Lethe, 41-17, p = 0,0011, 70,7 % des paires gagnées.
+- **Beaucoup de cartes.** Leur dossier `maps/` contient 333 fichiers, et leurs journaux montrent des évaluations sur 20, 30 puis 70 cartes, y compris des cartes inventées, pour ne pas se spécialiser.
+- **Leurs anciennes versions comme adversaires.** Chaque nouvelle version (Artemis, Demeter, Hades, Lethe, Khaos) devait battre les précédentes.
+- **Pas d'apprentissage automatique.** Leur `train_rl.py` ne contient que des lettres de « a » à « z ». Ils ont gagné avec des notes écrites à la main et beaucoup de tests.
+- **Mesure du temps de calcul** (`combine_profiles.py`) : le profil de nombreuses parties est additionné pour trouver les fonctions les plus coûteuses.
+- **Un `CLAUDE.md`** avec toute la documentation de l'API, chargé au début de chaque séance de travail avec Claude Code.
+- **Un bot écrit à la main pour une carte spéciale** (dossier `_PONG`), comme nos scripts enregistrés par carte.
+
+**Ce que ça dit de nos tests du 18 octobre :** nos décisions reposaient souvent sur **2 matchs directs** (« 2/2 contre wolves-alex »). Contre l'hypothèse « les deux versions se valent », 2/2 donne p = 0,25 : ce n'est pas significatif. Même 8/8 (p ≈ 0,004) ne vaut que contre les adversaires testés, qui sont plus faibles que ceux du serveur. C'est une explication probable de l'écart entre le local et le serveur (corners : 8/8 en local, 0/5 sur le serveur). Les calculs sont détaillés dans [MATHS-STRATEGIE.md](MATHS-STRATEGIE.md#13-mesurer-correctement).
+
 ## Prochaines étapes
 
-1. Laisser tourner la v59, puis comparer carte par carte, en commençant par corners, rushbait-v2, collision et packs. Revenir à v68 sur les cartes qui baissent.
-2. Essayer les pistes 1 et 2 sur une branche dédiée, avec les mêmes séries de tests.
-3. Décider en équipe si on ajoute au dépôt les 17 cartes du pool actuel (récupérées avec `cambc maps pull`), pour que tout le monde teste sur les mêmes fichiers.
+1. **Améliorer notre outil de test** (`work/alex-tests/grid.sh`), sur le modèle de `gauntlet.py` :
+   - les 17 cartes du pool, des deux côtés, plus les anciennes versions de 9 cartes déjà dans `maps/`, puis des variantes faites avec `cambc mapeditor` ;
+   - des adversaires plus variés : nos anciennes versions (`wolves-v14`, v53, v63, v68…) en plus de `hard-model-*` et `camper` ;
+   - des résultats par paire, la valeur p et la probabilité de gagner une série de 5 matchs (le format de nos séries classées) ;
+   - le versionner dans `scripts/`, avec `work/tools/script_new.py`.
+2. **Revoir les changements de la v59** avec cet outil, en commençant par corners, rushbait-v2, collision et packs, en parallèle des résultats du serveur. Revenir à v68 sur les cartes qui baissent.
+3. **Ajouter un `CLAUDE.md`** à la racine : liens vers `docs/official/` (règles et API C++), la répartition des cartes, les outils, et les règles Git de l'équipe.
+4. Essayer les pistes 1 et 2 (sorts coordonnés, verrous d'autel) sur une branche dédiée, en les validant avec le nouvel outil.
+5. Décider en équipe si on ajoute au dépôt les 17 cartes du pool actuel (récupérées avec `cambc maps pull`), pour que tout le monde teste sur les mêmes fichiers.

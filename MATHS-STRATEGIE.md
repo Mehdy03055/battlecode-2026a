@@ -48,6 +48,33 @@ Le 18 octobre, le retrait de la consigne « rester dans notre moitié » sur cor
 3. **Une validation sur le serveur** des meilleurs candidats, carte par carte, avant de les garder.
 4. **Peu de paramètres à la fois.** 5 à 10 par carte, choisis parmi ceux qui changent vraiment le jeu.
 
+### 1.3 Mesurer correctement
+
+Avant d'optimiser, il faut savoir **quand une différence est réelle**. Les outils statistiques de base suffisent, et l'équipe Pantheon (gagnante de l'édition précédente) les utilisait systématiquement dans son outil de test `gauntlet.py`.
+
+**La valeur p d'un test binomial.** On veut savoir si la version A est meilleure que B. Si les deux se valent, chaque match est un pile ou face. Après $n$ matchs dont $k$ victoires de A, la probabilité d'obtenir au moins $k$ victoires par hasard vaut
+
+$$p = \sum_{i=k}^{n} \binom{n}{i} \left(\tfrac{1}{2}\right)^n$$
+
+| Résultat | Valeur p | Conclusion |
+|---|---|---|
+| 2/2 | 0,25 | rien de significatif |
+| 8/8 | 0,004 | significatif, mais seulement contre les adversaires testés |
+| 41-17 (Pantheon, Hades contre Lethe) | 0,001 | clairement meilleur |
+| 35/60 | 0,13 | pas encore significatif |
+
+**Combien de matchs faut-il ?** Pour détecter un écart de 10 points (60 % contre 50 %) avec un seuil de 5 %, il faut de l'ordre de $n \approx \left(\frac{1{,}645}{2 \times 0{,}1}\right)^2 \approx 70$ matchs, et le double pour une détection fiable. C'est pourquoi les tests à 2 ou 8 matchs du 18 octobre ne suffisaient pas.
+
+**Grouper par paires.** Sur une même carte, on joue un match de chaque côté (A et B). Une paire finit 2-0, 1-1 ou 0-2. Ça neutralise l'avantage de côté, qui est fort sur certaines cartes (swirl : 77 % côté A contre 36 % côté B avant nos changements). Le test se fait alors sur les paires 2-0 contre 0-2.
+
+**De la victoire par match à la victoire par série.** Nos matchs classés sont des séries de 5 parties. Si on gagne une partie avec probabilité $p$, on gagne la série avec probabilité
+
+$$P_{\text{série}} = \sum_{k=3}^{5} \binom{5}{k} p^k (1-p)^{5-k}$$
+
+Avec $p = 0{,}55$, ça donne 59 % ; avec $p = 0{,}60$, 68 % ; avec $p = 0{,}70$, 84 %. Un petit gain par partie s'amplifie sur une série.
+
+**L'apprentissage automatique n'est pas obligatoire.** Le fichier `train_rl.py` du dépôt de Pantheon ne contient que des lettres de « a » à « z ». L'équipe a gagné avec un système de notes écrit à la main, validé par ces tests. La rigueur de la mesure compte plus que la sophistication de l'optimiseur.
+
 ---
 
 ## 2. Mieux décider pendant la partie
@@ -142,6 +169,7 @@ Toutes ces décisions doivent tenir dans **100 000 unités de fuel par tour** en
 
 | Priorité | Chantier | Outils mathématiques | Effort | Comment le valider |
 |---|---|---|---|---|
+| 0 | **Outil de test statistique** : 17 cartes, deux côtés, adversaires variés (anciennes `wolves-vXX`), résultats par paire, valeur p, probabilité de série | test binomial, loi binomiale | faible à moyen | prérequis de tout le reste |
 | 1 | Décision de dépôt par espérance | arrêt optimal, espérance | moyen | séries locales carte par carte, puis serveur |
 | 2 | Coordination des sorts sur une cible tuable | maximisation discrète, mémoire partagée | moyen | nombre de kills et de gems volées par partie |
 | 3 | Affectation des camps entre champions | problème d'affectation (glouton ou hongrois) | moyen à gros | captures au round 100, 200 et 300 contre les replays d'experts |
