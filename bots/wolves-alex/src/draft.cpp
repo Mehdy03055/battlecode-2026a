@@ -31,6 +31,9 @@ std::vector<D> preferred() {
         else if (w == 50 && h == 50 && groups == 22) order = {D::ren, D::varg, D::vendetta, D::ryth, D::cassi_and_issac};
         else if (w == 31 && h == 31 && groups == 8) order = {D::cassi_and_issac, D::stellar, D::ren};
         else if (w == 50 && h == 50 && groups == 9) order = {D::cassi_and_issac, D::varg, D::stellar, D::tavi};
+        else if (w == 30 && h == 80 && groups == 18) order = {D::cassi_and_issac, D::ryth, D::stellar, D::ren};  // rushbait-v2 0.0.3: Fish, Nyxius, LARP; 2/2 vs wolves-alex locally
+        else if (w == 50 && h == 65 && groups == 23) order = {D::cassi_and_issac, D::ryth, D::stellar, D::varg, D::tavi};  // pilgrimage: new team(4) 21/22; 2/2 vs wolves-alex
+        else if (w == 41 && h == 30 && groups == 8) order = {D::cassi_and_issac, D::ryth, D::stellar, D::ren, D::varg};  // eight: Fish 25/26; 2/2 vs wolves-alex
         else if (w == 30 && h == 30 && groups == 6) order = {D::cassi_and_issac, D::stellar, D::ren};  // fragment 0.0.3: ren instead of varg, 10/10 locally (server 7/9 vs 27/56)
         else if (w == 40 && h == 40 && groups == 14) order = {D::cassi_and_issac, D::ryth, D::stellar, D::varg};  // interlock 0.0.3: PTN 23/24, Mite 19/23
     }

@@ -1,5 +1,5 @@
 """Step 3: which top-N teams win on our maps (patch 0.0.3, ranked), and download a few of their replays.
-Usage: python experts.py [TOP=20] [GROUPS_PER_TEAM=80] [REPLAYS_PER_TEAM=3]
+Usage: python experts.py [TOP=20] [GROUPS_PER_TEAM=80] [REPLAYS_PER_TEAM=3] [MAPS=elkring,expanse,fragment,interlock]
 Replays need a signed-in browser: writes work/api/download_experts.js (paste in the console), then run place_replays.py."""
 import json, os, sys
 from collections import defaultdict
@@ -9,7 +9,7 @@ import bcapi
 TOP = int(sys.argv[1]) if len(sys.argv) > 1 else 20
 PER_TEAM = int(sys.argv[2]) if len(sys.argv) > 2 else 80
 REPLAYS = int(sys.argv[3]) if len(sys.argv) > 3 else 3
-MINE = ['elkring', 'expanse', 'fragment', 'interlock']
+MINE = sys.argv[4].split(',') if len(sys.argv) > 4 else ['elkring', 'expanse', 'fragment', 'interlock']
 ROOT = bcapi.ROOT
 
 top = sorted(bcapi.ladder(), key=lambda t: t['rank'])[:TOP]
@@ -51,7 +51,7 @@ for mp in MINE:
     print(f'\n=== {mp}')
     for r in rows[:8]:
         print(f"  #{r['rank']:2} {r['team'][:28]:28} {r['wins']:2}/{r['n']:2}  gems {r['gems']:4.0f} vs {r['opp']:4.0f}  rounds {r['rounds']:4.0f}  {r['drafts'][:2]}")
-json.dump(result, open(os.path.join(bcapi.HERE, 'experts.json'), 'w', encoding='utf-8'), indent=1)
+json.dump(result, open(os.path.join(bcapi.HERE, 'experts-' + '-'.join(MINE)[:60] + '.json'), 'w', encoding='utf-8'), indent=1)
 
 # replays: 3 best teams per map (min 3 games), their wins preferred, REPLAYS each
 jobs = []
@@ -65,6 +65,6 @@ for mp in MINE:
 
 ids = {mid: dict(map=mp, file=os.path.relpath(path, ROOT).replace(os.sep, '/')) for mp, mid, path in jobs}
 json.dump(ids, open(os.path.join(bcapi.HERE, 'replay_ids.json'), 'w', encoding='utf-8'), indent=1)
-js = bcapi.download_js(ids, 'experts-6-9.bin')
+js = bcapi.download_js(ids, 'experts.bin')
 open(os.path.join(bcapi.HERE, 'download_experts.js'), 'w', encoding='utf-8').write(js)
 print(f'\n{len(ids)} replays selected: paste work/api/download_experts.js in the console (signed in), then run place_replays.py', file=sys.stderr)
