@@ -31,6 +31,18 @@ Copie de v68 avec un seul changement : `altarWatch = 0` sur elkring. Tests locau
 
 Ces tests locaux ne prouvent pas grand-chose : c'est peu de matchs, et nos bots locaux ne jouent pas comme les adversaires du serveur. **À valider sur le serveur.** Au passage, v63 joue elkring exactement comme v68.
 
+## Expanse, fragment, interlock dans `bots/wolves-alex`
+
+Chaque changement ne concerne qu'une carte : les autres cartes jouent exactement comme v68. Tests locaux contre camper, v14, hard-model-economic et hard-model-focus-leashed, des deux côtés, plus deux matchs contre v68 :
+
+| Carte | Changement | wolves-alex | v68 |
+|---|---|---|---|
+| expanse | Script enregistré de Let's LARP (victoire en 421 rounds) ajouté à `script_data.h` ; détection de la carte à 24 groupes dans `tactics.cpp` | 10/10, 479 rounds en moyenne, 2/2 contre v68 | 8/8, 609 rounds |
+| fragment | Draft C&I + stellar + **ren** (au lieu de varg) dans `draft.cpp` | 10/10, adversaire à 86 gems en moyenne, 2/2 contre v68 | 7/8, adversaire à 246 |
+| interlock | Draft C&I + **ryth** + stellar + varg (au lieu de tavi) dans `draft.cpp` | 9/10, 2/2 contre v68 | 8/8 |
+
+Pistes essayées puis abandonnées : sur fragment, toute l'équipe ensemble, avec ou sans l'ordre des camps de PTN (8/10 et 9/10) ; sur interlock, l'ordre des camps des experts (1/2 contre v68 seul, 0/2 combiné au draft).
+
 ## Autres points relevés
 
 - **expanse** : v68 ne reconnaît pas la carte actuelle. `tactics.cpp` attend 30 groupes, mais la carte en a maintenant 24, donc ni `expanse.h` ni le script enregistré ne servent. Les experts (procless, invisibleAgain) gagnent en environ 440 rounds, contre 597 pour nous.

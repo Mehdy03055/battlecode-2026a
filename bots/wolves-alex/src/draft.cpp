@@ -31,6 +31,8 @@ std::vector<D> preferred() {
         else if (w == 50 && h == 50 && groups == 22) order = {D::ren, D::varg, D::vendetta, D::ryth, D::cassi_and_issac};
         else if (w == 31 && h == 31 && groups == 8) order = {D::cassi_and_issac, D::stellar, D::ren};
         else if (w == 50 && h == 50 && groups == 9) order = {D::cassi_and_issac, D::varg, D::stellar, D::tavi};
+        else if (w == 30 && h == 30 && groups == 6) order = {D::cassi_and_issac, D::stellar, D::ren};  // fragment 0.0.3: ren instead of varg, 10/10 locally (server 7/9 vs 27/56)
+        else if (w == 40 && h == 40 && groups == 14) order = {D::cassi_and_issac, D::ryth, D::stellar, D::varg};  // interlock 0.0.3: PTN 23/24, Mite 19/23
     }
     // General order: two bodies first, then packed-camp clearers and stunners.
     const std::vector<D> general{D::cassi_and_issac, D::varg, D::stellar, D::tavi, D::ren,

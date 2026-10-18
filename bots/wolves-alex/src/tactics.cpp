@@ -8,6 +8,7 @@ const Tactics& tactics() {
     if (w == 71 && h == 71 && groups == 30) return tactics_corners();
     if (w == 30 && h == 30 && groups == 10) return tactics_elkring();
     if (w == 80 && h == 80 && groups == 30) return tactics_expanse();
+    if (w == 80 && h == 80 && groups == 24) return tactics_expanse();  // expanse as edited for engine 0.0.3
     if (w == 40 && h == 40 && groups == 16) return tactics_interlock();
     if (w == 90 && h == 30 && groups == 42) return tactics_lanes();
     if (w == 50 && h == 50 && groups == 22) return tactics_monolith();
