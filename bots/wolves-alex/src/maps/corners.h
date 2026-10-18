@@ -12,10 +12,8 @@ inline Tactics tactics_corners() {
     // v50 vs the top 6: 0/6, 22-320 gems. Against Sneaky Bush our team spent rounds 20-170 fighting for the four
     // central groups their 2000-health Ryth holds and captured nothing before round 154; procless first farms
     // its own half (6 groups by round 80). Stay on our half, avoid sighted enemies, engage only when clearly ahead.
-    t.midFactor = 0.25f;
-    t.midline = 0.40f;
-    t.dangerFactor = 0.2f;
-    t.engage = 2.0f;
+    // wolves-alex: own-half tactics off again (we won 15% of the engine-0.0.3 server games on corners). Locally 8/8
+    // against v14 and the two hard models on both sides, 2/2 against the own-half version. To be confirmed on the server.
     // Server challenges vs the top 6 (v50): we died 7-19 times per game (contest 51-78) while they lost 0-4:
     // we stayed in losing fights (4 wounded vs 6) because the in-fight stance bonus lowered the exit to 0.41.
     t.breakRatio = 0.85f;
