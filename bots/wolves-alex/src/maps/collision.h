@@ -12,5 +12,11 @@ inline Tactics tactics_collision() {
     // we stayed in losing fights (4 wounded vs 6) because the in-fight stance bonus lowered the exit to 0.41.
     t.breakRatio = 0.85f;
     t.stance = 1.0f;
+    // Engine 0.0.3 specialists (Nyxius 16/18, hello 22/26, Sneaky Bush 19/26) all open g0 (10,5), g2 (15,9),
+    // g4 (19,13), g6 (24,18) at rounds ~17/27/37 and bank at the single altar (27,20).
+    t.squad = true;
+    t.cycle = {{10, 5}, {15, 9}, {19, 13}, {24, 18}};
+    t.spawnA = {4, 2};
+    t.sym = 1;
     return t;
 }

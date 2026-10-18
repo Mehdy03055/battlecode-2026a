@@ -19,6 +19,7 @@ const Tactics& tactics() {
     if (w == 100 && h == 100 && groups == 12) return tactics_ambush();
     if (w == 41 && h == 30 && groups == 8) return tactics_eight();
     if (w == 40 && h == 40 && groups == 14) return tactics_interlock2();
+    if (w == 45 && h == 30 && groups == 22) return tactics_swirl();
         return Tactics();
     }();
     return chosen;

@@ -14,3 +14,4 @@
 #include "ambush.h"
 #include "eight.h"
 #include "interlock2.h"
+#include "swirl.h"
