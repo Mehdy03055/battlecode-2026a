@@ -15,3 +15,4 @@
 #include "eight.h"
 #include "interlock2.h"
 #include "swirl.h"
+#include "rushbait.h"

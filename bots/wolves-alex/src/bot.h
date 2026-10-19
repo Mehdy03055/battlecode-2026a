@@ -79,6 +79,7 @@ private:
     bc::bitboard visible;
     std::vector<CampView> camps;
     std::vector<Enemy> enemies;
+    std::vector<Enemy> campers;  // enemy champions on their own spawn: not fought, but they can hit us
     std::vector<bc::champion> visAllies;
     std::vector<Sighting> sightings;
     std::array<std::uint8_t, 8> mem{};
@@ -144,6 +145,7 @@ private:
     void callAllies(vec2 at);
     vec2 cellCenter(int cell) const;
     int hurtRound = -100;
+    int healWait = 0;  // turns spent waiting on the spawn to heal (one is enough: it heals to full at turn end)
     bool stepTo(const bc::bitboard& goals, bool allowDash, bool safe);
     float tileDanger(vec2 p) const;
     void refresh();
