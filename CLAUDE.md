@@ -12,7 +12,7 @@ Team ESILV - Hidden Wolves, Cambridge Battlecode 2026a (engine 0.0.3, SDK 2.2.5)
 
 ## The active bot
 
-- `bots/wolves-alex` is the bot running on the server (server version 59, commit `9ade46a`). It started from `bots/wolves-v68`. Older `bots/wolves-vXX` folders are history and useful sparring opponents; do not edit them.
+- `bots/wolves-alex` is the bot running on the server: commit `53792dc` (rushbait-v2 and swirl tactics, branch `dorian-maps-15-17`), submitted on 19/10 at 18:09 UTC on top of server version 59 (commit `9ade46a`). It started from `bots/wolves-v68`. Older `bots/wolves-vXX` folders are history and useful sparring opponents; do not edit them.
 - A map is recognised by width, height and camp-group count (and a spawn fingerprint for scripts). Per-map behaviour lives in:
   - `src/tactics.cpp` + `src/maps/<map>.h`: tactics knobs (`Tactics` struct in `src/maps/tactics.h`), e.g. `squad`, `cycle`, `spawnA`, `sym`, `midFactor`, `breakRatio`, `altarWatch`;
   - `src/draft.cpp`: per-map draft order;

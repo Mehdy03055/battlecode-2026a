@@ -291,12 +291,19 @@ void Bot::observe() {
         camps.push_back({c, c.position(), h, c.max_health(), c.strength(), code >= 0 ? code >> 4 : -1});
     }
     enemies.clear();
+    campers.clear();
     for (const auto& e : bc::vision::champions(bc::team::enemy)) {
         try {
             if (!e.is_alive()) continue;
             // A champion on its own spawn heals every turn and cannot be reached: not a fight (on maps where
             // the spawns touch, chasing them kept the whole team at home).
-            if (bc::map::spawn_region(bc::team::enemy).is_set(e.position())) continue;
+            if (bc::map::spawn_region(bc::team::enemy).is_set(e.position())) {
+                // It can still hit us from there: kept apart for the heal wait and the safe paths (spawnShelter).
+                if (tactics().spawnShelter)
+                    campers.push_back({e, e.position(), e.health(), e.max_health(), e.strength(), e.focus(), e.attack_range(),
+                                       int(e.gem_count()), false, e.champion_name()});
+                continue;
+            }
             const auto t = e.champion_name();
             enemies.push_back({e, e.position(), e.health(), e.max_health(), e.strength(), e.focus(), e.attack_range(),
                                int(e.gem_count()), t == CT::cassi, t});
@@ -476,6 +483,8 @@ float Bot::tileDanger(vec2 p) const {
     for (const auto& c : camps)
         if (c.hp < c.maxHp && cheb(p, c.pos) <= 3) d += c.str / P_CAMP_DANGER_DIV;
     for (const auto& e : enemies)
+        if (cheb(p, e.pos) <= e.range + 1) d += e.str / 25.0f;
+    for (const auto& e : campers)
         if (cheb(p, e.pos) <= e.range + 1) d += e.str / 25.0f;
     return d;
 }
@@ -765,9 +774,18 @@ int Bot::squadTarget(bool force) {
     if (usable(squad)) return squad;
     lastSelect = round;
     int best = -1;
-    // Recorded route first: the squad goes to the next group of the specialist's cycle that is usable.
-    for (int g : planCycle)
-        if (usable(g)) { best = g; break; }
+    // Recorded route first: the squad goes to the next group of the specialist's cycle that is usable. As a ring
+    // (cycleRing), the search starts after the group the squad just took.
+    {
+        std::size_t start = 0;
+        if (tactics().cycleRing)
+            for (std::size_t k = 0; k < planCycle.size(); ++k)
+                if (planCycle[k] == squad) { start = k + 1; break; }
+        for (std::size_t k = 0; k < planCycle.size(); ++k) {
+            const int g = planCycle[(start + k) % planCycle.size()];
+            if (usable(g)) { best = g; break; }
+        }
+    }
     if (best < 0) best = pickGroup(true, squad >= 0 && !usable(squad) ? squad : -1);
     // Someone is on the tiles of the squad group (about to capture, or capturing): the others move on
     // alone, but the shared target stays, otherwise the capturer follows them and the capture is lost.
@@ -1735,15 +1753,28 @@ void Bot::turnInner() {
     lastGems = int(me.gem_count());
 
     const bool onSpawn = homeTiles.is_set(p);
+    // Enemies standing on their own spawn are kept out of `enemies` (no fight there), but where the spawns touch
+    // (rushbait-v2) they hit us here every turn: the turn-end heal never caught up and we waited forever (our
+    // Stellar for 812 rounds on the server, 19/10). Heal on a spawn tile out of their reach, and stop waiting
+    // after four turns once above 60% health. Leaving after one turn fed our champions to them at the spawn exit
+    // (local gauntlet, 19/10). Only where the map asks for it (spawnShelter, rushbait-v2): elsewhere the champion
+    // waits until healed, as before.
     if (onSpawn && me.health() < me.max_health() * 0.97f) {
         bool danger = false;
         for (const auto& e : enemies)
             if (cheb(p, e.pos) <= 4) danger = true;
-        if (!danger) {
+        if (!danger && (!tactics().spawnShelter || healWait < 4 || me.health() < me.max_health() * 0.6f)) {
+            ++healWait;
             mode = "heal";
             publish(kAway);
+            bc::bitboard shelter = homeTiles;
+            for (const auto& c : campers) shelter &= ~around(c.pos, c.range);
+            if (!campers.empty() && !shelter.is_set(p) && !shelter.is_empty() && me.can_move())
+                stepTo(shelter, false, false);
             return;
         }
+    } else {
+        healWait = 0;
     }
     if (onSpawn) recovering = false;
 

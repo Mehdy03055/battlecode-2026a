@@ -42,6 +42,14 @@ struct Tactics {
     // Big camps (contest monolith, stampede herd): count the damage a party really takes (monsters die one by one)
     // and let the whole team share it, instead of asking one body to tank the group's total strength.
     bool teamTank = false;
+    // The recorded cycle as a ring: the squad takes the next usable group after the one it just took, instead
+    // of the first usable group of the list. A group about to respawn counts as usable, so the list sent the
+    // squad back to the start of the route before its end (rushbait-v2: the last wolf was skipped).
+    bool cycleRing = false;
+    // Enemies standing on their own spawn (not fought, kept out of `enemies`) can still hit us where the spawns
+    // touch (rushbait-v2): count them as danger on the safe paths, and heal on a spawn tile out of their reach,
+    // waiting at most four turns once above 60% health. Off elsewhere: waiting on the spawn until healed.
+    bool spawnShelter = false;
 };
 
 const Tactics& tactics();  // chosen from the map size and camp layout
