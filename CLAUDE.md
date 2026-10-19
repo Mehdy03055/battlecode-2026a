@@ -36,14 +36,16 @@ cambc bundle wolves-alex --output work/submit/wolves-alex-<commit>.zip
 
 - `scripts/api/` (Python, public API at `https://2026a.battlecode.co.uk/api/v1`, team id `0de32b86-5bad-4f5a-be64-a729408f1f35`): `our_maps.py` + `report_ours.py` (our stats per map), `experts.py` (top-team experts per map and a browser-console download script), `place_replays.py`. Outputs go to `work/api/`. At most ~8 parallel requests.
 - Replay bundles need a signed-in browser session: generate a JS file, paste it in the Chrome console on the site, then split the `.bin` with `place_replays.py`.
-- Decoding replays: `node scripts/topdb_decode.mjs DIR --map-dir work/pool --cli-bin "$(which cambc)"` (needs Node.js and cambc 2.2.5; `requirements-dev.txt` still says 2.1.6). Analysis: `scripts/topdb_analyze.py`, `scripts/expert_view.py`.
-- Not versioned yet (in `work/`, git-ignored): `work/tools/analyze_new.py` and `work/tools/script_new.py` (analysis and recorded scripts for the 0.0.3 maps), `work/alex-tests/grid.sh` + `summary.py` (local test series).
+- Decoding replays: `node scripts/topdb_decode.mjs DIR --map-dir work/pool --cli-bin "$(which cambc)"` (needs Node.js and cambc 2.2.5). Decoded games go to `work/topdb/decoded`, listed in `work/topdb/catalog.jsonl`.
+- Analysis of a team on a 0.0.3 map: `scripts/topdb_analyze_new.py MAP "TEAM"`. Recorded script from an expert win: `scripts/topdb_script_new.py --map "MAP:TEAM" --out FILE.h`, then append the arrays to `script_data.h`.
+- Local test series: `scripts/gauntlet.py run BOT [--opponents ...] [--maps ...] [--pairs 2] [--jobs 4] --tag NAME`, then `scripts/gauntlet.py report work/gauntlet/A [work/gauntlet/B]` to compare two runs. Uses `cambc run-batch` (builds once, parallel games, ~2 s per game).
 - Windows: run Python with `PYTHONIOENCODING=utf-8`, and `PYTHONUTF8=1` for the `topdb_*` scripts. Node may need `export PATH="/c/Program Files/nodejs:$PATH"` in bash.
 
 ## Testing a change
 
-- Test one variant at a time, on both sides (A and B), against several opponents (`wolves-v14`, `hard-model-economic`, `hard-model-focus-leashed`, older `wolves-vXX`) plus head to head against the current bot.
-- Do not conclude on a handful of games: 2/2 has p = 0.25. See `MATHS-STRATEGIE.md` section 1.3. Local opponents are weaker than the server's; confirm on the server.
+- Test one variant at a time with `scripts/gauntlet.py`: every map, both sides, a varied field (older `wolves-vXX`, `hard-model-*`, `camper`), and compare it with the current bot run against the same field.
+- Do not conclude on a handful of games: 2/2 has p = 0.25. See `MATHS-STRATEGIE.md` section 1.3.
+- The local field is much weaker than the server (wolves-alex wins 88% locally, ~51% on the server): the gauntlet catches regressions, the server decides. Compare server results per map with `scripts/api/`.
 - Keep experiment bots in `bots/tune-*` (git-ignored).
 
 ## Git and submissions
