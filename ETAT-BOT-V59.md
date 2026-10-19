@@ -3,6 +3,7 @@
 ## En bref
 
 - **Le bot actif sur le serveur est la version 59**, c'est-à-dire `bots/wolves-alex` au commit `9ade46a`, fusionné dans `main` (PR #1). Il est parti de v68.
+- **Depuis le 19/10 à 20h09 (heure de Paris)**, le serveur joue le commit `53792dc` : la v59 plus les tactiques de rushbait-v2 et de swirl (branche `dorian-maps-15-17`). Le reste de ce document décrit la v59.
 - **Chaque changement ne concerne qu'une carte.** Le bot reconnaît la carte à sa taille et à son nombre de groupes de camps (`tactics.cpp`, `draft.cpp`, `script_data.h`). Les cartes non modifiées jouent exactement comme v68.
 - **On ne peut pas encore juger.** La v56 (premiers changements) a gagné 38 matchs sur 70 (54 %). Les v57 à v59 en ont gagné 27 sur 60 (45 %), mais avec 2 à 6 matchs par carte seulement. Le rang est passé de 166e à **204e sur 652** (138e sur 400 équipes internationales, rating 1574). Ce n'est pas bon signe, mais l'échantillon est trop petit pour savoir si c'est une vraie baisse.
 - **Le plan :** ne plus rien changer pendant quelques heures, puis comparer carte par carte, et revenir à v68 sur toute carte qui baisse. Ça se fait carte par carte, puisque chaque changement est isolé.
