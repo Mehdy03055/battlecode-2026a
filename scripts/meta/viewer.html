@@ -1,0 +1,733 @@
+<title>Méta Battlecode 2026a</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a scouting desk. Map rail on the left, the selected map's report on the right, one tab at a time. */
+:root {
+  --paper: #eef1f5;
+  --panel: #ffffff;
+  --ink: #17202b;
+  --muted: #5a6677;
+  --line: #d6dce4;
+  --accent: #2456c4;
+  --gold: #9a650c;
+  --win: #1d8455;
+  --loss: #c23d36;
+  --font-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --radius: 6px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0e131a; --panel: #151c26; --ink: #e5eaf1; --muted: #93a0b2; --line: #283241;
+    --accent: #7fa3ff; --gold: #e2a94b; --win: #4cc28a; --loss: #f07a71; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0e131a; --panel: #151c26; --ink: #e5eaf1; --muted: #93a0b2; --line: #283241;
+  --accent: #7fa3ff; --gold: #e2a94b; --win: #4cc28a; --loss: #f07a71; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink); font: 14px/1.45 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 16px 32px;
+}
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; letter-spacing: .01em; text-wrap: balance; margin: 0; }
+h1 { font-size: 1.9rem; line-height: 1.1; }
+h2 { font-size: 1.55rem; line-height: 1.1; }
+h3 { font-size: 1.15rem; line-height: 1.2; }
+.num, td.n, th.n { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+code, .mono { font-family: var(--font-data); font-size: .86em; }
+.muted { color: var(--muted); }
+a { color: var(--accent); text-underline-offset: 2px; }
+.app { max-width: 1320px; margin: 0 auto; display: grid; gap: 16px; }
+
+/* top bar */
+.top { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: end; justify-content: space-between; }
+.top .meta { color: var(--muted); font-size: .9rem; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: end; }
+.filters label { display: grid; gap: 2px; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+select, button { font: inherit; color: var(--ink); }
+select { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 5px 8px; }
+select:focus-visible, button:focus-visible, th[data-k]:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 820px) { .layout { grid-template-columns: minmax(0, 1fr); } }
+
+/* map rail */
+.rail { display: grid; gap: 2px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 8px); }
+.rail button {
+  display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; align-items: baseline; text-align: left;
+  background: transparent; border: 0; border-left: 3px solid transparent; border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 6px 10px; cursor: pointer;
+}
+.rail button:hover { background: var(--panel); }
+.rail button[aria-current="true"] { background: var(--panel); border-left-color: var(--accent); }
+.rail .name { font-family: var(--font-display); font-size: 1.12rem; font-weight: 600; }
+.rail .count { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+.rail .sub { grid-column: 1 / -1; color: var(--muted); font-size: .74rem; }
+@media (max-width: 820px) {
+  .rail { position: static; display: flex; flex-wrap: wrap; gap: 6px; }
+  .rail button { border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; display: flex; gap: 6px; }
+  .rail button[aria-current="true"] { border-color: var(--accent); }
+  .rail .sub { display: none; }
+}
+
+/* report */
+.report { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
+.report-head { padding: 16px 18px 0; display: grid; gap: 10px; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: .88rem; }
+.facts b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.tabs { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid var(--line); margin-top: 4px; }
+.tabs button {
+  background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 12px; cursor: pointer;
+  color: var(--muted); font-weight: 500;
+}
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+.tabs button .tag { font-size: .68rem; color: var(--gold); margin-left: 4px; }
+.panel { padding: 16px 18px 20px; display: grid; gap: 22px; min-width: 0; }
+.section { display: grid; gap: 10px; min-width: 0; }
+.section > p { margin: 0; max-width: 72ch; color: var(--muted); }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+.note {
+  border: 1px dashed var(--line); border-radius: var(--radius); padding: 12px 14px; color: var(--muted); max-width: 80ch;
+}
+.note code { color: var(--ink); }
+
+/* tables */
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+th { font-size: .72rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); font-weight: 600; white-space: nowrap; }
+th[data-k] { cursor: pointer; user-select: none; }
+th[data-k]:hover { color: var(--ink); }
+th .arrow { font-size: .7rem; margin-left: 2px; }
+tr.ours td { background: color-mix(in srgb, var(--gold) 12%, transparent); }
+tr.low td { opacity: .55; }
+td.name { font-weight: 500; white-space: nowrap; }
+td.comp .champs { flex-wrap: nowrap; }
+td .sub { color: var(--muted); font-size: .78rem; margin-top: 2px; white-space: nowrap; }
+
+.bar { display: inline-block; width: 70px; height: 7px; background: color-mix(in srgb, var(--accent) 12%, transparent); border-radius: 4px; overflow: hidden; vertical-align: middle; margin-right: 6px; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+.chip { display: inline-block; min-width: 3.6em; text-align: right; padding: 1px 6px; border-radius: 4px; font-variant-numeric: tabular-nums; }
+.pts { font-variant-numeric: tabular-nums; }
+.pts.up { color: var(--win); } .pts.down { color: var(--loss); }
+.champs { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.champ { display: inline-block; padding: 1px 7px; border: 1px solid var(--line); border-radius: 999px; font-size: .8rem; white-space: nowrap; }
+.champ.first { border-color: var(--accent); }
+
+/* heat grid (shards) */
+.heat td { text-align: center; font-variant-numeric: tabular-nums; min-width: 4.2em; }
+.heat th:first-child, .heat td:first-child { text-align: left; }
+
+/* stacked style bars */
+.stack { display: flex; height: 26px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+.stack span { display: flex; align-items: center; justify-content: center; font-size: .78rem; white-space: nowrap; overflow: hidden; padding: 0 4px; color: var(--ink); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .84rem; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+.picker { display: flex; flex-wrap: wrap; gap: 6px; }
+.picker button { background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 3px 11px; cursor: pointer; }
+.picker button[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--panel)); }
+
+.kpis { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.kpi { border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 10px; display: grid; gap: 2px; }
+.kpi .v { font-family: var(--font-display); font-size: 1.45rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.kpi .l { font-size: .74rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.kpi .s { font-size: .8rem; color: var(--muted); }
+
+svg text { fill: var(--muted); font: 11px var(--font-body); }
+svg .axis { stroke: var(--line); }
+.mapsvg { max-width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); }
+footer { color: var(--muted); font-size: .82rem; max-width: 100ch; display: grid; gap: 6px; }
+footer p { margin: 0; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="app">
+  <header class="top">
+    <div>
+      <h1>Méta Battlecode 2026a</h1>
+      <div class="meta" id="meta"></div>
+    </div>
+    <div class="filters">
+      <label for="f-rating">Niveau<select id="f-rating"></select></label>
+      <label for="f-hours">Période<select id="f-hours"></select></label>
+      <label for="f-min">Échantillon min.<select id="f-min"></select></label>
+    </div>
+  </header>
+  <div class="layout">
+    <nav class="rail" id="rail" aria-label="Cartes"></nav>
+    <section class="report" aria-live="polite">
+      <div class="report-head">
+        <h2 id="title"></h2>
+        <div class="facts" id="facts"></div>
+        <div class="tabs" id="tabs" role="tablist"></div>
+      </div>
+      <div class="panel" id="panel"></div>
+    </section>
+  </div>
+  <footer>
+    <p><b>Victoires</b> : part des parties gagnées par les équipes qui ont fait ce choix. <b>vs attendu</b> : victoires moins victoires attendues d'après le rating des deux équipes (formule Elo), en points. Au-dessus de zéro, le choix gagne plus que ne le prévoit le niveau des équipes qui le font.</p>
+    <p>Les lignes estompées ont moins de parties que l'échantillon minimum. Les onglets marqués <span style="color: var(--gold)">résumés</span> utilisent les résumés officiels des matchs, téléchargés avec <code>meta.py console</code> ou <code>meta.py fetch</code>. Les autres n'utilisent que les drafts et les résultats publics.</p>
+    <p>Généré par <code>scripts/meta/meta.py build</code>.</p>
+  </footer>
+</div>
+
+<script>const DATA = /*__DATA__*/null;</script>
+<script>
+(() => {
+  'use strict';
+  const D = DATA;
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+  if (!D) {
+    $('#panel').innerHTML = '<div class="note">Aucune donnée. Lancez <code>python scripts/meta/meta.py catalog</code> puis <code>python scripts/meta/meta.py build</code>.</div>';
+    return;
+  }
+  const N = D.names, M = D.matches, S = D.sides;
+  const NBSP = ' ';
+  const pct = (v, d = 0) => v == null || !isFinite(v) ? '–' : (100 * v).toLocaleString('fr-FR', {minimumFractionDigits: d, maximumFractionDigits: d}) + NBSP + '%';
+  const num = (v, d = 0) => v == null || !isFinite(v) ? '–' : Number(v).toLocaleString('fr-FR', {minimumFractionDigits: d, maximumFractionDigits: d});
+  const pts = v => v == null || !isFinite(v) ? '–' : (v >= 0 ? '+' : '−') + Math.abs(100 * v).toLocaleString('fr-FR', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+  const expected = (r, o) => 1 / (1 + Math.pow(10, (o - r) / 400));
+  const median = a => { const v = a.filter(x => x != null && isFinite(x)).sort((x, y) => x - y); if (!v.length) return null; const k = v.length >> 1; return v.length % 2 ? v[k] : (v[k - 1] + v[k]) / 2; };
+  const mean = a => { const v = a.filter(x => x != null && isFinite(x)); return v.length ? v.reduce((x, y) => x + y, 0) / v.length : null; };
+  const wilson = (w, n) => { if (!n) return [0, 1]; const z = 1.96, p = w / n, d = 1 + z * z / n, c = p + z * z / (2 * n), m = z * Math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)); return [(c - m) / d, (c + m) / d]; };
+  const store = {get(k, d) { try { const v = localStorage.getItem('meta26a.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+                 set(k, v) { try { localStorage.setItem('meta26a.' + k, JSON.stringify(v)); } catch (e) {} }};
+
+  // ---- indexes ----
+  const champsBySide = new Map();
+  for (const c of D.champs) { let a = champsBySide.get(c.i); if (!a) champsBySide.set(c.i, a = []); a.push(c); }
+  let lastMinute = -Infinity, firstMinute = Infinity;
+  for (const m of M) { if (m[1] > lastMinute) lastMinute = m[1]; if (m[1] < firstMinute) firstMinute = m[1]; }
+  const ourTeams = new Set();
+  const ourKey = (D.ourTeam || '').toLowerCase();
+  if (ourKey) D.teams.forEach((t, i) => { if ((t.name || '').toLowerCase().includes(ourKey)) ourTeams.add(i); });
+  const fmtTime = minute => new Date(minute * 60000).toLocaleString('fr-FR', {day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'});
+
+  // ---- state ----
+  const ratings = [...new Set(S.map(s => Math.min(s.r, s.or)))];
+  const floor = Math.max(0, Math.floor(Math.min(...ratings.filter(r => r > 0).concat([D.minRating || 0])) / 50) * 50);
+  const ratingSteps = [floor, ...[1600, 1650, 1700, 1750, 1800, 1850, 1900, 1950, 2000, 2100].filter(r => r > floor)];
+  const state = {
+    map: -1, tab: store.get('tab', 'champions'), champ: null,
+    minRating: store.get('rating', ratingSteps.includes(1700) ? 1700 : floor), hours: store.get('hours', 0), minN: store.get('minN', 10),
+    sorts: {},
+  };
+  if (!ratingSteps.includes(state.minRating)) state.minRating = floor;
+  const hash = decodeURIComponent(location.hash.slice(1));
+  const fromHash = D.maps.findIndex(m => m.name === hash);
+  if (fromHash >= 0) state.map = fromHash;
+
+  function fillSelect(id, options, value, onChange) {
+    const el = $(id);
+    el.innerHTML = options.map(([v, label]) => `<option value="${v}"${v === value ? ' selected' : ''}>${esc(label)}</option>`).join('');
+    el.addEventListener('change', () => { onChange(Number(el.value)); render(); });
+  }
+  fillSelect('#f-rating', ratingSteps.map(r => [r, r === floor ? `Tout (${r}+)` : `Les deux ≥ ${r}`]), state.minRating, v => { state.minRating = v; store.set('rating', v); });
+  fillSelect('#f-hours', [[0, 'Tout'], [24, '24 dernières h'], [12, '12 dernières h'], [6, '6 dernières h'], [3, '3 dernières h']], state.hours, v => { state.hours = v; store.set('hours', v); });
+  fillSelect('#f-min', [[5, '5 parties'], [10, '10 parties'], [20, '20 parties'], [50, '50 parties']], state.minN, v => { state.minN = v; store.set('minN', v); });
+
+  // ---- filtering ----
+  function sides(mapIdx, opts = {}) {
+    const cutoff = state.hours ? lastMinute - state.hours * 60 : -Infinity;
+    const out = [];
+    for (let i = 0; i < S.length; i++) {
+      const s = S[i], m = M[s.m];
+      if (mapIdx >= 0 && m[0] !== mapIdx) continue;
+      if (m[1] < cutoff) continue;
+      if (opts.ours) { if (!ourTeams.has(s.t)) continue; }
+      else if (Math.min(s.r, s.or) < state.minRating) continue;
+      out.push(i);
+    }
+    return out;
+  }
+
+  // ---- aggregations ----
+  function champStats(idx) {
+    const n = idx.length, st = N.draft.map(() => ({n: 0, w: 0, e: 0, fp: 0, pos: 0}));
+    for (const i of idx) {
+      const s = S[i], e = expected(s.r, s.or);
+      s.d.forEach((p, k) => { const t = st[p]; if (!t) return; t.n++; t.w += s.w; t.e += s.w - e; t.pos += k; if (k === 0) t.fp++; });
+    }
+    return st.map((t, p) => ({p, name: N.draft[p], n: t.n, pick: n ? t.n / n : 0, win: t.n ? t.w / t.n : null, wins: t.w,
+                              vs: t.n ? t.e / t.n : null, fp: n ? t.fp / n : 0, pos: t.n ? t.pos / t.n + 1 : null})).filter(r => r.n > 0);
+  }
+  function compStats(idx) {
+    const map = new Map(), n = idx.length;
+    for (const i of idx) {
+      const s = S[i], key = [...s.d].sort((a, b) => a - b).join(',');
+      let c = map.get(key); if (!c) map.set(key, c = {key, ids: [...s.d].sort((a, b) => a - b), n: 0, w: 0, e: 0, pos: {}, teams: new Map()});
+      c.n++; c.w += s.w; c.e += s.w - expected(s.r, s.or);
+      s.d.forEach((p, k) => { c.pos[p] = (c.pos[p] || 0) + k; });
+      c.teams.set(s.t, (c.teams.get(s.t) || 0) + 1);
+    }
+    return [...map.values()].map(c => ({...c, pick: c.n / n, win: c.w / c.n, vs: c.e / c.n,
+      order: c.ids.slice().sort((a, b) => c.pos[a] - c.pos[b]), nTeams: c.teams.size}));
+  }
+  function teamStats(idx) {
+    const map = new Map();
+    for (const i of idx) {
+      const s = S[i]; let t = map.get(s.t);
+      if (!t) map.set(s.t, t = {t: s.t, name: D.teams[s.t].name, n: 0, w: 0, e: 0, r: 0, rm: -1, comps: new Map()});
+      t.n++; t.w += s.w; t.e += s.w - expected(s.r, s.or);
+      const m = M[s.m][1]; if (m > t.rm) { t.rm = m; t.r = s.r; }
+      const key = [...s.d].sort((a, b) => a - b).join(','); t.comps.set(key, (t.comps.get(key) || 0) + 1);
+    }
+    return [...map.values()].map(t => { const top = [...t.comps.entries()].sort((a, b) => b[1] - a[1])[0];
+      return {...t, win: t.w / t.n, vs: t.e / t.n, comp: top ? top[0].split(',').map(Number) : [], compShare: top ? top[1] / t.n : 0}; });
+  }
+
+  // ---- rendering helpers ----
+  const winChip = (win, n, wins) => {
+    if (win == null) return '–';
+    const strength = Math.min(1, Math.abs(win - 0.5) / 0.2) * (n >= state.minN ? 1 : 0.35);
+    const col = win >= 0.5 ? 'var(--win)' : 'var(--loss)';
+    const [lo, hi] = wilson(wins != null ? wins : win * n, n);
+    return `<span class="chip" title="${pct(lo)} – ${pct(hi)} (intervalle à 95 %, ${n} parties)" style="background: color-mix(in srgb, ${col} ${Math.round(8 + 32 * strength)}%, transparent)">${pct(win)}</span>`;
+  };
+  const ptsCell = v => v == null ? '–' : `<span class="pts ${v > 0.005 ? 'up' : v < -0.005 ? 'down' : ''}">${pts(v)}</span>`;
+  const barCell = (v, max = 1) => `<span class="bar"><i style="width:${Math.max(0, Math.min(100, 100 * v / (max || 1)))}%"></i></span>${pct(v)}`;
+  const SHORT = {'Cassi & Issac': 'C&I', 'Vesper Vale': 'Vesper', 'Heart of Ruin': 'Heart'};
+  const champList = (ids, first, short) => `<span class="champs">${ids.map((p, k) => { const name = N.draft[p] || '?';
+    return `<span class="champ${first && k === 0 ? ' first' : ''}" title="${esc(name)}">${esc(short ? (SHORT[name] || name) : name)}</span>`; }).join('')}</span>`;
+
+  // Generic sortable table. cols: {k, label, cls, fmt(row), val(row)}
+  function table(id, rows, cols, opts = {}) {
+    const sort = state.sorts[id] || opts.sort || {k: cols[1].k, dir: -1};
+    const col = cols.find(c => c.k === sort.k) || cols[1];
+    const val = col.val || (r => r[col.k]);
+    const sorted = rows.slice().sort((a, b) => { const x = val(a), y = val(b);
+      if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
+      return (typeof x === 'string' ? x.localeCompare(y) : x - y) * sort.dir; }).slice(0, opts.limit || 1e9);
+    const head = cols.map(c => `<th class="${c.cls || ''}"${c.nosort ? '' : ` data-k="${c.k}" tabindex="0"`} scope="col">${c.label}${c.k === sort.k ? `<span class="arrow">${sort.dir < 0 ? '▼' : '▲'}</span>` : ''}</th>`).join('');
+    const body = sorted.map(r => `<tr class="${(opts.rowCls && opts.rowCls(r)) || ''}">${cols.map(c => `<td class="${c.cls || ''}">${c.fmt ? c.fmt(r) : esc(r[c.k])}</td>`).join('')}</tr>`).join('');
+    return `<div class="tablewrap"><table data-table="${id}"><thead><tr>${head}</tr></thead><tbody>${body || `<tr><td colspan="${cols.length}" class="muted">Aucune donnée pour ces filtres.</td></tr>`}</tbody></table></div>`;
+  }
+  document.addEventListener('click', e => sortClick(e.target.closest('th[data-k]')));
+  document.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const th = e.target.closest && e.target.closest('th[data-k]'); if (th) { e.preventDefault(); sortClick(th); } } });
+  function sortClick(th) {
+    if (!th) return;
+    const id = th.closest('table').dataset.table, k = th.dataset.k;
+    const cur = state.sorts[id];
+    state.sorts[id] = {k, dir: cur && cur.k === k ? -cur.dir : (k === 'name' ? 1 : -1)};
+    renderPanel();
+  }
+  const lowRow = r => (r.n < state.minN ? 'low' : '') + (ourTeams.has(r.t) ? ' ours' : '');
+
+  // ---- tabs ----
+  const TABS = [
+    ['champions', 'Champions'], ['comps', 'Compositions'], ['items', 'Objets', true], ['strategy', 'Stratégies', true],
+    ['tp', 'TP & consommables', true], ['teams', 'Équipes'], ['us', 'Nous'],
+  ];
+
+  function render() {
+    renderMeta();
+    renderRail();
+    renderHead();
+    renderPanel();
+  }
+
+  function renderMeta() {
+    const all = sides(-1), withX = all.filter(i => S[i].x).length;
+    const teams = new Set(all.map(i => S[i].t)).size;
+    $('#meta').innerHTML = `${num(all.length / 2)} matchs classés · ${num(teams)} équipes · du ${fmtTime(firstMinute)} au ${fmtTime(lastMinute)} · `
+      + `résumés : ${num(withX / 2)} matchs · généré le ${esc(D.generated)}`;
+  }
+
+  function renderRail() {
+    const items = [[-1, 'Toutes les cartes', sides(-1).length / 2, '']];
+    D.maps.forEach((m, i) => {
+      const idx = sides(i);
+      const a = idx.filter(k => S[k].s === 0), aw = a.length ? a.reduce((x, k) => x + S[k].w, 0) / a.length : null;
+      items.push([i, m.name.replace(/_/g, '-'), idx.length / 2, m.w ? `${m.w}×${m.h} · ${m.teamSize || '?'} picks · côté A ${pct(aw)}` : '']);
+    });
+    $('#rail').innerHTML = items.map(([i, name, n, sub]) => `<button type="button" data-map="${i}" aria-current="${state.map === i}">`
+      + `<span class="name">${esc(name)}</span><span class="count">${num(n)}</span>${sub ? `<span class="sub">${esc(sub)}</span>` : ''}</button>`).join('');
+  }
+  $('#rail').addEventListener('click', e => {
+    const b = e.target.closest('button[data-map]'); if (!b) return;
+    state.map = Number(b.dataset.map); state.champ = null;
+    try { history.replaceState(null, '', state.map >= 0 ? '#' + encodeURIComponent(D.maps[state.map].name) : '#'); } catch (err) {}
+    render();
+  });
+
+  function renderHead() {
+    const idx = sides(state.map);
+    const mp = state.map >= 0 ? D.maps[state.map] : null;
+    $('#title').textContent = mp ? mp.name.replace(/_/g, '-') : 'Toutes les cartes';
+    const rounds = mean(idx.filter(i => S[i].s === 0).map(i => M[S[i].m][2]));
+    const ends = {}; idx.filter(i => S[i].s === 0).forEach(i => { const e = N.ends[M[S[i].m][3]]; ends[e] = (ends[e] || 0) + 1; });
+    const nm = idx.length / 2;
+    const facts = [];
+    if (mp) facts.push(`<span><b>${mp.w}×${mp.h}</b> cases</span>`, `<span><b>${mp.groups ?? '?'}</b> groupes de camps</span>`, `<span><b>${mp.teamSize ?? '?'}</b> picks par équipe</span>`);
+    facts.push(`<span><b>${num(nm)}</b> matchs</span>`, `<span>durée moyenne <b>${num(rounds)}</b> rounds</span>`,
+               `<span>fin aux gemmes <b>${pct((ends.gems || 0) / (nm || 1))}</b></span>`,
+               `<span>avec résumé <b>${num(idx.filter(i => S[i].x).length / 2)}</b></span>`);
+    $('#facts').innerHTML = facts.join('');
+    $('#tabs').innerHTML = TABS.map(([k, label, needsX]) => `<button type="button" role="tab" data-tab="${k}" aria-selected="${state.tab === k}">${label}${needsX ? '<span class="tag">résumés</span>' : ''}</button>`).join('');
+  }
+  $('#tabs').addEventListener('click', e => {
+    const b = e.target.closest('button[data-tab]'); if (!b) return;
+    state.tab = b.dataset.tab; store.set('tab', state.tab);
+    renderHead(); renderPanel();
+  });
+
+  function renderPanel() {
+    const f = {champions: tabChampions, comps: tabComps, items: tabItems, strategy: tabStrategy, tp: tabTp, teams: tabTeams, us: tabUs}[state.tab] || tabChampions;
+    $('#panel').innerHTML = f();
+  }
+
+  const needSummaries = n => `<div class="note">Pas encore de résumés de matchs pour ces filtres${n ? ` (seulement ${n})` : ''}. Récupérez-les avec <code>python scripts/meta/meta.py console</code> (script à coller dans la console du navigateur, connecté au site) puis <code>python scripts/meta/meta.py import</code> et <code>python scripts/meta/meta.py build</code>.</div>`;
+
+  // ---- Champions ----
+  function tabChampions() {
+    const idx = sides(state.map);
+    const rows = champStats(idx);
+    const maxPick = Math.max(0, ...rows.map(r => r.pick));
+    let html = `<div class="section"><h3>Choix des champions</h3><p>Part des équipes qui prennent chaque champion, et leurs résultats. ${num(idx.length)} drafts.</p>`
+      + table('champs', rows, [
+        {k: 'name', label: 'Champion', cls: 'name', val: r => r.name},
+        {k: 'pick', label: 'Pick', fmt: r => barCell(r.pick, maxPick)},
+        {k: 'win', label: 'Victoires', cls: 'n', fmt: r => winChip(r.win, r.n, r.wins)},
+        {k: 'vs', label: 'vs attendu', cls: 'n', fmt: r => ptsCell(r.vs)},
+        {k: 'fp', label: '1er pick', cls: 'n', fmt: r => pct(r.fp)},
+        {k: 'pos', label: 'Ordre moyen', cls: 'n', fmt: r => num(r.pos, 1)},
+        {k: 'n', label: 'Parties', cls: 'n', fmt: r => num(r.n)},
+      ], {rowCls: r => r.n < state.minN ? 'low' : '', sort: {k: 'pick', dir: -1}}) + '</div>';
+    if (state.map < 0) html = mapsOverview() + html + matrix();
+    return html;
+  }
+
+  function mapsOverview() {
+    const rows = D.maps.map((m, i) => {
+      const idx = sides(i), a = idx.filter(k => S[k].s === 0);
+      const comps = compStats(idx), pop = comps.sort((x, y) => y.n - x.n)[0];
+      const best = comps.filter(c => c.n >= Math.max(state.minN, 8)).sort((x, y) => y.e / (y.n + 15) - x.e / (x.n + 15))[0];
+      return {i, name: m.name.replace(/_/g, '-'), size: m.w ? `${m.w}×${m.h}` : '?', picks: m.teamSize, n: idx.length / 2,
+              rounds: mean(a.map(k => M[S[k].m][2])), gems: a.length ? a.filter(k => M[S[k].m][3] === 0).length / a.length : null,
+              sideA: a.length ? a.reduce((x, k) => x + S[k].w, 0) / a.length : null, sideAn: a.length, pop, best};
+    });
+    return `<div class="section"><h3>Les cartes</h3><p>Côté A : part des victoires de l'équipe qui joue depuis le spawn A. Compo de référence : la composition qui gagne le plus au-dessus de ce que prévoit le rating, sur au moins ${Math.max(state.minN, 8)} parties.</p>`
+      + table('maps', rows, [
+        {k: 'name', label: 'Carte', cls: 'name', fmt: r => `<a href="#${encodeURIComponent(D.maps[r.i].name)}" data-goto="${r.i}">${esc(r.name)}</a>`},
+        {k: 'picks', label: 'Picks', cls: 'n'},
+        {k: 'n', label: 'Matchs', cls: 'n', fmt: r => num(r.n)},
+        {k: 'rounds', label: 'Durée', cls: 'n', fmt: r => num(r.rounds)},
+        {k: 'gems', label: 'Fin gemmes', cls: 'n', fmt: r => pct(r.gems)},
+        {k: 'sideA', label: 'Côté A', cls: 'n', fmt: r => winChip(r.sideA, r.sideAn)},
+        {k: 'pop', label: 'Compo la plus jouée', cls: 'comp', nosort: true, fmt: r => r.pop ? champList(r.pop.order, true, true) + `<div class="sub">${pct(r.pop.pick)} des équipes, ${pct(r.pop.win)} de victoires</div>` : '–'},
+        {k: 'best', label: 'Compo de référence', cls: 'comp', nosort: true, fmt: r => r.best ? champList(r.best.order, true, true) + `<div class="sub">${pct(r.best.win)} de victoires sur ${r.best.n} parties</div>` : '–'},
+      ], {sort: {k: 'name', dir: 1}}) + '</div>';
+  }
+
+  function matrix() {
+    const per = D.maps.map((m, i) => ({i, m, st: new Map(champStats(sides(i)).map(r => [r.p, r]))}));
+    const champs = N.draft.map((name, p) => ({p, name, total: per.reduce((a, x) => a + ((x.st.get(p) || {}).pick || 0), 0)})).filter(c => c.total > 0).sort((a, b) => b.total - a.total);
+    const cell = r => { if (!r || r.n === 0) return '<td class="n muted">–</td>';
+      const strength = Math.min(1, Math.abs(r.win - 0.5) / 0.15) * (r.n >= state.minN ? 1 : 0.3);
+      const col = r.win >= 0.5 ? 'var(--win)' : 'var(--loss)';
+      return `<td class="n" title="${esc(r.name)} : pick ${pct(r.pick)}, victoires ${pct(r.win)} (${r.n} parties)" style="background: color-mix(in srgb, ${col} ${Math.round(6 + 30 * strength)}%, transparent)">${pct(r.pick)}</td>`; };
+    return `<div class="section"><h3>Pick par carte</h3><p>Chaque case donne la part des équipes qui prennent le champion sur la carte. La couleur indique les victoires : vert au-dessus de 50 %, rouge en dessous.</p>`
+      + `<div class="tablewrap"><table><thead><tr><th>Champion</th>${per.map(x => `<th class="n">${esc(x.m.name.replace(/_/g, '-'))}</th>`).join('')}</tr></thead><tbody>`
+      + champs.map(c => `<tr><td class="name">${esc(c.name)}</td>${per.map(x => cell(x.st.get(c.p))).join('')}</tr>`).join('')
+      + '</tbody></table></div></div>';
+  }
+
+  // ---- Compositions ----
+  function tabComps() {
+    const idx = sides(state.map);
+    const rows = compStats(idx).filter(r => r.n >= Math.min(state.minN, 3));
+    const maxPick = Math.max(0, ...rows.map(r => r.pick));
+    let html = `<div class="section"><h3>Compositions</h3><p>Équipes complètes, dans l'ordre de pick le plus fréquent. Le premier pick est encadré.</p>`
+      + table('comps', rows, [
+        {k: 'name', label: 'Composition', val: r => r.order.map(p => N.draft[p]).join(' '), fmt: r => champList(r.order, true)},
+        {k: 'pick', label: 'Pick', fmt: r => barCell(r.pick, maxPick)},
+        {k: 'win', label: 'Victoires', cls: 'n', fmt: r => winChip(r.win, r.n, r.w)},
+        {k: 'vs', label: 'vs attendu', cls: 'n', fmt: r => ptsCell(r.vs)},
+        {k: 'nTeams', label: 'Équipes', cls: 'n', fmt: r => num(r.nTeams)},
+        {k: 'n', label: 'Parties', cls: 'n', fmt: r => num(r.n)},
+      ], {rowCls: r => r.n < state.minN ? 'low' : '', sort: {k: 'n', dir: -1}, limit: 40}) + '</div>';
+    // duos
+    const duo = new Map(), n = idx.length;
+    for (const i of idx) { const s = S[i], e = expected(s.r, s.or), d = [...s.d].sort((a, b) => a - b);
+      for (let a = 0; a < d.length; a++) for (let b = a + 1; b < d.length; b++) {
+        const k = d[a] + ',' + d[b]; let t = duo.get(k); if (!t) duo.set(k, t = {ids: [d[a], d[b]], n: 0, w: 0, e: 0}); t.n++; t.w += s.w; t.e += s.w - e; } }
+    const duos = [...duo.values()].map(t => ({...t, pick: t.n / n, win: t.w / t.n, vs: t.e / t.n})).filter(t => t.n >= state.minN);
+    html += `<div class="section"><h3>Duos</h3><p>Paires de champions dans la même équipe, quelles que soient les autres picks.</p>`
+      + table('duos', duos, [
+        {k: 'name', label: 'Duo', val: r => r.ids.map(p => N.draft[p]).join(' '), fmt: r => champList(r.ids)},
+        {k: 'pick', label: 'Ensemble', cls: 'n', fmt: r => pct(r.pick)},
+        {k: 'win', label: 'Victoires', cls: 'n', fmt: r => winChip(r.win, r.n, r.w)},
+        {k: 'vs', label: 'vs attendu', cls: 'n', fmt: r => ptsCell(r.vs)},
+        {k: 'n', label: 'Parties', cls: 'n', fmt: r => num(r.n)},
+      ], {sort: {k: 'vs', dir: -1}, limit: 25}) + '</div>';
+    return html;
+  }
+
+  // ---- Objets ----
+  const FAM = N.families, STAT = N.stats;
+  const itemShort = id => `${FAM[Math.floor(id / 6)]} ${STAT[Math.floor((id % 6) / 2)]}`;
+  function runs(seq) { const out = []; for (const id of seq) { const last = out[out.length - 1]; if (last && last[0] === id) last[1]++; else out.push([id, 1]); } return out; }
+  function tabItems() {
+    const idx = sides(state.map).filter(i => S[i].x);
+    if (idx.length < 4) return needSummaries(idx.length / 2);
+    const byBody = new Map();
+    for (const i of idx) for (const c of champsBySide.get(i) || []) { let a = byBody.get(c.c); if (!a) byBody.set(c.c, a = []); a.push([c, S[i]]); }
+    const bodies = [...byBody.entries()].sort((a, b) => b[1].length - a[1].length);
+    if (state.champ == null || !byBody.has(state.champ)) state.champ = bodies[0][0];
+    const rows = byBody.get(state.champ);
+    let html = `<div class="section"><h3>Achats par champion</h3><div class="picker" id="picker">${bodies.map(([b, r]) =>
+      `<button type="button" data-body="${b}" aria-pressed="${b === state.champ}">${esc(N.body[b])} <span class="muted">${r.length}</span></button>`).join('')}</div></div>`;
+    // shard grid
+    const tot = new Array(42).fill(0); let all = 0;
+    for (const [c] of rows) for (const [k, q] of Object.entries(c.it)) { tot[+k] += q; all += q; }
+    const grid = `<div class="tablewrap"><table class="heat"><thead><tr><th>Famille</th>${STAT.map(s => `<th class="n">${s}</th>`).join('')}<th class="n">Total</th></tr></thead><tbody>`
+      + FAM.map((f, fi) => { const cells = [0, 1, 2].map(si => tot[fi * 6 + si * 2] / (all || 1)); const sum = cells.reduce((a, b) => a + b, 0);
+        return `<tr><td>${f}</td>${cells.map(v => `<td style="background: color-mix(in srgb, var(--accent) ${Math.round(60 * Math.min(1, v * 2.5))}%, transparent)">${v ? pct(v) : '·'}</td>`).join('')}<td class="n">${sum ? pct(sum) : '·'}</td></tr>`; }).join('')
+      + '</tbody></table></div>';
+    const k = rows.map(([c]) => c);
+    const kp = `<div class="kpis">
+      <div class="kpi"><span class="l">Shards achetés</span><span class="v">${num(all / rows.length, 1)}</span><span class="s">par partie</span></div>
+      <div class="kpi"><span class="l">Premier achat</span><span class="v">${num(median(k.map(c => c.fb)))}</span><span class="s">round médian</span></div>
+      <div class="kpi"><span class="l">Or gagné</span><span class="v">${num(median(k.map(c => c.eg)))}</span><span class="s">médiane, dépensé ${num(median(k.map(c => c.sg)))}</span></div>
+      <div class="kpi"><span class="l">Cristaux TP</span><span class="v">${num(mean(k.map(c => c.tu)), 1)}</span><span class="s">utilisés par partie</span></div>
+      <div class="kpi"><span class="l">K / D / A</span><span class="v">${num(mean(k.map(c => c.k)), 1)} / ${num(mean(k.map(c => c.de)), 1)} / ${num(mean(k.map(c => c.a)), 1)}</span><span class="s">par partie</span></div>
+    </div>`;
+    html += `<div class="section"><h3>${esc(N.body[state.champ])} : répartition des shards</h3><p>Part de chaque shard parmi tous les shards achetés par ce champion sur ${rows.length} parties.</p>${kp}${grid}</div>`;
+    // emblem sequences
+    const seq = new Map();
+    for (const [c, s] of rows) { if (!c.em.length) continue; const key = c.em.slice(0, 3).join(','); let t = seq.get(key); if (!t) seq.set(key, t = {ids: c.em.slice(0, 3), n: 0, w: 0, e: 0}); t.n++; t.w += s.w; t.e += s.w - expected(s.r, s.or); }
+    const seqRows = [...seq.values()].map(t => ({...t, share: t.n / rows.length, win: t.w / t.n, vs: t.e / t.n}));
+    html += `<div class="section"><h3>Ordre des emblèmes</h3><p>Les trois premiers emblèmes complétés (5 shards de la même famille et de la même stat).</p>`
+      + table('emblems', seqRows, [
+        {k: 'name', label: 'Emblèmes, dans l\'ordre', val: r => r.ids.join(','), fmt: r => r.ids.map(id => `<span class="champ">${esc(itemShort(id))}</span>`).join(' → ')},
+        {k: 'share', label: 'Part', cls: 'n', fmt: r => pct(r.share)},
+        {k: 'win', label: 'Victoires', cls: 'n', fmt: r => winChip(r.win, r.n, r.w)},
+        {k: 'vs', label: 'vs attendu', cls: 'n', fmt: r => ptsCell(r.vs)},
+        {k: 'n', label: 'Parties', cls: 'n', fmt: r => num(r.n)},
+      ], {rowCls: r => r.n < state.minN ? 'low' : '', sort: {k: 'n', dir: -1}, limit: 12}) + '</div>';
+    // first 10 shards
+    const firsts = new Map();
+    for (const [c, s] of rows) { if (!c.b10.length) continue; const key = c.b10.join(','); let t = firsts.get(key); if (!t) firsts.set(key, t = {seq: c.b10, n: 0, w: 0}); t.n++; t.w += s.w; }
+    const fr = [...firsts.values()].map(t => ({...t, share: t.n / rows.length, win: t.w / t.n}));
+    html += `<div class="section"><h3>Dix premiers shards</h3>`
+      + table('first10', fr, [
+        {k: 'name', label: 'Séquence', val: r => r.seq.join(','), fmt: r => runs(r.seq).map(([id, q]) => `<span class="champ">${esc(itemShort(id))} ×${q}</span>`).join(' ')},
+        {k: 'share', label: 'Part', cls: 'n', fmt: r => pct(r.share)},
+        {k: 'win', label: 'Victoires', cls: 'n', fmt: r => winChip(r.win, r.n, r.w)},
+        {k: 'n', label: 'Parties', cls: 'n', fmt: r => num(r.n)},
+      ], {sort: {k: 'n', dir: -1}, limit: 8}) + '</div>';
+    // overview across champions
+    const ov = bodies.map(([b, r]) => { const t = new Array(42).fill(0); let a = 0; for (const [c] of r) for (const [kk, q] of Object.entries(c.it)) { t[+kk] += q; a += q; }
+      const fam = FAM.map((f, fi) => [f, [0, 1, 2].reduce((x, si) => x + t[fi * 6 + si * 2], 0)]).sort((x, y) => y[1] - x[1])[0];
+      const st = STAT.map((s, si) => [s, FAM.reduce((x, f, fi) => x + t[fi * 6 + si * 2], 0)]).sort((x, y) => y[1] - x[1])[0];
+      return {name: N.body[b], n: r.length, shards: a / r.length, fam: fam[0], famShare: fam[1] / (a || 1), stat: st[0], statShare: st[1] / (a || 1), tp: mean(r.map(([c]) => c.tu))}; });
+    html += `<div class="section"><h3>Vue d'ensemble</h3>` + table('itemsov', ov, [
+      {k: 'name', label: 'Champion', cls: 'name'},
+      {k: 'shards', label: 'Shards / partie', cls: 'n', fmt: r => num(r.shards, 1)},
+      {k: 'fam', label: 'Famille principale', fmt: r => `${esc(r.fam)} <span class="muted">${pct(r.famShare)}</span>`},
+      {k: 'stat', label: 'Stat principale', fmt: r => `${esc(r.stat)} <span class="muted">${pct(r.statShare)}</span>`},
+      {k: 'tp', label: 'TP / partie', cls: 'n', fmt: r => num(r.tp, 1)},
+      {k: 'n', label: 'Parties', cls: 'n', fmt: r => num(r.n)},
+    ], {sort: {k: 'n', dir: -1}}) + '</div>';
+    return html;
+  }
+  $('#panel').addEventListener('click', e => {
+    const go = e.target.closest('a[data-goto]');
+    if (go) { e.preventDefault(); state.map = Number(go.dataset.goto); state.champ = null;
+      try { history.replaceState(null, '', '#' + encodeURIComponent(D.maps[state.map].name)); } catch (err) {}
+      render(); window.scrollTo(0, 0); return; }
+    const b = e.target.closest('#picker button[data-body]'); if (!b) return;
+    state.champ = Number(b.dataset.body); renderPanel();
+  });
+
+  // ---- Stratégies ----
+  const STYLE_COLORS = ['var(--accent)', 'var(--gold)', 'var(--muted)'];
+  function styleBlock(rows, dim, names, title, text) {
+    const counts = names.map(() => ({n: 0, w: 0, e: 0}));
+    let total = 0;
+    for (const s of rows) { const l = s.x.st[dim]; if (l == null) continue; const c = counts[l]; c.n++; c.w += s.w; c.e += s.w - expected(s.r, s.or); total++; }
+    if (!total) return '';
+    const bar = `<div class="stack">${counts.map((c, l) => c.n ? `<span style="width:${100 * c.n / total}%; background: color-mix(in srgb, ${STYLE_COLORS[l]} 35%, transparent)">${c.n / total > 0.12 ? esc(names[l]) : ''}</span>` : '').join('')}</div>`;
+    const leg = `<div class="legend">${counts.map((c, l) => `<span><i style="background: color-mix(in srgb, ${STYLE_COLORS[l]} 55%, transparent)"></i>${esc(names[l])} ${pct(c.n / total)} · victoires ${winChip(c.n ? c.w / c.n : null, c.n, c.w)} ${c.n ? ptsCell(c.e / c.n) : ''}</span>`).join('')}</div>`;
+    return `<div class="section"><h3>${title}</h3><p>${text}</p>${bar}${leg}</div>`;
+  }
+  function paceChart(win, lose) {
+    const R = N.pace, W = 560, H = 210, L = 44, B = 26, T = 10, Rt = 24;
+    const med = (rows, k) => median(rows.filter(s => s.x.p && s.x.p.length).map(s => s.x.p[k]));
+    const a = R.map((r, k) => med(win, k)), b = R.map((r, k) => med(lose, k));
+    const maxR = R[R.length - 1], maxY = Math.max(1000, ...a.filter(v => v != null), ...b.filter(v => v != null));
+    const x = r => L + (W - L - Rt) * r / maxR, y = v => T + (H - T - B) * (1 - v / maxY);
+    const line = (v, col) => { const p = v.map((g, k) => g == null ? null : `${x(R[k]).toFixed(1)},${y(g).toFixed(1)}`).filter(Boolean); return p.length ? `<polyline points="${p.join(' ')}" fill="none" stroke="${col}" stroke-width="2"/>` + v.map((g, k) => g == null ? '' : `<circle cx="${x(R[k]).toFixed(1)}" cy="${y(g).toFixed(1)}" r="3" fill="${col}"/>`).join('') : ''; };
+    const yt = [0, 250, 500, 750, 1000].filter(v => v <= maxY), xt = [0, 500, 1000, 1500, 2000].filter(v => v <= maxR);
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" role="img" aria-label="Gemmes déposées médianes par round">`
+      + yt.map(v => `<line class="axis" x1="${L}" x2="${W - Rt}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`).join('')
+      + xt.map(v => `<text x="${x(v)}" y="${H - 8}" text-anchor="middle">${v}</text>`).join('')
+      + line(b, 'var(--loss)') + line(a, 'var(--win)') + '</svg>'
+      + `<div class="legend"><span><i style="background: var(--win)"></i>gagnants</span><span><i style="background: var(--loss)"></i>perdants</span><span class="muted">gemmes déposées (médiane) selon le round</span></div>`;
+  }
+  function minimap(mp, freq) {
+    if (!mp || !mp.geom) return '';
+    const cell = Math.max(3, Math.min(8, Math.floor(420 / Math.max(mp.w, mp.h))));
+    const W = mp.w * cell, H = mp.h * cell;
+    let tiles = '';
+    if (mp.grid) {
+      const colors = {'#': 'var(--muted)', 'o': 'var(--line)', '"': 'color-mix(in srgb, var(--win) 25%, transparent)', 'S': 'var(--accent)', 'E': 'var(--loss)', 'A': 'var(--gold)'};
+      mp.grid.forEach((row, yy) => { for (let xx = 0; xx < row.length; xx++) { const c = colors[row[xx]]; if (c) tiles += `<rect x="${xx * cell}" y="${yy * cell}" width="${cell}" height="${cell}" fill="${c}" opacity="${row[xx] === '#' ? 0.55 : 0.9}"/>`; } });
+    }
+    const maxF = Math.max(1e-9, ...freq);
+    const groups = mp.geom.map((g, i) => { if (!g) return ''; const [cx, cy, gems] = g; const r = Math.max(cell * 0.9, Math.min(cell * 2.6, Math.sqrt((gems || 20) / 20) * cell));
+      const f = freq[i] || 0;
+      return `<circle cx="${(cx + 0.5) * cell}" cy="${(cy + 0.5) * cell}" r="${r.toFixed(1)}" fill="color-mix(in srgb, var(--accent) ${Math.round(10 + 85 * f / maxF)}%, transparent)" stroke="var(--accent)" stroke-width="1"><title>Groupe ${i} · ${gems ?? '?'} gemmes · ouvertures gagnantes ${pct(f)}</title></circle>`
+        + (f > 0.08 ? `<text x="${(cx + 0.5) * cell}" y="${(cy + 0.5) * cell - r - 2}" text-anchor="middle">${i}</text>` : ''); }).join('');
+    return `<svg class="mapsvg" viewBox="0 0 ${W} ${H}" width="${W}" role="img" aria-label="Carte et ouvertures">${tiles}${groups}</svg>`
+      + `<div class="legend"><span><i style="background: var(--accent)"></i>spawn A</span><span><i style="background: var(--loss)"></i>spawn B</span><span><i style="background: var(--gold)"></i>autel</span><span class="muted">disques : groupes de camps, taille selon les gemmes, couleur selon leur présence dans les trois premières captures des gagnants (vu depuis le spawn A)</span></div>`;
+  }
+  function tabStrategy() {
+    const idx = sides(state.map).filter(i => S[i].x);
+    if (idx.length < 4) return needSummaries(idx.length / 2);
+    const rows = idx.map(i => S[i]), win = rows.filter(s => s.w === 1), lose = rows.filter(s => s.w === 0);
+    const th = N.thresholds;
+    let html = styleBlock(rows, 0, N.cohesion, 'Cohésion', `Positions des champions tous les 10 rounds (d'après leurs wards et leurs gemmes). Groupés : en moyenne ${pct(th.squad)} de l'équipe ou plus à ${th.near} cases les uns des autres. Binômes : sinon, ${pct(th.pairs)} des champions ou plus ont un allié à ${th.near} cases. Dispersés : le reste. Équipes qui ne posent pas de wards : non classées.`)
+      + styleBlock(rows, 1, N.fight, 'Combat', `Part des dégâts infligés aux champions adverses, et kills. Agressif : ${pct(th.aggroShare)} ou plus, ou ${th.aggroKills} kills. Farm : moins de ${pct(th.farmShare)} et au plus ${th.farmKills} kills.`)
+      + styleBlock(rows, 2, N.bank, 'Dépôts', `Gemmes par dépôt à l'autel, en moyenne. Petits : moins de ${th.smallDeposit}. Gros sacs : plus de ${th.bigDeposit}.`);
+    // combined
+    const comb = new Map();
+    for (const s of rows) { if (s.x.st.some(v => v == null)) continue; const key = s.x.st.join(','); let t = comb.get(key); if (!t) comb.set(key, t = {st: s.x.st, n: 0, w: 0, e: 0}); t.n++; t.w += s.w; t.e += s.w - expected(s.r, s.or); }
+    const cr = [...comb.values()].map(t => ({...t, share: t.n / rows.length, win: t.w / t.n, vs: t.e / t.n}));
+    html += `<div class="section"><h3>Styles les plus joués</h3>` + table('styles', cr, [
+      {k: 'name', label: 'Style', val: r => r.st.join(','), fmt: r => `${esc(N.cohesion[r.st[0]])} · ${esc(N.fight[r.st[1]])} · ${esc(N.bank[r.st[2]])}`},
+      {k: 'share', label: 'Part', cls: 'n', fmt: r => pct(r.share)},
+      {k: 'win', label: 'Victoires', cls: 'n', fmt: r => winChip(r.win, r.n, r.w)},
+      {k: 'vs', label: 'vs attendu', cls: 'n', fmt: r => ptsCell(r.vs)},
+      {k: 'n', label: 'Parties', cls: 'n', fmt: r => num(r.n)},
+    ], {rowCls: r => r.n < state.minN ? 'low' : '', sort: {k: 'n', dir: -1}, limit: 12}) + '</div>';
+    // timings
+    const T = [
+      ['Première capture avec gemmes (round)', s => s.x.fg], ['Premier dépôt (round)', s => s.x.fd], ['Premier kill (round)', s => s.x.fk],
+      ['Gemmes déposées au round 200', s => s.x.p && s.x.p[1]], ['Gemmes déposées au round 400', s => s.x.p && s.x.p[3]],
+      ['Captures avec gemmes', s => s.x.cp], ['Dépôts', s => s.x.dp], ['Gemmes par dépôt', s => s.x.ds],
+      ['Kills', s => s.x.k], ['Morts', s => s.x.de], ['Gemmes perdues en mourant', s => s.x.gl],
+      ['Part des dégâts sur champions', s => s.x.pv, true], ['Plus grand groupe (part de l\'équipe)', s => s.x.co, true], ['Champions avec un allié proche', s => s.x.pr, true], ['Or gagné', s => s.x.ge],
+    ];
+    html += `<div class="section"><h3>Rythme : gagnants contre perdants</h3><div class="grid2"><div class="tablewrap"><table><thead><tr><th>Médiane</th><th class="n">Gagnants</th><th class="n">Perdants</th></tr></thead><tbody>`
+      + T.map(([label, f, isPct]) => { const a = median(win.map(f)), b = median(lose.map(f)); const fmt = v => isPct ? pct(v) : num(v, v != null && v < 10 && v % 1 ? 1 : 0);
+        return `<tr><td>${label}</td><td class="n">${fmt(a)}</td><td class="n">${fmt(b)}</td></tr>`; }).join('')
+      + `</tbody></table></div><div>${paceChart(win, lose)}</div></div></div>`;
+    // openings
+    const mp = state.map >= 0 ? D.maps[state.map] : null;
+    if (mp) {
+      const op = new Map(); const freq = new Array((mp.geom || []).length).fill(0);
+      for (const s of rows) { if (!s.x.op || s.x.op.length < 2) continue; const key = s.x.op.join(','); let t = op.get(key); if (!t) op.set(key, t = {ids: s.x.op, n: 0, w: 0, e: 0}); t.n++; t.w += s.w; t.e += s.w - expected(s.r, s.or); }
+      for (const s of win) for (const g of (s.x.op || [])) if (g < freq.length) freq[g] += 1 / Math.max(1, win.length);
+      const label = g => { const geo = mp.geom && mp.geom[g]; return geo ? `G${g} (${Math.round(geo[0])},${Math.round(geo[1])})${geo[2] != null ? ' · ' + geo[2] + ' gemmes' : ''}` : `G${g}`; };
+      const or = [...op.values()].map(t => ({...t, share: t.n / rows.length, win: t.w / t.n, vs: t.e / t.n}));
+      html += `<div class="section"><h3>Ouvertures</h3><p>Les trois premiers groupes capturés avec des gemmes, ramenés au point de vue du spawn A (les parties jouées côté B sont retournées par symétrie).</p><div class="grid2"><div>`
+        + table('openings', or, [
+          {k: 'name', label: 'Captures, dans l\'ordre', val: r => r.ids.join(','), fmt: r => r.ids.map(g => `<span class="champ">${esc(label(g))}</span>`).join(' → ')},
+          {k: 'share', label: 'Part', cls: 'n', fmt: r => pct(r.share)},
+          {k: 'win', label: 'Victoires', cls: 'n', fmt: r => winChip(r.win, r.n, r.w)},
+          {k: 'n', label: 'Parties', cls: 'n', fmt: r => num(r.n)},
+        ], {rowCls: r => r.n < state.minN ? 'low' : '', sort: {k: 'n', dir: -1}, limit: 10})
+        + `</div><div>${minimap(mp, freq)}</div></div></div>`;
+    }
+    return html;
+  }
+
+  // ---- TP & consommables ----
+  function tabTp() {
+    const idx = sides(state.map).filter(i => S[i].x);
+    if (idx.length < 4) return needSummaries(idx.length / 2);
+    const rows = idx.map(i => S[i]);
+    const k = (f, d = 1) => num(mean(rows.map(f)), d);
+    let html = `<div class="section"><h3>Par équipe et par partie</h3><div class="kpis">
+      <div class="kpi"><span class="l">Cristaux TP</span><span class="v">${k(s => s.x.tu)}</span><span class="s">utilisés, ${k(s => s.x.tb)} achetés</span></div>
+      <div class="kpi"><span class="l">Parchemins TP</span><span class="v">${k(s => s.x.su)}</span><span class="s">utilisés, ${k(s => s.x.sb)} achetés</span></div>
+      <div class="kpi"><span class="l">Verrous d'autel</span><span class="v">${k(s => s.x.lu)}</span><span class="s">posés, ${k(s => s.x.lb)} achetés</span></div>
+      <div class="kpi"><span class="l">Control wards</span><span class="v">${k(s => s.x.cw)}</span><span class="s">achetées</span></div>
+      <div class="kpi"><span class="l">Wards</span><span class="v">${k(s => s.x.wd, 0)}</span><span class="s">posées par 100 rounds</span></div>
+    </div></div>`;
+    const split = (label, f) => { const a = rows.filter(f), b = rows.filter(s => !f(s));
+      const w = r => r.length ? r.reduce((x, s) => x + s.w, 0) / r.length : null, v = r => r.length ? r.reduce((x, s) => x + s.w - expected(s.r, s.or), 0) / r.length : null;
+      return `<tr><td>${label}</td><td class="n">${pct(a.length / rows.length)}</td><td class="n">${winChip(w(a), a.length)}</td><td class="n">${ptsCell(v(a))}</td><td class="n">${winChip(w(b), b.length)}</td><td class="n">${ptsCell(v(b))}</td></tr>`; };
+    html += `<div class="section"><h3>Est-ce que ça gagne ?</h3><div class="tablewrap"><table><thead><tr><th>Équipes qui…</th><th class="n">Part</th><th class="n">Victoires</th><th class="n">vs attendu</th><th class="n">Les autres</th><th class="n">vs attendu</th></tr></thead><tbody>`
+      + split('utilisent au moins un cristal TP', s => s.x.tu > 0) + split('utilisent 3 cristaux TP ou plus', s => s.x.tu >= 3)
+      + split('utilisent un parchemin TP', s => s.x.su > 0) + split('posent un verrou d\'autel', s => s.x.lu > 0)
+      + split('achètent une control ward', s => s.x.cw > 0) + '</tbody></table></div></div>';
+    const byBody = new Map();
+    for (const i of idx) for (const c of champsBySide.get(i) || []) { let a = byBody.get(c.c); if (!a) byBody.set(c.c, a = []); a.push(c); }
+    const br = [...byBody.entries()].map(([b, r]) => ({name: N.body[b], n: r.length, tu: mean(r.map(c => c.tu)), share: r.filter(c => c.tu > 0).length / r.length,
+      su: mean(r.map(c => c.su)), lb: mean(r.map(c => c.lb)), cw: mean(r.map(c => c.cw))}));
+    html += `<div class="section"><h3>Par champion</h3>` + table('tpchamp', br, [
+      {k: 'name', label: 'Champion', cls: 'name'},
+      {k: 'tu', label: 'Cristaux utilisés', cls: 'n', fmt: r => num(r.tu, 2)},
+      {k: 'share', label: 'En utilise', cls: 'n', fmt: r => pct(r.share)},
+      {k: 'su', label: 'Parchemins', cls: 'n', fmt: r => num(r.su, 2)},
+      {k: 'lb', label: 'Verrous achetés', cls: 'n', fmt: r => num(r.lb, 2)},
+      {k: 'cw', label: 'Control wards', cls: 'n', fmt: r => num(r.cw, 2)},
+      {k: 'n', label: 'Parties', cls: 'n', fmt: r => num(r.n)},
+    ], {sort: {k: 'tu', dir: -1}}) + '</div>';
+    return html;
+  }
+
+  // ---- Équipes ----
+  function tabTeams() {
+    const idx = sides(state.map);
+    const rows = teamStats(idx).filter(t => t.n >= 3);
+    return `<div class="section"><h3>Équipes</h3><p>Les équipes qui jouent cette carte dans ce filtre, avec la composition qu'elles prennent le plus souvent. Notre équipe est surlignée quand elle apparaît.</p>`
+      + table('teams', rows, [
+        {k: 'name', label: 'Équipe', cls: 'name', val: r => r.name, fmt: r => esc(r.name)},
+        {k: 'r', label: 'Rating', cls: 'n', fmt: r => num(r.r)},
+        {k: 'win', label: 'Victoires', cls: 'n', fmt: r => winChip(r.win, r.n, r.w)},
+        {k: 'vs', label: 'vs attendu', cls: 'n', fmt: r => ptsCell(r.vs)},
+        {k: 'n', label: 'Parties', cls: 'n', fmt: r => num(r.n)},
+        {k: 'comp', label: 'Composition habituelle', cls: 'comp', nosort: true, fmt: r => champList(r.comp, false, true) + `<div class="sub">${pct(r.compShare)} de ses parties</div>`},
+      ], {rowCls: lowRow, sort: {k: 'n', dir: -1}, limit: 60}) + '</div>';
+  }
+
+  // ---- Nous ----
+  function tabUs() {
+    if (!ourTeams.size) return `<div class="note">Notre équipe (« ${esc(D.ourTeam || '?')} ») n'apparaît dans aucun match du catalogue. Ajoutez-la avec <code>python scripts/meta/meta.py catalog --team "Hidden Wolves"</code>.</div>`;
+    const ours = sides(state.map, {ours: true}), meta = sides(state.map);
+    if (!ours.length) return `<div class="note">Aucun match de notre équipe sur cette carte pour cette période.</div>`;
+    const our = ours.map(i => S[i]);
+    const w = our.reduce((a, s) => a + s.w, 0) / our.length, v = our.reduce((a, s) => a + s.w - expected(s.r, s.or), 0) / our.length;
+    const ourComps = compStats(ours).sort((a, b) => b.n - a.n).slice(0, 3);
+    const metaComps = compStats(meta).filter(c => c.n >= state.minN).sort((a, b) => b.n - a.n).slice(0, 3);
+    let html = `<div class="section"><h3>Nos résultats</h3><div class="kpis">
+      <div class="kpi"><span class="l">Parties</span><span class="v">${num(our.length)}</span><span class="s">rating ${num(median(our.map(s => s.r)))}</span></div>
+      <div class="kpi"><span class="l">Victoires</span><span class="v">${pct(w)}</span><span class="s">${ptsCell(v)} vs attendu</span></div>
+      <div class="kpi"><span class="l">Gemmes déposées</span><span class="v">${num(median(our.map(s => s.g)))}</span><span class="s">médiane, adversaire ${num(median(our.map(s => s.og)))}</span></div>
+    </div></div>`;
+    const compTable = (id, rows) => table(id, rows, [
+      {k: 'name', label: 'Composition', val: r => r.key, fmt: r => champList(r.order, true)},
+      {k: 'win', label: 'Victoires', cls: 'n', fmt: r => winChip(r.win, r.n, r.w)},
+      {k: 'n', label: 'Parties', cls: 'n', fmt: r => num(r.n)},
+    ], {sort: {k: 'n', dir: -1}});
+    html += `<div class="section"><h3>Notre draft contre la méta</h3><div class="grid2"><div><p class="muted">Nos compositions</p>${compTable('ourcomps', ourComps)}</div><div><p class="muted">Les plus jouées par les équipes du filtre</p>${compTable('metacomps', metaComps)}</div></div></div>`;
+    const ox = our.filter(s => s.x), mx = meta.map(i => S[i]).filter(s => s.x && s.w === 1);
+    if (ox.length && mx.length) {
+      const T = [
+        ['Plus grand groupe (part de l\'équipe)', s => s.x.co, true], ['Part des dégâts sur champions', s => s.x.pv, true], ['Gemmes par dépôt', s => s.x.ds],
+        ['Première capture avec gemmes (round)', s => s.x.fg], ['Gemmes déposées au round 400', s => s.x.p && s.x.p[3]],
+        ['Morts', s => s.x.de], ['Kills', s => s.x.k], ['Cristaux TP utilisés', s => s.x.tu], ['Verrous d\'autel achetés', s => s.x.lb],
+      ];
+      html += `<div class="section"><h3>Notre jeu contre les gagnants de la méta</h3><p>Médianes sur nos ${ox.length} parties avec résumé et sur ${mx.length} victoires des équipes du filtre.</p><div class="tablewrap"><table><thead><tr><th></th><th class="n">Nous</th><th class="n">Gagnants</th></tr></thead><tbody>`
+        + T.map(([label, f, isPct]) => { const fmt = x => isPct ? pct(x) : num(x, x != null && x % 1 ? 1 : 0); return `<tr><td>${label}</td><td class="n">${fmt(median(ox.map(f)))}</td><td class="n">${fmt(median(mx.map(f)))}</td></tr>`; }).join('')
+        + '</tbody></table></div></div>';
+    } else {
+      html += `<div class="note">Pour comparer notre jeu (objets, TP, style), il faut des résumés de nos matchs : <code>meta.py console</code> les télécharge en premier.</div>`;
+    }
+    return html;
+  }
+
+  render();
+})();
+</script>
