@@ -13,7 +13,8 @@ Tenu par Claude pour Dorian et l'équipe. Les entrées sont datées (heure de Pa
 - 21/10 11h05 : champ local renforcé (4 imitateurs de la méta, partie 5, E01). Référence `tune-ref` : 242 victoires sur 420 (58 %) contre ce champ, au lieu de 73 % contre l'ancien. **G1 (`tune-balance`) est neutre** (243/420, E02) : on garde `tune-ref` comme base. **00rows sans le bot dense : 11/12 au lieu de 4/12** (E03), gardé.
 - 21/10 12h00 : **le draft est le levier** (E04, E09) : le noyau de Force de la méta (Vesper Vale, Vendetta, avec Marcella, Ryth, Varg) bat notre draft de lanceurs sur nos cartes faibles, confirmé sur un second champ indépendant (190/240 contre 148/240). Les réglages génériques de `Tactics` n'apportent rien (E07). 00rushbait_v2 : viser les élans au lieu des loups (E05). 00monolith : reconnaissance rétablie (E06).
 - 21/10 12h35 : **candidat 1 prêt** (`bots/tune-cand1`, E10) : 287/420 contre 242 sur le champ principal, 325/420 contre 291 sur le champ indépendant ; sur nos 10 cartes faibles, 67 → 105 et 74 → 110 victoires. Changements limités à ces cartes (draft, fiche rushbait, bot dense de rows coupé).
-- **Prochaine étape** : Dorian lance les 16 groupes non classés de la référence (v60 encore active), `docs/sprint2/unranked-plan.md` ; puis, avec son accord, soumission du candidat 1 et les mêmes 16 groupes. En local : la famille de drafts vvm sur les 25 autres cartes (candidat 2 éventuel).
+- 21/10 13h20 : le draft vvm gagne aussi en local sur les 25 autres cartes, contre tous les adversaires, y compris ceux qui ne sont pas des clones (E11). **Candidat 2** (`bots/tune-cand2`, E12) = candidat 1 + vvm sur 11 cartes où le serveur ne nous favorise pas déjà : 317/420 et 358/420. Nos bonnes cartes du serveur ne sont pas touchées.
+- **Prochaine étape (Dorian)** : 1) lancer les 16 groupes non classés de la **référence** tant que la v60 est active (`docs/sprint2/unranked-plan.md`) ; 2) une fois finis, donner l'accord pour soumettre le **candidat 1** (`work/submit/tune-cand1.zip` dans la session cloud, ou `cambc submit tune-cand1` depuis un PC à jour sur cette branche) et relancer les mêmes 16 groupes ; 3) si le candidat 1 se confirme, soumettre le candidat 2. Lecture des résultats : `python3 scripts/sprint2/unranked.py --since <début> --split <heure de la soumission>`.
 
 ## 1. Les patchs 1.0.0 à 1.0.2 et ce qu'ils changent
 
@@ -290,6 +291,7 @@ Conventions. Champ de test (sauf mention contraire) : `tune-imit-hor`, `tune-imi
 |---|---|---|---|---|---|
 | 19/10 18h09 UTC | v60 (`53792dc`, = `tune-ref`) | bot du serveur au début du sprint | référence (E01) | 16 groupes à lancer (plan prêt) | Elo 1 594 le 21/10 |
 | – | candidat 1 (`tune-cand1`) | E10 | 287 vs 242 et 325 vs 291 sur 420 | en attente de l'accord de Dorian | – |
+| – | candidat 2 (`tune-cand2`) | E12 (= candidat 1 + vvm sur 11 cartes) | 317 vs 242 et 358 vs 291 sur 420 | après le candidat 1 | – |
 
 ### E11 · 25 autres cartes · le draft vvm ailleurs (21/10 12h45)
 - Hypothèse : si le noyau Vesper Vale + Vendetta l'emporte sur nos cartes faibles, il l'emporte peut-être ailleurs.
@@ -298,3 +300,16 @@ Conventions. Champ de test (sauf mention contraire) : `tune-imit-hor`, `tune-imi
 - Lecture : l'avantage est général en local. Mais le champ local, ce sont nos clones avec des drafts variés : il est possible qu'il favorise ce draft plus que le serveur. Sur nos bonnes cartes du serveur (00swirl +34, 00eight +34, 00pilgrimage +33, 00expanse +23, 00fragment +18, 00interlock +16, 01boss_battle +36, 01elk_arena +15, 00contest +15), on ne touche à rien tant que le non classé n'a pas confirmé.
 - Biais du champ ? Gain de vvm par adversaire, toutes cartes sauf rows, les deux champs (victoires sur 68, référence → vvm) : `wolves-v66` 40 → 54, `wolves-v68` 39 → 50, `wolves-v14` 59 → 66, `hard-model-economic` 62 → 66, `hard-model-focus-leashed` 67 → 68, `camper` 68 → 68 ; imitateurs : classic 41 → 57, van 34 → 55, hor 38 → 55, rsm 27 → 51, cvw 24 → 50, et **str (qui joue lui-même Vesper, Vendetta, Marcella) 24 → 42**. Le gain vaut contre tous les adversaires, pas seulement contre les drafts de lanceurs.
 - Décision : **candidat 2** (`bots/tune-cand2`) = candidat 1 + vvm sur les 11 cartes où le serveur ne nous favorise pas déjà (vs attendu ≤ +7) et où le gain local cumulé est d'au moins 3 parties sur 24 : 00collision, 00lanes, 00packs, 00quadrants, 00reverse_spiral, 00split, 01broken_curve, 01concentrated_wealth, 01hooks, 01islands, 01starfish. À soumettre seulement si le candidat 1 se confirme en non classé.
+
+### E12 · 35 cartes · contrôle du candidat 2 (21/10 13h20)
+- Hypothèse : étendre vvm aux 11 cartes de E11 ajoute des victoires sans toucher au reste.
+- Changement : `bots/tune-cand2` = candidat 1 + vvm sur 00collision, 00lanes, 00packs, 00quadrants, 00reverse_spiral, 00split, 01broken_curve, 01concentrated_wealth, 01hooks, 01islands, 01starfish (`src/draft.cpp` seulement).
+- Mesure : 35 cartes, les deux champs (`work/gauntlet/c2-all`, `work/gauntlet/hc2-all`) :
+
+| Champ | `tune-ref` | candidat 1 | candidat 2 | Candidat 2 contre candidat 1 : meilleures / pires |
+|---|---|---|---|---|
+| principal | 242/420 | 287/420 | **317/420** | 94 / 36 |
+| indépendant | 291/420 | 325/420 | **358/420** | 92 / 37 |
+
+  Les parties des 24 cartes inchangées sont identiques à celles du candidat 1. Sur les 11 cartes ajoutées (victoires sur 24, candidat 1 → candidat 2) : 00collision 17 → 22, 00lanes 12 → 21, 00packs 16 → 19, 00quadrants 13 → 21, 00reverse_spiral 15 → 18, 00split 14 → 22, 01broken_curve 13 → 22, 01concentrated_wealth 13 → 19, 01hooks 17 → 21, 01islands 16 → 19, 01starfish 13 → 18.
+- Décision : **candidat 2 prêt** (`work/submit/tune-cand2.zip`, hors Git). Ordre proposé : référence en non classé, puis candidat 1, puis candidat 2 si le candidat 1 se confirme (partie 6).
