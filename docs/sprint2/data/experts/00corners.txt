@@ -8,6 +8,8 @@ experts (winners)                      25         11         26        379      
 their opponents                        26          9         19        284         40          2         12         18         22        443
 us ranked won (1)                      47         15         31        495         56          0          4         53         22       1022
 us ranked lost (1)                     49          3         12        196         38          1         10         28         22        691
+us ranked v62 won (3)                  47          6         18        315         47          2         11         44         22       1021
+us ranked v62 lost (5)                 48          6         12        142         20          1          5         11         15        201
 us unranked v60 lost (8)               36          7         10        118         16          4         20          8         12        108
 us unranked v62 lost (8)               48          6          8        134         20          2         12         10         16        178
   unranked v60 1a1b022b side b LOSS vs Micron: 32-1006 in 1744 rounds, first cap 113 (them 78), caps<600 8 (them 10), deaths 51 (them 47)
@@ -28,6 +30,40 @@ us unranked v62 lost (8)               48          6          8        134      
   unranked v62 e2e5241b side a LOSS vs 𝗥⟐𝗕𝗟◘𝗫: 45-1021 in 1113 rounds, first cap 68 (them 27), caps<600 8 (them 24), deaths 14 (them 4)
   ranked       ce12cf4f side b LOSS vs goated (1611): 691-1011 in 1792 rounds, first cap 49 (them 34), caps<600 12 (them 16), deaths 10 (them 27)
   ranked       0253f425 side b WIN  vs MFF1 (1588): 1022-587 in 996 rounds, first cap 47 (them 16), caps<600 31 (them 33), deaths 4 (them 5)
+  ranked v62   402d1f7b side a LOSS vs TEST-DUMMIES (1579): 133-1015 in 1012 rounds, first cap 76 (them 35), caps<600 7 (them 28), deaths 5 (them 6)
+  ranked v62   6c54376b side b WIN  vs hold up (1583): 1004-967 in 1505 rounds, first cap 47 (them 38), caps<600 18 (them 25), deaths 11 (them 19)
+  ranked v62   e914c5a3 side b WIN  vs CeePeePee (1575): 1021-466 in 1808 rounds, first cap 47 (them 42), caps<600 10 (them 9), deaths 11 (them 48)
+  ranked v62   8e745ed1 side a LOSS vs Apex Gamma (1591): 146-1017 in 1073 rounds, first cap 48 (them 30), caps<600 9 (them 23), deaths 1 (them 0)
+  ranked v62   e3fdcbac side a LOSS vs Micron (1588): 227-1002 in 1422 rounds, first cap 48 (them 37), caps<600 12 (them 13), deaths 13 (them 19)
+  ranked v62   ed70fbf5 side a LOSS vs Hammer Method 💥🔨💥🔨📈💎💎 (1591): 201-1011 in 998 rounds, first cap 93 (them 39), caps<600 12 (them 31), deaths 0 (them 3)
+  ranked v62   1164104a side a LOSS vs test (1602): 430-904 in 2000 rounds, first cap 44 (them 29), caps<600 12 (them 8), deaths 15 (them 18)
+  ranked v62   eeffec35 side b WIN  vs LionelMSISS (1599): 1034-689 in 1303 rounds, first cap 64 (them 37), caps<600 18 (them 14), deaths 3 (them 17)
+
+gems by group type (share of all gem captures; per game: gems and captures; median damage taken from camps and from champions)
+                                            elk        wolf_gems             wolf         clusters            golem         monolith            other  camp dmg champ dmg
+experts (winners) (50)           88%   868/38.5    0%     0/ 0.0   12%   114/19.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     33118     22850
+their opponents (50)             89%   535/24.6    0%     0/ 0.0   11%    67/13.5    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     29221     37221
+us ranked (2)                    94%   860/38.5    0%     0/ 0.0    6%    56/ 8.5    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     45794     33533
+opp of us ranked (2)             90%   802/39.0    0%     0/ 0.0   10%    88/21.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     52415     31477
+us ranked v62 (8)                95%   551/25.0    0%     0/ 0.0    5%    28/ 5.2    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     41997     28937
+opp of us ranked v62 (8)         90%   854/35.6    0%     0/ 0.0   10%    96/13.6    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     47552     28097
+us unranked v60 (8)              85%   199/10.1    0%     0/ 0.0   15%    36/ 8.6    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     30322     30184
+opp of us unranked v60 (8)       88%   866/40.0    0%     0/ 0.0   12%   124/21.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     43153     25421
+us unranked v62 (8)              95%   307/15.0    0%     0/ 0.0    5%    16/ 3.6    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     30719     36038
+opp of us unranked v62 (8)       87%   842/37.9    0%     0/ 0.0   13%   122/21.1    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     40042     26102
+
+farmed time (medians over games; active = damaging camps or champions, healing, capturing, tributing)
+                                active  act<600  longest idle  idle>=30/champ  capture gap
+experts (winners) (50)             34%      34%          73.0             5.2         52.0
+their opponents (50)               27%      29%          89.0             7.7         72.0
+us ranked (2)                      26%      28%         112.0            11.2         93.0
+opp of us ranked (2)               30%      32%          92.0             9.0         84.0
+us ranked v62 (8)                  16%      20%         119.0            11.8        184.0
+opp of us ranked v62 (8)           25%      25%          90.0            10.3         72.0
+us unranked v60 (8)                15%      19%         116.0            10.4        178.0
+opp of us unranked v60 (8)         30%      29%          76.0             6.7         58.0
+us unranked v62 (8)                14%      20%         136.0            12.9        180.0
+opp of us unranked v62 (8)         32%      29%          84.0             7.8         60.0
 
 group  center     kinds        gems  side   share  caps/game  first  gems/cap
 g18    (17, 22)   GK              22  ours    1.00       9.48     39        22

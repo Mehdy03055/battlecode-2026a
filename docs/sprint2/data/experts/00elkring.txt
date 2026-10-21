@@ -7,6 +7,8 @@ pace (medians)                  first_cap    caps300    caps600    gems600      
 experts (winners)                      18         13         26        583         43          1          5         29         30       1012
 their opponents                        20         11         23        506         36          3         12         19         22        649
 us ranked won (1)                      18         14         25        550         44          0          3         42         22       1078
+us ranked v62 won (3)                  17         12         25        550         40          1          1         40         22       1001
+us ranked v62 lost (2)                 18         10         17        374         24          0          8          8         22        187
 us unranked v60 won (1)                18         10         20        440         44          4         16         36         22       1001
 us unranked v60 lost (7)               17         10         19        418         27          1         15         14         22        330
 us unranked v62 won (1)                18         10         21        462         48          3         13         42         22       1012
@@ -28,6 +30,37 @@ us unranked v62 lost (7)               17          9         17        374      
   unranked v62 c5946e74 side b LOSS vs EggsAfter11AM: 176-1012 in 744 rounds, first cap 17 (them 18), caps<600 15 (them 27), deaths 20 (them 5)
   unranked v62 26f65a90 side b LOSS vs 𝗥⟐𝗕𝗟◘𝗫: 352-1012 in 884 rounds, first cap 17 (them 23), caps<600 17 (them 24), deaths 22 (them 6)
   ranked       cde45faa side a WIN  vs Turbo Pathfinders (1595): 1078-814 in 1057 rounds, first cap 18 (them 25), caps<600 25 (them 23), deaths 3 (them 17)
+  ranked v62   c515d660 side a WIN  vs Hammer Method 💥🔨💥🔨📈💎💎 (1591): 1001-990 in 1060 rounds, first cap 18 (them 39), caps<600 25 (them 25), deaths 1 (them 13)
+  ranked v62   4fea9927 side b WIN  vs Halma _und _Oleck (1595): 1012-528 in 829 rounds, first cap 17 (them 18), caps<600 25 (them 29), deaths 0 (them 20)
+  ranked v62   7c818983 side b WIN  vs big daddy (1589): 1001-935 in 1210 rounds, first cap 17 (them 21), caps<600 14 (them 19), deaths 8 (them 15)
+  ranked v62   1f2f83e5 side a LOSS vs test (1602): 220-1012 in 1073 rounds, first cap 18 (them 18), caps<600 19 (them 23), deaths 1 (them 10)
+  ranked v62   c6597c02 side b LOSS vs Hidden Pathfinders (1621): 154-1001 in 1268 rounds, first cap 17 (them 36), caps<600 15 (them 12), deaths 16 (them 37)
+
+gems by group type (share of all gem captures; per game: gems and captures; median damage taken from camps and from champions)
+                                            elk        wolf_gems             wolf         clusters            golem         monolith            other  camp dmg champ dmg
+experts (winners) (50)          100%   953/43.3    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     32625     25646
+their opponents (50)            100%   781/35.5    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     31057     31232
+us ranked (1)                   100%   968/44.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     34680     19638
+opp of us ranked (1)            100%  1056/48.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     42391     13160
+us ranked v62 (5)               100%   722/32.8    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     36245      8050
+opp of us ranked v62 (5)        100%   986/44.8    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     31038     19637
+us unranked v60 (8)             100%   685/31.1    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     36182     19930
+opp of us unranked v60 (8)      100%   913/41.5    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     33490     19192
+us unranked v62 (8)             100%   657/29.9    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     33970     27911
+opp of us unranked v62 (8)      100%   894/40.6    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     37084     18320
+
+farmed time (medians over games; active = damaging camps or champions, healing, capturing, tributing)
+                                active  act<600  longest idle  idle>=30/champ  capture gap
+experts (winners) (50)             36%      39%          67.0             4.1         57.0
+their opponents (50)               34%      36%          76.0             4.8         76.0
+us ranked (1)                      32%      38%            59             4.8           58
+opp of us ranked (1)               27%      28%            75             5.7           71
+us ranked v62 (5)                  29%      32%            72             6.4           71
+opp of us ranked v62 (5)           29%      30%            91             7.8           69
+us unranked v60 (8)                27%      31%          78.0             6.3         98.0
+opp of us unranked v60 (8)         33%      35%          86.0             3.9         72.0
+us unranked v62 (8)                25%      28%          86.0             6.2         92.0
+opp of us unranked v62 (8)         32%      35%          90.0             5.3         66.0
 
 group  center     kinds        gems  side   share  caps/game  first  gems/cap
 g0     (3, 6)     GKg             22  ours    1.00       9.46     18        22

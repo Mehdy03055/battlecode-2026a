@@ -7,7 +7,31 @@ pace (medians)                  first_cap    caps300    caps600    gems600      
 experts (winners)                      34         13         25        378         56          0          1         42         15       1020
 their opponents                        34         15         31        311         58          0          1         48         15        731
 us ranked won (1)                      36         14         27        307         70          2         16         65         11       1002
+us ranked v62 won (3)                  43         14         28        271         69          1          1         62         11       1022
+us ranked v62 lost (1)                 36         12         26        274         70          0          5         56         11        838
   ranked       a14d4fcc side b WIN  vs The something (1598): 1002-662 in 1497 rounds, first cap 36 (them 35), caps<600 27 (them 26), deaths 16 (them 1)
+  ranked v62   400db001 side a WIN  vs TEST-DUMMIES (1579): 1000-835 in 1300 rounds, first cap 43 (them 21), caps<600 31 (them 23), deaths 0 (them 0)
+  ranked v62   15e741be side b LOSS vs Feral Fog Walkers (1593): 838-1025 in 1739 rounds, first cap 36 (them 39), caps<600 26 (them 24), deaths 5 (them 14)
+  ranked v62   61ca5866 side a WIN  vs Hammer Method 💥🔨💥🔨📈💎💎 (1591): 1022-926 in 1307 rounds, first cap 43 (them 44), caps<600 28 (them 27), deaths 1 (them 6)
+  ranked v62   972ec85f side a WIN  vs CeePeePee (1617): 1035-630 in 1588 rounds, first cap 43 (them 65), caps<600 24 (them 16), deaths 13 (them 22)
+
+gems by group type (share of all gem captures; per game: gems and captures; median damage taken from camps and from champions)
+                                            elk        wolf_gems             wolf         clusters            golem         monolith            other  camp dmg champ dmg
+experts (winners) (16)           75%   780/26.1   20%   208/16.1    5%    48/12.1    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     34009      3199
+their opponents (16)             56%   442/18.1   33%   258/20.3   11%    85/21.2    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     26939      4467
+us ranked (1)                    62%   620/22.0   28%   278/22.0   10%   104/26.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     37989      6798
+opp of us ranked (1)             41%   270/18.0   40%   268/24.0   19%   124/31.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     12637      4270
+us ranked v62 (4)                63%   638/21.8   27%   274/22.2   10%    99/24.8    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     34713      3092
+opp of us ranked v62 (4)         63%   576/21.0   32%   300/23.5    5%    45/11.2    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     42978     16945
+
+farmed time (medians over games; active = damaging camps or champions, healing, capturing, tributing)
+                                active  act<600  longest idle  idle>=30/champ  capture gap
+experts (winners) (16)             31%      33%          69.0             7.1         70.0
+their opponents (16)               32%      33%          74.0             6.5         64.0
+us ranked (1)                      23%      26%           154            11.5           87
+opp of us ranked (1)               25%      29%            86            10.2           62
+us ranked v62 (4)                  24%      26%         126.0            11.6         98.0
+opp of us ranked v62 (4)           25%      29%         122.0            13.3         78.0
 
 group  center     kinds        gems  side   share  caps/game  first  gems/cap
 g2     (25, 15)   Kgg             15  ours    1.00      12.62     46        15

@@ -8,9 +8,30 @@ experts (winners)                     966          0          0          0      
 their opponents                       933          0          0          0          0          7         40          0          0          0
 us ranked won (1)                    1662          0          0          0          1          2         23          1        200        200
 us ranked lost (2)                   None          0          0          0          0          2         54          0          0          0
+us ranked v62 lost (2)               None          0          0          0          0          4         35          0          0          0
   ranked       85fd9613 side b WIN  vs goated (1611): 200-0 in 2000 rounds, first cap 1662 (them None), caps<600 0 (them 0), deaths 23 (them 61)
   ranked       ff79f965 side a LOSS vs Turbo Pathfinders (1595): 0-0 in 2000 rounds, first cap None (them None), caps<600 0 (them 0), deaths 21 (them 14)
   ranked       2169cff6 side b LOSS vs MFF1 (1588): 0-1000 in 1911 rounds, first cap None (them 1282), caps<600 0 (them 0), deaths 88 (them 16)
+  ranked v62   aae7679f side a LOSS vs TEST-DUMMIES (1579): 0-0 in 2000 rounds, first cap None (them None), caps<600 0 (them 0), deaths 19 (them 4)
+  ranked v62   b9ed92ca side a LOSS vs test (1602): 0-0 in 2000 rounds, first cap None (them None), caps<600 0 (them 0), deaths 51 (them 34)
+
+gems by group type (share of all gem captures; per game: gems and captures; median damage taken from camps and from champions)
+                                            elk        wolf_gems             wolf         clusters            golem         monolith            other  camp dmg champ dmg
+experts (winners) (15)            0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0  100%   947/ 4.7    0%     0/ 0.0     32922     46930
+their opponents (15)              0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0  100%    93/ 0.5    0%     0/ 0.0      4570     81503
+us ranked (3)                     0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0  100%    67/ 0.3    0%     0/ 0.0      1080     60064
+opp of us ranked (3)              0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0  100%   333/ 1.7    0%     0/ 0.0     18760     45356
+us ranked v62 (2)                 0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0         0     97714
+opp of us ranked v62 (2)          0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0         0     64157
+
+farmed time (medians over games; active = damaging camps or champions, healing, capturing, tributing)
+                                active  act<600  longest idle  idle>=30/champ  capture gap
+experts (winners) (15)             17%      15%           100            16.4        340.0
+their opponents (15)                8%      10%           159            15.2        486.0
+us ranked (3)                       5%       8%           201            20.3         None
+opp of us ranked (3)                8%       8%           119            17.8          172
+us ranked v62 (2)                   6%       8%         152.0            21.2         None
+opp of us ranked v62 (2)            9%       9%         100.0            23.1         None
 
 group  center     kinds        gems  side   share  caps/game  first  gems/cap
 g0     (17, 31)   M              200  ours    0.87       2.73   1015       200

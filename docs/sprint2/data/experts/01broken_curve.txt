@@ -7,8 +7,35 @@ pace (medians)                  first_cap    caps300    caps600    gems600      
 experts (winners)                      48          9         23        423         53          1          4         35         18       1010
 their opponents                        40          9         21        380         40          1          6         26         18        776
 us ranked won (2)                      33         12         26        318         60          3         13         57         14       1014
+us ranked v62 won (1)                  78         13         27        361         47          0         12         47         14       1107
+us ranked v62 lost (6)                 80          6         11        182         22          5         36         17         14        366
   ranked       0ec0a960 side b WIN  vs Midnight (1599): 1004-577 in 1456 rounds, first cap 32 (them 82), caps<600 27 (them 9), deaths 15 (them 13)
   ranked       917dacd6 side a WIN  vs Turbo Pathfinders (1595): 1024-459 in 1240 rounds, first cap 34 (them 52), caps<600 26 (them 11), deaths 11 (them 25)
+  ranked v62   9f28bcdd side a WIN  vs Silent Gem Thieves (1562): 1107-834 in 1157 rounds, first cap 78 (them 37), caps<600 27 (them 16), deaths 12 (them 23)
+  ranked v62   6725f36a side a LOSS vs ᕙ(⇀‸↼‶)ᕗ (1567): 191-1001 in 1218 rounds, first cap 194 (them 43), caps<600 7 (them 27), deaths 36 (them 4)
+  ranked v62   8982eb86 side a LOSS vs TEST-DUMMIES (1579): 842-1005 in 1746 rounds, first cap 63 (them 76), caps<600 19 (them 14), deaths 11 (them 40)
+  ranked v62   29dad99b side b LOSS vs T1 Faker (1596): 262-1008 in 958 rounds, first cap 96 (them 43), caps<600 10 (them 30), deaths 28 (them 8)
+  ranked v62   994a436f side b LOSS vs EE (1600): 181-1038 in 1372 rounds, first cap 32 (them 51), caps<600 11 (them 11), deaths 39 (them 6)
+  ranked v62   cd960aeb side b LOSS vs 67 (1604): 471-1000 in 1356 rounds, first cap 32 (them 40), caps<600 11 (them 24), deaths 35 (them 2)
+  ranked v62   0a343426 side b LOSS vs Us V Them (1614): 556-718 in 2000 rounds, first cap 144 (them 52), caps<600 12 (them 16), deaths 47 (them 22)
+
+gems by group type (share of all gem captures; per game: gems and captures; median damage taken from camps and from champions)
+                                            elk        wolf_gems             wolf         clusters            golem         monolith            other  camp dmg champ dmg
+experts (winners) (16)           61%   633/18.2   13%   131/ 8.8    4%    46/11.6   16%   168/12.0    0%     0/ 0.0    6%    62/ 0.3    0%     0/ 0.0     30532      8728
+their opponents (16)             67%   548/16.1   12%   101/ 6.8    4%    33/ 8.2   16%   128/ 9.1    0%     0/ 0.0    2%    12/ 0.1    0%     0/ 0.0     29116      8777
+us ranked (2)                    42%   415/11.5    9%    90/ 6.0    7%    74/18.5   32%   322/23.0    0%     0/ 0.0   10%   100/ 0.5    0%     0/ 0.0     35332      9259
+opp of us ranked (2)             70%   462/13.0   10%    68/ 4.5    5%    34/ 8.5   15%    98/ 7.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     50930      8123
+us ranked v62 (7)                49%   295/ 8.7    8%    45/ 3.0    6%    35/ 8.7   23%   138/ 9.9    0%     0/ 0.0   14%    86/ 0.4    0%     0/ 0.0     29850     18137
+opp of us ranked v62 (7)         54%   506/15.3   14%   131/ 8.7    8%    74/18.4   24%   228/16.3    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     33694     10221
+
+farmed time (medians over games; active = damaging camps or champions, healing, capturing, tributing)
+                                active  act<600  longest idle  idle>=30/champ  capture gap
+experts (winners) (16)             38%      39%          72.0             3.7         46.0
+their opponents (16)               35%      38%          84.0             4.5         50.0
+us ranked (2)                      26%      27%         110.0            10.3         55.0
+opp of us ranked (2)               22%      23%         156.0             8.2        100.0
+us ranked v62 (7)                  13%      18%           162            11.2          114
+opp of us ranked v62 (7)           29%      27%            99             8.2           46
 
 group  center     kinds        gems  side   share  caps/game  first  gems/cap
 g6     (17, 10)   GGKK            44  ours    1.00       8.81    190        44

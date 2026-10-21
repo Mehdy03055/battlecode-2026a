@@ -6,6 +6,25 @@ drafts: Heart of Ruin, Ren, Ryth (4) | Heart of Ruin, Vesper Vale, Marcella (2) 
 pace (medians)                  first_cap    caps300    caps600    gems600       caps  deaths300     deaths   deposits dep_median       gems
 experts (winners)                      38          9         21        452         38          0          2         22         37       1016
 their opponents                        41          8         16        348         32          1          6         12         42        482
+us ranked v62 won (2)                  36          4          9        162         38          2         14         12         28        558
+us ranked v62 lost (1)                 38          7         12        194         37          2         20         20         18        535
+  ranked v62   6981c519 side a WIN  vs weAreSoCooked (1569): 556-232 in 2000 rounds, first cap 35 (them 41), caps<600 10 (them 13), deaths 13 (them 7)
+  ranked v62   c6d1380c side b LOSS vs T1 Faker (1596): 535-1030 in 1482 rounds, first cap 38 (them 47), caps<600 12 (them 15), deaths 20 (them 19)
+  ranked v62   23781441 side b WIN  vs Hidden Pathfinders (1621): 560-106 in 2000 rounds, first cap 38 (them 36), caps<600 8 (them 11), deaths 15 (them 19)
+
+gems by group type (share of all gem captures; per game: gems and captures; median damage taken from camps and from champions)
+                                            elk        wolf_gems             wolf         clusters            golem         monolith            other  camp dmg champ dmg
+experts (winners) (16)           71%   644/21.6   19%   171/ 9.2    2%    18/ 2.3    8%    75/ 5.4    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     33431      9373
+their opponents (16)             70%   507/16.9   22%   160/ 8.2    3%    19/ 2.4    5%    36/ 2.6    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     30949     10779
+us ranked v62 (3)                55%   418/14.3   23%   176/11.3    2%    16/ 2.0   19%   145/10.3    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     43820     10716
+opp of us ranked v62 (3)         44%   320/11.3   36%   260/15.3    0%     3/ 0.3   19%   135/ 9.7    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     32294      9382
+
+farmed time (medians over games; active = damaging camps or champions, healing, capturing, tributing)
+                                active  act<600  longest idle  idle>=30/champ  capture gap
+experts (winners) (16)             41%      42%          66.0             4.7         60.0
+their opponents (16)               39%      42%          78.0             5.8         72.0
+us ranked v62 (3)                  16%      18%           239            18.2          106
+opp of us ranked v62 (3)           18%      18%           335            10.2           74
 
 group  center     kinds        gems  side   share  caps/game  first  gems/cap
 g10    (13, 7)    GGK             29  ours    1.00       7.62     80        29

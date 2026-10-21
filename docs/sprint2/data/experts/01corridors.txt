@@ -6,6 +6,8 @@ drafts: Heart of Ruin, Vesper Vale, Ryth, Marcella, Vendetta (5) | Heart of Ruin
 pace (medians)                  first_cap    caps300    caps600    gems600       caps  deaths300     deaths   deposits dep_median       gems
 experts (winners)                      56          4         10        287         30          1          6         19         58       1016
 their opponents                        58          3          8        179         22          2         10         10         48        527
+us ranked v62 won (5)                  71          2          5        122         25          0          0         21         52        882
+us ranked v62 lost (3)                 71          2          3         74         15          0          5         11         52        488
 us unranked v60 won (1)               121          1          3        110         20          0         18         16         58        870
 us unranked v60 lost (7)              283          1          2         16          2          2         10          2         16         40
 us unranked v62 won (1)                71          4          8        208         27          2          7         21         52       1024
@@ -26,6 +28,36 @@ us unranked v62 lost (7)               71          2          3         40      
   unranked v62 8fe3189c side a LOSS vs NotSoLonely: 256-1034 in 1545 rounds, first cap 71 (them 137), caps<600 3 (them 9), deaths 8 (them 37)
   unranked v62 a360d65b side a LOSS vs EggsAfter11AM: 324-1042 in 1428 rounds, first cap 71 (them 62), caps<600 5 (them 8), deaths 5 (them 3)
   unranked v62 f190c290 side a LOSS vs 𝗥⟐𝗕𝗟◘𝗫: 90-1006 in 1656 rounds, first cap 71 (them 41), caps<600 3 (them 6), deaths 2 (them 5)
+  ranked v62   ba28efee side a LOSS vs weAreSoCooked (1569): 294-330 in 2000 rounds, first cap 254 (them 55), caps<600 1 (them 8), deaths 1 (them 4)
+  ranked v62   ef19bcfd side b WIN  vs - (1586): 882-164 in 2000 rounds, first cap 71 (them 273), caps<600 7 (them 2), deaths 5 (them 24)
+  ranked v62   3eb5a245 side a LOSS vs Micron (1588): 488-504 in 2000 rounds, first cap 71 (them 93), caps<600 3 (them 7), deaths 5 (them 21)
+  ranked v62   64dd70c6 side a WIN  vs Hammer Method 💥🔨💥🔨📈💎💎 (1591): 1054-408 in 1587 rounds, first cap 71 (them 123), caps<600 5 (them 5), deaths 0 (them 19)
+  ranked v62   cb2c408e side a WIN  vs Hidden Pathfinders (1596): 610-68 in 2000 rounds, first cap 71 (them 83), caps<600 4 (them 3), deaths 0 (them 2)
+  ranked v62   a40d6d56 side b WIN  vs Halma _und _Oleck (1595): 1016-145 in 1933 rounds, first cap 71 (them 122), caps<600 7 (them 2), deaths 3 (them 108)
+  ranked v62   062c8fff side b LOSS vs Team M^2FC (1612): 694-870 in 2000 rounds, first cap 71 (them 102), caps<600 8 (them 4), deaths 9 (them 26)
+  ranked v62   47fccb79 side a WIN  vs Chain User (1617): 368-58 in 2000 rounds, first cap 71 (them 1138), caps<600 3 (them 0), deaths 0 (them 3)
+
+gems by group type (share of all gem captures; per game: gems and captures; median damage taken from camps and from champions)
+                                            elk        wolf_gems             wolf         clusters            golem         monolith            other  camp dmg champ dmg
+experts (winners) (50)           79%   841/16.1    0%     0/ 0.0   18%   190/15.0    0%     0/ 0.0    0%     0/ 0.0    3%    34/ 0.1    0%     0/ 0.0     49232     16168
+their opponents (50)             75%   474/ 9.8    0%     0/ 0.0   25%   160/13.6    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     41766     20138
+us ranked v62 (8)                89%   623/11.8    0%     0/ 0.0   11%    75/ 7.1    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     31575     11588
+opp of us ranked v62 (8)         80%   319/ 6.2    0%     0/ 0.0   20%    82/ 8.2    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     33751     10512
+us unranked v60 (8)              86%   138/ 2.5    0%     0/ 0.0   14%    23/ 2.2    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     14479      8933
+opp of us unranked v60 (8)       82%   818/15.0    0%     0/ 0.0   18%   181/15.6    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     47980      5406
+us unranked v62 (8)              86%   306/ 5.9    0%     0/ 0.0   14%    49/ 5.5    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     29673     15872
+opp of us unranked v62 (8)       80%   726/13.5    0%     0/ 0.0   20%   178/15.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     45395      8691
+
+farmed time (medians over games; active = damaging camps or champions, healing, capturing, tributing)
+                                active  act<600  longest idle  idle>=30/champ  capture gap
+experts (winners) (50)             22%      23%         113.0            14.9        108.0
+their opponents (50)               18%      19%         144.0            14.4        134.0
+us ranked v62 (8)                   8%       8%         293.0            13.7        236.0
+opp of us ranked v62 (8)            9%      10%         332.0            14.0          157
+us unranked v60 (8)                 3%       4%         610.0             6.9          417
+opp of us unranked v60 (8)         16%      15%         122.0            15.6        110.0
+us unranked v62 (8)                 7%       8%         308.0            12.0        345.0
+opp of us unranked v62 (8)         17%      17%         156.0            16.9        108.0
 
 group  center     kinds        gems  side   share  caps/game  first  gems/cap
 g1     (21, 19)   GGGGKK          58  ours    1.00       8.44    147        58

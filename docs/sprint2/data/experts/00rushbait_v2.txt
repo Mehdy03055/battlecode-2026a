@@ -7,6 +7,7 @@ pace (medians)                  first_cap    caps300    caps600    gems600      
 experts (winners)                      32         12         26        320         55          1          4         22         49       1012
 their opponents                        33         10         21        255         47          1          7         16         38        677
 us ranked won (1)                      44          4         11        291         37          0          9         31         29       1036
+us ranked v62 lost (3)                 46          5          9        222         20          0          2         15         29        442
 us unranked v60 lost (8)               26         18         32        184         68          0          6          6         22        182
 us unranked v62 won (2)                34          6         13        338         40          1          4         32         29       1006
 us unranked v62 lost (6)               48          2          8        193         22          0          5         13         24        395
@@ -27,6 +28,35 @@ us unranked v62 lost (6)               48          2          8        193      
   unranked v62 d6241a10 side b LOSS vs EggsAfter11AM: 73-1028 in 801 rounds, first cap 35 (them 19), caps<600 8 (them 37), deaths 6 (them 0)
   unranked v62 cd998efa side b LOSS vs 𝗥⟐𝗕𝗟◘𝗫: 648-1024 in 1264 rounds, first cap 39 (them 37), caps<600 11 (them 22), deaths 4 (them 1)
   ranked       c68f6afd side b WIN  vs MFF1 (1588): 1036-691 in 1775 rounds, first cap 44 (them 22), caps<600 11 (them 28), deaths 9 (them 15)
+  ranked v62   012b4eb3 side a LOSS vs Gobfrey (1572): 120-645 in 2000 rounds, first cap 31 (them 132), caps<600 9 (them 14), deaths 2 (them 9)
+  ranked v62   92c2eb0c side b LOSS vs Feral Fog Walkers (1593): 442-847 in 2000 rounds, first cap 46 (them 38), caps<600 12 (them 15), deaths 1 (them 28)
+  ranked v62   2802dc9a side a LOSS vs Chain User (1617): 773-1042 in 1680 rounds, first cap 52 (them 56), caps<600 8 (them 26), deaths 7 (them 17)
+
+gems by group type (share of all gem captures; per game: gems and captures; median damage taken from camps and from champions)
+                                            elk        wolf_gems             wolf         clusters            golem         monolith            other  camp dmg champ dmg
+experts (winners) (50)           84%   837/32.4    7%    70/ 6.4    9%    87/21.7    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     34078     17734
+their opponents (50)             82%   634/24.6    8%    60/ 5.4   10%    81/20.1    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     31708     23479
+us ranked (1)                   100%   947/37.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     35402     31700
+opp of us ranked (1)             49%   407/15.0   20%   165/15.0   31%   256/64.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     47817     42371
+us ranked v62 (3)                99%   513/20.3    1%     7/ 0.7    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     23949      7393
+opp of us ranked v62 (3)         77%   713/27.0   13%   121/11.0   10%    92/23.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     39361     33823
+us unranked v60 (8)              12%    47/ 1.6   37%   153/13.9   51%   210/52.5    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     17465     15216
+opp of us unranked v60 (8)       80%   769/29.5    9%    85/ 7.8   12%   111/27.8    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     35993     21407
+us unranked v62 (8)              99%   601/23.8    1%     4/ 0.4    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     29071     15274
+opp of us unranked v62 (8)       81%   694/26.8    8%    69/ 6.2   11%    98/24.5    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     38281     18860
+
+farmed time (medians over games; active = damaging camps or champions, healing, capturing, tributing)
+                                active  act<600  longest idle  idle>=30/champ  capture gap
+experts (winners) (50)             33%      36%          76.0             7.8         60.0
+their opponents (50)               30%      33%          82.0             8.2           67
+us ranked (1)                      19%      21%            96            16.2          127
+opp of us ranked (1)               28%      32%            87            12.6           69
+us ranked v62 (3)                  12%      17%           537            15.2          110
+opp of us ranked v62 (3)           24%      25%           142             9.2           82
+us unranked v60 (8)                27%      35%         149.0             6.9         38.0
+opp of us unranked v60 (8)         25%      29%          92.0            10.3         62.0
+us unranked v62 (8)                18%      20%         100.0            12.2        130.0
+opp of us unranked v62 (8)         27%      27%          97.0            10.5         70.0
 
 group  center     kinds        gems  side   share  caps/game  first  gems/cap
 g11    (12, 49)   GGK             29  ours    0.98       8.70    138        29

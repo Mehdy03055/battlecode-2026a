@@ -6,6 +6,23 @@ drafts: Varg, Cassi & Issac, Stellar, Ren, Ryth (2) | Marcella, Vendetta, Cassi 
 pace (medians)                  first_cap    caps300    caps600    gems600       caps  deaths300     deaths   deposits dep_median       gems
 experts (winners)                      74          8         22        394         52          2          6         38         24       1012
 their opponents                       135          4         10        157         20          5         14         16         20        320
+us ranked v62 lost (2)                129          4         13        230         25          4         22         22         17        422
+  ranked v62   a157164c side a LOSS vs Apex Gamma (1591): 535-1015 in 962 rounds, first cap 121 (them 45), caps<600 15 (them 31), deaths 11 (them 4)
+  ranked v62   18d1feba side a LOSS vs CeePeePee (1617): 310-1020 in 1102 rounds, first cap 137 (them 91), caps<600 11 (them 15), deaths 34 (them 18)
+
+gems by group type (share of all gem captures; per game: gems and captures; median damage taken from camps and from champions)
+                                            elk        wolf_gems             wolf         clusters            golem         monolith            other  camp dmg champ dmg
+experts (winners) (16)           69%   671/23.7   25%   242/15.2    6%    57/10.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     47365     18147
+their opponents (16)             70%   275/10.4   22%    87/ 5.8    8%    30/ 4.6    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     38715     37730
+us ranked v62 (2)                67%   315/12.0   26%   122/ 8.0    7%    32/ 5.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     42303     26163
+opp of us ranked v62 (2)         74%   738/25.5   23%   224/12.0    3%    30/ 6.5    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     36826     27865
+
+farmed time (medians over games; active = damaging camps or champions, healing, capturing, tributing)
+                                active  act<600  longest idle  idle>=30/champ  capture gap
+experts (winners) (16)             35%      33%          88.0             4.3         48.0
+their opponents (16)               22%      23%         116.0             5.9           85
+us ranked v62 (2)                  21%      23%          94.0             7.0        134.0
+opp of us ranked v62 (2)           32%      33%         111.0             6.6         74.0
 
 group  center     kinds        gems  side   share  caps/game  first  gems/cap
 g8     (6, 8)     GWWg            15  ours    1.00       6.50    139        15
