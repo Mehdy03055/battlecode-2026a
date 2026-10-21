@@ -15,7 +15,9 @@ loop can be pasted as the `cycle` of a Tactics file (spawnA = a tile of S in the
 With --meta (the summaries-*-meta.json written by the download), only games won by a team rated >= --min-winner-rating
 count as expert games, and our own games are compared with them (pace table and one line per game).
 Writes, per map, to OUT/<map>.txt (readable), OUT/experts.json (for scripts) and OUT/games.json.gz (every expert game:
-captures, deposits, draft, team):
+captures, deposits, draft, team); OUT/TYPES.txt (gems by group type: elk+, wolf+gem clusters, wolf, clusters alone, golem,
+monolith; damage taken from camps and champions) and OUT/FARM.txt (farmed time from championTimelines: share of active
+rounds, longest idle stretches, interval between two captures), for the experts, their opponents, us and our opponents:
   - games, winner drafts, median win round and gems;
   - per group (A frame): share of games where the winners capture it, captures per game, first capture round,
     gems per capture, whether it is on our half (closer to S than to E);
@@ -111,6 +113,82 @@ def group_type(kinds):
     return 'clusters' if kinds else 'other'
 
 
+# Farmed time (championTimelines: cumulative metrics per champion, one sample per round, run-length encoded). A round
+# is active for a champion when it damages camps or champions, heals, collects gems (plus the 5 rounds of the capture
+# timer before) or tributes (plus the ceil(gems / 10) rounds of the channel before). Accepts the raw decoded summary
+# (metric index, owner = champion id) and the local --statistics JSON (metric name, owner = dict).
+TL_METRICS = ['earnedGold', 'spentGold', 'gold', 'gems', 'collectedGems', 'submittedGems', 'saleRefunds', 'kills', 'deaths',
+              'assists', 'monsterDamageDone', 'monsterDamageTaken', 'championDamageDone', 'championDamageTaken', 'healingDone',
+              'healingReceived', 'shieldingDone']
+ACTIVE = ('monsterDamageDone', 'championDamageDone', 'healingDone')
+
+
+def _series(runs, n):
+    out, pos = [], 0
+    for r in runs:
+        v = float(r['value'])
+        out += [v] * r['duration']
+        pos += r['duration']
+    return (out + [out[-1] if out else 0.0] * n)[:n]
+
+
+def farm_time(raw, team, rounds):
+    """Per side: share of the rounds each champion is active (mean over champions), longest idle stretch (median over
+    champions), idle stretches of 30 rounds or more per champion, median interval between two gem captures of a champion,
+    and the same share for rounds 0-600. `team`: 0/1 (raw) or 'teamA'/'teamB' (local JSON)."""
+    tls = raw.get('championTimelines') or []
+    if raw.get('roster') and isinstance(raw['roster'].get('champions', [None])[0], dict) and 'id' in raw['roster']['champions'][0]:
+        team_of = {c['id']: c['team'] for c in raw['roster']['champions']}
+    else:
+        team_of = {}
+    per = defaultdict(dict)
+    for tl in tls:
+        o = tl['owner']
+        cid, tm = (o.get('id'), o.get('team')) if isinstance(o, dict) else (o, team_of.get(o))
+        if tm != team:
+            continue
+        m = tl['metric'] if isinstance(tl['metric'], str) else TL_METRICS[tl['metric']]
+        per[cid][m] = tl['runs']
+    n = max(1, int(rounds))
+    shares, shares600, idle_max, idle30, gaps = [], [], [], [], []
+    for cid, M in per.items():
+        act = [False] * n
+        for m in ACTIVE:
+            if m in M:
+                v = _series(M[m], n)
+                for r in range(1, n):
+                    if v[r] > v[r - 1]:
+                        act[r] = True
+        caps = []
+        for m, lead in (('collectedGems', None), ('submittedGems', None)):
+            if m not in M:
+                continue
+            v = _series(M[m], n)
+            for r in range(1, n):
+                if v[r] > v[r - 1]:
+                    k = 5 if m == 'collectedGems' else max(1, -(-int(v[r] - v[r - 1]) // 10))
+                    for q in range(max(0, r - k), r + 1):
+                        act[q] = True
+                    if m == 'collectedGems':
+                        caps.append(r)
+        shares.append(sum(act) / n)
+        shares600.append(sum(act[:600]) / min(n, 600))
+        longest, cur, long30 = 0, 0, 0
+        for a in act[10:]:
+            cur = 0 if a else cur + 1
+            if cur == 30:
+                long30 += 1
+            longest = max(longest, cur)
+        idle_max.append(longest)
+        idle30.append(long30)
+        gaps += [b - a for a, b in zip(caps, caps[1:])]
+    if not shares:
+        return dict(farm=None, farm600=None, idle_max=None, idle30=None, cap_gap=None)
+    return dict(farm=round(sum(shares) / len(shares), 3), farm600=round(sum(shares600) / len(shares600), 3),
+                idle_max=int(st.median(idle_max)), idle30=round(sum(idle30) / len(idle30), 1),
+                cap_gap=int(st.median(gaps)) if gaps else None)
+
+
 def summarise(d, f, t):
     """Pace of one side of a game: first gem capture, gem captures and deaths before rounds 300/600, deposits; gems and
     gem captures per group type (g_<type>, c_<type>, and before round 600: g600_<type>); damage taken from camps (mdmg)
@@ -131,6 +209,7 @@ def summarise(d, f, t):
         out[f'c_{k}'] += 1
         if rnd < 600:
             out[f'g600_{k}'] += gems
+    out.update(f.get('farm', {}).get(t) or dict(farm=None, farm600=None, idle_max=None, idle30=None, cap_gap=None))
     out['mdmg'] = int(sum(c['m'].get('monsterDamageTaken', 0) or 0 for c in s['champs']))
     out['cdmg'] = int(sum(c['m'].get('championDamageTaken', 0) or 0 for c in s['champs']))
     return out
@@ -160,7 +239,9 @@ def main():
             continue
         seen.add(mid)
         try:
-            f = extract(data, decode_raw(data))
+            raw = decode_raw(data)
+            f = extract(data, raw)
+            f['farm'] = {t: farm_time(raw, t, f['rounds']) for t in (0, 1)}
         except Exception:
             bad += 1
             continue
@@ -273,11 +354,22 @@ def main():
                         gems_per_game={k: round(sum(r[f'g_{k}'] for r in rows) / max(1, len(rows)), 1) for k in TYPES},
                         mdmg=int(st.median([r['mdmg'] for r in rows])) if rows else 0,
                         cdmg=int(st.median([r['cdmg'] for r in rows])) if rows else 0)
+        # Farmed time: medians over games (each game: mean share over the side's champions, see farm_time).
+        def farm_row(rows):
+            def m(k, r=3):
+                v = [x[k] for x in rows if x.get(k) is not None]
+                return round(st.median(v), r) if v else None
+            return dict(n=len(rows), farm=m('farm'), farm600=m('farm600'), idle_max=m('idle_max', 0), idle30=m('idle30', 1),
+                        cap_gap=m('cap_gap', 0))
+        farm = {'experts (winners)': farm_row([g['pace'] for g in G]), 'their opponents': farm_row([g['lpace'] for g in G])}
+        for lab in sorted({o['label'] for o in O}):
+            farm[f'us {lab}'] = farm_row([o['us'] for o in O if o['label'] == lab])
+            farm[f'opp of us {lab}'] = farm_row([o['them'] for o in O if o['label'] == lab])
         types = {'experts (winners)': type_row([g['pace'] for g in G]), 'their opponents': type_row([g['lpace'] for g in G])}
         for lab in sorted({o['label'] for o in O}):
             types[f'us {lab}'] = type_row([o['us'] for o in O if o['label'] == lab])
             types[f'opp of us {lab}'] = type_row([o['them'] for o in O if o['label'] == lab])
-        info = dict(map=name, games=n, spawnA=list(S0), sym=d['sym'], types=types,
+        info = dict(map=name, games=n, spawnA=list(S0), sym=d['sym'], types=types, farm=farm,
                     median_round=int(st.median(g['rounds'] for g in G)), median_gems=int(st.median(g['gems'] for g in G)),
                     median_opp=int(st.median(g['opp'] for g in G)), deaths_per_game=round(sum(g['deaths'] for g in G) / n, 2),
                     deposits_per_game=round(len(deps) / n, 1), deposit_median=int(st.median(deps)) if deps else 0,
@@ -307,6 +399,11 @@ def main():
             out.append(f'{label[:24] + " (" + str(r["n"]) + ")":30} ' +
                        ' '.join(f"{100 * r['share'][k]:4.0f}% {r['gems_per_game'][k]:5.0f}/{r['caps_per_game'][k]:4.1f}" for k in TYPES) +
                        f"{r['mdmg']:>10}{r['cdmg']:>10}")
+        out += ['', 'farmed time (medians over games; active = damaging camps or champions, healing, capturing, tributing)',
+                f"{'':30} {'active':>7} {'act<600':>8} {'longest idle':>13} {'idle>=30/champ':>15} {'capture gap':>12}"]
+        for label, r in farm.items():
+            out.append(f'{label[:24] + " (" + str(r["n"]) + ")":30} ' + (f"{100 * r['farm']:6.0f}% {100 * r['farm600']:7.0f}% {r['idle_max']:13} "
+                       f"{r['idle30']:15} {str(r['cap_gap']):>12}" if r['farm'] is not None else '   -'))
         out += ['',
                'group  center     kinds        gems  side   share  caps/game  first  gems/cap']
         for r in rows[:14]:
@@ -347,6 +444,21 @@ def main():
             lines.append(f"{name if i == 0 else '':22} {who[:30]:30} {r['n']:>3} " + ' '.join(f"{100 * r['share'][k]:8.0f}%" for k in TYPES) +
                          f"{sum(r['gems_per_game'].values()):8.0f}{r['mdmg']:9}{r['cdmg']:10}")
     open(Path(a.out) / 'TYPES.txt', 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+    # Farmed time per map: experts, their opponents, us and our opponents per label (our good server maps marked *).
+    good = {'00swirl', '00eight', '00pilgrimage', '00expanse', '01boss_battle', '01elk_arena'}
+    lines = ['# Farmed time per map (medians over games). active = share of the rounds a champion damages camps or champions,',
+             '# heals, captures (with the 5 timer rounds) or tributes (with the channel rounds), mean over the side\'s champions;',
+             '# longest idle = longest stretch without any of that (median over champions); idle>=30 = such stretches of 30',
+             '# rounds or more per champion; capture gap = median rounds between two gem captures of the same champion.',
+             '# * = one of our good maps on the server.', '',
+             f"{'map':22} {'who':30} {'n':>3} {'active':>7} {'act<600':>8} {'longest idle':>13} {'idle>=30':>9} {'cap gap':>8}"]
+    for name, info in sorted(report.items()):
+        for i, (who, r) in enumerate(info['farm'].items()):
+            if r['farm'] is None:
+                continue
+            lines.append(f"{(name + (' *' if name in good else '')) if i == 0 else '':22} {who[:30]:30} {r['n']:>3} {100 * r['farm']:6.0f}% "
+                         f"{100 * r['farm600']:7.0f}% {r['idle_max']:13} {r['idle30']:9} {str(r['cap_gap']):>8}")
+    open(Path(a.out) / 'FARM.txt', 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
     # Every game, for imitators and calibration: captures (round, group in the A frame, gems), deposits (round, gems).
     import gzip
     with gzip.open(Path(a.out) / 'games.json.gz', 'wt', encoding='utf-8') as fh:
