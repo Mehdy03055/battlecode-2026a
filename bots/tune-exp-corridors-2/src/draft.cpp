@@ -1,0 +1,60 @@
+#include "draft.h"
+#include "common.h"
+#include "params.h"
+#include <vector>
+#include "script_data.h"
+#include "mapfp.h"
+
+namespace {
+using D = bc::champion_draft;
+
+// Compositions that win most often among the top ten teams on each official
+// map (ranked matches of 15 October), recognised by size and camp layout.
+// Unknown maps fall back to a general order.
+std::vector<D> preferred() {
+    const int w = bc::map::width(), h = bc::map::height();
+    const int groups = int(bc::map::camp_groups().size());
+    const int size = int(bc::draft::team_size());
+    std::vector<D> order;
+    // Maps with a recorded specialist script: draft in the specialist's order,
+    // so our bodies get the same entity indices (and spawn tiles) as the recording.
+    for (int i = 0; i < kScriptMapCount; ++i)
+        if (kScriptMaps[i].w == w && kScriptMaps[i].h == h && kScriptMaps[i].groups == groups && kScriptMaps[i].fp == mapFingerprint())
+            for (int k = 0; k < kScriptMaps[i].nDraft; ++k) order.push_back(static_cast<D>(kScriptMaps[i].draft[k]));
+    if (order.empty() && P_DRAFT_MODE == 1) {
+        if (w == 41 && h == 41 && groups == 20) order = {D::ren, D::stellar, D::cassi_and_issac};  // collision: Nyxius (90%), 16/16 locally
+        else if (w == 71 && h == 71 && groups == 30) order = {D::cassi_and_issac, D::stellar, D::ren, D::ryth, D::varg};
+        else if (w == 30 && h == 30 && groups == 10) order = {D::cassi_and_issac, D::stellar, D::varg, D::ryth, D::ren};
+        else if (w == 80 && h == 80 && groups == 30) order = {D::varg, D::cassi_and_issac, D::vendetta};
+        else if (w == 40 && h == 40 && groups == 16) order = {D::cassi_and_issac, D::ren, D::ryth, D::stellar};
+        else if (w == 90 && h == 30 && groups == 42) order = {D::cassi_and_issac, D::ren, D::ryth, D::stellar, D::varg};
+        else if (w == 50 && h == 50 && groups == 22) order = {D::ren, D::varg, D::vendetta, D::ryth, D::cassi_and_issac};
+        else if (w == 31 && h == 31 && groups == 8) order = {D::cassi_and_issac, D::stellar, D::ren};
+        else if (w == 50 && h == 50 && groups == 9) order = {D::cassi_and_issac, D::varg, D::stellar, D::tavi};
+        else if (w == 30 && h == 80 && groups == 18) order = {D::cassi_and_issac, D::ryth, D::stellar, D::ren};  // rushbait-v2 0.0.3: Fish, Nyxius, LARP; 2/2 vs wolves-alex locally
+        else if (w == 50 && h == 65 && groups == 23) order = {D::cassi_and_issac, D::ryth, D::stellar, D::varg, D::tavi};  // pilgrimage: new team(4) 21/22; 2/2 vs wolves-alex
+        else if (w == 41 && h == 30 && groups == 8) order = {D::cassi_and_issac, D::ryth, D::stellar, D::ren, D::varg};  // eight: Fish 25/26; 2/2 vs wolves-alex
+        else if (w == 30 && h == 30 && groups == 6) order = {D::cassi_and_issac, D::stellar, D::ren};  // fragment 0.0.3: ren instead of varg, 10/10 locally (server 7/9 vs 27/56)
+        else if (w == 40 && h == 40 && groups == 14) order = {D::cassi_and_issac, D::ryth, D::stellar, D::varg};  // interlock 0.0.3: PTN 23/24, Mite 19/23
+    }
+    if (w == 51 && h == 40 && groups == 12) order = {D::heart_of_ruin, D::vesper_vale, D::ryth, D::marcella, D::vendetta};  // 01corridors: variant tune-exp-corridors-2
+    // General order: two bodies first, then packed-camp clearers and stunners.
+    const std::vector<D> general{D::cassi_and_issac, D::varg, D::stellar, D::tavi, D::ren,
+                                 D::ryth, D::vendetta, D::prism, D::marcella, D::vesper_vale, D::willow};
+    for (auto pick : general)
+        if (std::find(order.begin(), order.end(), pick) == order.end()) order.push_back(pick);
+    (void)size;
+    return order;
+}
+} // namespace
+
+void play_draft() {
+    static std::vector<D> order;
+    if (order.empty()) order = preferred();
+    const auto mine = bc::draft::current_draft(bc::team::ally);
+    for (auto pick : order)
+        if (std::find(mine.begin(), mine.end(), pick) == mine.end()) {
+            bc::draft::pick(pick);
+            return;
+        }
+}

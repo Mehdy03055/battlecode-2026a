@@ -367,3 +367,63 @@ Conventions. Champ de test (sauf mention contraire) : `tune-imit-hor`, `tune-imi
 
   Les parties des 24 cartes inchangées sont identiques à celles du candidat 1. Sur les 11 cartes ajoutées (victoires sur 24, candidat 1 → candidat 2) : 00collision 17 → 22, 00lanes 12 → 21, 00packs 16 → 19, 00quadrants 13 → 21, 00reverse_spiral 15 → 18, 00split 14 → 22, 01broken_curve 13 → 22, 01concentrated_wealth 13 → 19, 01hooks 17 → 21, 01islands 16 → 19, 01starfish 13 → 18.
 - Décision : **candidat 2 prêt** (`work/submit/tune-cand2.zip`, hors Git). Ordre proposé : référence en non classé, puis candidat 1, puis candidat 2 si le candidat 1 se confirme (partie 6).
+
+## 7. Réglage automatique sur un champ calibré (consigne `docs/sprint2/AUTOTUNE.md`, à partir du 21/10 après-midi)
+
+Contexte : le non classé du 21/10 (v60 puis v62 = `tune-cand1`, 16 groupes chacun, 70 paires appariées) n'a montré aucun des gains prévus en local sur 00corners, 00elkring et 01corridors. Données des équipes ≥ 1850 dans `docs/sprint2/data/experts/`. Outils ajoutés : `scripts/sprint2/pace.py` (rythme d'une partie locale, mêmes définitions que `experts.py`), `server_pairs.py` (vérité terrain serveur), `make_imitators.py`, `calibrate.py`, `spsa.py`.
+
+### E14 · imitateurs experts (21/10 16h00)
+- Hypothèse : des bots qui jouent comme les gagnants (draft, boucle, taille de dépôt) sont des adversaires plus réalistes, et peut-être de meilleurs candidats.
+- Changement, d'abord à la main sur 3 cartes (`variant.py`, base `tune-ref`), deux bots par carte : `-1` escouade + boucle experte (`cycleRing`, groupes dans l'ordre des premières captures des experts) ; `-2` sans escouade. Les deux avec le draft expert le plus fréquent (compté comme un ensemble ; aucun ne dépasse 20 % sauf sur 01corridors, 24 %) et la taille de dépôt médiane des experts (`depMidGems` à la moitié). Remarque : dans notre bot, `cycle` n'agit qu'avec `squad=true`.
+
+| Imitateur (12 parties, champ principal) | Gemmes < 600 (experts) | Captures < 600 (experts) | Morts (experts) | Victoires |
+|---|---|---|---|---|
+| `tune-exp-corners-1` (Ryth, Marcella, Prism, Ren, HoR ; g6 g18 g16 g26 g27 ; dépôt 22) | 269 (379) | 17 (26) | 5 (4) | 8/12 |
+| `tune-exp-corners-2` | 195 | 15 | 11 | 6/12 |
+| `tune-exp-elkring-1` (HoR, Vesper, Ryth, Marcella, Vendetta ; g0 g2 g4 g9 g6 g7 ; dépôt 30) | **528 (583)** | 24 (26) | 4 (5) | 10/12 |
+| `tune-exp-elkring-2` | 385 | 17 | 5 | 3/12 |
+| `tune-exp-corridors-1` (même draft ; g1 g6 g5 g7 ; dépôt 58) | **24 (287)** | 2 (10) | 4 (6) | 0/12 |
+| `tune-exp-corridors-2` | 32 | 3 | 4 | 7/12 |
+
+- Puis sur les 10 cartes du plan, réglages tirés automatiquement de `experts.json` (`scripts/sprint2/make_imitators.py` : groupes capturés au moins 4 fois par partie, dans l'ordre de leur première capture, 6 au plus ; draft expert le plus fréquent ; dépôt médian) : `tune-exp-1` (escouade + boucle) et `tune-exp-2` (sans escouade), bot dense de rows coupé. Rythme (médianes sur 12 parties, champ principal ; entre parenthèses les victoires) :
+
+| Carte | Experts : gemmes < 600 / captures < 600 / morts | exp-1 | exp-2 | v62 (même champ) |
+|---|---|---|---|---|
+| 00corners | 379 / 26 / 4 | 275 / 20 / 4 (8/12) | 184 / 13 / 11 (7/12) | 220 / 14 / 5 (12/12) |
+| 00elkring | 583 / 26 / 5 | 583 / 26 / 1 (11/12) | 363 / 16 / 8 (2/12) | 572 / 25 / 3 (12/12) |
+| 01corridors | 287 / 10 / 6 | 58 / 1 / 6 (0/12) | 32 / 4 / 4 (10/12) | 16 / 2 / 1 (9/12) |
+| 00rushbait_v2 | 320 / 26 / 4 | 265 / 25 / 4 (9/12) | 193 / 16 / 4 (11/12) | 280 / 11 / 3 (12/12) |
+| 00rows | 356 / 20 / 1 | 303 / 16 / 2 (10/12) | 181 / 11 / 0 (10/12) | 309 / 17 / 0 (11/12) |
+| 01gold_rush | 132 / 11 / 6 | 220 / 20 / 15 (5/12) | 176 / 16 / 14 (10/12) | 198 / 18 / 9 (9/12) |
+| 01big_world | 390 / 22 / 0 | 279 / 14 / 3 (8/12) | 181 / 16 / 5 (8/12) | 169 / 16 / 3 (8/12) |
+| 00ambush | 279 / 7 / 3 | 142 / 4 / 9 (7/12) | 101 / 3 / 6 (3/12) | 214 / 6 / 2 (11/12) |
+| 01shortcut | 370 / 16 / 7 | 241 / 11 / 11 (6/12) | 231 / 10 / 15 (9/12) | 305 / 13 / 9 (11/12) |
+| 01fracture | 318 / 26 / 4 | 127 / 8 / 16 (0/12) | 163 / 16 / 6 (7/12) | 213 / 18 / 2 (10/12) |
+
+- Lecture : `tune-exp-1` atteint le rythme expert sur **00elkring** (583 gemmes avant 600 comme les experts) et s'en approche sur 00rows, 00rushbait_v2 et 00corners (70 à 85 %) ; il en est loin sur 00ambush, 01fracture, 01big_world et 01shortcut, et **échoue complètement sur 01corridors** (58 contre 287). Sur 01corridors, chaque groupe est dans un couloir vertical aux murs percés de trous qu'on ne franchit qu'en dash, et la rangée centrale est partagée par les deux équipes : notre bot ne prend presque jamais g1 (2 élans + 4 amas, 58 gemmes, 8,4 captures par partie chez les experts) et se contente des loups g5, g6, g7. C'est une limite de notre moteur de décision sur cette carte, pas un réglage : **sur 01corridors, nos imitateurs sont des adversaires trop faciles.** Sur 01gold_rush, les imitateurs capturent plus que les experts mais meurent 2 à 3 fois plus.
+- Comme candidats (« copier les gagnants »), face aux mêmes adversaires que v62, ils perdent nettement : `tune-exp-1` 64/120 contre 105/120 pour v62 (21 parties meilleures, 99 pires), `tune-exp-2` 77/120 (26 / 94). Les drafts experts reposent sur Heart of Ruin, dont notre bot ne lance pas le dash. **Rejetés comme candidats** ; gardés comme adversaires.
+
+### E15 · le champ calibré (21/10 16h15)
+- Méthode (`scripts/sprint2/calibrate.py`, sortie complète dans `docs/sprint2/data/field-calibrated.txt`) : pour chaque adversaire et chaque carte, écart local v62 − v60 (score = victoire + 0,5 × écart de gemmes / 1000, moyenne des deux côtés), à comparer à l'écart du serveur sur les 70 paires (`scripts/sprint2/server_pairs.py`). Un champ = un sous-ensemble d'adversaires à poids égaux (tous les sous-ensembles d'au moins 3 parmi 14 sont essayés ; choix : accord des classes, puis Spearman, puis taux de victoire). Classes : « + » au-delà de +0,15, « 0 » entre −0,15 et +0,15, « − » en dessous ; sur les cartes « 0 » du serveur, le local doit être « 0 » ou « − ». Adversaires : les 12 des deux champs habituels, `tune-exp-1` et `tune-exp-2`.
+- Écart du serveur v60 → v62 (victoires sur 7 paires ; écart de score) : 00rows 0 → 4 (+0,99) ; 01fracture 1 → 4 (+0,57) ; 01gold_rush 0 → 3 (+0,53) ; 00rushbait_v2 0 → 2 (+0,51) ; 01shortcut 1 → 3 (+0,35) ; 00ambush 0 → 1 (+0,22) ; 01corridors 1 → 1 (+0,12) ; 00corners 0 → 0 (+0,08) ; 01big_world 2 → 2 (+0,02) ; 00elkring 1 → 1 (−0,02).
+
+| Carte | Serveur | Champ ancien (14 adversaires) | Champ calibré (5 adversaires, choisi sur les 10 cartes) | Prédiction hors échantillon (choisi sur les 9 autres cartes) |
+|---|---|---|---|---|
+| 00rushbait_v2 | +0,51 (+) | +0,58 (+) | +0,24 (+) | +0,24 (+) ✓ |
+| 00rows | +0,99 (+) | +0,96 (+) | +0,89 (+) | +0,89 (+) ✓ |
+| 01gold_rush | +0,53 (+) | +0,31 (+) | +0,39 (+) | +0,39 (+) ✓ |
+| 01corridors | +0,12 (0) | +0,73 (+) ✗ | +0,58 (+) ✗ | +0,58 (+) ✗ |
+| 01big_world | +0,02 (0) | +0,37 (+) ✗ | +0,15 (0) | +0,19 (+) ✗ |
+| 00ambush | +0,21 (+) | +0,28 (+) | +0,27 (+) | +0,27 (+) ✓ |
+| 00corners | +0,08 (0) | +0,52 (+) ✗ | +0,13 (0) | +0,88 (+) ✗ |
+| 00elkring | −0,02 (0) | +0,33 (+) ✗ | +0,12 (0) | +0,33 (+) ✗ |
+| 01shortcut | +0,35 (+) | +0,47 (+) | +0,49 (+) | +0,49 (+) ✓ |
+| 01fracture | +0,57 (+) | +0,27 (+) | +0,27 (+) | +0,27 (+) ✓ |
+
+- Critères :
+  1. accord des classes : champ ancien 6/10 ; champ calibré **9/10 dans l'échantillon** ;
+  2. Spearman : champ ancien +0,10 ; champ calibré **+0,65 dans l'échantillon** ;
+  3. taux de victoire local de v62 : 89 % (ancien), **92 %** (calibré), contre **30 %** au serveur. Aucun sous-ensemble ne s'en approche : v62 gagne de 70 à 100 % de ses parties contre chacun des 14 adversaires.
+- **Contrôle hors échantillon : échec.** Champ choisi sur le jeu 1 (00rushbait_v2, 00rows, 01gold_rush, 01corridors, 01big_world) → `tune-exp-1`, `wolves-v66`, `wolves-v68` : 5/5 dans l'échantillon, **3/5 sur le jeu 2** (gains vus à tort sur 00corners et 00elkring), Spearman +0,10. Choisi sur le jeu 2 → `hard-model-focus-leashed`, `tune-imit-classic`, `wolves-v14`, `wolves-v66` : 5/5 dans l'échantillon, **3/5 sur le jeu 1** (gains vus à tort sur 01corridors et 01big_world). En retirant une carte à la fois : **6/10**, et les 4 erreurs sont les 4 cartes où le serveur ne voit rien : le champ prédit « v62 meilleure » partout, comme le ferait un prédicteur constant (6/10 aussi).
+- Lecture : tous nos adversaires locaux sont bien plus faibles que les 8 équipes du plan (v62 les bat à 70-100 %), et ils partagent notre moteur de combat ; ils récompensent le draft vvm partout. Ce qui fait perdre v62 au serveur sur 00corners, 00elkring et 01corridors (contre des équipes qui jouent HoR et se battent mieux) n'existe pas dans le champ local.
+- Décision : **le champ calibré n'est pas validé et ne sert pas à conclure.** Il est écrit dans `docs/sprint2/data/field-calibrated.txt` avec ce verdict en tête. SPSA (E16) l'utilise quand même comme champ de réglage, puisqu'on n'a pas mieux, avec les garde-fous du plan (voisins, champ de contrôle des 9 autres adversaires) ; tout résultat reste une hypothèse à valider au serveur.

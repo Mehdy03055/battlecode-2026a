@@ -1,0 +1,105 @@
+# VERDICT (21/10, 16h15, heure de Paris) : ce champ NE PASSE PAS le contrôle hors échantillon. Choisi sur 5 cartes, il ne
+# classe bien que 3 des 5 autres, dans les deux sens ; choisi sur 9 cartes, il prédit bien la 10e 6 fois sur 10, autant
+# qu'un prédicteur constant « v62 meilleure partout » : il voit des gains sur 00corners, 00elkring, 01corridors et
+# 01big_world, où le serveur n'en voit aucun. Le taux de victoire local de v62 contre lui est de 92 % (serveur : 30 %).
+# Il ne doit pas servir à conclure (docs/sprint2/AUTOTUNE.md, section 3). Il sert seulement de champ de réglage pour
+# scripts/sprint2/spsa.py, avec les garde-fous (voisins, champ de contrôle), et tout résultat reste à valider au serveur.
+#
+# Champ retenu (poids égaux) : camper, hard-model-focus-leashed, tune-exp-2, tune-imit-classic, wolves-v68.
+# Champ de contrôle (jamais utilisé pendant le réglage) : hard-model-economic, tune-exp-1, tune-imit-cvw, tune-imit-hor,
+# tune-imit-rsm, tune-imit-str, tune-imit-van, wolves-v14, wolves-v66.
+# Données : v60 = work/gauntlet/ref-all + href-all + cal-ref-exp ; v62 = c1-all + hc1-all + cal-cand1-exp ; serveur =
+# docs/sprint2/data/server/unranked-v60.txt et unranked-v62.txt (70 paires).
+
+# Calibrated local field (scripts/sprint2/calibrate.py). Local and server differences are new - old version
+# (here v62 - v60), score = win + 0.5 x gem gap / 1000. Classes: + above +0.15, 0 within, - below.
+
+Per opponent: local difference per map (both sides), local win rate of the new version
+  opponent                    rushbait      rows  gold_rus  corridor  big_worl    ambush   corners   elkring  shortcut  fracture   win%
+  camper                         +0.09     +0.27     -0.17     +0.29     +0.00     +0.07     +0.00     +0.00     -0.01     +0.07    100
+  hard-model-economic            +0.90     +0.90     +0.11     +0.90     +0.67     +0.11     -0.02     +0.13     +0.05     +0.07     90
+  hard-model-focus-leashed       +0.04     +0.89     +0.13     +0.87     +0.05     +0.12     -0.02     +0.01     +0.12     +0.16    100
+  tune-exp-1                     +0.57     +0.90     +1.20     +0.15     -0.02     +0.57     +1.32     +0.57     +0.73     +0.11     90
+  tune-exp-2                     +0.17     +1.45     +0.70     +0.80     +0.58     +0.05     -0.05     +0.09     +1.31     +0.24     75
+  tune-imit-classic              +0.13     +0.95     +0.58     +0.88     +0.10     +0.55     +0.03     +0.02     +0.12     +0.09     90
+  tune-imit-cvw                  +1.11     +0.92     +0.03     +1.66     +0.59     +0.56     +1.67     -0.08     +0.80     +0.67     70
+  tune-imit-hor                  +0.73     +0.79     +0.10     +0.01     +0.66     +0.05     +0.83     +1.09     +0.44     +0.70     85
+  tune-imit-rsm                  +1.27     +0.89     +0.08     +1.52     +1.27     +0.62     +0.63     +0.58     -0.46     +0.68     90
+  tune-imit-str                  +0.71     +0.86     +0.70     +1.29     +0.07     -0.02     +0.73     +0.59     +1.35     -0.65     75
+  tune-imit-van                  +0.08     +1.36     -0.49     +0.92     +0.61     +0.64     +0.80     +0.55     +0.24     -0.02     90
+  wolves-v14                     +0.82     +1.49     +0.02     +0.74     +0.60     -0.58     -0.02     +0.02     +0.07     +0.75     95
+  wolves-v66                     +0.77     +0.90     +0.70     +0.08     +0.02     +0.59     +0.61     +0.49     +0.89     +0.79     95
+  wolves-v68                     +0.77     +0.90     +0.70     +0.08     +0.02     +0.58     +0.70     +0.49     +0.89     +0.77     95
+  server                         +0.51     +0.99     +0.53     +0.12     +0.02     +0.21     +0.08     -0.02     +0.35     +0.57     30
+
+Old field (all opponents, equal weights), 10 maps: agreement 6/10, Spearman +0.10, local win rate of the new version 89% (server 30%)
+  map               server   local  class  agree
+  00rushbait_v2     +0.510  +0.583  +/+    yes
+  00rows            +0.992  +0.962  +/+    yes
+  01gold_rush       +0.533  +0.313  +/+    yes
+  01corridors       +0.121  +0.727  0/+    NO
+  01big_world       +0.018  +0.373  0/+    NO
+  00ambush          +0.215  +0.280  +/+    yes
+  00corners         +0.076  +0.516  0/+    NO
+  00elkring         -0.022  +0.325  0/+    NO
+  01shortcut        +0.350  +0.468  +/+    yes
+  01fracture        +0.570  +0.317  +/+    yes
+
+Out of sample, set 1 -> set 2: field chosen on 00rushbait_v2, 00rows, 01gold_rush, 01corridors, 01big_world: tune-exp-1, wolves-v66, wolves-v68
+  in sample: agreement 5/5, Spearman +1.00, local win rate of the new version 87% (server 30%)
+  map               server   local  class  agree
+  00rushbait_v2     +0.510  +0.705  +/+    yes
+  00rows            +0.992  +0.899  +/+    yes
+  01gold_rush       +0.533  +0.864  +/+    yes
+  01corridors       +0.121  +0.102  0/0    yes
+  01big_world       +0.018  +0.006  0/0    yes
+  OUT OF SAMPLE: agreement 3/5, Spearman +0.10, local win rate of the new version 100% (server 30%)
+  map               server   local  class  agree
+  00ambush          +0.215  +0.581  +/+    yes
+  00corners         +0.076  +0.876  0/+    NO
+  00elkring         -0.022  +0.515  0/+    NO
+  01shortcut        +0.350  +0.840  +/+    yes
+  01fracture        +0.570  +0.555  +/+    yes
+
+Out of sample, set 2 -> set 1: field chosen on 00ambush, 00corners, 00elkring, 01shortcut, 01fracture: hard-model-focus-leashed, tune-imit-classic, wolves-v14, wolves-v66
+  in sample: agreement 5/5, Spearman +1.00, local win rate of the new version 95% (server 30%)
+  map               server   local  class  agree
+  00ambush          +0.215  +0.170  +/+    yes
+  00corners         +0.076  +0.150  0/0    yes
+  00elkring         -0.022  +0.135  0/0    yes
+  01shortcut        +0.350  +0.302  +/+    yes
+  01fracture        +0.570  +0.447  +/+    yes
+  OUT OF SAMPLE: agreement 3/5, Spearman +0.60, local win rate of the new version 95% (server 30%)
+  map               server   local  class  agree
+  00rushbait_v2     +0.510  +0.440  +/+    yes
+  00rows            +0.992  +1.057  +/+    yes
+  01gold_rush       +0.533  +0.359  +/+    yes
+  01corridors       +0.121  +0.640  0/+    NO
+  01big_world       +0.018  +0.192  0/+    NO
+
+Leave one map out (field chosen on the 9 other maps, prediction on the 10th):
+  00rushbait_v2    server +0.510 (+)  predicted +0.240 (+)  yes   field: camper, hard-model-focus-leashed, tune-exp-2, tune-imit-classic, wolves-v68
+  00rows           server +0.992 (+)  predicted +0.891 (+)  yes   field: camper, hard-model-focus-leashed, tune-exp-2, tune-imit-classic, wolves-v68
+  01gold_rush      server +0.533 (+)  predicted +0.389 (+)  yes   field: camper, hard-model-focus-leashed, tune-exp-2, tune-imit-classic, wolves-v68
+  01corridors      server +0.121 (0)  predicted +0.583 (+)  NO   field: camper, hard-model-focus-leashed, tune-exp-2, tune-imit-classic, wolves-v68
+  01big_world      server +0.018 (0)  predicted +0.192 (+)  NO   field: hard-model-focus-leashed, tune-imit-classic, wolves-v14, wolves-v66
+  00ambush         server +0.215 (+)  predicted +0.274 (+)  yes   field: camper, hard-model-focus-leashed, tune-exp-2, tune-imit-classic, wolves-v68
+  00corners        server +0.076 (0)  predicted +0.876 (+)  NO   field: tune-exp-1, wolves-v66, wolves-v68
+  00elkring        server -0.022 (0)  predicted +0.326 (+)  NO   field: camper, wolves-v66, wolves-v68
+  01shortcut       server +0.350 (+)  predicted +0.487 (+)  yes   field: camper, hard-model-focus-leashed, tune-exp-2, tune-imit-classic, wolves-v68
+  01fracture       server +0.570 (+)  predicted +0.267 (+)  yes   field: camper, hard-model-focus-leashed, tune-exp-2, tune-imit-classic, wolves-v68
+  leave-one-out agreement: 6/10
+
+Field chosen on the 10 maps: camper, hard-model-focus-leashed, tune-exp-2, tune-imit-classic, wolves-v68 (equal weights)
+Calibrated field, 10 maps (in sample): agreement 9/10, Spearman +0.65, local win rate of the new version 92% (server 30%)
+  map               server   local  class  agree
+  00rushbait_v2     +0.510  +0.240  +/+    yes
+  00rows            +0.992  +0.891  +/+    yes
+  01gold_rush       +0.533  +0.389  +/+    yes
+  01corridors       +0.121  +0.583  0/+    NO
+  01big_world       +0.018  +0.149  0/0    yes
+  00ambush          +0.215  +0.274  +/+    yes
+  00corners         +0.076  +0.132  0/0    yes
+  00elkring         -0.022  +0.122  0/0    yes
+  01shortcut        +0.350  +0.487  +/+    yes
+  01fracture        +0.570  +0.267  +/+    yes
