@@ -26,7 +26,8 @@ Tenu par Claude pour Dorian et l'équipe. Les entrées sont datées (heure de Pa
 - 21/10 22h05 : **Heart of Ruin dans `tune-gems`** (E26, demande de Dorian de 21h30) : dash qui choisit sa case d'arrivée (amas détruits, élans éveillés étourdis, engagement seulement si l'équipe suit ou si le dash tue, fuite), plus de dash pour marcher, repli à 30 %, bouclier après l'engagement ; drafté en premier sur 00gem_fields, 00gemfight, 00packs, 01shortcut, 00reverse_spiral ; contre lui : le finir ou l'éviter, ne pas rester collés quand son dash est prêt. Local : 169 amas détruits par dash en 10 parties, rien ne casse. **ZIP à soumettre : `work/submit/tune-gems-hor.zip`** (remplace `tune-gems.zip`).
 - 21/10 23h15 : **`tune-gems2`** (E27, observation de Dorian sur 00ambush) : vérifié en local qu'**un élan entamé garde ses PV** ; repli hors de portée puis rappel aussitôt, seuil de départ calculé (plancher 30 %), élans par vagues, relais ; drafts v62. Au passage, **v62 prenait tout camp entamé pour un camp éveillé** (un camp garde ses dégâts en se rendormant) : corrigé avec `is_awake()`. Local : rappels coupés par un camp ≈ 0 (0,3 par partie), morts face aux camps 2,6 par partie contre 5,7, mais pas encore d'élan plus tôt (premier élan round 111 contre 74). Objets Home pas faits. Script d'étude des retours au spawn des experts prêt (`recall_study.py`, à partir des résumés : le CLI 3.0.4 n'exporte pas les replays). À valider en non classé (jeu 2) avant tout classé.
 - 21/10 23h45 : **décision de Dorian (23h20)** : ni `tune-gems` ni `tune-gems2` au serveur (perte de gemmes en local, 12 meilleures / 23 pires en non classé). **Candidat `tune-recall`** (E28) = v62 + camp éveillé lu dans le moteur + repli hors de portée puis rappel (couverture par un allié mêlée plus près) + seuil calculé (30 % face aux camps, 55 % face aux champions) + élans par vagues, relais, escouade qui reste sur l'élan entamé ; **changement global**. Local contre v62 : 95 % des rappels aboutissent (procless 95 %), morts face aux camps 2,9 contre 5,7, morts 17,6 contre 20,1, 2,3 élans avant 300 contre 2,0, gemmes 862 contre 892 (−3 %, dans le bruit). ZIP `work/submit/tune-recall.zip` ; retour : `cambc submit tune-cand1`.
-- **Prochaine étape** : Dorian soumet `tune-recall` et lance le jeu 2 (8 groupes, mêmes équipes et côtés) ; comparaison partie par partie avec v62 et v63 (E28), règles de décision de E25.
+- 21/10 23h55 : **v65 (`tune-recall`) active depuis 23h41.** Jeu 2 en non classé (E29) : **neutre contre v62** (35 paires, 16 meilleures / 19 pires, p ≈ 0,37 ; victoires 9 → 8), **nettement meilleur que v63** (`tune-gems`, 27 / 12, p ≈ 0,01) ; 01fracture 5 / 2, **00elkring 1 / 6**, 00corners toujours 0 victoire. Règle de E28 : **on garde v65** et on ajuste carte par carte. Quota non classé : 50 groupes par jour (remise à zéro à 23h50) ; jeux ciblés par carte ajoutés au plan ; chaque livraison vient avec `cambc bundle` et une note d'une ligne en anglais. Lecture du classé de la nuit prête (`ranked_window.py`, écart-type regroupé par équipe).
+- **Prochaine étape** : demain matin, le diagnostic de la session de bureau (00elkring, 00corners, replays décodés) et **un seul** changement ; lecture du classé de v65 quand Dorian le dira. Pas de changement de comportement d'ici là.
 
 ## 1. Les patchs 1.0.0 à 1.0.2 et ce qu'ils changent
 
@@ -349,6 +350,8 @@ Conventions. Champ de test (sauf mention contraire) : `tune-imit-hor`, `tune-imi
 
 ## 6. Décisions et soumissions
 
+Chaque livraison : `cambc bundle BOT --output work/submit/BOT.zip` et une note d'une ligne en anglais (bot, commit, contenu, raison), que Dorian colle sur le site en soumettant le ZIP à la main (E29).
+
 | Date | Version | Contenu | Local | Non classé | Classé |
 |---|---|---|---|---|---|
 | 19/10 18h09 UTC | v60 (`53792dc`, = `tune-ref`) | bot du serveur au début du sprint | référence (E01) | 16 groupes à lancer (plan prêt) | Elo 1 594 le 21/10 |
@@ -356,11 +359,12 @@ Conventions. Champ de test (sauf mention contraire) : `tune-imit-hor`, `tune-imi
 | – | candidat 2 (`tune-cand2`) | E12 (= candidat 1 + vvm sur 11 cartes) | 317 vs 242 et 358 vs 291 sur 420 | après le candidat 1 | – |
 | – | **candidat 1b** (`tune-cand1b`) | E13 : candidat 1, 01big_world en Varg, C&I, Vendetta, Ryth, Tavi | 289 vs 242 et 325 vs 291 | **remplace le candidat 1** ; en attente de l'accord de Dorian | – |
 | – | **candidat 2b** (`tune-cand2b`) | E13 : candidat 2, 01big_world corrigée, 01islands en Ryth, Vendetta, C&I, Ren, Varg | 321 vs 242 et 358 vs 291 | remplace le candidat 2 ; après le candidat 1b | – |
+| 21/10 13h29 | **v62 = `tune-cand1`** | candidat 1 soumis | voir candidat 1 | jeux 1 et 2 joués (`unranked-v62.txt`) | référence de v63 et v65 |
 | 21/10 19h15 | **candidat proposé : `tune-cand1b`** | E17 : v62 + 01big_world en Varg, C&I, Vendetta, Ryth, Tavi (une seule carte) | 34 cartes identiques à v62, 01big_world 8 → 10 et 11 → 11 | à décider par Dorian | – |
-| 21/10 21h50 | **`tune-gems`** (décision de Dorian) | E25 : priorité G/K (`P_GEM_PRIO` 3), binômes sur les élans, portée réelle, hystérésis, 37 fiches experts, trace ; **changement global** | fonctionnement vérifié (37/37 fiches, pas de nouvelle erreur) ; gemmes ramassées 734 contre 892 pour v62 (indicatif) | 16 groupes après soumission (`unranked-plan.md`) | soumission par Dorian ; retour : `cambc submit tune-cand1` |
+| 21/10 21h50 | **v63 = `tune-gems`** (décision de Dorian) | E25 : priorité G/K (`P_GEM_PRIO` 3), binômes sur les élans, portée réelle, hystérésis, 37 fiches experts, trace ; **changement global** | fonctionnement vérifié (37/37 fiches, pas de nouvelle erreur) ; gemmes ramassées 734 contre 892 pour v62 (indicatif) | **perdante contre v62** (12 meilleures / 23 pires) | soumission par Dorian ; retour : `cambc submit tune-cand1` |
 | 21/10 22h05 | **`tune-gems` + Heart of Ruin** (`tune-gems-hor.zip`) | E26 : dash de Heart of Ruin, draft HoR d'abord sur 5 cartes d'amas, jeu contre lui ; **changement global** | fonctionnement vérifié (169 amas détruits par dash en 10 parties, pas de nouvelle erreur) | comme E25 | non soumis (décision du 21/10 23h20) |
 | 21/10 23h15 | `tune-gems2` (`tune-gems2.zip`) | E27 : drafts v62, `is_awake`, repli hors de portée puis rappel, seuil calculé, élans par vagues ; **changement global** | rappels coupés par un camp 0,3 par partie, morts face aux camps 2,6 contre 5,7 ; premier élan plus tard que v62 | jeu 2 d'abord (00ambush…) | pas de classé avant le non classé |
-| 21/10 23h45 | **`tune-recall`** (`tune-recall.zip`) | E28 : v62 + `is_awake` + repli puis rappel + seuil calculé + élans par vagues ; **changement global** | 95 % des rappels aboutissent, morts face aux camps 2,9 contre 5,7, gemmes 862 contre 892 | jeu 2 (8 groupes) | soumission par Dorian ; retour : `cambc submit tune-cand1` |
+| 21/10 23h41 | **v65 = `tune-recall`** (`36fcf02`, `tune-recall.zip`) | E28 : v62 + `is_awake` + repli puis rappel + seuil calculé + élans par vagues ; **changement global** | 95 % des rappels aboutissent, morts face aux camps 2,9 contre 5,7, gemmes 862 contre 892 | **jeu 2 : neutre contre v62** (16 / 19, victoires 9 → 8), meilleur que v63 (27 / 12) ; jeu 1 lancé le 21/10 au soir | **active** ; gardée (règle E28) ; retour : `cambc submit tune-cand1` |
 
 ### E11 · 25 autres cartes · le draft vvm ailleurs (21/10 12h45)
 - Hypothèse : si le noyau Vesper Vale + Vendetta l'emporte sur nos cartes faibles, il l'emporte peut-être ailleurs.
@@ -795,3 +799,41 @@ Demande : « On ne récupère jamais les amas de gemmes, alors qu'ils rapportent
   - **neutre** : on ajuste carte par carte (seuil, nombre de vagues, couverture) sans revenir en arrière ;
   - **positif** : on garde et on améliore carte par carte.
 - **Mesure** : Dorian soumet, puis lance le jeu 2 (8 groupes, mêmes équipes et mêmes côtés que `docs/sprint2/unranked-plan.md`) ; comparaison partie par partie avec v62 (`unranked-v62.txt`) et v63 : `python3 scripts/sprint2/unranked.py --since <début des groupes v62> --split <heure de soumission de tune-recall>` (paires adversaire, carte, côté ; retirer les paires où l'adversaire a changé de version). Les replays de nos parties donnent la trace `R` (`unranked_replays.py list --kind unranked`, puis `split`) : rappels aboutis et coupés.
+
+### E29 · v65 (`tune-recall`) en ligne : jeu 2 neutre contre v62, net progrès sur v63 ; quota, jeux ciblés, notes de soumission, lecture du classé (21/10 23h55)
+- **Versions du serveur** : v62 = `tune-cand1` (active depuis le 21/10 13h29) ; **v63 = `tune-gems`** (E25-E26), perdante en non classé contre v62 (12 meilleures / 23 pires) ; **v65 = `tune-recall`** (E28, commit `36fcf02`), **active depuis le 21/10 23h41**. (v64 : pas de résultat transmis ici.)
+- **Jeu 2 en non classé avec v65** (00ambush, 00corners, 00elkring, 01shortcut, 01fracture ; 8 groupes, 40 parties, mêmes équipes, cartes et côtés ; résultats de Dorian, `work/sprint2/unranked-v65-set2-results.txt` sur son PC) :
+  - **contre v62 : neutre**, 35 paires, 16 meilleures / 19 pires (p ≈ 0,37), victoires 9 → 8 ;
+  - **contre v63 : nettement meilleur**, 27 meilleures / 12 pires (p ≈ 0,01) ;
+  - par carte contre v62 :
+
+| Carte | Meilleures / pires | Écart de gemmes, nous − eux (v62 → v65) | Remarque |
+|---|---|---|---|
+| 00elkring | **1 / 6** | −464 → −563 | recul |
+| 01fracture | **5 / 2** | −88 → +84 | progrès |
+| 00ambush | 3 / 4 | | neutre |
+| 00corners | 4 / 3 | | toujours **0 victoire** |
+| 01shortcut | 3 / 4 | | neutre |
+
+  - Lecture : en local, v65 meurt deux fois moins face aux camps sans perdre de gemmes (E28) ; au serveur, contre de vrais adversaires, le gain ne se voit pas globalement. 01fracture progresse, 00elkring recule. Hypothèse seulement (le diagnostic vient des replays décodés) : sur 00elkring, toutes les gemmes viennent des élans (E22), donc tout changement du repli et des vagues y pèse le plus.
+- **Décision (règle de E28, fixée avant la mesure)** : non classé neutre → **on garde v65 et on ajuste carte par carte**, sans revenir à v62.
+- **Pas de changement de comportement ce soir** (consigne de Dorian). La session de bureau décode cette nuit les replays du jeu 2 (v62, v63, v65) et ceux de procless et de Fish sur 00elkring et 00corners ; elle enverra demain matin un diagnostic chiffré et **un seul** changement à faire (recul de v65 sur 00elkring, 0 victoire sur 00corners).
+- **Quota non classé : 50 groupes par jour, remis à zéro à 23h50.** Dorian lance ce soir le jeu 1 avec v65 (8 groupes). `docs/sprint2/unranked-plan.md` est mis à jour :
+  - budget d'une journée : jeux 1 et 2 pour un candidat (16 groupes), deux ou trois jeux ciblés (15 à 24), une réserve ;
+  - **jeux ciblés par carte** : la même carte 5 fois contre une équipe, côtés alternés (`--maps M,M,M,M,M --sides a,b,a,b,a`, puis `b,a,b,a,b` pour les équipes paires), contre 5 équipes (25 parties, 5 groupes) ou 8 (40 parties) ; deux cartes : `M1,M2,M1,M2,M1`, ordre inversé pour les équipes paires ; à vérifier au premier groupe : que le site accepte une carte répétée (sinon carte visée + 4 cartes de contrôle) ; une référence jouée avec la version précédente sur le même jeu ; 25 paires donnent p < 0,05 à partir de 18 meilleures contre 7 pires ;
+  - `scripts/sprint2/unranked.py` apparie maintenant aussi les cartes répétées (le k-ième match d'une équipe sur une carte et un côté avec le k-ième de l'autre passage) ; sans effet sur les jeux 1 et 2.
+- **Notes de soumission** (nouvelle règle) : chaque livraison vient avec la commande `cambc bundle BOT --output work/submit/BOT.zip` et une note d'une ligne en anglais (bot, commit, contenu, raison) ; Dorian soumet le ZIP à la main sur le site avec cette note. Note de v65, a posteriori : `tune-recall 36fcf02: v62 + camp awake state from the engine, retreat out of reach then recall, elk groups in waves; deaths to camps halved locally.`
+- **Lecture du classé de v65 (prête, à lancer quand Dorian le dira)** : `scripts/sprint2/ranked_window.py` (nouveau, API publique) : nos parties classées par fenêtre de version, victoires contre l'attendu Elo (1 / (1 + 10^((R_adv − R_nous) / 400)), sur les ratings d'avant le groupe), par carte et au total, avec deux écarts-types : binomial (parties indépendantes) et **regroupé par équipe adverse** (les 5 parties d'un groupe et les groupes contre la même équipe ne sont pas indépendants : √(T / (T − 1) × Σ_équipes (Σ résidus)²) / n). Compare la première fenêtre à chacune des autres (différence ± écart-type regroupé).
+  - Plage horaire : v62 n'a joué que de jour (13h29 → soumission de v63), v65 cette nuit : **aucune heure commune**, l'option `--same-hours` ne garderait rien. Pour séparer l'effet de l'heure (adversaires différents la nuit), on ajoute v60 de nuit et de jour (v60 a joué deux nuits) :
+
+```sh
+python3 scripts/sprint2/ranked_window.py --label v65-night \
+  --window v65=2026-10-21T21:41:00Z,<fin> \
+  --window v62=2026-10-21T11:29:00Z,<soumission de v63, UTC> \
+  --window v60-night=2026-10-20T21:41:00Z,2026-10-21T06:00:00Z \
+  --window v60-day=2026-10-20T11:29:00Z,2026-10-20T20:00:00Z
+```
+
+    → `docs/sprint2/data/server/ranked-v65-night.txt` et `.json`. Lecture : v65 − v62 (± regroupé), à corriger de l'écart nuit − jour de v60. Demain en journée, la comparaison à heures égales devient possible (`--same-hours` avec v65 du 22/10 de jour contre v62 du 21/10).
+  - Essai du script sur deux fenêtres de v62 (11h29-15h00 UTC et 15h00-19h00 UTC) : 105 et 120 parties, 21 équipes chacune, +2,4 ± 4,7 et −2,4 ± 5,2 pour 100 parties (regroupé) ; par carte, 1 à 5 parties par fenêtre : **une nuit ne dira presque rien carte par carte** (± 25 à 50), seulement au total.
+- Temps local : aucun calcul.

@@ -3,7 +3,8 @@
 
   python3 scripts/sprint2/unranked.py --since 2026-10-21T10:00:00Z --split 2026-10-22T08:00:00Z [--split2 ...]
 
-Lists every finished non-ranked group of our team created after --since, with its five games. Groups created before
+Targeted sets repeat a map within a group (docs/sprint2/unranked-plan.md): the k-th game of a team on a map and side in
+one pass pairs with the k-th of the other pass. Lists every finished non-ranked group of our team created after --since, with its five games. Groups created before
 --split are the reference pass, after it the candidate pass (before --split2, if given, for a second candidate). Games
 are paired on (opponent, map, our side); per map and overall: wins of each pass, better / worse games (a win beats a
 loss, then the gem gap decides) and the one-sided sign test. The public API hides the submission versions (null when
@@ -61,7 +62,8 @@ def main():
         if stop or not d.get('more') or not d['groups']:
             break
         cursor = d['next']
-    passes = defaultdict(dict)  # pass -> (opp, map, side) -> (result, gap, version)
+    passes = defaultdict(dict)  # pass -> (opp, map, side, k) -> (result, gap, version)
+    seen = defaultdict(int)  # (pass, opp, map, side) -> games so far: the k-th game of a repeated map pairs with the k-th
     for g in sorted(groups, key=lambda g: g['createdAt']):
         p = 0 if g['createdAt'] < a.split else (1 if not a.split2 or g['createdAt'] < a.split2 else 2)
         dd = get(f'/match-groups/{g["id"]}')
@@ -70,7 +72,9 @@ def main():
                 continue
             me = next(s for s in m['sides'] if s['teamId'] == US)
             op = next(s for s in m['sides'] if s['teamId'] != US)
-            key = (op['teamName'], m['map'], me['side'])
+            base = (op['teamName'], m['map'], me['side'])
+            key = base + (seen[(p,) + base],)
+            seen[(p,) + base] += 1
             passes[p][key] = (me['result'], (me['score'] or 0) - (op['score'] or 0), op.get('version'))
         print(f"{g['createdAt'][:16]}  pass {p}  {g['sides'][0]['teamName'][:24]:24} vs {g['sides'][1]['teamName'][:24]:24}  "
               f"wins {g['sides'][0]['wins']}-{g['sides'][1]['wins']}")
