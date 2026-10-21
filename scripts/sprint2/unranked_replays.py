@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Replays (bundles with our bot's stdout) of our unranked games against the 8 teams of docs/sprint2/unranked-plan.md.
 
-  python3 scripts/sprint2/unranked_replays.py list --since 2026-10-22T10:00:00Z --label cand [--until ...]
+  python3 scripts/sprint2/unranked_replays.py list --since 2026-10-22T10:00:00Z --label cand [--until ...] [--kind ranked]
       -> docs/sprint2/data/server/replays-<label>.json (match id, map, opponent, our side) and
          docs/sprint2/data/server/download-replays-<label>.js: paste it in the browser console on
          https://2026a.battlecode.co.uk while signed in; it saves replays-<label>.bin in the Downloads folder.
@@ -9,6 +9,8 @@
       -> work/sprint2/replays/<label>/<map>__<opponent>__<our side>.repl26a
   python3 scripts/sprint2/diag_trace.py work/sprint2/replays/<label>
       -> mode shares, half-turns, assist calls (from the compact Q trace of the candidate).
+--kind unranked (default): our unranked games against the 8 teams of the plan; --kind ranked: all our ranked games
+(tune-gems, 21/10: the trace of the candidate on the ranked ladder); --kind all: both.
 Public API for the list; the bundles need the signed-in browser.
 """
 import argparse
@@ -41,9 +43,12 @@ def cmd_list(a):
             if g['createdAt'] < a.since:
                 stop = True
                 break
-            if g['kind'] == 'ranked' or g['status'] != 'finished' or g['createdAt'] >= a.until:
+            if g['status'] != 'finished' or g['createdAt'] >= a.until:
                 continue
-            if not any(s['teamId'] in PLAN for s in g['sides']):
+            ranked = g['kind'] == 'ranked'
+            if (a.kind == 'unranked' and ranked) or (a.kind == 'ranked' and not ranked):
+                continue
+            if not ranked and not any(s['teamId'] in PLAN for s in g['sides']):
                 continue
             for m in get(f'/match-groups/{g["id"]}')['matches']:
                 if m.get('status') != 'finished' or len(m.get('sides') or []) != 2:
@@ -90,6 +95,7 @@ def main():
     p.add_argument('--since', required=True)
     p.add_argument('--until', default='9999')
     p.add_argument('--label', required=True)
+    p.add_argument('--kind', default='unranked', choices=['unranked', 'ranked', 'all'])
     p = sp.add_parser('split')
     p.add_argument('bin')
     p.add_argument('--label', required=True)

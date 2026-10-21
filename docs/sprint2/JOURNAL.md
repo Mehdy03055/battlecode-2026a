@@ -22,7 +22,8 @@ Tenu par Claude pour Dorian et l'équipe. Les entrées sont datées (heure de Pa
 - 21/10 20h10 : complément de Dorian (2e hypothèse : organisation et temps morts). `experts.py` mesure maintenant le **temps farmé** (E19, poussé). Diagnostic local indicatif (E20) : la marche prend 64 % du temps sur 01corridors, l'aide aux alliés 15 % sur 00corners, et chaque champion revient 6 à 9 fois par partie vers une cible quittée moins de 30 rounds plus tôt. Drafts proposés pour 00gemfight et 00gem_fields d'après le serveur (E21).
 - 21/10 20h15 : **étape 0 conclue au serveur** (E22) : notre part d'élans est bonne (hypothèse 1 infirmée sur 6 des 10 cartes faibles) ; **le temps farmé est l'écart** (hypothèse 2 confirmée : 8 à 27 % de rounds actifs contre 20 à 36 % pour les experts et plus que nous chez nos propres adversaires). Précisions de Dorian traitées (E23) : vrais demi-tours (17 à 58 par champion et par partie en local), appels à l'aide périmés (2 à 5 % du temps), trace compacte (3 000 de carburant par ligne, 56 Ko par partie, pas d'effet systématique mais elle fait dévier les parties comme tout changement de binaire), script de téléchargement des replays non classés.
 - 21/10 20h30 : **correctifs rapides (a)** (E24) : le bot fait ce qui est voulu (beaucoup moins de demi-tours), **mais le temps farmé ne monte pas**, et l'engagement strict le fait baisser (le champion garde des cibles lointaines). Les demi-tours ne sont pas la cause principale du temps perdu. Pas de candidat (a) en l'état.
-- **Prochaine étape (à décider avec Dorian)** : mesurer au serveur où passe le temps (trace des modes) avant de coder davantage ; planificateur (b) ; 01corridors à part ; drafts des nouvelles cartes (E21). Rien n'est soumis.
+- 21/10 21h15 : **décision de Dorian : du changement ce soir.** 21h50 : **`tune-gems` prêt** (E25, **changement global de `bot.cpp`, à signaler à l'équipe**) : priorité aux groupes avec amas de gemmes ou élans (`P_GEM_PRIO` = 3), élans en binôme (filtre de survie : alliés engagés + un partenaire ; le mêlée prend l'élan, les tireurs restent derrière ; portée réelle des camps), hystérésis, **37 fiches** générées depuis les experts (boucle G/K, dépôts, draft sans HoR ; draft v62 gardé sur nos 8 bonnes cartes, E21 sur les 2 nouvelles), trace compacte partout. Local (fonctionnement) : 37/37 fiches reconnues, pas de nouvelle erreur, pas de blocage, 94 % des gemmes sur des groupes G/K, moins de morts ; **mais 18 % de gemmes ramassées en moins que v62 contre v62** (13 cartes à plus de 20 % de moins, 01corridors surtout) : à regarder en premier au serveur. ZIP `work/submit/tune-gems.zip` envoyé à Dorian ; **retour à v62 : `cambc submit tune-cand1`** ; règles de décision et scripts de demain matin dans E25.
+- **Prochaine étape** : Dorian soumet `tune-gems` ; ce soir le classé (casse d'abord, puis vs attendu par carte et total contre v62 à la même heure), demain matin les 16 groupes non classés et les scripts de E25 ; ensuite ajustements carte par carte selon les règles (01corridors à part).
 
 ## 1. Les patchs 1.0.0 à 1.0.2 et ce qu'ils changent
 
@@ -353,6 +354,7 @@ Conventions. Champ de test (sauf mention contraire) : `tune-imit-hor`, `tune-imi
 | – | **candidat 1b** (`tune-cand1b`) | E13 : candidat 1, 01big_world en Varg, C&I, Vendetta, Ryth, Tavi | 289 vs 242 et 325 vs 291 | **remplace le candidat 1** ; en attente de l'accord de Dorian | – |
 | – | **candidat 2b** (`tune-cand2b`) | E13 : candidat 2, 01big_world corrigée, 01islands en Ryth, Vendetta, C&I, Ren, Varg | 321 vs 242 et 358 vs 291 | remplace le candidat 2 ; après le candidat 1b | – |
 | 21/10 19h15 | **candidat proposé : `tune-cand1b`** | E17 : v62 + 01big_world en Varg, C&I, Vendetta, Ryth, Tavi (une seule carte) | 34 cartes identiques à v62, 01big_world 8 → 10 et 11 → 11 | à décider par Dorian | – |
+| 21/10 21h50 | **`tune-gems`** (décision de Dorian) | E25 : priorité G/K (`P_GEM_PRIO` 3), binômes sur les élans, portée réelle, hystérésis, 37 fiches experts, trace ; **changement global** | fonctionnement vérifié (37/37 fiches, pas de nouvelle erreur) ; gemmes ramassées 734 contre 892 pour v62 (indicatif) | 16 groupes après soumission (`unranked-plan.md`) | soumission par Dorian ; retour : `cambc submit tune-cand1` |
 
 ### E11 · 25 autres cartes · le draft vvm ailleurs (21/10 12h45)
 - Hypothèse : si le noyau Vesper Vale + Vendetta l'emporte sur nos cartes faibles, il l'emporte peut-être ailleurs.
@@ -593,3 +595,96 @@ Demande : « On ne récupère jamais les amas de gemmes, alors qu'ils rapportent
   - **conclusion : les demi-tours ne sont pas la cause principale du temps perdu.** Les rounds non actifs de v62 en local sont surtout de la marche (18 à 34 %), des combats et replis (15 à 20 %), l'aide aux alliés (5 à 13 %) et les dépôts (8 à 16 %) ; au serveur, contre des équipes plus fortes, la part des combats, des replis et des morts est sans doute plus grande, mais nous ne l'avons pas mesurée (les replays de v62 n'ont pas la trace des modes).
 - Décision : **engagement strict rejeté** ; hystérésis, réservation, portée réelle et binômes : neutres en local (comportement correct, pas d'effet sur le temps farmé), à garder seulement si le serveur les justifie. Pas de candidat (a) en l'état. La suite est à décider avec Dorian (partie 0).
 - Temps local consommé : 24 + 80 parties (environ 3 minutes de calcul).
+
+### E25 · `tune-gems` : priorité aux amas de gemmes et aux élans, binômes, 37 fiches, trace (21/10 21h50)
+- **Décision de Dorian (21/10 21h15), non négociable : du changement ce soir.** Base : v62 (`bots/tune-cand1`). Nouveau bot : `bots/tune-gems`. **Changement global (`bot.cpp`), à signaler à l'équipe.**
+- Ce qui change dans `bot.cpp` (v62 → `tune-gems`) :
+  1. **Priorité G/K** (`pickGroup`) : un groupe qui contient un amas de gemmes (G) ou un élan (K) a son score multiplié par **`P_GEM_PRIO`** (`params.h`, **3**) ; un groupe d'amas de gemmes seuls (aucun monstre qui frappe) une seconde fois (× 9). Un groupe de loups ou d'amas d'or n'est donc choisi que si aucun groupe G/K n'est atteignable à moins de 3 fois sa distance (le score reste divisé par la distance, l'attente et le temps de combat), ou si les groupes G/K sont tous en réapparition pour plus de 18 rounds (déjà exclus par `usable`). `P_GEM_PRIO = 1` rend le comportement de v62 sur ce point. Membres comptés à la construction du groupe (`is_gem_cluster()`, `is_elk()`).
+  2. **Élans faisables** :
+     - **portée réelle des camps** (`attack_range()` : loup 3, élan et golem 4, monolithe 5) dans `tileDanger`, le bouclier, l'attente de ralliement et le repli (les sites de E24 ; les lignes 1584/1595 citées sont la case d'appel à l'aide, 1199 l'autel, 1619 la trace STALL : rien à y changer) ;
+     - **binôme** : pour un groupe d'élans, le filtre de survie compte **les alliés déjà engagés plus un seul partenaire** (au lieu de toute l'équipe supposée venir) ; la priorité × 3 ne s'applique à un groupe d'élans que si ce binôme le tient (sinon score de v62) ; l'appel passe par la mémoire partagée existante (l'octet du champion porte sa cible) : un allié de rang supérieur qui voit un allié de rang inférieur attendre devant un groupe qu'il ne tient pas seul reçoit un bonus × 1,5 **et garde sa part entière** (sinon il repartait vers un autre élan) ; le champion qui attend patiente 3 fois plus tant qu'un allié arrive (E24) ; la réservation de E24 est gardée ;
+     - **le mêlée le plus solide prend l'élan** : un champion à distance ne réveille pas un groupe d'élans tant que son partenaire mêlée n'est pas à côté (il attend hors de portée) ; en combat, il se place à la limite de sa propre portée ;
+     - **attente hors de vue** : sur 01corridors, l'anneau d'attente d'un groupe d'élans est hors du champ de vision ; le champion alternait « rally » et « travel » à chaque round. Il attend maintenant sur place (même patience).
+  3. **Hystérésis** : la cible actuelle compte double (`P_STICKY` 1,25 → 2, comme `tune-qf-hyst` en E24 : demi-tours divisés par deux, neutre ailleurs). L'engagement strict reste rejeté (réévaluation tous les 6 rounds comme v62).
+  4. **Trace compacte** sur toutes les cartes (`Q round rang mode cible x y ennemis`, une ligne quand le mode ou la cible change) et une ligne par partie `F fiche squad 0/1 cycle trouvés/listés dep N` (rang 0). Impression par `snprintf` + `fwrite` et seulement s'il reste plus de 12 000 de carburant : avec la marge de 2 000 de E23, la trace faisait couper des tours (00lanes 44 → 256 tours coupés dans les parties de E23, que j'avais manqué).
+  5. Boucle des fiches **sans escouade** : les groupes de la boucle ont un score × 1,5 (`P_CYCLE_BONUS`) ; avec escouade, `squadTarget` la suit dans l'ordre (comme avant).
+- **37 fiches** (`bots/tune-gems/src/maps/s2_<carte>.h`, aiguillage `maps/fiches.h`, reconnues par largeur, hauteur et nombre de groupes : 37 combinaisons uniques, 00monolith en 50x50x20), générées par `python3 scripts/sprint2/make_imitators.py --fiches tune-gems` depuis `docs/sprint2/data/experts/experts.json` et `games.json.gz` (vainqueurs ≥ 1850, patch 1.0.2), posées par-dessus la fiche v62 de la carte (les autres réglages de v62 restent) :
+  - boucle (`cycle` + `cycleRing`, repère du spawn A des experts, `spawnA` et `sym` des experts) : nos groupes de notre moitié avec un G ou un K que les experts prennent au moins une fois par partie avec une première capture avant le round 450, dans l'ordre de leur ouverture la plus jouée puis de leur première capture ; loups et amas d'or seulement quand cette ouverture les prend entre deux groupes G/K ; 8 groupes au plus ;
+  - escouade : inchangée (règle « dans le doute, garder ») : oui sur les 10 cartes qui l'avaient en v62 ;
+  - dépôts : médiane des dépôts des experts (`depGems`), la moitié pour `depMidGems` ;
+  - draft : la composition la plus jouée par les experts **sans Heart of Ruin**, champions rangés par fréquence, puis leurs autres champions, puis l'ordre général ; **draft v62 gardé sur nos 8 bonnes cartes** (00swirl, 00eight, 00pilgrimage, 00expanse, 00fragment, 00interlock, 01boss_battle, 01elk_arena) ; **drafts E21** sur 00gemfight et 00gem_fields (les 8 et 16 parties expertes sont dominées par HoR) ;
+  - relecture à la main (`HAND` dans le script) : (a) composition vue moins de 3 fois (01starvation, 01concentrated_wealth) → champions les plus choisis par les experts ; (b) boucle limitée aux premières captures avant le round 450 (au lieu de 600 : les groupes tardifs envoyaient l'équipe à l'autre bout de la carte) ; (c) 00contest et 00stampede n'ont aucun groupe G/K pris avant 450 : boucle de v62 gardée ;
+  - 00rows et 00lanes : le draft expert remplace celui des scripts enregistrés (`script_data.h`), qui ne se déclenchent donc plus sur ces cartes (le script exige la composition enregistrée) ; 00expanse garde son script (bonne carte, draft inchangé).
+
+| Carte | Boucle (`cycleRing`, groupes et types) | Escouade | Dépôt (`depGems`/`depMidGems`) | Draft (5 premiers choix) | Source du draft |
+|---|---|---|---|---|---|
+| 00ambush | g11 GGKWg, g6 GKKg, g8 GG | oui | 37/18 | Ryth, Ren, Varg, Stellar, Marcella | experts (6/50 parties) |
+| 00collision | g4 GWg, g6 GGW, g7 GGW, g14 Kg, g16 GKg | oui | 22/11 | Ryth, Ren, Vesper, Marcella, Stellar | experts (3/16 parties) |
+| 00contest | (inchangée) | oui | 200/100 | Marcella, Ryth, Vesper, Vendetta, Ren | experts (7/15 parties) |
+| 00corners | g22 Kg, g24 K, g18 GK, g16 Kg, g26 GKg | non | 22/11 | Ryth, Ren, Marcella, Prism, Stellar | experts (6/50 parties) |
+| 00eight | g6 GW, g2 WWgg, g0 GKKg, g4 GGKKKg | oui | 34/17 | v62 (inchangé) | bonne carte : draft v62 |
+| 00elkring | g0 GKg, g2 GKg, g4 GKg, g9 GKg, g6 GKg | oui | 22/11 | Ryth, Marcella, Vesper, Vendetta, Ren | experts (7/50 parties) |
+| 00expanse | g2 Kgg, g6 GW, g22 GWWg | non | 15/7 | v62 (inchangé) | bonne carte : draft v62 |
+| 00fragment | g0 GKWg | non | 26/13 | v62 (inchangé) | bonne carte : draft v62 |
+| 00gem_fields | g0 G, g14 G, g8 G, g16 G, g5 GGGGGGGGK, g10 GGGK | non | 21/10 | Ryth, C&I, Stellar, Varg, Tavi | E21 (serveur ≥ 1 500) |
+| 00gemfight | g17 G, g7 G, g10 G, g0 GGGGGGGGGGWW, g15 G | non | 27/13 | Ryth, C&I, Stellar, Tavi | E21 (serveur ≥ 1 500) |
+| 00interlock | g12 GW, g0 GKKg | oui | 37/18 | v62 (inchangé) | bonne carte : draft v62 |
+| 00lanes | g30 GW, g34 GW, g36 Wg, g8 GK, g32 GW, g6 GK, g20 GK | non | 22/11 | Ryth, Vesper, Marcella, Vendetta, Ren | experts (4/16 parties) |
+| 00monolith | g11 GKgg, g9 Wg, g19 GWWg, g7 W, g5 GW, g3 GWWg | non | 22/11 | Ryth, Vesper, Vendetta, Marcella, C&I | experts (4/16 parties) |
+| 00packs | g2 GGGGggggg, g6 KKgg | oui | 28/14 | Ren, Stellar, Vesper, Varg, Marcella | experts (5/16 parties) |
+| 00pilgrimage | g10 GWWgg | non | 30/15 | v62 (inchangé) | bonne carte : draft v62 |
+| 00quadrants | g13 GGGK, g17 W, g9 GGGW, g1 GGGGGGK, g5 GGGW, g7 GGGW, g11 GGGGGWW, g15 GGGGGGGGGGGGL | non | 36/18 | Ryth, Marcella, Vesper, Vendetta, Ren | experts (3/16 parties) |
+| 00reverse_spiral | g12 G, g0 GGWW | non | 29/14 | Marcella, Vesper, Ryth, Stellar, Ren | experts (5/16 parties) |
+| 00rows | g2 GWWWgg, g4 GGWWW | non | 26/13 | Vendetta, Marcella, Vesper, Ryth, Varg | experts (9/50 parties) |
+| 00rushbait_v2 | g4 GW, g11 GGK, g13 GKg, g15 GKg, g17 GGK | oui | 29/14 | Marcella, Vesper, Vendetta, Ryth, Stellar | experts (9/50 parties) |
+| 00split | g2 GGKW, g4 Kggg, g12 GGGGL, g10 GGK, g22 G, g14 GGGW, g24 G, g15 GGGW | non | 29/14 | Ren, Ryth, Stellar, Varg, Marcella | experts (3/16 parties) |
+| 00stampede | (inchangée) | oui | 80/40 | Marcella, Vesper, Ren, Vendetta, Ryth | experts (3/14 parties) |
+| 00swirl | g10 Kggg | oui | 23/11 | v62 (inchangé) | bonne carte : draft v62 |
+| 01big_world | g22 Kgg, g18 Wg, g12 GG, g20 Wg, g6 GKKWgg, g2 GGG, g4 GWWg | non | 36/18 | Varg, Ren, Ryth, C&I, Stellar | experts (6/50 parties) |
+| 01boss_battle | g23 Kgg, g29 KWWggg, g6 KWgg, g21 KWgg, g8 KKgg, g17 KKgg, g27 KKKgggg, g0 KKKWggg | non | 135/67 | v62 (inchangé) | bonne carte : draft v62 |
+| 01broken_curve | g14 GG, g20 Wg, g10 GKWgg, g6 GGKK, g2 GWWgg | non | 15/7 | Vesper, Vendetta, Stellar, Marcella, Varg | experts (3/16 parties) |
+| 01concentrated_wealth | g1 GKg, g0 GGGGGGGGKgggggggggggg | non | 23/11 | Ryth, Ren, Marcella, Varg, Stellar | experts, champions les plus choisis (16 parties, aucune composition vue 3 fois) |
+| 01corridors | g1 GGGGKK | non | 53/26 | Ryth, Marcella, Vesper, Vendetta, Ren | experts (12/50 parties) |
+| 01elk_arena | g0 GGGGGGKK | non | 36/18 | v62 (inchangé) | bonne carte : draft v62 |
+| 01fracture | g8 Kgg, g6 Wg, g10 GGWW, g12 GKWWgg, g16 GKg | non | 41/20 | Ryth, Ren, Varg, Stellar, Vendetta | experts (7/50 parties) |
+| 01gold_rush | g13 GW, g9 GW | non | 11/5 | Vesper, Vendetta, Marcella, Ren, Stellar | experts (12/50 parties) |
+| 01hooks | g4 GK, g2 GK | non | 22/11 | Marcella, Vesper, Ryth, Vendetta, Ren | experts (5/16 parties) |
+| 01islands | g38 KKgg, g41 KKgg, g3 GGGGKK | non | 30/15 | Ryth, Marcella, Vendetta, Vesper, Ren | experts (4/16 parties) |
+| 01shortcut | g4 GKgg, g10 GGG | non | 50/25 | Ryth, Marcella, Vesper, Vendetta, Stellar | experts (9/50 parties) |
+| 01starfish | g2 GGGKK, g5 GWWg | non | 16/8 | Ryth, Marcella, Vesper, Vendetta, Ren | experts (5/16 parties) |
+| 01starvation | g5 GGGG | non | 28/14 | Ren, Ryth, Stellar, C&I, Marcella | experts, champions les plus choisis (16 parties, aucune composition vue 3 fois) |
+| 01the_farm | g0 GGWWg, g5 GW, g12 Kgg, g26 GG, g10 GGK, g7 GKKgg | non | 39/19 | Ren, Ryth, Vesper, Marcella, C&I | experts (4/16 parties) |
+| 01yellow_brick_road | g26 GKWggg, g4 KKgg, g8 GWWg, g19 GW, g16 GGWWg, g22 GKgg | non | 22/11 | Ryth, Ren, C&I, Stellar, Varg | experts (3/16 parties) |
+
+- Vérification locale (**fonctionnement seulement**, 45 min maximum : environ 30 min utilisées). 37 cartes × 2 côtés contre v62, référence v62 contre v62 sur les mêmes 74 parties (`python3 scripts/sprint2/gems_check.py work/gauntlet/gems-v5 work/gauntlet/gems-ref`, nouveau script) :
+
+| | v62 contre v62 | `tune-gems` contre v62 |
+|---|---|---|
+| fiche reconnue (ligne `F`) | – | **37/37**, boucle trouvée sur la carte : 100 % des groupes listés |
+| erreurs du bot | 26 (assist « engine error 5 », observe « error 98 ») | 17, **les mêmes deux classes** (déjà dans v62 ; à corriger plus tard) |
+| tours coupés faute de carburant | 2 525 (01big_world 975) | 3 829 (01big_world 1 835 : marche plus longue sur 100x100 ; 00pilgrimage 450 contre 322) |
+| champions bloqués (lignes STALL par partie) | 2 | 2 |
+| cartes sans capture | 0 | 0 (01corridors : 10 captures par partie contre 19) |
+| captures / gemmes ramassées par partie | 56 / 892 | 51 / **734** |
+| part des gemmes venant de groupes G/K (amas seuls) | 85 % (9 %) | **94 % (14 %)** |
+| part des rounds de champion où la cible est un groupe G/K | – | 82 % |
+| rounds où deux champions visent le même groupe d'élans (binôme) | – | 686 par partie |
+| morts par partie (dont près d'un groupe d'élans) | 20,1 (4,4) | **15,8 (3,3)** |
+
+  - le bot fait ce qui est demandé : il va aux groupes G/K, les binômes se forment, pas de morts en série sur les élans au-delà de v62 (3,3 par partie près des élans contre 4,4 ; les cartes à élans où l'on meurt beaucoup le sont déjà en v62 : 01boss_battle 22,5 contre 21,5, 01starfish 18,5 contre 25,5) ;
+  - **signal à surveiller : en local, `tune-gems` ramasse 18 % de gemmes de moins que v62** contre le même adversaire (2 parties par carte, donc très bruité carte par carte). Plus de 20 % de moins sur 13 cartes (00ambush 1 002 → 760, 00corners 900 → 500, 00interlock 815 → 618, 00lanes 833 → 428, 00pilgrimage 483 → 257, 00rushbait_v2 1 000 → 630, 01big_world 1 128 → 443, 01boss_battle 4 876 → 2 242, 01broken_curve 843 → 552, 01concentrated_wealth 947 → 685, 01corridors 506 → 178, 01fracture 1 056 → 482, 01gold_rush 638 → 473), plus de 20 % de plus sur 5 (00contest, 00gemfight 942 → 1 154, 00stampede, 01hooks 682 → 1 078, 01starvation). Le local ne prédit pas le serveur (E15) : c'est le serveur qui tranche, mais c'est la première chose à regarder ;
+  - ablation sur 01corridors (gemmes par partie) : v62 506 ; `tune-gems` sans priorité (`P_GEM_PRIO = 1`) 339 ; avec priorité, avant la règle du binôme 126, après 178. La priorité y pousse vers des groupes de deux élans qu'un binôme ne tient pas. Le reste (portée, hystérésis, attente) coûte aussi. 01corridors reste à traiter à part (déplacement, groupe g1) ;
+  - draft : la même version avec les drafts v62 partout (`bots/tune-gems-v62draft`, non livrée) ramasse **moins** au total (668 contre 734) : le draft expert n'est pas la cause globale (il coûte sur 00corners, 676 contre 500 avec le draft v62, et sur 00rushbait_v2).
+- Livraison : **`work/submit/tune-gems.zip`** (`cambc bundle tune-gems`, 137 Ko, hors Git), envoyé à Dorian ; source dans `bots/tune-gems` (suivi dans Git comme `tune-cand1`). Depuis son PC : `cambc submit tune-gems` (après `git pull`) ou envoi du ZIP sur le site.
+- **Retour à v62** (une commande) : `cambc submit tune-cand1` (ou le ZIP `work/submit/tune-cand1.zip`, recréé par `cambc bundle tune-cand1 --output work/submit/tune-cand1.zip`). `bots/tune-cand1` = v62, intact.
+- **Règles de décision (fixées avant la mesure)** :
+  - **retour à v62** si casse visible (erreurs nouvelles, tours coupés au-delà de v62, champions bloqués, cartes sans capture), ou si le classé recule nettement (plus de 2 écarts-types sous v62, vs attendu, même plage horaire), ou si le non classé est négatif ;
+  - **neutre** : on ajuste `P_GEM_PRIO`, le binôme et les fiches carte par carte, sans revenir en arrière ;
+  - **positif** : on garde et on améliore carte par carte avec la trace.
+- **Mesure demain matin** (Dorian lance, avec son accord ; heure de soumission = `T`, en UTC, format `2026-10-21T20:00:00Z`) :
+  1. classé ce soir : `python3 scripts/sprint2/our_summaries.py --since T --label "ranked gems"` (liste + `download-ours-ranked-gems.js` à coller dans la console du site, connecté) ; même chose pour v62 à la même plage horaire de la veille (`--since ... --until ... --label "ranked v62 soir"`) ; vs attendu par carte et total ;
+  2. replays avec la trace : `python3 scripts/sprint2/unranked_replays.py list --since T --label gems-ranked --kind ranked`, puis coller `docs/sprint2/data/server/download-replays-gems-ranked.js`, puis `python3 scripts/sprint2/unranked_replays.py split ~/Downloads/replays-gems-ranked.bin --label gems-ranked` ; même chose avec `--kind unranked --label gems-unranked` après les 16 groupes ;
+  3. répartition du temps (trace) : `python3 scripts/sprint2/diag_trace.py work/sprint2/replays/gems-ranked` (et `gems-unranked`) : part des modes, demi-tours, appels à l'aide ;
+  4. part des gemmes par type de groupe et temps farmé : `python3 scripts/sprint2/experts.py "~/Downloads/summaries-*.bin" --meta docs/sprint2/data/experts/meta-top.json docs/sprint2/data/experts/meta-unranked.json docs/sprint2/data/experts/meta-ours-ranked-v62.json docs/sprint2/data/experts/meta-newmaps.json docs/sprint2/data/experts/meta-ours-ranked-gems.json`, puis `python3 scripts/sprint2/group_types.py` (TYPES, FARM : gemmes des amas et des élans, temps farmé, captures et gemmes avant 600, morts ; comparaison avec v62 et les experts) ;
+  5. non classé : les 16 groupes de `docs/sprint2/unranked-plan.md`, puis `python3 scripts/sprint2/unranked.py --since <début des groupes v62> --split T` : paires (adversaire, carte, côté) avec `docs/sprint2/data/server/unranked-v62.txt`, en retirant les paires où l'adversaire a changé de version (versions visibles sur le site, connecté).
+- Temps local consommé : 6 séries de 74 parties et 4 ablations de 12 à 24 parties (environ 30 minutes de calcul en tout).
