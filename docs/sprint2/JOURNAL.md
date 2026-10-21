@@ -7,14 +7,16 @@ Tenu par Claude pour Dorian et l'équipe. Les entrées sont datées (heure de Pa
 ## 0. Où on en est
 
 - 21/10 09h16 : demande de Dorian. Lire les patchs, étudier la méta, puis optimiser nos 10 cartes les plus faibles, en local et en non classé contre de vrais bots.
-- Bot en ligne : v60 (commit `53792dc`, identique à `bots/tune-ref`), active sur le serveur. Elo 1 594, 237e (+94 sur 7 jours).
+- Bot en ligne : v60 (commit `53792dc`, identique à `bots/tune-ref`), active sur le serveur. Elo 1 594, 237e (+94 sur 7 jours) le matin ; 1 597, 235e à 11h20.
 - 21/10 10h15 : parties 1 à 3 faites (patchs, méta, 10 cartes faibles) par la session de bureau. La suite (parties 4 à 6 : banc d'essai, idées, tests locaux et non classés) part dans une session Claude Code cloud, sur la branche `claude/sprint2-cloud`, avec `docs/sprint2/REPRISE.md` comme consigne. **Le journal vivant est `docs/sprint2/JOURNAL.md` sur cette branche.**
 - 21/10 10h20 : session cloud démarrée sur `claude/sprint2-cloud`. `scripts/cloud/setup.sh` passe du premier coup (cambc 3.0.4, moteur 1.0.2) ; les 35 cartes que `cambc init` retélécharge sont identiques à `maps/pool-2026-10-21/`. La machine a 4 cœurs : **420 parties en 11 min** (environ 2 300 parties par heure).
 - 21/10 11h05 : champ local renforcé (4 imitateurs de la méta, partie 5, E01). Référence `tune-ref` : 242 victoires sur 420 (58 %) contre ce champ, au lieu de 73 % contre l'ancien. **G1 (`tune-balance`) est neutre** (243/420, E02) : on garde `tune-ref` comme base. **00rows sans le bot dense : 11/12 au lieu de 4/12** (E03), gardé.
 - 21/10 12h00 : **le draft est le levier** (E04, E09) : le noyau de Force de la méta (Vesper Vale, Vendetta, avec Marcella, Ryth, Varg) bat notre draft de lanceurs sur nos cartes faibles, confirmé sur un second champ indépendant (190/240 contre 148/240). Les réglages génériques de `Tactics` n'apportent rien (E07). 00rushbait_v2 : viser les élans au lieu des loups (E05). 00monolith : reconnaissance rétablie (E06).
 - 21/10 12h35 : **candidat 1 prêt** (`bots/tune-cand1`, E10) : 287/420 contre 242 sur le champ principal, 325/420 contre 291 sur le champ indépendant ; sur nos 10 cartes faibles, 67 → 105 et 74 → 110 victoires. Changements limités à ces cartes (draft, fiche rushbait, bot dense de rows coupé).
 - 21/10 13h00 : le draft vvm gagne aussi en local sur les 25 autres cartes, contre tous les adversaires, y compris ceux qui ne sont pas des clones (E11). **Candidat 2** (`bots/tune-cand2`, E12) = candidat 1 + vvm sur 11 cartes où le serveur ne nous favorise pas déjà : 317/420 et 358/420. Nos bonnes cartes du serveur ne sont pas touchées.
-- **Prochaine étape (Dorian)** : 1) lancer les 16 groupes non classés de la **référence** tant que la v60 est active (`docs/sprint2/unranked-plan.md`) ; 2) une fois finis, donner l'accord pour soumettre le **candidat 1** (`work/submit/tune-cand1.zip` dans la session cloud, ou `cambc submit tune-cand1` depuis un PC à jour sur cette branche) et relancer les mêmes 16 groupes ; 3) si le candidat 1 se confirme, soumettre le candidat 2. Lecture des résultats : `python3 scripts/sprint2/unranked.py --since <début> --split <heure de la soumission>`.
+- 21/10 13h30 : **méta rafraîchie** (API publique) : 36 455 parties classées de 1.0.2 (20 515 drafts à 1 700 ou plus, 4 125 à 1 900 ou plus), **toujours le patch 1.0.2** (un seul `patchId`, pas de 1.0.3). Les conclusions tiennent avec des écarts plus petits : Vesper Vale et Vendetta à +5,4 à 1 700 ou plus ; HoR dans 90 % des drafts à 1 900 ou plus mais à l'attendu ; Stellar et Ren dessous (partie 2). Nos 985 parties classées depuis le 20/10 : **mêmes 10 cartes faibles** (01starfish à égalité avec 01fracture, sur 11 parties seulement ; partie 3).
+- 21/10 14h05 : **vérification des drafts des candidats sur le serveur** (E13) : sur 19 des 21 cartes au draft changé, les équipes à 1 700 ou plus qui jouent Vesper + Vendetta sont à l'attendu ou au-dessus. **Contredites : 01big_world** (−15 ± 9 en regroupant par équipe, n = 104, 27 équipes) et, faiblement, 01islands (−2 ± 8, n = 97). Corrections : 01big_world en Varg, C&I, Vendetta, Ryth, Tavi (Vendetta + C&I + Varg à +28 au serveur) ; 01islands en Ryth, Vendetta, C&I, Ren, Varg. En local : **candidat 1b** 289/420 et 325/420 (candidat 1 : 287 et 325) ; **candidat 2b** 321 et 358 (candidat 2 : 317 et 358). `tune-cand1` et `tune-cand2` sont gardés tels quels ; les candidats proposés sont désormais **1b et 2b**.
+- **Prochaine étape (Dorian)** : 1) lancer les 16 groupes non classés de la **référence** tant que la v60 est active (`docs/sprint2/unranked-plan.md`) ; 2) une fois finis, donner l'accord pour soumettre le **candidat 1b** (`work/submit/tune-cand1b.zip` dans la session cloud, ou `cambc submit tune-cand1b` depuis un PC à jour sur cette branche) et relancer les mêmes 16 groupes ; 3) si le candidat 1b se confirme, soumettre le candidat 2b. Lecture des résultats : `python3 scripts/sprint2/unranked.py --since <début> --split <heure de la soumission>`. Rien n'est soumis à ce stade.
 
 ## 1. Les patchs 1.0.0 à 1.0.2 et ce qu'ils changent
 
@@ -288,6 +290,53 @@ Conventions. Champ de test (sauf mention contraire) : `tune-imit-hor`, `tune-imi
   00monolith : 8 → 9 et 9 → 11. Sur les 24 autres cartes, la plupart des parties sont identiques ; quelques-unes basculent dans les deux sens (00contest 2 → 6 sur le principal, 00expanse 10 → 7 sur l'indépendant, 00split −1 sur chaque), sans tendance : le binaire change, et avec lui des détails (carburant) qui suffisent à dévier une partie.
 - Décision : **candidat 1 prêt** (`work/submit/tune-cand1.zip`, hors Git). À soumettre seulement après l'accord de Dorian, et après les 16 groupes non classés de la référence (partie 6).
 
+### E13 · cartes au draft changé · vérification sur le serveur, correction de 01big_world et 01islands (21/10 14h05)
+- Hypothèse : le local favorise peut-être le noyau Vesper Vale + Vendetta plus que le serveur. Sur chaque carte où un candidat change le draft, les parties classées de 1.0.2 doivent au moins ne pas le contredire.
+- Données : catalogue de 13h30 (36 455 parties de 1.0.2), drafts des équipes à 1 700 ou plus, `python3 scripts/sprint2/comp_check.py work/sprint2/catalog.json` (sortie complète dans `docs/sprint2/data/comp_check.txt`). vs attendu ± 1 écart-type binomial ; entre crochets, l'écart-type quand on regroupe les parties par équipe (une équipe joue souvent le même draft, les 5 parties d'un groupe opposent les mêmes équipes) : c'est le plus honnête des deux. « autres drafts » = les drafts de la carte sans Vesper + Vendetta.
+
+| Carte (candidat) | Vesper + Vendetta : n, vs attendu | autres drafts | Vendetta + Willow + Vesper : n, vs attendu | composition exacte du candidat : n |
+|---|---|---|---|---|
+| 00ambush (1) | 98 (24 éq.) : +11 ± 5 [± 6] | −2 ± 2 | 12 (4 éq.) : −8 ± 14 [± 22] | 0 |
+| 00corners (1) | 77 (20 éq.) : +6 ± 6 [± 7] | −1 ± 2 | 21 (4 éq.) : −12 ± 11 [± 15] | 0 |
+| 00elkring (1, vdw) | 80 (20 éq.) : +11 ± 6 [± 5] | −2 ± 2 | 24 (5 éq.) : +25 ± 10 [± 13] | 6 |
+| 00monolith (1, draft prévu sans Vesper) | 79 (21 éq.) : +9 ± 6 [± 9] | −1 ± 2 | 14 (3 éq.) : +0 ± 13 [± 18] | 6 |
+| 00rushbait_v2 (1) | 75 (18 éq.) : +11 ± 6 [± 7] | −2 ± 2 | 6 (1 éq.) : +50 ± 20 [± 50] | 2 |
+| 01big_world (1) | 104 (27 éq.) : −15 ± 5 [± 9] | +3 ± 2 | 22 (6 éq.) : −31 ± 11 [± 19] | 0 |
+| 01corridors (1) | 72 (22 éq.) : +12 ± 6 [± 7] | −1 ± 2 | 14 (5 éq.) : −14 ± 13 [± 21] | 0 |
+| 01fracture (1) | 96 (25 éq.) : +2 ± 5 [± 8] | −0 ± 2 | 19 (6 éq.) : +18 ± 11 [± 16] | 0 |
+| 01gold_rush (1) | 45 (13 éq.) : +29 ± 7 [± 11] | −2 ± 2 | 0 | 4 |
+| 01shortcut (1) | 67 (18 éq.) : +10 ± 6 [± 8] | −2 ± 2 | 5 (1 éq.) : +10 ± 22 [± 10] | 6 |
+| 00collision (2) | 52 (14 éq.) : +22 ± 7 [± 10] | −2 ± 2 | 0 | 4 |
+| 00lanes (2) | 92 (25 éq.) : +9 ± 5 [± 7] | −2 ± 2 | 20 (5 éq.) : −10 ± 11 [± 20] | 0 |
+| 00packs (2) | 56 (15 éq.) : +2 ± 7 [± 6] | +0 ± 2 | 0 | 6 |
+| 00quadrants (2) | 91 (22 éq.) : +1 ± 5 [± 5] | −0 ± 2 | 19 (3 éq.) : −2 ± 11 [± 9] | 0 |
+| 00reverse_spiral (2) | 63 (18 éq.) : +8 ± 6 [± 9] | −1 ± 2 | 3 (1 éq.) : −18 ± 29 [± 18] | 2 |
+| 00split (2) | 108 (25 éq.) : +2 ± 5 [± 6] | −0 ± 2 | 16 (5 éq.) : −0 ± 12 [± 11] | 0 |
+| 01broken_curve (2) | 52 (13 éq.) : +18 ± 7 [± 8] | −2 ± 2 | 0 | 4 |
+| 01concentrated_wealth (2) | 89 (22 éq.) : +3 ± 5 [± 6] | −0 ± 2 | 11 (4 éq.) : +22 ± 15 [± 20] | 0 |
+| 01hooks (2) | 69 (15 éq.) : +16 ± 6 [± 8] | −2 ± 2 | 7 (1 éq.) : +50 ± 19 [± 50] | 3 |
+| 01islands (2) | 97 (22 éq.) : −2 ± 5 [± 8] | −0 ± 2 | 16 (5 éq.) : −12 ± 12 [± 19] | 0 |
+| 01starfish (2) | 118 (20 éq.) : +5 ± 5 [± 8] | −1 ± 2 | 31 (4 éq.) : +21 ± 9 [± 15] | 0 |
+
+- Lecture :
+  - **Le serveur ne contredit pas le local sur 19 des 21 cartes** : Vesper + Vendetta y est au-dessus de l'attendu, nettement sur 00ambush (+11), 00elkring (+11), 00rushbait_v2 (+11), 01corridors (+12), 01gold_rush (+29), 01shortcut (+10), 00collision (+22), 01broken_curve (+18), 01hooks (+16), 00lanes (+9). Ailleurs on est autour de zéro (00packs, 00quadrants, 00split, 01fracture, 01concentrated_wealth, 01starfish : +1 à +5). 00elkring (vdw) : Vendetta + Willow + Vesper à +25 ± 10 (n = 24). 00monolith : le candidat y joue le draft prévu sans Vesper (Ren, Varg, Vendetta, Ryth, C&I) : +33 ± 20 sur n = 6 seulement, sans contradiction.
+  - **Contredites (vs attendu négatif avec n ≥ 20)** : **01big_world** (candidat 1) : Vesper + Vendetta à **−15 ± 5** (± 9 regroupé par équipe), n = 104, 27 équipes, contre +3 pour les autres drafts ; −18 avec Marcella (n = 50), −24 sans HoR (n = 55) ; 6 des 8 équipes qui le jouent le plus y sont négatives. Les champions pris un par un y sont neutres (Vesper −2, Vendetta 0) : c'est l'association qui perd. Et **01islands** (candidat 2) : −2 ± 5 (± 8), n = 97 : négatif mais compatible avec zéro, contradiction faible.
+  - Vendetta + Willow + Vesper est négatif avec n ≥ 20 sur 00corners (−12 ± 11, 4 équipes), 00lanes (−10 ± 11, 5 équipes) et 01big_world (−31 ± 11) ; les candidats ne jouent ce trio que sur 00elkring, où il est à +25.
+  - Personne ne joue exactement notre composition de 5 champions (n = 0) : le serveur ne peut juger que le noyau.
+- Changement (correction proposée, rien n'est soumis ; `tune-cand1` et `tune-cand2` ne sont pas modifiés) :
+  - **01big_world** : Varg, C&I, Vendetta, Ryth, Tavi au lieu de vvm. Au serveur, Vendetta + C&I + Varg est à **+28 ± 14** (regroupé, n = 36, 9 équipes) contre −2 pour les autres ; la composition entière Ryth, Vendetta, C&I, Varg, Tavi à +50 (n = 11, 2 équipes). En local, sur 01big_world seule (24 parties, les deux champs, victoires) : référence 12, vvm 19, Ryth/Vendetta/C&I/Varg/Tavi 21 (dans cet ordre : 16 meilleures / 8 pires contre la référence ; dans l'ordre Varg, C&I, Vendetta, Ryth, Tavi : 21, 19 / 5), Ryth/Vendetta/C&I/Ren/Varg 20. Retenu : l'ordre Varg, C&I, Vendetta, Ryth, Tavi.
+  - **01islands** : Ryth, Vendetta, C&I, Ren, Varg au lieu de vvm. Au serveur, Vendetta + C&I + Varg à +39 ± 22 (n = 18). En local sur 01islands (24 parties) : référence 16, vvm 19, Ryth/Vendetta/C&I/Ren/Varg 21, Ryth/Vesper/Vendetta/Varg/Tavi 23 (écartée : elle reste dans la famille Vesper + Vendetta, à −0 ± 20 au serveur avec Ryth et Varg).
+  - `bots/tune-cand1b` = candidat 1 avec la correction de 01big_world ; `bots/tune-cand2b` = candidat 2 avec les deux corrections (`src/draft.cpp`, une ligne par carte).
+- Mesure : 35 cartes, les deux champs, comme E10 et E12 (`work/gauntlet/c1b-all`, `hc1b-all`, `c2b-all`, `hc2b-all`) :
+
+| Champ | `tune-ref` | cand. 1 | **cand. 1b** | cand. 2 | **cand. 2b** |
+|---|---|---|---|---|---|
+| principal | 242/420 | 287 | **289** | 317 | **321** |
+| indépendant | 291/420 | 325 | **325** | 358 | **358** |
+
+  Seules les cartes corrigées changent (parties identiques sur les 33 autres). 01big_world : 8 → 10 (8 meilleures / 4 pires) sur le principal, 11 → 11 (7 / 5) sur l'indépendant ; 01islands : 9 → 11 (7 / 5) et 10 → 10 (6 / 6).
+- Décision : **corrections retenues** : en local elles sont neutres à légèrement meilleures, et elles ne vont plus contre le serveur. `tune-cand1b` et `tune-cand2b` remplacent `tune-cand1` et `tune-cand2` comme candidats proposés (`work/submit/tune-cand1b.zip`, `tune-cand2b.zip`, hors Git). Rien n'est soumis.
+
 ## 6. Décisions et soumissions
 
 | Date | Version | Contenu | Local | Non classé | Classé |
@@ -295,6 +344,8 @@ Conventions. Champ de test (sauf mention contraire) : `tune-imit-hor`, `tune-imi
 | 19/10 18h09 UTC | v60 (`53792dc`, = `tune-ref`) | bot du serveur au début du sprint | référence (E01) | 16 groupes à lancer (plan prêt) | Elo 1 594 le 21/10 |
 | – | candidat 1 (`tune-cand1`) | E10 | 287 vs 242 et 325 vs 291 sur 420 | en attente de l'accord de Dorian | – |
 | – | candidat 2 (`tune-cand2`) | E12 (= candidat 1 + vvm sur 11 cartes) | 317 vs 242 et 358 vs 291 sur 420 | après le candidat 1 | – |
+| – | **candidat 1b** (`tune-cand1b`) | E13 : candidat 1, 01big_world en Varg, C&I, Vendetta, Ryth, Tavi | 289 vs 242 et 325 vs 291 | **remplace le candidat 1** ; en attente de l'accord de Dorian | – |
+| – | **candidat 2b** (`tune-cand2b`) | E13 : candidat 2, 01big_world corrigée, 01islands en Ryth, Vendetta, C&I, Ren, Varg | 321 vs 242 et 358 vs 291 | remplace le candidat 2 ; après le candidat 1b | – |
 
 ### E11 · 25 autres cartes · le draft vvm ailleurs (21/10 12h45)
 - Hypothèse : si le noyau Vesper Vale + Vendetta l'emporte sur nos cartes faibles, il l'emporte peut-être ailleurs.

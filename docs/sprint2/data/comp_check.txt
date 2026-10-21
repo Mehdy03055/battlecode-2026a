@@ -1,0 +1,111 @@
+(21/10 14h05, heure de Paris : python3 scripts/sprint2/comp_check.py work/sprint2/catalog.json, catalogue 1.0.2 de 13h30.)
+Patch 1.0.2, drafts of teams rated >= 1700; vs expected per 100 games +/- 1 sd; diff = category minus the other drafts of the map
+
+00ambush (candidate 1, 5 champions): 603 drafts, all    n=603     +0 +/-  2 132 teams
+  Vesper + Vendetta                                n=98    +11 +/-  5  24 teams   others    n=505     -2 +/-  2 116 teams   diff   +13 +/-  5
+  Vendetta + Willow + Vesper                       n=12     -8 +/- 14   4 teams   others    n=591     +0 +/-  2 128 teams   diff    -9 +/- 15
+  candidate: Vesper, Vendetta, Marcella, Ryth, Varg      n=0                           others    n=603     +0 +/-  2 132 teams   diff 
+
+00corners (candidate 1, 5 champions): 593 drafts, all    n=593     +0 +/-  2 132 teams
+  Vesper + Vendetta                                n=77     +6 +/-  6  20 teams   others    n=516     -1 +/-  2 120 teams   diff    +7 +/-  6
+  Vendetta + Willow + Vesper                       n=21    -12 +/- 11   4 teams   others    n=572     +1 +/-  2 129 teams   diff   -13 +/- 11
+  candidate: Vesper, Vendetta, Marcella, Ryth, Varg      n=0                           others    n=593     +0 +/-  2 132 teams   diff 
+
+00elkring (candidate 1, 5 champions): 555 drafts, all    n=555     -0 +/-  2 131 teams
+  Vesper + Vendetta                                n=80    +11 +/-  6  20 teams   others    n=475     -2 +/-  2 122 teams   diff   +13 +/-  6
+  Vendetta + Willow + Vesper                       n=24    +25 +/- 10   5 teams   others    n=531     -1 +/-  2 129 teams   diff   +26 +/- 10
+  candidate: Vendetta, Willow, Vesper, Ryth, Varg      n=6    +33 +/- 20   1 teams   others    n=549     -0 +/-  2 131 teams   diff   +34 +/- 21
+
+00monolith (candidate 1, 5 champions): 626 drafts, all    n=626     +0 +/-  2 135 teams
+  Vesper + Vendetta                                n=79     +9 +/-  6  21 teams   others    n=547     -1 +/-  2 122 teams   diff   +10 +/-  6
+  Vendetta + Willow + Vesper                       n=14     +0 +/- 13   3 teams   others    n=612     +0 +/-  2 133 teams   diff    -0 +/- 14
+  candidate: Ren, Varg, Vendetta, Ryth, C&I         n=6    +33 +/- 20   2 teams   others    n=620     -0 +/-  2 133 teams   diff   +34 +/- 21
+
+00rushbait_v2 (candidate 1, 4 champions): 631 drafts, all    n=631     -0 +/-  2 136 teams
+  Vesper + Vendetta                                n=75    +11 +/-  6  18 teams   others    n=556     -2 +/-  2 125 teams   diff   +13 +/-  6
+  Vendetta + Willow + Vesper                        n=6    +50 +/- 20   1 teams   others    n=625     -1 +/-  2 136 teams   diff   +51 +/- 21
+  candidate: Vesper, Vendetta, Marcella, Ryth       n=2    +48 +/- 35   1 teams   others    n=629     -0 +/-  2 135 teams   diff   +49 +/- 35
+
+01big_world (candidate 1, 5 champions): 575 drafts, all    n=575     -0 +/-  2 136 teams
+  Vesper + Vendetta                               n=104    -15 +/-  5  27 teams   others    n=471     +3 +/-  2 118 teams   diff   -18 +/-  5
+  Vendetta + Willow + Vesper                       n=22    -31 +/- 11   6 teams   others    n=553     +1 +/-  2 132 teams   diff   -32 +/- 11
+  candidate: Vesper, Vendetta, Marcella, Ryth, Varg      n=0                           others    n=575     -0 +/-  2 136 teams   diff 
+
+01corridors (candidate 1, 5 champions): 557 drafts, all    n=557     +0 +/-  2 132 teams
+  Vesper + Vendetta                                n=72    +12 +/-  6  22 teams   others    n=485     -1 +/-  2 118 teams   diff   +13 +/-  6
+  Vendetta + Willow + Vesper                       n=14    -14 +/- 13   5 teams   others    n=543     +1 +/-  2 128 teams   diff   -15 +/- 14
+  candidate: Vesper, Vendetta, Marcella, Ryth, Varg      n=0                           others    n=557     +0 +/-  2 132 teams   diff 
+
+01fracture (candidate 1, 5 champions): 596 drafts, all    n=596     +0 +/-  2 129 teams
+  Vesper + Vendetta                                n=96     +2 +/-  5  25 teams   others    n=500     -0 +/-  2 113 teams   diff    +2 +/-  6
+  Vendetta + Willow + Vesper                       n=19    +18 +/- 11   6 teams   others    n=577     -0 +/-  2 127 teams   diff   +19 +/- 12
+  candidate: Vesper, Vendetta, Marcella, Ryth, Varg      n=0                           others    n=596     +0 +/-  2 129 teams   diff 
+
+01gold_rush (candidate 1, 3 champions): 599 drafts, all    n=599     +0 +/-  2 136 teams
+  Vesper + Vendetta                                n=45    +29 +/-  7  13 teams   others    n=554     -2 +/-  2 129 teams   diff   +31 +/-  8
+  Vendetta + Willow + Vesper                        n=0                           others    n=599     +0 +/-  2 136 teams   diff 
+  candidate: Vesper, Vendetta, Marcella             n=4    +27 +/- 25   1 teams   others    n=595     -0 +/-  2 135 teams   diff   +27 +/- 25
+
+01shortcut (candidate 1, 4 champions): 574 drafts, all    n=574     -0 +/-  2 133 teams
+  Vesper + Vendetta                                n=67    +10 +/-  6  18 teams   others    n=507     -2 +/-  2 121 teams   diff   +11 +/-  6
+  Vendetta + Willow + Vesper                        n=5    +10 +/- 22   1 teams   others    n=569     -0 +/-  2 133 teams   diff   +10 +/- 22
+  candidate: Vesper, Vendetta, Marcella, Ryth       n=6    +17 +/- 20   1 teams   others    n=568     -0 +/-  2 133 teams   diff   +17 +/- 21
+
+00collision (candidate 2, 3 champions): 606 drafts, all    n=606     +0 +/-  2 135 teams
+  Vesper + Vendetta                                n=52    +22 +/-  7  14 teams   others    n=554     -2 +/-  2 126 teams   diff   +24 +/-  7
+  Vendetta + Willow + Vesper                        n=0                           others    n=606     +0 +/-  2 135 teams   diff 
+  candidate: Vesper, Vendetta, Marcella             n=4    +25 +/- 25   1 teams   others    n=602     +0 +/-  2 134 teams   diff   +25 +/- 25
+
+00lanes (candidate 2, 5 champions): 555 drafts, all    n=555     +0 +/-  2 132 teams
+  Vesper + Vendetta                                n=92     +9 +/-  5  25 teams   others    n=463     -2 +/-  2 117 teams   diff   +11 +/-  6
+  Vendetta + Willow + Vesper                       n=20    -10 +/- 11   5 teams   others    n=535     +0 +/-  2 129 teams   diff   -11 +/- 11
+  candidate: Vesper, Vendetta, Marcella, Ryth, Varg      n=0                           others    n=555     +0 +/-  2 132 teams   diff 
+
+00packs (candidate 2, 3 champions): 549 drafts, all    n=549     +0 +/-  2 134 teams
+  Vesper + Vendetta                                n=56     +2 +/-  7  15 teams   others    n=493     +0 +/-  2 126 teams   diff    +2 +/-  7
+  Vendetta + Willow + Vesper                        n=0                           others    n=549     +0 +/-  2 134 teams   diff 
+  candidate: Vesper, Vendetta, Marcella             n=6    -17 +/- 20   1 teams   others    n=543     +0 +/-  2 133 teams   diff   -17 +/- 21
+
+00quadrants (candidate 2, 5 champions): 629 drafts, all    n=629     -0 +/-  2 131 teams
+  Vesper + Vendetta                                n=91     +1 +/-  5  22 teams   others    n=538     -0 +/-  2 116 teams   diff    +1 +/-  6
+  Vendetta + Willow + Vesper                       n=19     -2 +/- 11   3 teams   others    n=610     -0 +/-  2 130 teams   diff    -2 +/- 12
+  candidate: Vesper, Vendetta, Marcella, Ryth, Varg      n=0                           others    n=629     -0 +/-  2 131 teams   diff 
+
+00reverse_spiral (candidate 2, 4 champions): 587 drafts, all    n=587     -0 +/-  2 136 teams
+  Vesper + Vendetta                                n=63     +8 +/-  6  18 teams   others    n=524     -1 +/-  2 125 teams   diff    +9 +/-  7
+  Vendetta + Willow + Vesper                        n=3    -18 +/- 29   1 teams   others    n=584     -0 +/-  2 136 teams   diff   -18 +/- 29
+  candidate: Vesper, Vendetta, Marcella, Ryth       n=2    +50 +/- 35   1 teams   others    n=585     -0 +/-  2 136 teams   diff   +51 +/- 35
+
+00split (candidate 2, 5 champions): 627 drafts, all    n=627     +0 +/-  2 136 teams
+  Vesper + Vendetta                               n=108     +2 +/-  5  25 teams   others    n=519     -0 +/-  2 119 teams   diff    +2 +/-  5
+  Vendetta + Willow + Vesper                       n=16     -0 +/- 12   5 teams   others    n=611     +0 +/-  2 133 teams   diff    -0 +/- 13
+  candidate: Vesper, Vendetta, Marcella, Ryth, Varg      n=0                           others    n=627     +0 +/-  2 136 teams   diff 
+
+01broken_curve (candidate 2, 3 champions): 600 drafts, all    n=600     -0 +/-  2 129 teams
+  Vesper + Vendetta                                n=52    +18 +/-  7  13 teams   others    n=548     -2 +/-  2 121 teams   diff   +20 +/-  7
+  Vendetta + Willow + Vesper                        n=0                           others    n=600     -0 +/-  2 129 teams   diff 
+  candidate: Vesper, Vendetta, Marcella             n=4    +51 +/- 25   1 teams   others    n=596     -1 +/-  2 128 teams   diff   +51 +/- 25
+
+01concentrated_wealth (candidate 2, 5 champions): 566 drafts, all    n=566     -0 +/-  2 135 teams
+  Vesper + Vendetta                                n=89     +3 +/-  5  22 teams   others    n=477     -0 +/-  2 125 teams   diff    +3 +/-  6
+  Vendetta + Willow + Vesper                       n=11    +22 +/- 15   4 teams   others    n=555     -0 +/-  2 134 teams   diff   +23 +/- 15
+  candidate: Vesper, Vendetta, Marcella, Ryth, Varg      n=0                           others    n=566     -0 +/-  2 135 teams   diff 
+
+01hooks (candidate 2, 4 champions): 666 drafts, all    n=666     +0 +/-  2 132 teams
+  Vesper + Vendetta                                n=69    +16 +/-  6  15 teams   others    n=597     -2 +/-  2 123 teams   diff   +17 +/-  6
+  Vendetta + Willow + Vesper                        n=7    +50 +/- 19   1 teams   others    n=659     -0 +/-  2 132 teams   diff   +50 +/- 19
+  candidate: Vesper, Vendetta, Marcella, Ryth       n=3    +48 +/- 29   1 teams   others    n=663     -0 +/-  2 132 teams   diff   +48 +/- 29
+
+01islands (candidate 2, 5 champions): 594 drafts, all    n=594     -0 +/-  2 133 teams
+  Vesper + Vendetta                                n=97     -2 +/-  5  22 teams   others    n=497     -0 +/-  2 119 teams   diff    -2 +/-  6
+  Vendetta + Willow + Vesper                       n=16    -12 +/- 12   5 teams   others    n=578     -0 +/-  2 128 teams   diff   -12 +/- 13
+  candidate: Vesper, Vendetta, Marcella, Ryth, Varg      n=0                           others    n=594     -0 +/-  2 133 teams   diff 
+
+01starfish (candidate 2, 5 champions): 618 drafts, all    n=618     +0 +/-  2 129 teams
+  Vesper + Vendetta                               n=118     +5 +/-  5  20 teams   others    n=500     -1 +/-  2 116 teams   diff    +5 +/-  5
+  Vendetta + Willow + Vesper                       n=31    +21 +/-  9   4 teams   others    n=587     -1 +/-  2 125 teams   diff   +22 +/-  9
+  candidate: Vesper, Vendetta, Marcella, Ryth, Varg      n=0                           others    n=618     +0 +/-  2 129 teams   diff 
+
+Contradicted maps (candidate category below expectation, n >= 20):
+  01big_world (candidate 1): n=104 vs expected -15 +/- 5
+  01islands (candidate 2): n=97 vs expected -2 +/- 5
