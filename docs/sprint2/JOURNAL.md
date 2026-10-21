@@ -485,3 +485,24 @@ Demande : « On ne récupère jamais les amas de gemmes, alors qu'ils rapportent
 - Ajout à `scripts/sprint2/experts.py` (fonction `farm_time`, à partir des `championTimelines` des résumés : séries cumulées par champion, un échantillon par round) : un round est **actif** pour un champion s'il fait des dégâts aux camps ou aux champions, soigne, capture (avec les 5 rounds du compteur de capture qui précèdent) ou dépose (avec les rounds de canalisation qui précèdent). Par camp et par partie : part des rounds actifs (moyenne des champions), la même avant le round 600, plus longue période inactive (médiane des champions), nombre de périodes inactives d'au moins 30 rounds par champion, intervalle médian entre deux captures d'un même champion. Sorties : section « farmed time » de chaque `<carte>.txt`, `farm` dans `experts.json`, et **`FARM.txt`** (toutes les cartes, nos bonnes cartes du serveur marquées d'une étoile), pour les experts, leurs adversaires, nous et nos adversaires.
 - Test : même résultat sur une partie locale lue au format des statistiques locales et convertie au format brut des résumés ; chaîne complète testée sur des résumés simulés. Ordre de grandeur (indicatif, une partie locale de v62 sur 00corners) : 18 % de rounds actifs par champion, plus longue période inactive de 110 rounds, 17 périodes inactives de 30 rounds ou plus par champion, 135 rounds entre deux captures. Marcher vers un camp compte comme inactif : la mesure vaut surtout en comparaison (experts contre nous, sur la même carte).
 - La commande à relancer est celle de E18, inchangée.
+
+### E20 · où passe le temps de nos champions : code et 10 parties locales regardées (21/10 21h40)
+- Version active confirmée par Dorian : **v62** (`bots/tune-cand1`).
+- Lecture du code de v62 (`bots/tune-cand1/src/bot.cpp`), à propos de la 2e hypothèse de Dorian :
+  - `pickTarget` (l. 815) : hors escouade, la cible est réévaluée au moins tous les 6 rounds (`round - lastSelect < 6`), avec un bonus de constance `P_STICKY` de 1,25 seulement (`pickGroup`, l. 950) ; `farm()` abandonne un groupe après `P_RALLY_MAX` (8) rounds de ralliement sans renfort (`rallyFail`, ignoré 60 rounds) ; `tooStrong` attend des alliés devant un groupe dangereux ;
+  - mémoire partagée (8 octets, tous utilisés) : octets 0 à 5 = cible ou état de chaque champion (groupe + 1, bits « absent » et « capture ») ; 6 = cible de l'escouade, ou case d'appel à l'aide (`callAllies`) ; 7 = annonce de capture. Les cibles des alliés servent déjà de réservation partielle (`committed` dans `pickGroup`), mais chacun garde sa propre vue (vision non partagée) de l'état des camps ;
+  - `assist()` (l. 1569) : un champion sans gros sac part aider vers la case appelée (engagement 10 rounds, puis 3 de repos) : c'est du temps de farm perdu si l'appel est périmé.
+- Diagnostic local (copie `bots/tune-dbg-trace` = v62 + une ligne de trace par champion et par round : mode, cible, gemmes ; jamais soumise ; 10 parties, 5 cartes × `tune-imit-str` et `wolves-v68`, notre bot côté A ; script `work/diag_trace.py`). **Indicatif seulement** :
+
+| Carte | Marche | Attaque de camps | Combat | Aide (`assist`) | Mort | Attente de réapparition | Dépôt | Capture | Ralliement | Changements de cible / 100 rounds | Allers-retours (retour < 30 rounds) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 00corners | 19 % | 18 % | 12 % | **15 %** | 5 % | 1 % | 7 % | 4 % | 2 % | 3,2 | 57 |
+| 00eight | 20 % | 24 % | 17 % | 0 % | 9 % | 2 % | 6 % | 4 % | 2 % | 3,7 | 85 |
+| 00elkring | 12 % | 35 % | 7 % | 0 % | 3 % | 14 % | 12 % | 7 % | 1 % | 5,2 | 84 |
+| 00swirl | 19 % | 23 % | 9 % | 0 % | 20 % | 8 % | 4 % | 3 % | 2 % | 4,2 | 87 |
+| 01corridors | **64 %** | 9 % | 1 % | 4 % | 1 % | 3 % | 7 % | 1 % | 7 % | 3,1 | 78 |
+
+  (part des rounds-champions ; allers-retours = retour vers une cible quittée moins de 30 rounds avant, pour 5 champions et 2 parties, soit 6 à 9 par champion et par partie). Temps farmé de ces parties (mesure de E19) : 8 à 10 % sur 01corridors (plus longue période inactive : plus de 500 rounds), 14 à 26 % sur 00corners, 32 à 34 % sur 00elkring.
+- Lecture (à confirmer sur les résumés du serveur) : la marche domine sur 01corridors (couloirs fermés, voir E14) ; l'aide aux alliés coûte 15 % du temps sur 00corners ; les allers-retours existent partout, y compris sur nos bonnes cartes (00swirl, 00eight) ; l'attente de ralliement est faible (1 à 2 %, 7 % sur 01corridors). Sur 00swirl, 20 % du temps passé mort (contre `tune-imit-str`).
+- Idée de mesure au serveur : nos replays du serveur gardent déjà la sortie du bot (lignes `STALL` et `F`). Une trace compacte du mode et de la cible (une ligne par champion et par round, environ 150 Ko par partie, sous la limite de 1 Mo) dans le candidat donnerait ce même tableau **au serveur**, à lire dans les replays des parties non classées.
+- Temps local consommé : 10 parties (moins d'une minute de calcul).
