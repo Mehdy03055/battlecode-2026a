@@ -1,0 +1,13 @@
+# 00ambush: returns home after camp damage, from the summaries (scripts/sprint2/recall_study.py)
+
+experts (winners >= 1850): no game
+local work/gauntlet/gems-ref: 2 games, 51.0 returns after camp damage per game (19.0 before 600), 28.0 elk-group captures per game, 1.82 returns per elk capture
+  missing health at arrival (share of base health): median 82%, quartiles 57% - 93%; absolute median 747
+  rounds from the last camp hit to the arrival: median 13, quartiles 8 - 39; <= 8 (out of reach, recall at once): 47%, > 15: 47%
+  per champion (returns per game, median missing share, median gap): Vendetta 15.5, 90%, 8; Ryth 11.0, 76%, 31; Marcella 9.5, 77%, 12; Vesper Vale 8.0, 80%, 8; Varg 7.0, 53%, 46
+  first elk-group capture: median 74.0; elk-group captures before 300: 3.0 per game
+local work/gauntlet/g2-v2: 2 games, 43.0 returns after camp damage per game (22.0 before 600), 19.0 elk-group captures per game, 2.26 returns per elk capture
+  missing health at arrival (share of base health): median 67%, quartiles 53% - 82%; absolute median 657
+  rounds from the last camp hit to the arrival: median 8, quartiles 7 - 44; <= 8 (out of reach, recall at once): 51%, > 15: 35%
+  per champion (returns per game, median missing share, median gap): Vendetta 13.0, 60%, 8; Marcella 10.0, 67%, 24; Vesper Vale 7.5, 73%, 7; Ryth 7.0, 83%, 24; Varg 5.5, 50%, 44
+  first elk-group capture: median 76.0; elk-group captures before 300: 2.0 per game
