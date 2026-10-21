@@ -10,8 +10,10 @@ Tenu par Claude pour Dorian et l'équipe. Les entrées sont datées (heure de Pa
 - Bot en ligne : v60 (commit `53792dc`, identique à `bots/tune-ref`), active sur le serveur. Elo 1 594, 237e (+94 sur 7 jours).
 - 21/10 10h15 : parties 1 à 3 faites (patchs, méta, 10 cartes faibles) par la session de bureau. La suite (parties 4 à 6 : banc d'essai, idées, tests locaux et non classés) part dans une session Claude Code cloud, sur la branche `claude/sprint2-cloud`, avec `docs/sprint2/REPRISE.md` comme consigne. **Le journal vivant est `docs/sprint2/JOURNAL.md` sur cette branche.**
 - 21/10 10h20 : session cloud démarrée sur `claude/sprint2-cloud`. `scripts/cloud/setup.sh` passe du premier coup (cambc 3.0.4, moteur 1.0.2) ; les 35 cartes que `cambc init` retélécharge sont identiques à `maps/pool-2026-10-21/`. La machine a 4 cœurs : **420 parties en 11 min** (environ 2 300 parties par heure).
-- 21/10 11h45 : champ local renforcé (4 imitateurs de la méta, partie 5, E01). Référence `tune-ref` : 242 victoires sur 420 (58 %) contre ce champ, au lieu de 73 % contre l'ancien. **G1 (`tune-balance`) est neutre** (243/420, E02) : on garde `tune-ref` comme base. **00rows sans le bot dense : 11/12 au lieu de 4/12** (E03), gardé.
-- En cours : recherche de draft (8 compositions forcées sur les 10 cartes faibles, E04).
+- 21/10 11h05 : champ local renforcé (4 imitateurs de la méta, partie 5, E01). Référence `tune-ref` : 242 victoires sur 420 (58 %) contre ce champ, au lieu de 73 % contre l'ancien. **G1 (`tune-balance`) est neutre** (243/420, E02) : on garde `tune-ref` comme base. **00rows sans le bot dense : 11/12 au lieu de 4/12** (E03), gardé.
+- 21/10 12h00 : **le draft est le levier** (E04, E09) : le noyau de Force de la méta (Vesper Vale, Vendetta, avec Marcella, Ryth, Varg) bat notre draft de lanceurs sur nos cartes faibles, confirmé sur un second champ indépendant (190/240 contre 148/240). Les réglages génériques de `Tactics` n'apportent rien (E07). 00rushbait_v2 : viser les élans au lieu des loups (E05). 00monolith : reconnaissance rétablie (E06).
+- 21/10 12h35 : **candidat 1 prêt** (`bots/tune-cand1`, E10) : 287/420 contre 242 sur le champ principal, 325/420 contre 291 sur le champ indépendant ; sur nos 10 cartes faibles, 67 → 105 et 74 → 110 victoires. Changements limités à ces cartes (draft, fiche rushbait, bot dense de rows coupé).
+- **Prochaine étape** : Dorian lance les 16 groupes non classés de la référence (v60 encore active), `docs/sprint2/unranked-plan.md` ; puis, avec son accord, soumission du candidat 1 et les mêmes 16 groupes. En local : la famille de drafts vvm sur les 25 autres cartes (candidat 2 éventuel).
 
 ## 1. Les patchs 1.0.0 à 1.0.2 et ce qu'ils changent
 
@@ -164,7 +166,7 @@ Test avec le code du serveur (`bots/tune-probe` = `tune-ref` + une ligne qui aff
 
 Conventions. Champ de test (sauf mention contraire) : `tune-imit-hor`, `tune-imit-str`, `tune-imit-classic`, `tune-imit-van`, `wolves-v68`, `hard-model-economic`, une partie de chaque côté, soit **12 parties par carte**. Comparaison partie par partie avec `tune-ref` par `python3 scripts/sprint2/paired.py work/gauntlet/VARIANTE work/gauntlet/ref-all` : « + » = parties où la variante fait mieux (victoire au lieu de défaite, sinon meilleur écart de gemmes), « − » = moins bien, p = test des signes unilatéral. Les variantes d'une carte se créent avec `python3 scripts/sprint2/variant.py NOM --map CARTE [--draft ...] [--set cle=valeur ...] [--nodense]` (copie de `tune-ref`, changement limité à la carte).
 
-### E01 · toutes les cartes · champ renforcé et référence (21/10 11h00)
+### E01 · toutes les cartes · champ renforcé et référence (21/10 10h45)
 - Hypothèse : le champ local (bots de l'ancienne économie) est trop faible et ne joue pas la méta ; des copies de `tune-ref` qui draftent les compositions de la méta 1.0.2 le rendent plus dur et plus réaliste.
 - Changement : quatre imitateurs = `tune-ref` dont `preferred()` (`src/draft.cpp`) renvoie toujours la même composition (tronquée à 3 ou 4 champions selon la carte) :
   - `tune-imit-hor` : Heart of Ruin, Ren, Ryth, Stellar, Marcella ;
@@ -175,19 +177,19 @@ Conventions. Champ de test (sauf mention contraire) : `tune-imit-hor`, `tune-imi
 - Mesure : `tune-ref` contre le champ, 35 cartes, 420 parties (`work/gauntlet/ref-all`) : **242 victoires (58 %)**. Les plus faibles en local : 00contest (2/12), 01corridors (4/12), 00rows (4/12), 01boss_battle, 01big_world, 00lanes (5/12). Parmi nos 10 cartes faibles du serveur : 00rows 4, 01corridors 4, 01big_world 5, 01gold_rush 7, 01shortcut 7, 00elkring 7, 00rushbait_v2 8, 00ambush 8, 00corners 8, 01fracture 9.
 - Décision : champ adopté pour toutes les mesures. Les imitateurs sont dans Git (`git add -f`). Observation importante : **un petit changement de comportement fait basculer beaucoup de parties dans les deux sens** (effet papillon, E02) ; 12 parties par carte ne voient que les gros effets.
 
-### E02 · toutes les cartes · G1, corrections mécaniques du patch (`tune-balance`) (21/10 11h25)
+### E02 · toutes les cartes · G1, corrections mécaniques du patch (`tune-balance`) (21/10 11h00)
 - Hypothèse : adapter le bot aux chiffres de 1.0.0 (seuils de dépôt ÷ 2,75, stats des champions, portée réelle des camps, or deux fois plus lent, dernier dépôt avant le round 2000) l'aide partout.
 - Changement : `bots/tune-balance` (écrit le 20/10, diff global dans `bot.cpp`, `params.h`, `maps/tactics.h`, `maps/expanse.h`, `maps/rushbait.h`).
 - Mesure : 420 parties contre `tune-ref` (`work/gauntlet/balance-all`) : victoires 242 → 243 ; écart de gemmes médian +74 → +90 ; 209 meilleures, 188 pires, 23 identiques (p = 0,16). Sur les 10 cartes faibles : 67 → 68 victoires. Par carte, rien de net (01the_farm 7 → 10, p = 0,02, mais 01starvation 9 → 5 et 01gold_rush 7 → 4).
 - Décision : **rejetée comme base** (pas de gain mesurable, changement global). Les morceaux pourront être retestés carte par carte (par exemple les seuils de dépôt dans une fiche).
 
-### E03 · 00rows · bot dense désactivé (21/10 11h40)
+### E03 · 00rows · bot dense désactivé (21/10 11h05)
 - Hypothèse : le bot dense de `src/rows/` a été écrit pour l'ancienne course aux loups ; depuis 1.0.0, les loups ne valent plus que 4 gemmes et le centre (2 monolithes + 10 amas, 470 gemmes) domine. Le bot adaptatif fera mieux avec la fiche `rows`.
 - Changement : `bots/tune-rows-nodense` (`src/main.cpp`, une ligne : `denseRows = false`).
 - Mesure : 12 parties contre `tune-ref` (`work/gauntlet/rows-nodense`) : **victoires 4 → 11** ; écart de gemmes médian −72 → +720 ; 12 meilleures, 0 pire (p = 0,0002). Battu seulement par `hard-model-economic` côté A (−786 → −19). Réserve : sur 00rows, les imitateurs jouent eux aussi le bot dense.
 - Décision : **gardée** (candidat 1). Draft de rows à revoir ensuite (E04).
 
-### E04 · 9 cartes faibles · recherche de draft (21/10 12h30)
+### E04 · 9 cartes faibles · recherche de draft (21/10 11h15)
 - Hypothèse (G2) : notre draft (C&I, Varg, Stellar, Tavi, Ren) repose sur les champions nerfés ; les compositions de Force que la méta 1.0.2 sur-récompense (Vesper Vale, Vendetta, Marcella, Willow) iraient mieux.
 - Changement : 8 bots `tune-d-*` = `tune-ref` avec une composition forcée sur toutes les cartes (les 3 ou 4 premiers sur les petites cartes) : `vvm` Vesper, Vendetta, Marcella, Ryth, Varg ; `vdw` Vendetta, Willow, Vesper, Ryth, Varg ; `vmh` Vesper, Marcella, HoR, Ryth, Vendetta ; `vtm` Vesper, Tavi, Marcella, Ryth, C&I ; `rvsm` Ryth, Vesper, Stellar, Marcella, Ren ; `rsmrv` Ryth, Stellar, Marcella, Ren, Varg ; `csrv` C&I, Stellar, Ren, Varg, Ryth ; `rcsrv` Ryth, C&I, Stellar, Ren, Varg.
 - Mesure : 120 parties par composition sur les 10 cartes faibles, contre `tune-ref` (`work/gauntlet/d-*`, tableau : `python3 scripts/sprint2/board.py work/gauntlet/ref-all work/gauntlet/d-*`). 00rows est à part (le bot dense y joue encore, voir E03).
@@ -207,7 +209,7 @@ Conventions. Champ de test (sauf mention contraire) : `tune-imit-hor`, `tune-imi
 - Lecture : le noyau **Vesper Vale + Vendetta + Ryth + Varg** l'emporte nettement, avec Marcella ou Willow en cinquième. C'est cohérent avec la méta du serveur (Vesper +7 à +15, Vendetta +9 à +11, Willow +4 à +8). Les compositions de lanceurs (C&I, Stellar, Ren) ne battent pas la référence. Sur 00rushbait_v2, le draft ne change rien : le problème est ailleurs (E05).
 - Décision : **à confirmer** sur un champ indépendant (`tune-imit-rsm`, `tune-imit-cvw`, `wolves-v14`, `hard-model-focus-leashed`, `camper`, `wolves-v66`), pour ne pas garder une composition chanceuse ; testées aussi sur les 25 autres cartes. Deux variantes d'ordre (`vvrw` Vesper, Vendetta, Ryth, Willow, Marcella ; `vvrv` Vendetta, Vesper, Ryth, Varg, Willow) pour les cartes à 3 et 4 champions.
 
-### E05 · 00rushbait_v2 · viser les élans, seuils de dépôt (21/10 12h50)
+### E05 · 00rushbait_v2 · viser les élans, seuils de dépôt (21/10 11h25)
 - Hypothèse : depuis 1.0.0, nos 5 loups ne rapportent que 4 gemmes (11 pour g4) ; les 4 groupes d'élans de notre côté du mur (g11, g13, g15, g17 : élan + 2 amas, 22 à 29 gemmes) valent 5 à 7 fois plus. Les seuils de dépôt 88/44 datent de l'ancienne économie.
 - Changement : 5 variantes de la fiche `rushbait` (`scripts/sprint2/variant.py`) : `rb-elk` cycle sur les élans (13,50 → 13,65) ; `rb-elk30` idem + dépôt à 30 gemmes (15 près de l'autel, à 20 cases) ; `rb-elkw` premier loup puis les élans, dépôt 44/22 ; `rb-dep30` les loups avec dépôt 30/15 ; `rb-free` sans escouade ni cycle, dépôt 30/15.
 - Mesure : 12 parties chacune contre `tune-ref` (référence 8/12, écart médian +66) :
@@ -223,8 +225,68 @@ Conventions. Champ de test (sauf mention contraire) : `tune-imit-hor`, `tune-imi
 - Lecture : les élans aident, surtout avec des dépôts plus fréquents ; baisser les seuils en restant sur les loups fait pire. Réserve : les imitateurs jouent l'ancienne fiche (loups), ils sont donc faibles sur cette carte.
 - Décision : **rb-elk30 retenue pour le candidat 1**, à confirmer sur le champ indépendant.
 
-### E06 · 00monolith · reconnaissance de la carte (21/10 12h55)
+### E06 · 00monolith · reconnaissance de la carte (21/10 11h30)
 - Hypothèse : depuis 1.0.0, 00monolith a 20 groupes au lieu de 22 ; le bot ne la reconnaît plus et joue le draft général. La fiche `monolith` n'a aucun réglage : seul le draft change.
 - Changement : `tune-mono-old` = le draft prévu pour la carte (Ren, Varg, Vendetta, Ryth, C&I) sur la clé 50×50 à 20 groupes ; `tune-mono-meta` = Ryth, Vendetta, C&I, Stellar, Ren (+50 en méta, n = 5).
 - Mesure : 12 parties contre `tune-ref` (8/12, écart médian +149) : mono-old **11/12**, +356, 10 meilleures / 2 pires ; mono-meta 10/12, +384, 10 / 2.
 - Décision : **mono-old retenue** (on rétablit le draft prévu). Ajouter aussi la clé à 20 groupes dans `tactics.cpp` ne change rien (fiche vide).
+
+### E07 · 10 cartes faibles · balayage de réglages génériques (21/10 11h40)
+- Hypothèse : sur les cartes inconnues du bot (fiche par défaut) et sur les fiches écrites pour l'ancienne économie, un réglage de `Tactics` mal adapté coûte des parties.
+- Changement : 10 bots `tune-k-*`, chacun avec un seul réglage changé sur les 10 cartes faibles (par-dessus leur fiche actuelle) : `squad` (escouade) ; `nosquad` ; `dep30` (dépôt 30/15) ; `dep88` (88/44) ; `safe` (`breakRatio` 0,85, `stance` 1,0 : quitter les combats plus tôt) ; `bold` (`breakRatio` 0,4, `engage` 1,2) ; `mid05` (`midFactor` 0,5) ; `share` (`shareRewards`) ; `tank` (`teamTank`) ; `lowhp` (repli à 50 % de vie au lieu de 35 %).
+- Mesure : 120 parties chacun contre `tune-ref` (référence 67/120) : share 74 (51 meilleures / 47 pires, p = 0,38) ; dep88 69 ; safe 68 ; dep30 65 ; bold 64 ; lowhp 60 ; nosquad 60 ; mid05 58 ; squad **52** ; tank **50**. Sur 00rows rien ne bouge (le bot dense ignore la fiche). Seuls signaux par carte : 00rushbait_v2 sans escouade 11/12 (11 meilleures / 1 pire, comme `rb-free` en E05) ; `squad` coûte cher sur les cartes `01` (01gold_rush 7 → 2, 01big_world 5 → 1) ; `teamTank` s'effondre sur 01fracture (0/12) et 00corners (1/12).
+- Décision : **aucun réglage générique retenu**. Les fiches actuelles et les valeurs par défaut sont à garder ; le levier est le draft (E04). Pour 00rushbait_v2, deux options équivalentes (élans + dépôt 30 en escouade, ou sans escouade) : départage sur le champ indépendant.
+
+### E08 · 00rows · draft sans le bot dense (21/10 11h42)
+- Hypothèse : une fois le bot dense coupé (E03), le draft de rows (C&I, Varg, Stellar, Tavi) n'est peut-être plus le bon.
+- Changement : par-dessus `tune-rows-nodense` : `vvm` Vesper, Vendetta, Marcella, Ryth ; `csrv` C&I, Stellar, Ren, Varg (+36 en méta) ; `vvmh` Vesper, Vendetta, Marcella, HoR ; `rcsv` Ryth, C&I, Stellar, Varg.
+- Mesure : 12 parties chacune contre `tune-rows-nodense` (11/12, écart médian +720) : vvm 12/12 (5 meilleures / 7 pires) ; rcsv 11/12 (3 / 9) ; csrv 10/12 (9 / 3) ; vvmh 10/12 (2 / 10).
+- Décision : **on garde le draft actuel** sur 00rows (pas de gain net ; Vesper est à −11 sur cette carte au serveur).
+
+### E09 · 10 cartes faibles · confirmation sur un champ indépendant (21/10 12h00)
+- Hypothèse : les gains de E03 à E06 ne sont pas des coups de chance propres au champ qui a servi à les choisir.
+- Changement : nouveau champ, jamais utilisé pour choisir : `tune-imit-rsm` (Ryth, Stellar, Marcella, Ren, Varg), `tune-imit-cvw` (Vendetta, C&I, Willow, Ren, Varg), `wolves-v14`, `hard-model-focus-leashed`, `camper`, `wolves-v66`. `tune-ref` y gagne 291 parties sur 420 (69 %, `work/gauntlet/href-all`).
+- Mesure (12 parties par carte, contre `tune-ref` sur ce champ) :
+  - draft `vvm` sur les 10 cartes : **100/120 contre 74** (81 meilleures / 37 pires, p < 0,001) ; `vdw` : 92/120 (79 / 39). Les deux champs réunis, sur les 9 cartes hors rows : vvm 190/240, vdw 185/240, référence 148/240. Par carte, vvm est devant ou à égalité partout sauf 00elkring (vdw 23/24 contre 19/24) ; 01big_world : vdw 20, vvm 18, à égalité en parties améliorées.
+  - 00rows : avec le bot dense, aucun draft n'aide (vvm 5/12, vdw 5/12, référence 6/12) ; la version sans bot dense est mesurée sur ce champ dans le contrôle du candidat (E10).
+  - 00rushbait_v2 (référence 6/12 sur ce champ, 8/12 sur l'autre) : élans + dépôt 30 seul **12/12** (11 / 1) ; sans escouade seul 9/12 ; **élans + dépôt 30 + draft vvm (Vesper, Vendetta, Marcella, Ryth) : 12/12 sur chaque champ, 24 meilleures / 0 pire** ; sans escouade + vvm : 24/24 aussi.
+- Décision : **gardées pour le candidat 1** : vvm sur 00ambush, 00corners, 01gold_rush, 01corridors, 01big_world, 01shortcut, 01fracture et 00rushbait_v2 (avec les élans et le dépôt à 30) ; vdw sur 00elkring ; draft prévu rétabli sur 00monolith ; bot dense coupé sur 00rows (draft inchangé).
+
+### E10 · 35 cartes · contrôle du candidat 1 (21/10 12h35)
+- Hypothèse : le candidat 1 (`bots/tune-cand1`) gagne sur les cartes visées sans rien casser ailleurs.
+- Changement : `bots/tune-cand1` = `tune-ref` + les changements gardés, écrits à la main (pas les blocs générés) :
+  - `src/main.cpp` : bot dense de rows coupé (E03) ;
+  - `src/draft.cpp` : vvm (Vesper Vale, Vendetta, Marcella, Ryth, Varg) sur 00corners, 00ambush, 01gold_rush, 01corridors, 01big_world, 01shortcut, 01fracture et 00rushbait_v2 (4 premiers) ; vdw (Vendetta, Willow, Vesper Vale, Ryth, Varg) sur 00elkring ; clé 50×50 à 20 groupes pour 00monolith (draft prévu) ;
+  - `src/maps/rushbait.h` : cycle sur les élans (13,50 → 13,65), dépôt 30 / 15 à 20 cases (E05).
+- Mesure : 35 cartes, les deux champs, 840 parties (`work/gauntlet/c1-all`, `work/gauntlet/hc1-all`) :
+
+| Champ | `tune-ref` | candidat 1 | Meilleures / pires / identiques | p |
+|---|---|---|---|---|
+| principal | 242/420 | **287/420** | 124 / 34 / 262 | < 0,001 |
+| indépendant | 291/420 | **325/420** | 113 / 51 / 256 | < 0,001 |
+
+  Les 10 cartes faibles (victoires sur 12, principal puis indépendant, référence → candidat) :
+
+| Carte | Principal | Indépendant |
+|---|---|---|
+| 00rushbait_v2 | 8 → 12 | 6 → 12 |
+| 00rows | 4 → 11 | 6 → 12 |
+| 01gold_rush | 7 → 9 | 10 → 11 |
+| 01corridors | 4 → 9 | 5 → 11 |
+| 01big_world | 5 → 8 | 7 → 11 |
+| 00ambush | 8 → 11 | 8 → 10 |
+| 00corners | 8 → 12 | 8 → 12 |
+| 00elkring | 7 → 12 | 9 → 11 |
+| 01shortcut | 7 → 11 | 8 → 9 |
+| 01fracture | 9 → 10 | 7 → 11 |
+| **Total** | **67 → 105** | **74 → 110** |
+
+  00monolith : 8 → 9 et 9 → 11. Sur les 24 autres cartes, la plupart des parties sont identiques ; quelques-unes basculent dans les deux sens (00contest 2 → 6 sur le principal, 00expanse 10 → 7 sur l'indépendant, 00split −1 sur chaque), sans tendance : le binaire change, et avec lui des détails (carburant) qui suffisent à dévier une partie.
+- Décision : **candidat 1 prêt** (`work/submit/tune-cand1.zip`, hors Git). À soumettre seulement après l'accord de Dorian, et après les 16 groupes non classés de la référence (partie 6).
+
+## 6. Décisions et soumissions
+
+| Date | Version | Contenu | Local | Non classé | Classé |
+|---|---|---|---|---|---|
+| 19/10 18h09 UTC | v60 (`53792dc`, = `tune-ref`) | bot du serveur au début du sprint | référence (E01) | 16 groupes à lancer (plan prêt) | Elo 1 594 le 21/10 |
+| – | candidat 1 (`tune-cand1`) | E10 | 287 vs 242 et 325 vs 291 sur 420 | en attente de l'accord de Dorian | – |

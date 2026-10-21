@@ -1,10 +1,10 @@
 # Plan des groupes non classés (Sprint 2)
 
-Préparé le 21/10 à 13h30 (heure de Paris) dans la session cloud. Protocole : `docs/sprint2/JOURNAL.md`, partie 4. Quota : 50 groupes ; ce plan en utilise 16 par version (référence v60, puis chaque candidat), soit 48 pour la référence et deux candidats.
+Préparé le 21/10 à 11h20 (heure de Paris) dans la session cloud. Protocole : `docs/sprint2/JOURNAL.md`, partie 4. Quota : 50 groupes ; ce plan en utilise 16 par version (référence v60, puis chaque candidat), soit 48 pour la référence et deux candidats.
 
 ## Les 8 adversaires
 
-Équipes classées entre 1 500 et 1 900 le 21/10 à 11h (heure de Paris), actives (plus de 1 100 parties, pas provisoires), aux drafts variés. Classement et rating à ce moment-là ; `delta7d` = progression sur 7 jours.
+Équipes classées entre 1 500 et 1 900 le 21/10 à 11h20 (heure de Paris), actives (plus de 1 100 parties, pas provisoires), aux drafts variés. Classement et rating à ce moment-là.
 
 | # | Équipe | Rang | Rating | Champions les plus joués | Identifiant |
 |---|---|---|---|---|---|

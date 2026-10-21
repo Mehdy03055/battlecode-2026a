@@ -1,4 +1,4 @@
-(Rafraîchi le 21/10 à 13h20, heure de Paris : 24 720 parties de 1.0.2 depuis le 21/10 07h20, export work/sprint2/catalog.json.)
+(Rafraîchi le 21/10 à 11h15, heure de Paris : 24 720 parties de 1.0.2 depuis le 21/10 07h20, export work/sprint2/catalog.json.)
 Meta of patch 1.0.2, teams rated >= 1700: 13885 drafts
   overall: Stellar 66% -3, Ren 64% -2, Ryth 63% -0, HoR 61% -1, Varg 48% -0, C&I 35% -0, Marcella 28% +3, Vesper 25% +6, Vendetta 21% +7, Tavi 18% +2, Willow 9% +4, Prism 7% -0
 
