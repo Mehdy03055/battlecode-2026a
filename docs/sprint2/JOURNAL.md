@@ -63,58 +63,61 @@ DPS sur camp à base égale (Force + sorts / 8 + Force / 8 avec un reset d'attaq
 4. **Les combats rapportent** (100 or le kill) et les champions de Force tiennent mieux ; nous mourons déjà 1,5 à 3 fois plus que le haut du classement.
 5. **Le pool compte maintenant 35 cartes** : les 20 anciennes (`00*`, y compris rushbait-v2, swirl, stampede, rows, packs, pilgrimage, plus quadrants, reverse_spiral et split) et 15 nouvelles (`01*`). Les échantillons par carte sont donc deux fois plus petits qu'au Sprint 1.
 
-## 2. La méta (21/10, 10h)
+## 2. La méta (21/10, 10h ; mise à jour à 13h30)
 
 ### Données
 
-- Export du 21/10 à 09h50 (heure de Paris), par le navigateur connecté, via l'API publique. Tous les groupes classés terminés depuis le 20/10 à 04h00 (59 499 groupes, 698 équipes). Le détail des 5 parties est récupéré pour les 36 801 groupes où les deux équipes ont au moins 1 450 de rating, plus tous les nôtres : **183 975 parties**. Fichier `work/sprint2/catalog-2026-10-21.json` (33 Mo, pas dans Git), rapport `scripts/sprint2/catalog_report.py`, sorties copiées dans `docs/sprint2/data/`.
-- Parties par patch : 0.0.3 jusqu'au 20/10 à 04h50 (6 740), **1.0.0** du 20/10 05h00 à 20h20 (95 190), **1.0.1** jusqu'au 21/10 07h10 (66 950), **1.0.2** depuis le 21/10 07h20 (15 095 au moment de l'export, 2 h 20 de jeu).
-- « vs attendu » : victoires moins victoires prévues par les deux ratings, pour 100 parties. C'est le chiffre à juger, pas le taux de victoire brut.
+- **Mise à jour du 21/10 à 13h30** (heure de Paris), depuis la session cloud, API publique sans connexion (`scripts/sprint2/fetch_catalog.py`, 6 requêtes en parallèle au plus) : tous les groupes classés terminés depuis le 21/10 07h20 (11 786 groupes), détail des 7 291 groupes où les deux équipes ont au moins 1 450, soit **36 455 parties de 1.0.2** (du 21/10 07h20 à 13h10). **Un seul `patchId`** : `1.0.2:ff41468c…:1`, le même que ce matin ; pas de 1.0.3. Fichier `work/sprint2/catalog.json` (hors Git), rapport dans `docs/sprint2/data/meta.txt` et `patches.txt`.
+- Nos propres parties, toutes versions : `fetch_catalog.py --team` (nouvelle option : ne liste que nos groupes), 985 parties classées depuis le 20/10 04h00 (`work/sprint2/ours-catalog.json`), rapport dans `docs/sprint2/data/ours.txt` et `weak.txt`. (Sans cela, `catalog_report.py` sur le catalogue 1.0.2 ne verrait que nos 170 parties de 1.0.2.)
+- Export de ce matin (pour mémoire) : 21/10 à 09h50, par le navigateur connecté. Tous les groupes classés terminés depuis le 20/10 à 04h00 (59 499 groupes, 698 équipes), détail pour les 36 801 groupes à 1 450 ou plus et tous les nôtres : 183 975 parties, dont 15 095 seulement en 1.0.2 (2 h 20 de jeu). Parties par patch : 0.0.3 jusqu'au 20/10 à 04h50 (6 740), 1.0.0 du 20/10 05h00 à 20h20 (95 190), 1.0.1 jusqu'au 21/10 07h10 (66 950). Fichier `work/sprint2/catalog-2026-10-21.json` sur le PC de Dorian.
+- « vs attendu » : victoires moins victoires prévues par les deux ratings (Elo), pour 100 parties. C'est le chiffre à juger, pas le taux de victoire brut. Les écarts-types ci-dessous supposent les parties indépendantes ; les 5 parties d'un groupe opposent les mêmes équipes et une équipe joue souvent le même draft, donc l'incertitude réelle est un peu plus grande (voir partie 5, E13).
 
-### Ce que jouent les équipes fortes depuis 1.0.2
+### Ce que jouent les équipes fortes en 1.0.2 (mise à jour de 13h30)
 
-| Champion | Rating ≥ 1 700 : présence, vs attendu | Rating ≥ 1 900 : présence, vs attendu |
-|---|---|---|
-| Heart of Ruin | 61 %, −2 | **91 %**, −0 |
-| Stellar | 69 %, −3 | 66 %, −5 |
-| Ren | 66 %, −2 | 66 %, −3 |
-| Ryth | 63 %, −0 | 66 %, −1 |
-| Varg | 48 %, −1 | 29 %, −1 |
-| C&I | 35 %, +0 | 20 %, −1 |
-| Marcella | 27 %, +3 | 43 %, +5 |
-| **Vesper Vale** | 23 %, **+7** | 23 %, **+15** |
-| **Vendetta** | 19 %, **+9** | 18 %, **+11** |
-| Tavi | 17 %, +3 | 11 %, +3 |
-| Willow | 9 %, +4 | 7 %, +8 |
-| Prism | 7 %, +2 | 3 %, −3 |
+| Champion | ≥ 1 700 : présence | vs attendu | ≥ 1 900 : présence | vs attendu | Ce matin (≥ 1 700 / ≥ 1 900) |
+|---|---|---|---|---|---|
+| Ryth | 63 % | −0,1 ± 0,4 | 63 % | −0,5 ± 1,0 | −0 / −1 |
+| Stellar | 63 % | −2,7 ± 0,4 | 50 % | −4,9 ± 1,1 | −3 / −5 |
+| Ren | 62 % | −2,0 ± 0,4 | 58 % | −3,1 ± 1,0 | −2 / −3 |
+| Heart of Ruin | 60 % | −0,7 ± 0,4 | **90 %** | −0,5 ± 0,8 | −2 / −0 |
+| Varg | 47 % | −0,7 ± 0,5 | 27 % | −1,2 ± 1,5 | −1 / −1 |
+| C&I | 34 % | −0,3 ± 0,6 | 19 % | +0,1 ± 1,8 | +0 / −1 |
+| Marcella | 30 % | +2,4 ± 0,6 | 50 % | +3,6 ± 1,1 | +3 / +5 |
+| **Vesper Vale** | 28 % | **+5,4 ± 0,7** | 33 % | **+8,2 ± 1,3** | +7 / +15 |
+| **Vendetta** | 23 % | **+5,4 ± 0,7** | 30 % | **+4,5 ± 1,4** | +9 / +11 |
+| Tavi | 20 % | +1,3 ± 0,8 | 14 % | +0,9 ± 2,1 | +3 / +3 |
+| Willow | 10 % | +3,0 ± 1,1 | 7 % | +8,0 ± 2,9 | +4 / +8 |
+| Prism | 7 % | −0,7 ± 1,3 | 3 % | −5,5 ± 4,1 | +2 / −3 |
 
-(8 570 drafts à 1 700 ou plus, 1 640 à 1 900 ou plus. Écart-type d'environ ±1,5 point pour un champion présent dans 20 % des drafts.)
+(**20 515 drafts à 1 700 ou plus** (142 équipes) et **4 125 à 1 900 ou plus** (33 équipes), contre 8 570 et 1 640 ce matin.)
 
-- **C&I s'effondre** : 90 % des drafts au Sprint 1, 35 % maintenant (20 % en haut). **Heart of Ruin est partout en haut** malgré deux nerfs.
-- **Vesper Vale et Vendetta gagnent plus que prévu** sur presque toutes les cartes (+7 et +9 à 1 700 ou plus ; +15 et +11 à 1 900 ou plus). Ce sont les buffs de PV de 1.0.2.
-- Stellar et Ren restent très joués, mais sous l'attendu.
-- **Notre draft habituel (C&I, Varg, Stellar, Tavi, Ren) est en décalage** : C&I et Varg reculent, nous n'avons ni Heart of Ruin, ni Vesper, ni Vendetta, ni Marcella.
+- Les conclusions de ce matin tiennent, avec des écarts plus petits : **Vesper Vale et Vendetta restent les champions les plus au-dessus de l'attendu** (+5,4 chacun à 1 700 ou plus ; Vesper +8,2 et Willow +8,0 à 1 900 ou plus). Les +15 et +11 de ce matin à 1 900 ou plus venaient d'un petit échantillon.
+- **Heart of Ruin est dans 90 % des drafts à 1 900 ou plus**, mais à l'attendu (−0,5) : il ne fait pas gagner plus que le rating ne le prévoit.
+- Stellar et Ren restent sous l'attendu (−2,7 et −2,0 à 1 700 ; −4,9 et −3,1 à 1 900). Marcella monte (50 % des drafts à 1 900, +3,6).
+- C&I est à 34 % (19 % en haut) contre 90 % au Sprint 1. Notre draft habituel (C&I, Varg, Stellar, Tavi, Ren) reste en décalage ; les candidats (partie 5) passent au noyau Vesper Vale + Vendetta sur nos cartes faibles.
 
 ## 3. Nos 10 cartes les plus faibles
 
-Nos parties classées depuis 1.0.0 (v60 partout), cartes classées par vs attendu. Sur l'ensemble : **880 parties, 438 victoires pour 439,6 attendues (−0,2 ± 1,7)**. Le bot est à son niveau en moyenne, mais certaines cartes nous coûtent cher. Détail par patch dans `docs/sprint2/data/ours.txt`.
+Nos parties classées depuis le 20/10 04h00 (v60 partout ; 30 parties de 0.0.3, 460 de 1.0.0, 320 de 1.0.1, 175 de 1.0.2), cartes classées par vs attendu. Mise à jour du 21/10 à 13h30 : **985 parties, 489 victoires pour 492,0 attendues (−0,3 ± 1,6)** (ce matin : 880 parties, −0,2 ± 1,7). En 1.0.2 seul : 175 parties, à l'attendu (+1,8 ± 3,8 sur les 170 du catalogue). Le bot est à son niveau en moyenne, mais certaines cartes nous coûtent cher. Détail par patch dans `docs/sprint2/data/ours.txt`, classement complet dans `weak.txt`.
 
-| # | Carte | Parties | vs attendu | Écart de gemmes médian | Ce que jouent les forts (1.0.2) |
-|---|---|---|---|---|---|
-| 1 | 00rushbait_v2 | 10 | **−50** ± 16 | −688 | Vendetta +19, Vesper +13, Marcella +8 ; `rushbait.h` vise les loups (4 gemmes) |
-| 2 | 00rows | 10 | **−40** ± 16 | −714 | C&I, Stellar, Ren, Varg +36 ; script expert de l'ancienne économie |
-| 3 | 01gold_rush | 32 | **−31** ± 9 | −337 | 63 % des parties au round 2000 ; Vesper, Marcella, HoR +41 ; Vendetta +29 |
-| 4 | 01corridors | 35 | **−21** ± 8 | −466 | 44 % au round 2000 ; Ren, Ryth, Varg ; Prism +10 |
-| 5 | 01big_world | 54 | **−18** ± 7 | −236 | Ryth, Ren, Varg, HoR ; Vendetta +4, Vesper +3 |
-| 6 | 00ambush | 36 | **−17** ± 8 | −133 | Ryth, Varg +5 ; Vesper +12 ; Vendetta +6 |
-| 7 | 00corners | 38 | **−16** ± 8 | −472 | Tavi +13, Vesper +11, Marcella +7 |
-| 8 | 00elkring | 34 | **−15** ± 9 | −292 | Vendetta +25, Prism +22, Vesper +10 |
-| 9 | 01shortcut | 13 | **−12** ± 14 | −175 | 52 % au round 2000 ; Willow +24, Vesper +16, Vendetta +13 ; C&I −12 |
-| 10 | 01fracture | 28 | **−11** ± 9 | −160 | Vendetta +12, Willow +12, Tavi +6 |
+| # | Carte | Parties (dont 1.0.2) | vs attendu | Ce matin | Écart de gemmes médian | Ce que jouent les forts (1.0.2, ≥ 1 700, vs attendu) |
+|---|---|---|---|---|---|---|
+| 1 | 00rushbait_v2 | 14 (6) | **−50** ± 13 | −50 (n = 10) | −684 | Vendetta +12, Willow +11, Vesper +9, Marcella +6 ; HoR −4, Ren −5 |
+| 2 | 00rows | 16 (7) | **−44** ± 12 | −40 (10) | −714 | Vendetta +7, Ryth +3, Varg +3 ; Vesper −10, Tavi −17 |
+| 3 | 01gold_rush | 35 (7) | **−30** ± 8 | −31 (32) | −303 | 59 % au round 2000 ; Vesper +21, Vendetta +20 ; Ren −10, Stellar −7 |
+| 4 | 01corridors | 36 (2) | **−22** ± 8 | −21 (35) | −472 | 43 % au round 2000 ; Vesper +10, Varg +3 ; Vendetta −4, Tavi −6 |
+| 5 | 00corners | 41 (5) | **−18** ± 8 | −16 (38) | −485 | Prism +15, Tavi +7, C&I +4, Vesper +4 |
+| 6 | 01shortcut | 15 (5) | **−17** ± 13 | −12 (13) | −184 | 52 % au round 2000 ; Vesper +10, Vendetta +8 ; C&I −10 |
+| 7 | 01big_world | 59 (8) | **−16** ± 7 | −18 (54) | −226 | Varg +4, C&I +4, Tavi +3 ; Vesper −2, Willow −7 |
+| 8 | 00ambush | 38 (5) | **−16** ± 8 | −17 (36) | −133 | Vesper +15, Willow +10, Vendetta +8 ; Tavi −8, Stellar −7 |
+| 9 | 00elkring | 35 (2) | **−16** ± 8 | −15 (34) | −286 | Vendetta +11, Vesper +7 ; Stellar −4 |
+| 10 | 01fracture | 30 (4) | **−13** ± 9 | −11 (28) | −201 | Willow +10, Vendetta +5, Varg +4, Vesper +4 ; Prism −26 |
+| 10 bis | 01starfish | 11 (3) | −13 ± 15 | −5 (9) | −150 | Marcella +8, Willow +5 ; Varg −7 |
 
-Suivantes : 00packs (−10, n = 10), 01broken_curve (−9, n = 37). Nos meilleures cartes : 00swirl (+34), 00eight (+34), 00pilgrimage (+33), 00expanse (+23), 00fragment (+18), 00interlock (+16), 01elk_arena (+15), 00contest (+15).
+- **Ce sont toujours les mêmes 10 cartes**, presque dans le même ordre (00corners et 01shortcut remontent un peu). 01starfish arrive à égalité avec 01fracture (−13), mais sur 11 parties seulement (± 15) : on garde 01fracture, plus sûre (30 parties). En 1.0.2 seul, 4 à 8 parties par carte : trop peu pour reclasser.
+- Suivantes : 01broken_curve (−9, n = 39), 00lanes (−6, n = 39), 01yellow_brick_road (−6, n = 16). Nos meilleures cartes : 00swirl (+38), 00pilgrimage (+35), 00eight (+34), 01boss_battle (+34), 00expanse (+21), 01starvation (+21), 00stampede (+19), 00interlock (+16), 00fragment (+15), 01elk_arena (+13), 00contest (+12).
 
-Gauntlet local de référence (`tune-ref` contre `wolves-v68` et `hard-model-economic`, 35 cartes, 1 paire, moteur 1.0.2, cloud) : 102 victoires sur 140. Faibles aussi en local : 00rows (1/4), 01corridors (1/4), 00rushbait_v2 (2/4). Attention : `wolves-v68` joue exactement comme `tune-ref` sur certaines cartes (scores miroirs), et ces adversaires sont bien plus faibles que le ladder. Le champ local est à renforcer (partie 4).
+Gauntlet local de référence (`tune-ref` contre `wolves-v68` et `hard-model-economic`, 35 cartes, 1 paire, moteur 1.0.2, cloud) : 102 victoires sur 140. Faibles aussi en local : 00rows (1/4), 01corridors (1/4), 00rushbait_v2 (2/4). Attention : `wolves-v68` joue exactement comme `tune-ref` sur certaines cartes (scores miroirs), et ces adversaires sont bien plus faibles que le ladder. Le champ local est renforcé en partie 5 (E01).
 
 ## 4. Banc d'essai
 

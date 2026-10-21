@@ -2,6 +2,7 @@
 """Download the finished ranked match groups of the public API into the compact catalog read by catalog_report.py.
 
   python3 scripts/sprint2/fetch_catalog.py --since 2026-10-21T05:20:00Z [--min-rating 1450] [--out work/sprint2/catalog.json]
+  python3 scripts/sprint2/fetch_catalog.py --since 2026-10-20T02:00:00Z --team 0de32b86-5bad-4f5a-be64-a729408f1f35 --out work/sprint2/ours-catalog.json
 
 Same format as the browser export of 21/10 (work/sprint2/catalog-2026-10-21.json): all finished ranked groups since
 --since are listed (25 per page, newest first); the details (five matches each) are fetched for the groups where both
@@ -37,10 +38,12 @@ def main():
     ap.add_argument('--min-rating', type=float, default=1450)
     ap.add_argument('--workers', type=int, default=6)
     ap.add_argument('--out', default='work/sprint2/catalog.json')
+    ap.add_argument('--team', help='list only the groups of this team id (e.g. ours, to pool all patches cheaply)')
     a = ap.parse_args()
     groups, cursor, pages = [], None, 0
     while True:
-        q = '/match-groups?scope=all&status=finished&kind=ranked' + ('&before=' + urllib.parse.quote(cursor) if cursor else '')
+        q = ('/match-groups?scope=all&status=finished&kind=ranked' + (f'&team={a.team}' if a.team else '')
+             + ('&before=' + urllib.parse.quote(cursor) if cursor else ''))
         d = get(q)
         pages += 1
         stop = False
