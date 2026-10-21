@@ -94,15 +94,46 @@ def group_at(d, p):
     return best if bd <= 2 else None
 
 
+# Group types, from the camp letters of a docs/maps/v100 dump (W wolf, K elk, G gem cluster, g gold cluster, L golem,
+# M monolith): the strongest monster decides, gem clusters only matter next to wolves or alone.
+TYPES = ['elk', 'wolf_gems', 'wolf', 'clusters', 'golem', 'monolith', 'other']
+
+
+def group_type(kinds):
+    if 'M' in kinds:
+        return 'monolith'
+    if 'L' in kinds:
+        return 'golem'
+    if 'K' in kinds:
+        return 'elk'
+    if 'W' in kinds:
+        return 'wolf_gems' if 'G' in kinds else 'wolf'
+    return 'clusters' if kinds else 'other'
+
+
 def summarise(d, f, t):
-    """Pace of one side of a game: first gem capture, gem captures and deaths before rounds 300/600, deposits."""
+    """Pace of one side of a game: first gem capture, gem captures and deaths before rounds 300/600, deposits; gems and
+    gem captures per group type (g_<type>, c_<type>, and before round 600: g600_<type>); damage taken from camps (mdmg)
+    and from champions (cdmg), summed over the side's champions."""
     s = f['sides'][t]
     gem = [c for c in s['caps'] if c[3] > 0]
-    return dict(gems=s['gems'], first_cap=gem[0][0] if gem else None,
-                caps300=sum(1 for c in gem if c[0] < 300), caps600=sum(1 for c in gem if c[0] < 600), caps=len(gem),
-                gems600=sum(c[3] for c in gem if c[0] < 600),
-                deaths300=sum(1 for x in s['deaths'] if x[0] < 300), deaths=len(s['deaths']),
-                deposits=len(s['deps']), dep_median=int(st.median([v for _, v, _, _ in s['deps']])) if s['deps'] else 0)
+    out = dict(gems=s['gems'], first_cap=gem[0][0] if gem else None,
+               caps300=sum(1 for c in gem if c[0] < 300), caps600=sum(1 for c in gem if c[0] < 600), caps=len(gem),
+               gems600=sum(c[3] for c in gem if c[0] < 600),
+               deaths300=sum(1 for x in s['deaths'] if x[0] < 300), deaths=len(s['deaths']),
+               deposits=len(s['deps']), dep_median=int(st.median([v for _, v, _, _ in s['deps']])) if s['deps'] else 0)
+    for k in TYPES:
+        out[f'g_{k}'] = out[f'c_{k}'] = out[f'g600_{k}'] = 0
+    for rnd, target, n, gems, x, y in gem:
+        gi = target if target in d['groups'] else group_at(d, (x, y))
+        k = group_type(d['groups'][gi]['kinds']) if gi is not None else 'other'
+        out[f'g_{k}'] += gems
+        out[f'c_{k}'] += 1
+        if rnd < 600:
+            out[f'g600_{k}'] += gems
+    out['mdmg'] = int(sum(c['m'].get('monsterDamageTaken', 0) or 0 for c in s['champs']))
+    out['cdmg'] = int(sum(c['m'].get('championDamageTaken', 0) or 0 for c in s['champs']))
+    return out
 
 
 def main():
@@ -232,7 +263,21 @@ def main():
                               ('lost', [o['us'] for o in O if not o['won'] and o['label'] == lab])):
                 if rr:
                     pace[f'us {lab} {label} ({len(rr)})'] = {k: med(rr, k) for k in keys}
-        info = dict(map=name, games=n, spawnA=list(S0), sym=d['sym'],
+        # Gems per group type: experts, their opponents, and our games by label (us and our opponents).
+        def type_row(rows):
+            tot = sum(r['gems600'] for r in rows) or 1
+            allg = sum(sum(r[f'g_{k}'] for k in TYPES) for r in rows) or 1
+            return dict(n=len(rows), share={k: round(sum(r[f'g_{k}'] for r in rows) / allg, 3) for k in TYPES},
+                        share600={k: round(sum(r[f'g600_{k}'] for r in rows) / tot, 3) for k in TYPES},
+                        caps_per_game={k: round(sum(r[f'c_{k}'] for r in rows) / max(1, len(rows)), 2) for k in TYPES},
+                        gems_per_game={k: round(sum(r[f'g_{k}'] for r in rows) / max(1, len(rows)), 1) for k in TYPES},
+                        mdmg=int(st.median([r['mdmg'] for r in rows])) if rows else 0,
+                        cdmg=int(st.median([r['cdmg'] for r in rows])) if rows else 0)
+        types = {'experts (winners)': type_row([g['pace'] for g in G]), 'their opponents': type_row([g['lpace'] for g in G])}
+        for lab in sorted({o['label'] for o in O}):
+            types[f'us {lab}'] = type_row([o['us'] for o in O if o['label'] == lab])
+            types[f'opp of us {lab}'] = type_row([o['them'] for o in O if o['label'] == lab])
+        info = dict(map=name, games=n, spawnA=list(S0), sym=d['sym'], types=types,
                     median_round=int(st.median(g['rounds'] for g in G)), median_gems=int(st.median(g['gems'] for g in G)),
                     median_opp=int(st.median(g['opp'] for g in G)), deaths_per_game=round(sum(g['deaths'] for g in G) / n, 2),
                     deposits_per_game=round(len(deps) / n, 1), deposit_median=int(st.median(deps)) if deps else 0,
@@ -255,6 +300,13 @@ def main():
             out.append(f"  {o['label']:12} {o['id'][:8]} side {o['side']} {'WIN ' if o['won'] else 'LOSS'} vs {o['opp']}{' (%d)' % o['opp_rating'] if o['opp_rating'] else ''}: "
                        f"{u['gems']}-{o['them']['gems']} in {o['rounds']} rounds, first cap {u['first_cap']} (them {o['them']['first_cap']}), "
                        f"caps<600 {u['caps600']} (them {o['them']['caps600']}), deaths {u['deaths']} (them {o['them']['deaths']})")
+        out += ['', 'gems by group type (share of all gem captures; per game: gems and captures; median damage taken from camps '
+                    'and from champions)',
+                f"{'':30} " + ' '.join(f'{k:>16}' for k in TYPES) + f"{'camp dmg':>10}{'champ dmg':>10}"]
+        for label, r in types.items():
+            out.append(f'{label[:24] + " (" + str(r["n"]) + ")":30} ' +
+                       ' '.join(f"{100 * r['share'][k]:4.0f}% {r['gems_per_game'][k]:5.0f}/{r['caps_per_game'][k]:4.1f}" for k in TYPES) +
+                       f"{r['mdmg']:>10}{r['cdmg']:>10}")
         out += ['',
                'group  center     kinds        gems  side   share  caps/game  first  gems/cap']
         for r in rows[:14]:
@@ -286,6 +338,15 @@ def main():
             lines.append(f"{name if i == 0 else '':22} {info['games'] if i == 0 else '':>5}  {who:24} {n:>3} {str(r['first_cap']):>5} "
                          f"{r['caps600']:>7} {r['gems600']:>7} {r['caps']:>5} {r['deaths']:>6} {r['deposits']:>5} {r['dep_median']:>6} {r['gems']:>5}")
     open(Path(a.out) / 'OVERVIEW.txt', 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
+    # One line per map and side: share of the gems from elk groups (and the other types), camp damage taken.
+    lines = ['# Gems by group type per map: experts (winners >= %.0f), their opponents, us and our opponents per label.' % a.min_winner_rating,
+             '# Shares of all captured gems; damage = median per game, summed over the side\'s champions.', '',
+             f"{'map':22} {'who':30} {'n':>3} " + ' '.join(f'{k:>9}' for k in TYPES) + f"{'gems/g':>8}{'camp dmg':>9}{'champ dmg':>10}"]
+    for name, info in sorted(report.items()):
+        for i, (who, r) in enumerate(info['types'].items()):
+            lines.append(f"{name if i == 0 else '':22} {who[:30]:30} {r['n']:>3} " + ' '.join(f"{100 * r['share'][k]:8.0f}%" for k in TYPES) +
+                         f"{sum(r['gems_per_game'].values()):8.0f}{r['mdmg']:9}{r['cdmg']:10}")
+    open(Path(a.out) / 'TYPES.txt', 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
     # Every game, for imitators and calibration: captures (round, group in the A frame, gems), deposits (round, gems).
     import gzip
     with gzip.open(Path(a.out) / 'games.json.gz', 'wt', encoding='utf-8') as fh:
