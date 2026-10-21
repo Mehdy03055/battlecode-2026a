@@ -29,7 +29,8 @@ Tenu par Claude pour Dorian et l'équipe. Les entrées sont datées (heure de Pa
 - 21/10 23h55 : **v65 (`tune-recall`) active depuis 23h41.** Jeu 2 en non classé (E29) : **neutre contre v62** (35 paires, 16 meilleures / 19 pires, p ≈ 0,37 ; victoires 9 → 8), **nettement meilleur que v63** (`tune-gems`, 27 / 12, p ≈ 0,01) ; 01fracture 5 / 2, **00elkring 1 / 6**, 00corners toujours 0 victoire. Règle de E28 : **on garde v65** et on ajuste carte par carte. Quota non classé : 50 groupes par jour (remise à zéro à 23h50) ; jeux ciblés par carte ajoutés au plan ; chaque livraison vient avec `cambc bundle` et une note d'une ligne en anglais. Lecture du classé de la nuit prête (`ranked_window.py`, écart-type regroupé par équipe).
 - 22/10 00h30 : **jeu 1 avec v65** : 21 meilleures / 14 pires contre v62 ; jeux 1 et 2 réunis : 70 paires, 37 / 33, victoires 21 → 21 ; 01big_world 6 / 1, **00elkring et 00rows 1 / 6**. Défaut de v65 trouvé : `refresh()` ne marque pas éveillé un camp qu'on vient de frapper, alors que le repli de v65 repose sur cet état (E30). **Livraison `tune-recall-c`** (`3c3f683`) : correction + fiches 00packs (anneau sur les amas du centre), 00collision (élans d'abord ; recule en local, 694 contre 766 gemmes) et 00contest (plus d'amas d'or en boucle) ; `tune-recall-b` (comportement de v62 sur 00rows et 00elkring) en réserve. Proposition monolithe pour 00contest dans E30, non codée. Quota non classé : fenêtre glissante de 24 heures.
 - 22/10 00h45 : **`tune-recall-c` sans la fiche 00collision** (`e3598e2`, ZIP `tune-recall-c-e3598e2.zip` ; l'ancien ZIP ne doit pas être soumis). Diagnostic de la session de bureau (E31) : les camps ne sont plus le problème ; **on perd les combats contre les champions** (00elkring 9 morts par partie contre 3,6 pour procless, 00corners 13,5-16,1 contre 3,8). Dans le code, au contact, `fightBack` ne fuit que sous un produit PV × puissance de 0,6 × bonus de posture, soit vers 0,44 : le bot reste dans des combats perdus. Proposition de décrochage (rapports séparés à 5 cases, ennemis gardés en mémoire 3 rounds, sortie anticipée par les PV) dans E31, non codée.
-- **Prochaine étape** : Dorian soumet `tune-recall-c` (`e3598e2`), joue le jeu 3 et le jeu ciblé 00rows / 00elkring contre v65 ; choix des seuils du décrochage (a) et de la fiche 00elkring (b).
+- 22/10 00h55 : **`tune-fight` codé (décrochage demandé), pire en local** (E32) : contre v62, morts face aux champions 14,6 → 16,8 par partie, kills 11,2 → 8,2, victoires 35 → 24 sur 74 ; 55 % de ses morts arrivent dans les 8 rounds qui suivent un décrochage (le poursuivant frappe celui qui part). Les deux moitiés (décrochage seul, engagement seul) dégradent chacune. **Non livré** ; ZIP prêt si Dorian veut le serveur malgré tout. Pistes : décrocher avant le contact seulement, retirer le bonus de posture au contact, garder le soutien de v62.
+- **Prochaine étape** : Dorian soumet `tune-recall-c` (`e3598e2`), joue le jeu 3 et le jeu ciblé 00rows / 00elkring contre v65 ; décision sur `tune-fight` et ses pistes (E32) ; fiche de dépôt 00elkring (b) après.
 
 ## 1. Les patchs 1.0.0 à 1.0.2 et ce qu'ils changent
 
@@ -369,6 +370,7 @@ Chaque livraison : `cambc bundle BOT --output work/submit/BOT.zip` et une note d
 | 21/10 23h41 | **v65 = `tune-recall`** (`36fcf02`, `tune-recall.zip`) | E28 : v62 + `is_awake` + repli puis rappel + seuil calculé + élans par vagues ; **changement global** | 95 % des rappels aboutissent, morts face aux camps 2,9 contre 5,7, gemmes 862 contre 892 | **jeu 2 : neutre contre v62** (16 / 19, victoires 9 → 8), meilleur que v63 (27 / 12) ; jeu 1 : 21 / 14 ; jeux 1 et 2 : 37 / 33, victoires 21 → 21 | **active** ; gardée (règle E28) ; retour : `cambc submit tune-cand1` |
 | 22/10 00h30 | **`tune-recall-c`** (`3c3f683`, `tune-recall-c.zip`) | E30 : v65 + `refresh()` marque éveillé un camp frappé + fiches 00packs, 00collision, 00contest | 34 autres cartes identiques à la version sans fiches ; 00packs 27 captures du centre contre 20 ; 00collision 694 contre 766 gemmes ; 00contest 300 contre 0 | jeu 3 + jeu ciblé 00rows / 00elkring, contre v65 | note : `tune-recall-c 3c3f683: v65 + camps marked awake after our own hits (refresh), centre-cluster ring on 00packs, elk-first ring on 00collision, no gold loop on 00contest.` |
 | 22/10 00h45 | **`tune-recall-c`** (`e3598e2`, `tune-recall-c-e3598e2.zip`) | E31 : comme E30 sans la fiche 00collision (fiche de v65) | 00collision identique à v65 + correction, 36 autres cartes identiques à E30 | jeu 3 + jeu ciblé 00rows / 00elkring, contre v65 | note : `tune-recall-c e3598e2: v65 + camps marked awake after our own hits (refresh), centre-cluster ring on 00packs, no gold loop on 00contest.` |
+| 22/10 00h55 | `tune-fight` (`2c0304e`, `tune-fight-2c0304e.zip`) | E32 : `tune-recall-c` + décrochage 1,0 / 0,9, engagement 1,3 / 1,15, sortie sur deux tours de dégâts ; **changement global** | **pire** : morts face aux champions 16,8 contre 14,6, kills 8,2 contre 11,2, victoires 24 contre 35 sur 74 | – | **non livré** (proposition : ne pas le tester tel quel) |
 
 ### E11 · 25 autres cartes · le draft vvm ailleurs (21/10 12h45)
 - Hypothèse : si le noyau Vesper Vale + Vendetta l'emporte sur nos cartes faibles, il l'emporte peut-être ailleurs.
@@ -906,3 +908,39 @@ cambc bundle tune-recall-c --output work/submit/tune-recall-c-e3598e2.zip
   - À demander à la session de bureau pour régler 2 et 5 : les rapports PV et puissance **8 et 4 rounds avant** nos morts, et dans les combats que nous gagnons, pour placer le seuil là où il sépare les deux (les rapports à la mort disent où il est trop tard, pas où il fallait partir).
 - **00elkring, fiche (b)** : « 20 gemmes ou plus et un ennemi vu récemment → déposer avant de reprendre le combat » : **réalisable tel quel** (`gem_count()`, `sightings` sur 30 rounds, `deposit()`) ; je proposerais « vu dans les 15 derniers rounds à 10 cases ou moins », et de ne pas l'appliquer si l'autel est derrière l'ennemi (le chemin de dépôt passerait par lui) : le bot connaît la distance à l'autel et la position de l'ennemi vu.
 - Rien n'est codé pour (a) et (b).
+
+### E32 · `tune-fight` (décrochage) codé : **pire en local**, non livré (22/10 00h55)
+- **Rapports de la session de bureau** (replays décodés, 5 cases autour du champion, information complète ; v62 / v65 jeu 2, procless, Fish ; 00elkring et 00corners), médianes (quartiles) :
+  - 8 rounds avant nos morts face aux champions : PV 0,83 / 0,76 (v62 / v65 ; 0,43-1,46), puissance 0,94 / 0,81 (0,59-1,31) ; 4 rounds avant : PV 0,62-0,64, puissance 0,77-0,83 ; à la mort : PV 0,45, puissance 0,72 ;
+  - 8 rounds avant nos kills sans perte dans les 8 rounds : PV 2,4 / 2,1 (1,37-4,1), puissance 1,7 (1,15-2,6) ; procless et Fish : PV 2,25 (1,26-3,84), puissance 1,83 (1,1-2,93) ;
+  - un quart de nos morts partait au-dessus de 1,3 en PV (combats favorables qui tournent).
+- **`tune-fight`** (commit `2c0304e`) = `tune-recall-c` (`e3598e2`) + un seul changement global, comme demandé :
+  1. bilan local à 5 cases des deux côtés, puissance = Force + Focus ; ennemis vus dans les 3 derniers rounds gardés en mémoire (position, PV, puissance) ;
+  2. décrochage sous 1,0 en PV ou 0,9 en puissance, sans bonus de posture, dans `fightBack` (au contact) comme dans `fightEnemies` ; recul vers les alliés (`fallBack`) ; le rappel reste soumis à la règle existante (aucun ennemi à 7 cases ni vu à 8 cases dans les 4 derniers rounds), plus stricte que « hors de vue ou à plus de 6 cases » ;
+  3. on reste si un ennemi meurt ce tour-ci (attaque de base + meilleur sort prêt, `damage_amount(cible)`) ;
+  4. engagement à 1,3 en PV et 1,15 en puissance, y compris « tuable », « soutien » (bilan autour de l'allié au contact) et l'approche dans `fightBack` ;
+  5. sortie anticipée quand deux tours des dégâts des ennemis qui nous ont à portée (2 × Force + 1,5 × Focus chacun) couvrent nos PV ;
+  6. trace `B round rang rapportPV rapportPuissance ennemis_vus ennemis_en_mémoire dégâts_2_tours PV`.
+- **Vérification locale** (74 parties contre v62, 37 cartes × 2 côtés ; plus 12 parties sur 00elkring et 00corners contre v62, `wolves-v68` et `tune-imit-str`) :
+
+| Bot (74 parties contre v62) | Victoires | Morts face aux champions / partie | Kills / partie | Gemmes perdues / partie | Combats quittés / partie | Erreurs |
+|---|---|---|---|---|---|---|
+| v62 | 37 | 14,4 | 11,2 | 178 | – | 26 |
+| `tune-recall-c` | 35 | **14,6** | **11,2** | 105 | – | 25 |
+| **`tune-fight`** (demandé) | **24** | **16,8** | **8,2** | 116 | 84 | 100 |
+| variante b : au contact, partir seulement sous 0,7 / 0,8 ou si deux tours tuent | 31 | 17,4 | 8,2 | 91 | 79 | 23 |
+| ablation c : décrochage seul (engagement et soutien de v62) | 31 | 15,3 | 8,8 | 89 | 80 | 13 |
+| ablation d : engagement seul (sortie de v62) | 34 | 16,6 | 8,6 | 88 | – | 44 |
+
+  - Sur 00elkring et 00corners (4 parties contre v62) : `tune-recall-c` 7,5 morts face aux champions par partie et 12,2 kills ; `tune-fight` 13,8 et 6,0. Sur les 12 parties contre trois adversaires : 7,8 → 6,7 morts, mais 7,7 → 4,9 kills et 877 → 806 gemmes.
+  - **55 % des morts face aux champions de `tune-fight` (678 sur 1 242) arrivent dans les 8 rounds qui suivent une décision de décrocher** : à vitesse égale, le poursuivant frappe celui qui part (ce que disait déjà le commentaire de v62). Le bot écrit en moyenne 377 lignes `B` par partie (84 épisodes) : 1,0 en PV déclenche très souvent, vu par le bot. Déclencheurs (lignes) : PV < 1,0 dans 83 %, puissance < 0,9 dans 69 %, deux tours de dégâts ≥ PV dans 7 %.
+  - Les deux moitiés du changement dégradent chacune morts et kills ; le soutien à 1,3 / 1,15 laisse l'allié au contact seul (kills 11,2 → 8,6 avec l'engagement seul).
+  - Erreurs : surtout la classe connue « assist, engine error 5 » (77 sur 00fragment dans une seule série ; elle varie de 13 à 100 d'une série à l'autre) ; une classe « engine error 97 : unit is not in vision » (observe, farm, refresh : 8 en tout) apparaît, à surveiller.
+  - Réserve : le champ local est v62, qui ne décroche jamais ; contre lui, partir à rapport égal donne surtout des coups gratuits. Le serveur peut différer, mais la mesure visée (morts face aux champions) recule en local sur les deux champs.
+- **Décision proposée** : **ne pas tester `tune-fight` tel quel** aux jeux 1 et 2. ZIP prêt si Dorian veut quand même le serveur : `work/submit/tune-fight-2c0304e.zip` (`cambc bundle tune-fight --output work/submit/tune-fight-2c0304e.zip`), note : `tune-fight 2c0304e: tune-recall-c + disengage below 1.0 health / 0.9 power ratio at 5 tiles, engage at 1.3 / 1.15, early exit on two turns of incoming damage (worse locally).`
+- **Pistes** (à décider avec Dorian, non codées) :
+  1. ne décrocher qu'**avant le contact** (ennemi à 3-5 cases, pas encore à portée + 1), là où partir ne coûte rien, et **ne plus engager** sous les seuils ; au contact, garder la règle de v62 mais **sans le bonus de posture** (sortie à 0,6 au lieu de 0,44) ;
+  2. garder le soutien de v62 (0,7) : l'abandon de l'allié coûte plus cher que le combat ;
+  3. la sortie anticipée « deux tours de dégâts » seule (elle vise le quart de morts parties au-dessus de 1,3) : 7 % des déclenchements, à mesurer isolément ;
+  4. demander aux replays décodés **ce que fait procless quand le rapport baisse** : recule-t-il au contact, ou avant ? Combien de ses décrochages finissent en mort ?
+- Temps local : environ 12 minutes (6 séries de 74 parties, 4 séries de 12).
