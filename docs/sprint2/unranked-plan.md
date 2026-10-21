@@ -1,8 +1,8 @@
 # Plan des groupes non classés (Sprint 2)
 
-Préparé le 21/10 à 11h20 (heure de Paris) dans la session cloud ; mis à jour le 21/10 à 23h55 (quota, jeux ciblés, notes de soumission). Protocole : `docs/sprint2/JOURNAL.md`, partie 4.
+Préparé le 21/10 à 11h20 (heure de Paris) dans la session cloud ; mis à jour le 21/10 à 23h55 (quota, jeux ciblés, notes de soumission) et le 22/10 à 00h30 (quota glissant, jeu 3). Protocole : `docs/sprint2/JOURNAL.md`, partie 4.
 
-**Quota : 50 groupes par jour, remis à zéro à 23h50 (heure de Paris).** Un passage complet (jeux 1 et 2) prend 16 groupes ; un jeu ciblé 5 à 8. Budget type d'une journée : jeux 1 et 2 pour un candidat (16) + deux ou trois jeux ciblés (15 à 24) + une réserve de 10.
+**Quota : 50 groupes sur une fenêtre glissante de 24 heures** (chaque groupe est rendu 24 heures après sa création ; corrigé le 22/10 à 00h30). Un passage complet (jeux 1 et 2) prend 16 groupes ; un jeu ciblé 5 à 8. Budget type d'une journée : jeux 1 et 2 pour un candidat (16) + deux ou trois jeux ciblés (15 à 24) + une réserve de 10.
 
 ## Les 8 adversaires
 
@@ -45,6 +45,10 @@ Vérifier d'abord le nom des cartes avec `cambc maps list` (le catalogue de l'AP
 ## Lire les résultats
 
 API publique : `/api/v1/match-groups?scope=all&team=0de32b86-5bad-4f5a-be64-a729408f1f35`, puis `/match-groups/<id>`. Pour chaque groupe : la `version` de l'adversaire (écarter la paire si elle a changé entre la référence et le candidat), le résultat et le score de chaque partie. Comparaison partie par partie (même adversaire, même carte, même côté) : test des signes sur les parties qui changent, et écart de gemmes.
+
+## Jeu 3 (fiches à cycle, 22/10)
+
+- Jeu 3 : `00packs,00collision,00contest,00swirl,00monolith`, mêmes équipes et mêmes côtés que les jeux 1 et 2 (équipes impaires `a,b,a,b,a`, paires `b,a,b,a,b`) ; référence jouée avec v65, puis le candidat (`tune-recall-c`).
 
 ## Jeux ciblés par carte (changement limité à une ou deux cartes)
 
