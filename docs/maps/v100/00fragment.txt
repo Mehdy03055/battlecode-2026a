@@ -1,0 +1,55 @@
+MAP 30x30 sym=2 teamsize=3
+group 0 gems=26 gold=150 respawn=60 : W(12,15) K(12,16) G(11,16) g(13,15)
+group 1 gems=26 gold=150 respawn=60 : W(17,14) K(17,13) G(18,13) g(16,14)
+group 2 gems=4 gold=60 respawn=50 : W(2,5) g(1,5)
+group 3 gems=4 gold=60 respawn=50 : W(27,24) g(28,24)
+group 4 gems=4 gold=60 respawn=50 : W(2,11) g(1,11)
+group 5 gems=4 gold=60 respawn=50 : W(27,18) g(28,18)
+..oooooooooooooooooooooooooooo
+......oooooooooooooooooooooooo
+.............ooooooooooooooooo
+................oooooooooooooo
+.................ooooooooooooo
+.gW...........A..ooooooooooooo
+.................ooooooooooooo
+.................oooooooo##.oo
+............."""oooooooo##....
+............."""oooooooo#.EEE.
+.................oooooo##.EEE.
+.gW................oooo#..EEE.
+....................oo##......
+.......""........KG..##.......
+......."".......gW..."".......
+.......""...Wg......."".......
+.......##..GK........"".......
+......##oo....................
+.SSS..#oooo................Wg.
+.SSS.##oooooo.................
+.SSS.#oooooooo""".............
+....##oooooooo""".............
+oo.##oooooooo.................
+ooooooooooooo.................
+ooooooooooooo..A...........Wg.
+ooooooooooooo.................
+oooooooooooooo................
+ooooooooooooooooo.............
+oooooooooooooooooooooooo......
+oooooooooooooooooooooooooooo..
+CAMP W kind=0 health=1350.000000 strength=20.000000 range=3 vision=8.000000
+CAMP K kind=1 health=2400.000000 strength=60.000000 range=4 vision=8.000000
+CAMP G kind=2 health=120.000000 strength=0.000000 range=3 vision=8.000000
+CAMP g kind=3 health=120.000000 strength=0.000000 range=3 vision=8.000000
+SETTINGS kill_gold=100 assist_gold=0 passive_gold=0 ward_cooldown=10 altar_lock_hits=5 winning_gems=1000 max_rounds=2000 respawn_time=60 capture_time=5
+CHAMP ryth health=1200+100 strength=45+5 focus=100+10 range=1 campmult=1 | modifier=1 range=4 radius=1
+CHAMP vesper_vale health=1000+100 strength=55+5 focus=100+10 range=3 campmult=1 | modifier=0 range=2 radius=0
+CHAMP vendetta health=1000+100 strength=70+6 focus=100+10 range=1 campmult=1 | modifier=0 range=2 radius=0
+CHAMP cassi health=600+65 strength=30+3 focus=70+13 range=3 campmult=1 | modifier=2 range=4 | modifier=0 range=4
+CHAMP issac health=900+80 strength=40+3 focus=100+10 range=1 campmult=1 | modifier=0 range=2 radius=0
+CHAMP stellar health=650+65 strength=30+3.5 focus=70+7 range=3 campmult=1 | modifier=2 range=4 | modifier=1.4 range=4 radius=1
+CHAMP prism health=700+60 strength=35+2.5 focus=80+8 range=3 campmult=1 | modifier=1.5 range=4 | modifier=1 range=4 radius=1
+CHAMP marcella health=1200+100 strength=45+5 focus=60+15 range=1 campmult=1 | modifier=2 range=4
+CHAMP willow health=700+50 strength=55+3 focus=120+5 range=3 campmult=1 | modifier=3 range=4
+CHAMP ren health=900+100 strength=35+5 focus=100+9 range=1 campmult=1 | modifier=0.75 range=4 | modifier=0 range=2 radius=0
+CHAMP varg health=1000+100 strength=40+5 focus=100+10 range=1 campmult=1 | modifier=2.5 range=4
+CHAMP tavi health=900+75 strength=45+5 focus=110+10 range=3 campmult=1 | modifier=1.4 range=4
+CHAMP heart_of_ruin health=1000+100 strength=30+3.5 focus=100+12 range=1 campmult=1 | modifier=1.5 range=4 | modifier=1.5 range=2 radius=1

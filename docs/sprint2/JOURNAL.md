@@ -1,0 +1,158 @@
+# Journal d'optimisation, Sprint 2 (21 au 24/10/2026)
+
+Tenu par Claude pour Dorian et l'équipe. Les entrées sont datées (heure de Paris). Le résumé de la partie 0 est tenu à jour ; le détail des essais est dans la partie 5, une entrée par essai.
+
+Échéance : **verrouillage du Sprint 2 le samedi 24/10 à 23h59 BST** (00h59 heure de Paris).
+
+## 0. Où on en est
+
+- 21/10 09h16 : demande de Dorian. Lire les patchs, étudier la méta, puis optimiser nos 10 cartes les plus faibles, en local et en non classé contre de vrais bots.
+- Bot en ligne : v60 (commit `53792dc`, identique à `bots/tune-ref`), active sur le serveur. Elo 1 594, 237e (+94 sur 7 jours).
+- 21/10 10h15 : parties 1 à 3 faites (patchs, méta, 10 cartes faibles) par la session de bureau. La suite (parties 4 à 6 : banc d'essai, idées, tests locaux et non classés) part dans une session Claude Code cloud, sur la branche `claude/sprint2-cloud`, avec `docs/sprint2/REPRISE.md` comme consigne. **Le journal vivant est `docs/sprint2/JOURNAL.md` sur cette branche.**
+
+## 1. Les patchs 1.0.0 à 1.0.2 et ce qu'ils changent
+
+Sources : pages *Patch notes* du site (1.0.0 « Week 2 » et 1.0.1 publiées le 20/10, 1.0.2 le 21/10 à 03h32, heure de Paris).
+
+### Ce qui a changé
+
+**1.0.0 (20/10)** : l'équilibrage analysé dans `claude/balance-change-20-10.md` (gemmes divisées par environ 3, or par 2, kill à 100 or, élan à portée 4, monolithe à portée 5, golem, wards rechargées en 10 rounds, Altar Lock à 5 coups), plus trois points absents de la liste reçue le 19/10 :
+- **amas de gemmes et amas d'or : 500 → 120 PV.** Les concepteurs annoncent qu'ils régleront la valeur des groupes en ajoutant des amas, qui se nettoient presque sans effort ;
+- **un 12e champion, Heart of Ruin** : mêlée, 1 000 PV ; S1 bouclier de 1,5 × Focus pendant 5 tours ; S2 dash de 2 cases qui inflige des dégâts et étourdit tout ce qui est à 1 case de l'arrivée ; passif : jusqu'à +50 % de dégâts selon les PV perdus ;
+- **SDK** : nouvelles valeurs d'enum (golem, Heart of Ruin) et nouvelle structure `ability_dash`. Notre v60 compile toujours sur le serveur (elle est « Active »), et elle compile aussi avec le SDK 3.0.4 en local.
+
+**1.0.1 (20/10, 21h)** : nerf d'urgence de Heart of Ruin, « près de 100 % d'utilisation en haut du classement » (Force par shard 5 → 4, Focus par shard 15 → 12). Un bot qui ne compile plus a 24 h de grâce, puis perd ses parties classées.
+
+**1.0.2 (21/10, 03h32)** :
+- **Stellar** : PV 750 → 650 (65 par shard au lieu de 75), Focus 85 → 70 (7 par shard au lieu de 9). Depuis le 19/10, son Focus est passé de 100 à 70 (−30 %) ;
+- **Ren** : dégâts de l'étourdissement 1,25 → 0,75 × Focus ;
+- **Heart of Ruin** : Force 40 → 30 (3,5 par shard), dégâts du dash 1,75 → 1,5 × Focus ;
+- PV en hausse pour les champions de Force : Vesper Vale 1 000 PV et 55 de Force, Vendetta 1 000 PV, Tavi 900 PV et 110 de Focus ;
+- **Prism** : 1,5 de Focus par gemme portée.
+
+### Les champions après 1.0.2
+
+DPS sur camp à base égale (Force + sorts / 8 + Force / 8 avec un reset d'attaque), avant objets :
+
+| Champion | 19/10 | 21/10 | Écart | Remarque |
+|---|---|---|---|---|
+| Stellar | 77,5 | 59,8 | **−23 %** | 650 PV, le plus fragile avec Cassi |
+| Ren | 55,6 | 44,4 | **−20 %** | étourdissement à 75 dégâts |
+| Varg (camps groupés) | 112 | 90 | −20 % | |
+| Ryth | 69 | 63 | −8 % | |
+| C&I | 92,5 | 92,5 | = | gagnent moins par shard (Issac −37 %) |
+| Tavi | 67 | 70 | +4 % | 900 PV, étourdissement à 154 |
+| Marcella | 63 | 66 | +4 % | 1 200 PV, 2 or par gemme tributée |
+| Vesper Vale | 51 | 62 | **+22 %** | 1 000 PV, tir à 3 cases, +33 % d'or |
+| Willow | 51 | 62 | **+22 %** | soin de 360 tous les 8 tours |
+| Vendetta | 79 | 79 | = | 1 000 PV, 6 de Force par shard |
+| Prism | 60 | 60 + 0,47 par gemme | | 40 gemmes portées : 79 |
+| Heart of Ruin | – | 49 + passif | | jusqu'à +50 % blessé, dash qui étourdit en zone |
+
+### Ce que ça implique
+
+1. **Notre draft repose sur les deux champions les plus nerfés.** Stellar est dans tous nos drafts et Ren dans la plupart. Les lanceurs de sorts perdent leur avance ; les champions de Force (Vesper Vale, Vendetta, Tavi) et le soin de Willow remontent. Il faut réévaluer le draft carte par carte, avec les parties d'après 1.0.2.
+2. **Heart of Ruin domine la méta depuis le 20/10.** Notre bot ne sait pas le jouer : il ne lit pas `ability_dash` comme un sort de dégâts, et son repli à 55 % de vie va à l'encontre du passif. À tester, mais seulement si les données le montrent encore dominant après 1.0.2.
+3. **Les amas à 120 PV** rendent les groupes riches en amas très rentables : peu de dégâts à faire, peu de risque. Les nouvelles cartes (`01*`) en contiennent sans doute beaucoup.
+4. **Les combats rapportent** (100 or le kill) et les champions de Force tiennent mieux ; nous mourons déjà 1,5 à 3 fois plus que le haut du classement.
+5. **Le pool compte maintenant 35 cartes** : les 20 anciennes (`00*`, y compris rushbait-v2, swirl, stampede, rows, packs, pilgrimage, plus quadrants, reverse_spiral et split) et 15 nouvelles (`01*`). Les échantillons par carte sont donc deux fois plus petits qu'au Sprint 1.
+
+## 2. La méta (21/10, 10h)
+
+### Données
+
+- Export du 21/10 à 09h50 (heure de Paris), par le navigateur connecté, via l'API publique. Tous les groupes classés terminés depuis le 20/10 à 04h00 (59 499 groupes, 698 équipes). Le détail des 5 parties est récupéré pour les 36 801 groupes où les deux équipes ont au moins 1 450 de rating, plus tous les nôtres : **183 975 parties**. Fichier `work/sprint2/catalog-2026-10-21.json` (33 Mo, pas dans Git), rapport `scripts/sprint2/catalog_report.py`, sorties copiées dans `docs/sprint2/data/`.
+- Parties par patch : 0.0.3 jusqu'au 20/10 à 04h50 (6 740), **1.0.0** du 20/10 05h00 à 20h20 (95 190), **1.0.1** jusqu'au 21/10 07h10 (66 950), **1.0.2** depuis le 21/10 07h20 (15 095 au moment de l'export, 2 h 20 de jeu).
+- « vs attendu » : victoires moins victoires prévues par les deux ratings, pour 100 parties. C'est le chiffre à juger, pas le taux de victoire brut.
+
+### Ce que jouent les équipes fortes depuis 1.0.2
+
+| Champion | Rating ≥ 1 700 : présence, vs attendu | Rating ≥ 1 900 : présence, vs attendu |
+|---|---|---|
+| Heart of Ruin | 61 %, −2 | **91 %**, −0 |
+| Stellar | 69 %, −3 | 66 %, −5 |
+| Ren | 66 %, −2 | 66 %, −3 |
+| Ryth | 63 %, −0 | 66 %, −1 |
+| Varg | 48 %, −1 | 29 %, −1 |
+| C&I | 35 %, +0 | 20 %, −1 |
+| Marcella | 27 %, +3 | 43 %, +5 |
+| **Vesper Vale** | 23 %, **+7** | 23 %, **+15** |
+| **Vendetta** | 19 %, **+9** | 18 %, **+11** |
+| Tavi | 17 %, +3 | 11 %, +3 |
+| Willow | 9 %, +4 | 7 %, +8 |
+| Prism | 7 %, +2 | 3 %, −3 |
+
+(8 570 drafts à 1 700 ou plus, 1 640 à 1 900 ou plus. Écart-type d'environ ±1,5 point pour un champion présent dans 20 % des drafts.)
+
+- **C&I s'effondre** : 90 % des drafts au Sprint 1, 35 % maintenant (20 % en haut). **Heart of Ruin est partout en haut** malgré deux nerfs.
+- **Vesper Vale et Vendetta gagnent plus que prévu** sur presque toutes les cartes (+7 et +9 à 1 700 ou plus ; +15 et +11 à 1 900 ou plus). Ce sont les buffs de PV de 1.0.2.
+- Stellar et Ren restent très joués, mais sous l'attendu.
+- **Notre draft habituel (C&I, Varg, Stellar, Tavi, Ren) est en décalage** : C&I et Varg reculent, nous n'avons ni Heart of Ruin, ni Vesper, ni Vendetta, ni Marcella.
+
+## 3. Nos 10 cartes les plus faibles
+
+Nos parties classées depuis 1.0.0 (v60 partout), cartes classées par vs attendu. Sur l'ensemble : **880 parties, 438 victoires pour 439,6 attendues (−0,2 ± 1,7)**. Le bot est à son niveau en moyenne, mais certaines cartes nous coûtent cher. Détail par patch dans `docs/sprint2/data/ours.txt`.
+
+| # | Carte | Parties | vs attendu | Écart de gemmes médian | Ce que jouent les forts (1.0.2) |
+|---|---|---|---|---|---|
+| 1 | 00rushbait_v2 | 10 | **−50** ± 16 | −688 | Vendetta +19, Vesper +13, Marcella +8 ; `rushbait.h` vise les loups (4 gemmes) |
+| 2 | 00rows | 10 | **−40** ± 16 | −714 | C&I, Stellar, Ren, Varg +36 ; script expert de l'ancienne économie |
+| 3 | 01gold_rush | 32 | **−31** ± 9 | −337 | 63 % des parties au round 2000 ; Vesper, Marcella, HoR +41 ; Vendetta +29 |
+| 4 | 01corridors | 35 | **−21** ± 8 | −466 | 44 % au round 2000 ; Ren, Ryth, Varg ; Prism +10 |
+| 5 | 01big_world | 54 | **−18** ± 7 | −236 | Ryth, Ren, Varg, HoR ; Vendetta +4, Vesper +3 |
+| 6 | 00ambush | 36 | **−17** ± 8 | −133 | Ryth, Varg +5 ; Vesper +12 ; Vendetta +6 |
+| 7 | 00corners | 38 | **−16** ± 8 | −472 | Tavi +13, Vesper +11, Marcella +7 |
+| 8 | 00elkring | 34 | **−15** ± 9 | −292 | Vendetta +25, Prism +22, Vesper +10 |
+| 9 | 01shortcut | 13 | **−12** ± 14 | −175 | 52 % au round 2000 ; Willow +24, Vesper +16, Vendetta +13 ; C&I −12 |
+| 10 | 01fracture | 28 | **−11** ± 9 | −160 | Vendetta +12, Willow +12, Tavi +6 |
+
+Suivantes : 00packs (−10, n = 10), 01broken_curve (−9, n = 37). Nos meilleures cartes : 00swirl (+34), 00eight (+34), 00pilgrimage (+33), 00expanse (+23), 00fragment (+18), 00interlock (+16), 01elk_arena (+15), 00contest (+15).
+
+Gauntlet local de référence (`tune-ref` contre `wolves-v68` et `hard-model-economic`, 35 cartes, 1 paire, moteur 1.0.2, cloud) : 102 victoires sur 140. Faibles aussi en local : 00rows (1/4), 01corridors (1/4), 00rushbait_v2 (2/4). Attention : `wolves-v68` joue exactement comme `tune-ref` sur certaines cartes (scores miroirs), et ces adversaires sont bien plus faibles que le ladder. Le champ local est à renforcer (partie 4).
+
+## 4. Banc d'essai
+
+### Dans le cloud
+
+- `bash scripts/cloud/setup.sh` : installe `cambc` 3.0.4 (moteur 1.0.2, le même que le serveur), télécharge sa chaîne de compilation avec curl, rafraîchit le SDK (3.0.4) et copie les 35 cartes du pool du 21/10 (`maps/pool-2026-10-21/`) dans `work/pool/`. Une partie dure 3 à 7 s sur 2 cœurs (environ 500 parties par heure).
+- Pourquoi curl : le client HTTPS de `cambc` refuse le certificat du proxy de la session (`invalid peer certificate: UnknownIssuer`). Pour la même raison, `cambc login`, `maps pull`, `submit` et `match-groups` risquent d'échouer dans le cloud. Python, lui, passe (il utilise le magasin de certificats du système).
+- Bots : `bots/tune-ref` (la v60 du serveur, référence de toute comparaison), `bots/tune-balance` (corrections mécaniques du patch, non validées sous 1.0.2), `bots/tune-mapdump` (extraction des cartes, avec golems et réglages du moteur).
+
+### Mesure
+
+- **Le moteur est déterministe** : mêmes bots, même carte, même côté donnent la même partie. On compare une variante à `tune-ref` partie par partie (même adversaire, même carte, même côté), avec une paire par adversaire et par carte.
+- Mesures : victoire, et surtout l'écart de gemmes en fin de partie, bien plus sensible ; test des signes sur les parties qui changent.
+- Le champ local (`wolves-v68`, `wolves-v14`, `hard-model-*`) date de l'ancienne économie et ne joue ni Heart of Ruin, ni Vesper, ni Vendetta. À compléter par des copies de `tune-ref` qui draftent les compositions de la méta (« imitateurs »).
+
+### Non classé contre de vrais bots
+
+Un match non classé se joue avec la soumission **active**, qui joue aussi le classé. Règle décidée avec Dorian : on ne soumet une variante que si elle gagne en local, une à la fois, et on revient à la meilleure version sinon.
+
+Protocole :
+0. **Quota : 50 groupes non classés pour l'équipe** (compteur du site le 21/10 à 10h : 0 utilisé sur 50, date de remise à zéro non affichée). Budget : 16 groupes pour la référence, puis 16 par candidat, soit deux candidats au plus.
+1. **Référence d'abord** (v60 encore active) : 8 équipes fixes classées entre 1 500 et 1 900, et 2 jeux de 5 cartes (nos 10 cartes faibles), soit 16 groupes de 5 parties = 80 parties. Côtés imposés (`--sides`) : `a,b,a,b,a` pour une équipe sur deux et `b,a,b,a,b` pour les autres, pour que chaque carte soit jouée 4 fois de chaque côté.
+2. Soumettre le candidat, puis rejouer **exactement** les mêmes 16 groupes (mêmes équipes, mêmes cartes) = 80 parties appariées.
+3. Pourquoi 80 : en appariant, environ 30 % des parties changent de résultat, soit environ 24 parties discordantes. Si le candidat apporte +15 à +20 points, on attend environ 18 contre 6 : test des signes à p ≈ 0,01. Par carte (8 paires), on ne voit que les très gros écarts ; l'écart de gemmes sert alors de mesure continue.
+4. Les adversaires peuvent resoumettre entre les deux passes : vérifier leur `version` dans le détail des groupes, et écarter les paires où elle a changé.
+
+### Nos stratégies s'appliquent-elles encore après le renommage des cartes ? (vérifié le 21/10 à 10h30)
+
+Le bot ne lit pas le nom de la carte. Il la reconnaît à sa **largeur, sa hauteur et son nombre de groupes de camps** (et, pour les scripts experts, à une empreinte des positions des camps). Le renommage seul ne change donc rien. Mais **toutes les anciennes cartes ont été retouchées** avec le patch 1.0.0 : des amas ajoutés dans les groupes (8 à 48 camps de plus par carte), quelques loups déplacés, 00expanse passée de 3 à 5 champions, 00monolith passée de 22 à 20 groupes. Nouvelles extractions : `docs/maps/v100/<carte>.txt` (même format que `docs/maps/new/`, plus les stats des camps et les réglages du moteur).
+
+Test avec le code du serveur (`bots/tune-probe` = `tune-ref` + une ligne qui affiche, au draft, la fiche de tactiques choisie, le script reconnu et le draft obtenu), sur les 35 cartes :
+
+| Carte | Fiche de tactiques | Draft | Script expert | Verdict |
+|---|---|---|---|---|
+| 00ambush, 00collision, 00contest, 00corners, 00eight, 00elkring, 00lanes, 00packs, 00rushbait_v2, 00stampede, 00swirl | la bonne | le bon | – | **OK** |
+| 00expanse | expanse | général (C&I, Varg, Stellar, Tavi, Ren), 5 champions | **perdu** | à revoir |
+| 00interlock | interlock2 (40×40, 14 groupes, comme avant 1.0.0) | le bon | – | OK |
+| 00fragment, 00pilgrimage | aucune (comme avant) | le bon | – | OK |
+| 00rows | rows, et **le bot dense de `rows/`** (écrit pour l'ancienne course aux loups) | C&I, Varg, Stellar, Tavi | **perdu** | à revoir (−40 vs attendu) |
+| 00lanes | lanes | celui de `draft.cpp` (le script imposait Varg, C&I, Ryth, Stellar, Tavi) | **perdu** | à revoir |
+| **00monolith** | **aucune** (20 groupes au lieu de 22) | **général** (au lieu de Ren, Varg, Vendetta, Ryth, C&I) | **perdu** | **à corriger** |
+| 00quadrants, 00reverse_spiral, 00split et les 15 cartes `01` | aucune | général | – | normal : cartes inconnues du bot |
+
+- **Les boucles (`cycle`) retrouvent toutes leurs groupes** sur les 7 cartes qui en ont (ambush, collision, contest, elkring, packs, rushbait_v2, swirl) : mêmes groupes, centres à 1 case près au plus. Mais leur valeur a changé ; par exemple, les loups de rushbait_v2 rapportent 4 gemmes (11 pour g4), la meute g18 de swirl 23.
+- **Les 4 scripts experts (rows, expanse, lanes, monolith) ne s'appliquent plus nulle part** : leurs empreintes ne correspondent plus. Ces cartes jouent le bot adaptatif depuis le 20/10, avec un draft différent. C'est sans doute mieux que de rejouer des courses de l'ancienne économie, mais le draft n'a plus été choisi pour ces cartes.
+- **00rows** passe par le bot dense de `src/rows/`, qui prend la main dès que la carte fait 50×50 avec 9 groupes. C'est notre deuxième carte la plus faible : essayer en priorité de le désactiver.
+- Golems : seulement sur 00quadrants, 00reverse_spiral et 00split.
