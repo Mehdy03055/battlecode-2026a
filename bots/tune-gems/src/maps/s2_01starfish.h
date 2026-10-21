@@ -17,5 +17,5 @@ inline void fiche_m01starfish(Tactics& t) {
 // Draft: experts (5/16 games); empty = the current order.
 inline std::vector<cambc::champion_draft> draft_m01starfish() {
     using D = cambc::champion_draft;
-    return {D::ryth, D::marcella, D::vesper_vale, D::vendetta, D::ren, D::varg, D::willow, D::stellar, D::cassi_and_issac, D::tavi, D::prism};
+    return {D::ryth, D::marcella, D::vesper_vale, D::vendetta, D::ren, D::varg, D::stellar, D::willow, D::cassi_and_issac, D::prism, D::tavi};
 }

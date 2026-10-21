@@ -14,8 +14,8 @@ inline void fiche_m00gem_fields(Tactics& t) {
     t.depMidGems = 10;
 }
 
-// Draft: E21 (server >= 1500); empty = the current order.
+// Draft: Heart of Ruin first, then E21 (server >= 1500); empty = the current order.
 inline std::vector<cambc::champion_draft> draft_m00gem_fields() {
     using D = cambc::champion_draft;
-    return {D::ryth, D::cassi_and_issac, D::stellar, D::varg, D::tavi};
+    return {D::heart_of_ruin, D::ryth, D::cassi_and_issac, D::stellar, D::varg, D::tavi};
 }

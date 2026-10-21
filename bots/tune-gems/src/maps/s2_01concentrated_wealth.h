@@ -17,5 +17,5 @@ inline void fiche_m01concentrated_wealth(Tactics& t) {
 // Draft: experts, champions by pick count (16 games, no composition seen 3 times); empty = the current order.
 inline std::vector<cambc::champion_draft> draft_m01concentrated_wealth() {
     using D = cambc::champion_draft;
-    return {D::ryth, D::ren, D::marcella, D::varg, D::stellar, D::vesper_vale, D::vendetta, D::cassi_and_issac, D::prism, D::willow, D::tavi};
+    return {D::ryth, D::ren, D::marcella, D::stellar, D::varg, D::vesper_vale, D::vendetta, D::cassi_and_issac, D::prism, D::willow, D::tavi};
 }

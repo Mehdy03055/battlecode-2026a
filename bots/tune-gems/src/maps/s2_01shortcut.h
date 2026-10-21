@@ -14,8 +14,8 @@ inline void fiche_m01shortcut(Tactics& t) {
     t.depMidGems = 25;
 }
 
-// Draft: experts (9/50 games); empty = the current order.
+// Draft: Heart of Ruin first, then experts (9/50 games); empty = the current order.
 inline std::vector<cambc::champion_draft> draft_m01shortcut() {
     using D = cambc::champion_draft;
-    return {D::ryth, D::marcella, D::vesper_vale, D::vendetta, D::stellar, D::ren, D::varg, D::tavi, D::cassi_and_issac, D::willow, D::prism};
+    return {D::heart_of_ruin, D::ryth, D::marcella, D::vesper_vale, D::vendetta, D::stellar, D::ren, D::varg, D::cassi_and_issac, D::tavi, D::willow, D::prism};
 }

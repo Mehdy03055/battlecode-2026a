@@ -17,5 +17,5 @@ inline void fiche_m01gold_rush(Tactics& t) {
 // Draft: experts (12/50 games); empty = the current order.
 inline std::vector<cambc::champion_draft> draft_m01gold_rush() {
     using D = cambc::champion_draft;
-    return {D::vesper_vale, D::vendetta, D::marcella, D::ren, D::stellar, D::ryth, D::cassi_and_issac, D::varg, D::tavi};
+    return {D::vesper_vale, D::vendetta, D::marcella, D::ren, D::stellar, D::ryth, D::cassi_and_issac, D::tavi, D::varg};
 }

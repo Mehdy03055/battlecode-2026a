@@ -14,8 +14,8 @@ inline void fiche_m00reverse_spiral(Tactics& t) {
     t.depMidGems = 14;
 }
 
-// Draft: experts (5/16 games); empty = the current order.
+// Draft: Heart of Ruin first, then experts (5/16 games); empty = the current order.
 inline std::vector<cambc::champion_draft> draft_m00reverse_spiral() {
     using D = cambc::champion_draft;
-    return {D::marcella, D::vesper_vale, D::ryth, D::stellar, D::ren, D::vendetta, D::cassi_and_issac, D::tavi, D::varg, D::willow};
+    return {D::heart_of_ruin, D::marcella, D::vesper_vale, D::ryth, D::stellar, D::ren, D::cassi_and_issac, D::tavi, D::vendetta, D::varg, D::willow};
 }

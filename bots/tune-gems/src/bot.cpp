@@ -1,4 +1,5 @@
 #include <cstdio>
+#include <cstring>
 #include "bot.h"
 #include "params.h"
 #include <cmath>
@@ -36,6 +37,18 @@ float spellRange(const bc::ability& a) {
     }, *a.info());
 }
 
+// Dash payload (range, landing radius, damage modifier, stun turns), or null for other abilities.
+const bc::ability_dash* dashInfo(const bc::ability& a) {
+    if (!a.info()) return nullptr;
+    return std::get_if<bc::ability_dash>(&*a.info());
+}
+
+// A dash that hits or stuns on landing (Heart of Ruin), as opposed to a plain move (Ren): kept for fights and camps.
+bool strikingDash(const bc::ability& a) {
+    const auto* d = dashInfo(a);
+    return d && (d->modifier > 0 || d->duration > 0);
+}
+
 bool exclusive(const bc::ability& a) {
     if (!a.info()) return false;
     return std::visit([](const auto& i) { return i.exclusive_with_movement; }, *a.info());
@@ -56,6 +69,7 @@ float baseDps(CT t) {
     case CT::marcella: return 45 + 100 / 8.0f + 45 / 8.0f;
     case CT::vesper_vale: return 45 + 45 / 8.0f;
     case CT::willow: return 45 + 45 / 8.0f;
+    case CT::heart_of_ruin: return 30 * 1.2f + 150 * 2 / 8.0f;  // passive up to +50 %; dash 1.5 x Focus on ~2 camps every 8 turns
     }
     return 40;
 }
@@ -63,6 +77,7 @@ float baseDps(CT t) {
 float baseHealth(CT t) {
     switch (t) {
     case CT::ryth: case CT::marcella: return 1200;
+    case CT::heart_of_ruin: return 1000 + 150;  // plus the self-shield (1.5 x Focus)
     case CT::varg: return 1300;  // shield
     case CT::vesper_vale: case CT::issac: case CT::ren: return 900;
     case CT::vendetta: return 800;
@@ -102,6 +117,8 @@ float focusScore(const Enemy& e) {
     case CT::stellar: case CT::prism: case CT::tavi: m = 0.85f; break;  // fragile damage dealers
     case CT::ren: m = 1.3f; break;                                     // retaliates on every hit
     case CT::ryth: case CT::varg: case CT::marcella: m = 1.15f; break; // frontline tanks
+    // Heart of Ruin hits harder the more health it has lost: finish it when it is low, otherwise leave it whole.
+    case CT::heart_of_ruin: m = e.hp < 350 ? 0.5f : 1.35f; break;
     default: break;
     }
     return e.hp * m - e.gems * 4.0f;
@@ -486,6 +503,29 @@ float Bot::myCampDps() const {
 
 float Bot::tileDanger(vec2 p) const {
     float d = 0;
+    // Enemy Heart of Ruin within 3 tiles with its dash possibly ready: its landing hits and stuns everyone around
+    // one tile, so do not stand next to an ally (tune-gems). Its cooldown is read when the engine shows it.
+    if (horRound != round) {
+        horRound = round;
+        horThreats.clear();
+        for (const auto& e : enemies) {
+            if (e.kind != CT::heart_of_ruin) continue;
+            int cd = 0;
+            try {
+                for (const auto& a : e.unit.abilities())
+                    if (a.is_dash()) cd = a.cooldown();
+            } catch (const std::exception&) { cd = 0; }
+            if (cd <= 1) horThreats.push_back(e.pos);
+        }
+    }
+    for (const auto& h : horThreats)
+        if (cheb(p, h) <= 3) {
+            int n = 0;
+            for (const auto& al : visAllies)
+                if (al.is_visible() && al.position() != bc::self().position() && cheb(al.position(), p) <= 1) ++n;
+            d += 0.8f * n;
+            break;
+        }
     for (const auto& c : camps)
         if (c.hp < c.maxHp && cheb(p, c.pos) <= c.range) d += c.str / P_CAMP_DANGER_DIV;
     for (const auto& e : enemies)
@@ -527,6 +567,13 @@ bool Bot::stepTo(const bc::bitboard& goalsIn, bool allowDash, bool safe) {
     if (allowDash && here >= 4 && here != kFar && me.can_cast() && bc::fuel_remaining() > 15000) {
         for (const auto& a : me.abilities()) {
             if (!a.is_dash() || !a.is_ready()) continue;
+            // Heart of Ruin's dash hits and stuns on landing: kept for camps and fights (castAbilities), spent on a
+            // plain move only to get away or on a long walk with nothing in sight.
+            if (strikingDash(a)) {
+                const bool away = mode && (!std::strcmp(mode, "retreat") || !std::strcmp(mode, "flee") ||
+                                           !std::strcmp(mode, "fallback") || !std::strcmp(mode, "recall"));
+                if (!away && !(here >= 10 && camps.empty() && enemies.empty())) break;
+            }
             vec2 best = p;
             int bestD = here - 1;
             for (auto t : (a.valid_tiles() & ~blocked).positions()) {
@@ -647,6 +694,7 @@ bool Bot::castAbilities(bool enemiesFirst, bool champsOnly) {
     float bestValue = 0;
     vec2 bestTile{0, 0};
     std::optional<bc::champion> bestAlly;
+    int dashGems = 0, dashElks = 0, dashEnemies = 0;  // what the chosen dash landing hits (trace)
     auto campAllowed = [&](const CampView& c) { return !champsOnly && (c.group == target || c.hp < c.maxHp); };
 
     for (int s = 0; s < 2; ++s) {
@@ -702,6 +750,67 @@ bool Bot::castAbilities(bool enemiesFirst, bool champsOnly) {
                 if (campAllowed(c) && cheb(p, c.pos) <= range + 1) consider(c.pos);
             for (const auto& e : enemies)
                 if (cheb(p, e.pos) <= range + 1) consider(e.pos);
+        } else if (a.is_dash() && strikingDash(a) && me.can_move()) {
+            // Heart of Ruin (tune-gems): the landing tile hits and stuns every enemy and camp within the radius.
+            const auto* di = dashInfo(a);
+            const float dmg = a.damage_amount();
+            const int rad = std::max(1, int(di->radius));
+            const int reach = std::max(1, int(di->range));
+            const float hpFrac = me.health() / std::max(1.0f, me.max_health());
+            auto occupied = bc::vision::camp_tiles() | bc::vision::champion_tiles() | terrain;
+            for (auto t : (a.valid_tiles() & ~occupied).positions()) {
+                if (t == p || cheb(t, p) > reach) continue;
+                float v = 0;
+                int kills = 0, gemKills = 0, elkStuns = 0, hits = 0;
+                // Camps: useful damage on the target group or awake camps, a big bonus per gem cluster destroyed,
+                // the stun of an awake monster that hits.
+                for (const auto& c : camps) {
+                    if (!campAllowed(c) || cheb(c.pos, t) > rad) continue;
+                    v += std::min(dmg, c.hp);
+                    bool gem = false;
+                    try { gem = c.unit.is_gem_cluster(); } catch (const std::exception&) {}
+                    if (gem && dmg >= c.hp) { v += 150; ++gemKills; }
+                    if (c.str > 0 && c.hp < c.maxHp && di->duration > 0) { v += c.str * 2.0f * float(di->duration); ++elkStuns; }
+                }
+                // Enemies: damage and stun on each one hit; engage only if it kills or an ally strikes next turn,
+                // never alone in the middle of several enemies left standing.
+                bool hitEnemy = false, followed = false;
+                for (const auto& e : enemies) {
+                    if (cheb(e.pos, t) > rad) continue;
+                    hitEnemy = true;
+                    ++hits;
+                    bool stunned = false;
+                    try { stunned = e.unit.buffs().has_stun(); } catch (const std::exception&) {}
+                    v += std::min(dmg, e.hp) * 1.6f + (di->duration > 0 && !stunned ? 60.0f + e.str : 0.0f);
+                    if (dmg >= e.hp) { ++kills; v += 400 + e.gems * 4.0f; }
+                    for (const auto& al : visAllies)
+                        if (al.is_visible() && cheb(al.position(), e.pos) <= al.attack_range() + 1) followed = true;
+                }
+                if (hitEnemy) {
+                    int loose = 0;
+                    bool buddy = false;
+                    for (const auto& e : enemies)
+                        if (cheb(e.pos, t) > rad && cheb(e.pos, t) <= 3) ++loose;
+                    for (const auto& al : visAllies)
+                        if (al.is_visible() && cheb(al.position(), t) <= 3) buddy = true;
+                    if (!kills && !followed) continue;
+                    if (loose >= 2 && !buddy) continue;
+                    if (enemiesFirst) v *= 1.5f;
+                }
+                // Escape: low health with an enemy in reach, a landing tile that gains distance.
+                if (hpFrac < 0.3f) {
+                    int dNow = 99, dThere = 99;
+                    for (const auto& e : enemies) {
+                        dNow = std::min(dNow, cheb(e.pos, p) - e.range);
+                        dThere = std::min(dThere, cheb(e.pos, t) - e.range);
+                    }
+                    if (dNow <= 1 && dThere >= dNow + 2 && !hitEnemy) v = std::max(v, 500.0f + dThere);
+                }
+                if (v > 80 && v > bestValue) {
+                    bestValue = v; bestSlot = s; bestKind = 6; bestTile = t;
+                    dashGems = gemKills; dashElks = elkStuns; dashEnemies = hits;
+                }
+            }
         } else if (a.is_shield()) {
             float incoming = 0;
             for (const auto& c : camps)
@@ -709,7 +818,8 @@ bool Bot::castAbilities(bool enemiesFirst, bool champsOnly) {
             for (const auto& e : enemies)
                 if (cheb(p, e.pos) <= e.range + 1) incoming += e.str * 1.5f;
             if (incoming > 0) {
-                const float v = std::min(a.shield_amount(), incoming * 5) * 0.6f;
+                float v = std::min(a.shield_amount(), incoming * 5) * 0.6f;
+                if (round - lastDashEngage <= 2) v *= 2.0f;  // Heart of Ruin: cover the dash that just engaged
                 if (v > bestValue) { bestValue = v; bestSlot = s; bestKind = 4; }
             }
         } else if (a.is_heal()) {
@@ -733,12 +843,22 @@ bool Bot::castAbilities(bool enemiesFirst, bool champsOnly) {
         case 3: ok = a.use(bestTile); break;
         case 4: ok = a.use(); break;
         case 5: ok = a.use(*bestAlly); break;
+        case 6:
+            ok = a.use(bestTile);
+            if (ok) {
+                walked = true;
+                for (const auto& e : enemies)
+                    if (cheb(e.pos, bestTile) <= 1) lastDashEngage = round;
+                // Dash trace: D round rank x y gem-clusters-destroyed awake-camps-stunned enemies-hit.
+                std::printf("D %d %d %d %d %d %d %d\n", round, rank, int(bestTile.x), int(bestTile.y), dashGems, dashElks, dashEnemies);
+            }
+            break;
         default: break;
         }
     } catch (const std::exception&) {
         ok = false;
     }
-    if (ok && bestKind != 4 && bestKind != 5) refresh();
+    if (ok && bestKind != 4 && bestKind != 5) refresh();  // (6: after the dash, positions and camps changed)
     if (ok) lastAction = round;
     return ok;
 }
@@ -1929,7 +2049,8 @@ void Bot::turnInner() {
     bool enemyClose = false;
     for (const auto& e : enemies)
         if (cheb(p, e.pos) <= 6) enemyClose = true;
-    const float fightHp = type == CT::cassi || type == CT::issac ? P_LOW_HP_FIGHT + 0.15f : P_LOW_HP_FIGHT;
+    const float fightHp = type == CT::cassi || type == CT::issac ? P_LOW_HP_FIGHT + 0.15f
+                          : type == CT::heart_of_ruin && gems < 30 ? 0.3f : P_LOW_HP_FIGHT;
     // Caught: an enemy can hit us next turn. At equal speed running away only
     // hands out free hits, so trade back on the weakest target in reach.
     bool caught = false;
@@ -1954,7 +2075,9 @@ void Bot::turnInner() {
 
     // Top teams go home to heal around 55% health (Varg ~75%), while safe,
     // so they enter every fight healthy.
-    const float lowHp = isVarg ? P_LOW_HP_VARG : P_LOW_HP;
+    // Heart of Ruin hits harder while hurt: it stays out until 30 % unless it carries a big bag.
+    const bool hor = type == CT::heart_of_ruin && gems < 30;
+    const float lowHp = hor ? 0.3f : isVarg ? P_LOW_HP_VARG : P_LOW_HP;
     if (!onSpawn && (hpFrac < lowHp || recovering || (enemyClose && hpFrac < fightHp))) {
         if (gems > 0 && dAltar <= 6 && hpFrac > 0.2f) {
             deposit();

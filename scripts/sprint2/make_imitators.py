@@ -56,6 +56,9 @@ GOOD = ['00swirl', '00eight', '00pilgrimage', '00expanse', '00fragment', '00inte
 E21 = {'00gemfight': ['ryth', 'cassi_and_issac', 'stellar', 'tavi'],
        '00gem_fields': ['ryth', 'cassi_and_issac', 'stellar', 'varg', 'tavi']}
 HAND = {}  # map -> dict of overrides after the hand review (cycle groups, dep, draft)
+# Heart of Ruin first on the maps rich in gem clusters (Dorian, 21/10 21h30): its dash destroys every cluster around
+# the landing tile. Elsewhere only after a server validation.
+HOR_FIRST = ['00gem_fields', '00gemfight', '00packs', '01shortcut', '00reverse_spiral']
 
 
 def gk(kinds):
@@ -85,12 +88,12 @@ def fiche(mp, experts, games):
     dep = int(h.get('dep', e['deposit_median']))
     freq = Counter(c for g in G for c in set(g['draft']))
     sets = Counter(frozenset(g['draft']) for g in G)
-    top = sets.most_common(1)[0][0]
+    top = max(sets, key=lambda k: (sets[k], sorted(k)))  # ties broken by name: the output must not depend on hashing
     draft = sorted((c for c in top if c != 'Heart of Ruin'), key=lambda c: (-freq[c], c))
     src = f'experts ({sets[top]}/{len(G)} games)'
     if sets[top] < 3:  # hand review: a composition seen twice says little, take the champions the experts pick most
         draft, src = [], f'experts, champions by pick count ({len(G)} games, no composition seen 3 times)'
-    draft += [c for c, _ in freq.most_common() if c not in draft and c != 'Heart of Ruin']
+    draft += [c for c, _ in sorted(freq.items(), key=lambda x: (-x[1], x[0])) if c not in draft and c != 'Heart of Ruin']
     draft = [ENUM.get(c, c.lower()) for c in draft]
     if mp in GOOD:
         draft, src = [], 'current (good map)'
@@ -98,6 +101,8 @@ def fiche(mp, experts, games):
         draft, src = E21[mp], 'E21 (server >= 1500)'
     if 'draft' in h:
         draft, src = h['draft'], 'hand'
+    if mp in HOR_FIRST:
+        draft, src = ['heart_of_ruin'] + [c for c in draft if c != 'heart_of_ruin'], 'Heart of Ruin first, then ' + src
     return dict(route=[g['group'] for g in keep], kinds=[g['kinds'] for g in keep], cycle=[tuple(g['center']) for g in keep],
                 spawn=tuple(e['spawnA']), sym=int(e['sym']), dep=dep, draft=draft, draft_src=src, games=len(G))
 

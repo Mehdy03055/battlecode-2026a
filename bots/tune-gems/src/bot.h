@@ -137,7 +137,9 @@ private:
     bool deferredCapture = false, noSquadWrite = false;
     std::vector<int> planCycle;  // recorded squad route as group indices (maps/<map>.h)
     int captureSince = -100, captureStart = -100, captureWatched = -1;
-    int lastFallback = -100;
+    int lastFallback = -100, lastDashEngage = -100;
+    mutable int horRound = -1;
+    mutable std::vector<vec2> horThreats;  // enemy Heart of Ruin whose dash may be ready (tileDanger)
     int fightUntil = -100, fleeUntil = -100;
     float stanceBias() const;
     int reservedBy(int g) const;  // lower-ranked ally that holds this group and can take it alone, or -1

@@ -14,5 +14,5 @@ inline void fiche_m00stampede(Tactics& t) {
 // Draft: experts (3/14 games); empty = the current order.
 inline std::vector<cambc::champion_draft> draft_m00stampede() {
     using D = cambc::champion_draft;
-    return {D::marcella, D::vesper_vale, D::ren, D::vendetta, D::ryth, D::varg, D::stellar, D::prism, D::cassi_and_issac, D::willow, D::tavi};
+    return {D::marcella, D::ryth, D::vesper_vale, D::vendetta, D::ren, D::stellar, D::varg, D::cassi_and_issac, D::prism, D::tavi, D::willow};
 }

@@ -17,5 +17,5 @@ inline void fiche_m01hooks(Tactics& t) {
 // Draft: experts (5/16 games); empty = the current order.
 inline std::vector<cambc::champion_draft> draft_m01hooks() {
     using D = cambc::champion_draft;
-    return {D::marcella, D::vesper_vale, D::ryth, D::vendetta, D::ren, D::stellar, D::tavi, D::willow, D::varg, D::prism, D::cassi_and_issac};
+    return {D::marcella, D::vesper_vale, D::ryth, D::ren, D::vendetta, D::stellar, D::tavi, D::cassi_and_issac, D::prism, D::varg, D::willow};
 }

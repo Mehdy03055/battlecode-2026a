@@ -14,8 +14,8 @@ inline void fiche_m00packs(Tactics& t) {
     t.depMidGems = 14;
 }
 
-// Draft: experts (5/16 games); empty = the current order.
+// Draft: Heart of Ruin first, then experts (5/16 games); empty = the current order.
 inline std::vector<cambc::champion_draft> draft_m00packs() {
     using D = cambc::champion_draft;
-    return {D::ren, D::stellar, D::vesper_vale, D::varg, D::marcella, D::ryth, D::cassi_and_issac, D::vendetta, D::tavi};
+    return {D::heart_of_ruin, D::ren, D::stellar, D::vesper_vale, D::marcella, D::ryth, D::varg, D::cassi_and_issac, D::tavi, D::vendetta};
 }

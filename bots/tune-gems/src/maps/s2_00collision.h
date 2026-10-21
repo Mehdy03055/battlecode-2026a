@@ -17,5 +17,5 @@ inline void fiche_m00collision(Tactics& t) {
 // Draft: experts (3/16 games); empty = the current order.
 inline std::vector<cambc::champion_draft> draft_m00collision() {
     using D = cambc::champion_draft;
-    return {D::ryth, D::ren, D::vesper_vale, D::marcella, D::stellar, D::vendetta, D::tavi, D::cassi_and_issac};
+    return {D::vesper_vale, D::ryth, D::ren, D::marcella, D::stellar, D::vendetta, D::cassi_and_issac, D::tavi};
 }

@@ -17,5 +17,5 @@ inline void fiche_m01broken_curve(Tactics& t) {
 // Draft: experts (3/16 games); empty = the current order.
 inline std::vector<cambc::champion_draft> draft_m01broken_curve() {
     using D = cambc::champion_draft;
-    return {D::vesper_vale, D::vendetta, D::stellar, D::marcella, D::varg, D::ren, D::cassi_and_issac, D::tavi, D::ryth};
+    return {D::vesper_vale, D::vendetta, D::stellar, D::marcella, D::ren, D::varg, D::cassi_and_issac, D::ryth, D::tavi};
 }

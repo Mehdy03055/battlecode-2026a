@@ -17,5 +17,5 @@ inline void fiche_m01starvation(Tactics& t) {
 // Draft: experts, champions by pick count (16 games, no composition seen 3 times); empty = the current order.
 inline std::vector<cambc::champion_draft> draft_m01starvation() {
     using D = cambc::champion_draft;
-    return {D::ren, D::ryth, D::stellar, D::cassi_and_issac, D::marcella, D::tavi, D::varg, D::vesper_vale, D::vendetta, D::prism, D::willow};
+    return {D::ren, D::ryth, D::stellar, D::cassi_and_issac, D::marcella, D::tavi, D::varg, D::vendetta, D::vesper_vale, D::prism, D::willow};
 }

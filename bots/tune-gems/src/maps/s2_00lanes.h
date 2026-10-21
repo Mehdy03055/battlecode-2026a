@@ -17,5 +17,5 @@ inline void fiche_m00lanes(Tactics& t) {
 // Draft: experts (4/16 games); empty = the current order.
 inline std::vector<cambc::champion_draft> draft_m00lanes() {
     using D = cambc::champion_draft;
-    return {D::ryth, D::vesper_vale, D::marcella, D::vendetta, D::ren, D::stellar, D::tavi, D::cassi_and_issac, D::varg, D::willow};
+    return {D::ryth, D::vesper_vale, D::marcella, D::vendetta, D::ren, D::stellar, D::cassi_and_issac, D::tavi, D::varg, D::willow};
 }

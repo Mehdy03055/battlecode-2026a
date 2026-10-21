@@ -17,5 +17,5 @@ inline void fiche_m00rushbait_v2(Tactics& t) {
 // Draft: experts (9/50 games); empty = the current order.
 inline std::vector<cambc::champion_draft> draft_m00rushbait_v2() {
     using D = cambc::champion_draft;
-    return {D::marcella, D::vesper_vale, D::vendetta, D::ryth, D::stellar, D::ren, D::varg, D::cassi_and_issac, D::willow, D::tavi};
+    return {D::marcella, D::vesper_vale, D::vendetta, D::ryth, D::ren, D::stellar, D::varg, D::cassi_and_issac, D::willow, D::tavi};
 }

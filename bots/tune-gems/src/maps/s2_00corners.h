@@ -17,5 +17,5 @@ inline void fiche_m00corners(Tactics& t) {
 // Draft: experts (6/50 games); empty = the current order.
 inline std::vector<cambc::champion_draft> draft_m00corners() {
     using D = cambc::champion_draft;
-    return {D::ryth, D::ren, D::marcella, D::prism, D::stellar, D::vesper_vale, D::vendetta, D::varg, D::tavi, D::cassi_and_issac, D::willow};
+    return {D::ryth, D::marcella, D::vesper_vale, D::vendetta, D::ren, D::stellar, D::varg, D::tavi, D::cassi_and_issac, D::prism, D::willow};
 }
