@@ -186,3 +186,45 @@ Conventions. Champ de test (sauf mention contraire) : `tune-imit-hor`, `tune-imi
 - Changement : `bots/tune-rows-nodense` (`src/main.cpp`, une ligne : `denseRows = false`).
 - Mesure : 12 parties contre `tune-ref` (`work/gauntlet/rows-nodense`) : **victoires 4 → 11** ; écart de gemmes médian −72 → +720 ; 12 meilleures, 0 pire (p = 0,0002). Battu seulement par `hard-model-economic` côté A (−786 → −19). Réserve : sur 00rows, les imitateurs jouent eux aussi le bot dense.
 - Décision : **gardée** (candidat 1). Draft de rows à revoir ensuite (E04).
+
+### E04 · 9 cartes faibles · recherche de draft (21/10 12h30)
+- Hypothèse (G2) : notre draft (C&I, Varg, Stellar, Tavi, Ren) repose sur les champions nerfés ; les compositions de Force que la méta 1.0.2 sur-récompense (Vesper Vale, Vendetta, Marcella, Willow) iraient mieux.
+- Changement : 8 bots `tune-d-*` = `tune-ref` avec une composition forcée sur toutes les cartes (les 3 ou 4 premiers sur les petites cartes) : `vvm` Vesper, Vendetta, Marcella, Ryth, Varg ; `vdw` Vendetta, Willow, Vesper, Ryth, Varg ; `vmh` Vesper, Marcella, HoR, Ryth, Vendetta ; `vtm` Vesper, Tavi, Marcella, Ryth, C&I ; `rvsm` Ryth, Vesper, Stellar, Marcella, Ren ; `rsmrv` Ryth, Stellar, Marcella, Ren, Varg ; `csrv` C&I, Stellar, Ren, Varg, Ryth ; `rcsrv` Ryth, C&I, Stellar, Ren, Varg.
+- Mesure : 120 parties par composition sur les 10 cartes faibles, contre `tune-ref` (`work/gauntlet/d-*`, tableau : `python3 scripts/sprint2/board.py work/gauntlet/ref-all work/gauntlet/d-*`). 00rows est à part (le bot dense y joue encore, voir E03).
+
+| Composition | Victoires (réf. 67/120) | Écart médian (réf. +56) | Meilleures / pires | p |
+|---|---|---|---|---|
+| **vdw** | **93** | +213 | 77 / 42 | **0,001** |
+| **vvm** | **90** | +244 | 76 / 44 | **0,002** |
+| rsmrv | 75 | +128 | 66 / 54 | 0,16 |
+| vtm | 75 | +109 | 59 / 60 | 0,57 |
+| vmh | 73 | +90 | 57 / 63 | 0,74 |
+| csrv | 72 | +82 | 58 / 60 | 0,61 |
+| rvsm | 71 | +90 | 57 / 62 | 0,71 |
+| rcsrv | 64 | +32 | 55 / 63 | 0,80 |
+
+  Par carte (victoires sur 12, référence → vvm / vdw) : 00ambush 8 → 11 / 8 ; 00corners 8 → 12 / 11 ; 00elkring 7 → 9 / 12 ; 00rushbait_v2 8 → 8 / 8 ; 01big_world 5 → 7 / 11 ; 01corridors 4 → 9 / 9 ; 01fracture 9 → 10 / 10 ; 01gold_rush 7 → 9 / 10 ; 01shortcut 7 → 11 / 9.
+- Lecture : le noyau **Vesper Vale + Vendetta + Ryth + Varg** l'emporte nettement, avec Marcella ou Willow en cinquième. C'est cohérent avec la méta du serveur (Vesper +7 à +15, Vendetta +9 à +11, Willow +4 à +8). Les compositions de lanceurs (C&I, Stellar, Ren) ne battent pas la référence. Sur 00rushbait_v2, le draft ne change rien : le problème est ailleurs (E05).
+- Décision : **à confirmer** sur un champ indépendant (`tune-imit-rsm`, `tune-imit-cvw`, `wolves-v14`, `hard-model-focus-leashed`, `camper`, `wolves-v66`), pour ne pas garder une composition chanceuse ; testées aussi sur les 25 autres cartes. Deux variantes d'ordre (`vvrw` Vesper, Vendetta, Ryth, Willow, Marcella ; `vvrv` Vendetta, Vesper, Ryth, Varg, Willow) pour les cartes à 3 et 4 champions.
+
+### E05 · 00rushbait_v2 · viser les élans, seuils de dépôt (21/10 12h50)
+- Hypothèse : depuis 1.0.0, nos 5 loups ne rapportent que 4 gemmes (11 pour g4) ; les 4 groupes d'élans de notre côté du mur (g11, g13, g15, g17 : élan + 2 amas, 22 à 29 gemmes) valent 5 à 7 fois plus. Les seuils de dépôt 88/44 datent de l'ancienne économie.
+- Changement : 5 variantes de la fiche `rushbait` (`scripts/sprint2/variant.py`) : `rb-elk` cycle sur les élans (13,50 → 13,65) ; `rb-elk30` idem + dépôt à 30 gemmes (15 près de l'autel, à 20 cases) ; `rb-elkw` premier loup puis les élans, dépôt 44/22 ; `rb-dep30` les loups avec dépôt 30/15 ; `rb-free` sans escouade ni cycle, dépôt 30/15.
+- Mesure : 12 parties chacune contre `tune-ref` (référence 8/12, écart médian +66) :
+
+| Variante | Victoires | Écart médian | Meilleures / pires |
+|---|---|---|---|
+| **rb-elk30** | **11** | +268 | 9 / 3 |
+| rb-free | 10 | +418 | 9 / 3 |
+| rb-elkw | 9 | +210 | 9 / 3 |
+| rb-elk | 8 | +184 | 6 / 6 |
+| rb-dep30 | 5 | −52 | 3 / 9 |
+
+- Lecture : les élans aident, surtout avec des dépôts plus fréquents ; baisser les seuils en restant sur les loups fait pire. Réserve : les imitateurs jouent l'ancienne fiche (loups), ils sont donc faibles sur cette carte.
+- Décision : **rb-elk30 retenue pour le candidat 1**, à confirmer sur le champ indépendant.
+
+### E06 · 00monolith · reconnaissance de la carte (21/10 12h55)
+- Hypothèse : depuis 1.0.0, 00monolith a 20 groupes au lieu de 22 ; le bot ne la reconnaît plus et joue le draft général. La fiche `monolith` n'a aucun réglage : seul le draft change.
+- Changement : `tune-mono-old` = le draft prévu pour la carte (Ren, Varg, Vendetta, Ryth, C&I) sur la clé 50×50 à 20 groupes ; `tune-mono-meta` = Ryth, Vendetta, C&I, Stellar, Ren (+50 en méta, n = 5).
+- Mesure : 12 parties contre `tune-ref` (8/12, écart médian +149) : mono-old **11/12**, +356, 10 meilleures / 2 pires ; mono-meta 10/12, +384, 10 / 2.
+- Décision : **mono-old retenue** (on rétablit le draft prévu). Ajouter aussi la clé à 20 groupes dans `tactics.cpp` ne change rien (fiche vide).

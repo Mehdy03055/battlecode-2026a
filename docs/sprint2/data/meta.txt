@@ -1,142 +1,143 @@
-Meta of patch 1.0.2, teams rated >= 1700: 8570 drafts
-  overall: Stellar 69% -3, Ren 66% -2, Ryth 63% -0, HoR 61% -2, Varg 48% -1, C&I 35% +0, Marcella 27% +3, Vesper 23% +7, Vendetta 19% +9, Tavi 17% +3, Willow 9% +4, Prism 7% +2
+(Rafraîchi le 21/10 à 13h20, heure de Paris : 24 720 parties de 1.0.2 depuis le 21/10 07h20, export work/sprint2/catalog.json.)
+Meta of patch 1.0.2, teams rated >= 1700: 13885 drafts
+  overall: Stellar 66% -3, Ren 64% -2, Ryth 63% -0, HoR 61% -1, Varg 48% -0, C&I 35% -0, Marcella 28% +3, Vesper 25% +6, Vendetta 21% +7, Tavi 18% +2, Willow 9% +4, Prism 7% -0
 
-  00ambush: 415 games, 17% at round 2000, median 1636 rounds, winner 1011 / loser 672 gems
-    champions: Ryth 78% +1 (n=200), Ren 74% -2 (n=188), Stellar 63% -5 (n=161), HoR 63% +1 (n=160), Varg 63% +5 (n=160), C&I 42% +1 (n=108), Marcella 33% -2 (n=83), Vendetta 27% +6 (n=70), Vesper 24% +12 (n=62), Tavi 21% -4 (n=54), Willow 6% +1 (n=16), Prism 5% -34 (n=13)
-    comps n>=5: Ryth, C&I, Stellar, Varg, Tavi n=6 +50 | Ryth, Vesper, Ren, Varg, HoR n=6 +33 | Ryth, Marcella, Ren, Varg, HoR n=5 +31 | Ryth, Vesper, Vendetta, Marcella, HoR n=7 +21 | Ryth, Stellar, Marcella, Ren, Varg n=5 +10
+  00ambush: 693 games, 17% at round 2000, median 1640 rounds, winner 1012 / loser 681 gems
+    champions: Ryth 78% +2 (n=318), Ren 72% -2 (n=292), Varg 64% +3 (n=260), Stellar 63% -5 (n=258), HoR 62% +1 (n=255), C&I 40% -2 (n=164), Marcella 33% +0 (n=134), Vendetta 28% +6 (n=113), Vesper 25% +15 (n=102), Tavi 22% -7 (n=89), Willow 8% +5 (n=31), Prism 6% -25 (n=24)
+    comps n>=5: Vesper, Willow, Ren, Varg, HoR n=6 +50 | Ryth, C&I, Stellar, Varg, Tavi n=8 +50 | Ryth, Vesper, Ren, Varg, HoR n=9 +28 | Ryth, Vendetta, Marcella, Ren, HoR n=7 +27 | Ryth, Vesper, Vendetta, Marcella, HoR n=12 +24
 
-  00collision: 443 games, 12% at round 2000, median 1558 rounds, winner 1009 / loser 350 gems
-    champions: Stellar 64% -4 (n=173), Ren 62% -3 (n=168), HoR 60% +1 (n=163), C&I 26% -2 (n=71), Ryth 18% -4 (n=50), Varg 17% -8 (n=45), Vesper 17% +20 (n=45), Vendetta 14% +18 (n=37), Marcella 11% +12 (n=30), Tavi 9% +8 (n=24), Willow 1% -26 (n=4), Prism 1% +50 (n=3)
-    comps n>=5: Vesper, Vendetta, HoR n=9 +39 | Stellar, Marcella, HoR n=5 +35 | Stellar, Ren, Tavi n=7 +22 | Vendetta, Ren, HoR n=5 +10 | Vesper, Ren, HoR n=7 +8
+  00collision: 729 games, 13% at round 2000, median 1563 rounds, winner 1009 / loser 353 gems
+    champions: Stellar 62% -5 (n=254), Ren 60% -4 (n=245), HoR 59% +3 (n=242), C&I 26% -5 (n=105), Ryth 19% -1 (n=78), Vesper 18% +14 (n=75), Varg 17% -3 (n=68), Vendetta 15% +19 (n=60), Marcella 12% +8 (n=51), Tavi 10% +1 (n=43), Willow 2% -26 (n=8), Prism 1% +25 (n=4)
+    comps n>=5: Stellar, Marcella, HoR n=7 +39 | Vesper, Vendetta, HoR n=17 +38 | Vesper, Marcella, Varg n=5 +30 | Ryth, Stellar, HoR n=5 +30 | Stellar, Ren, Tavi n=13 +20
 
-  00contest: 455 games, 81% at round 2000, median 2000 rounds, winner 400 / loser 0 gems
-    champions: Ryth 78% +2 (n=172), Stellar 71% -2 (n=158), Ren 69% +1 (n=152), HoR 53% +1 (n=118), Varg 49% -9 (n=108), C&I 38% -2 (n=85), Marcella 33% +7 (n=72), Tavi 32% -3 (n=70), Vesper 25% -5 (n=55), Prism 20% +7 (n=44), Willow 17% -6 (n=37), Vendetta 15% +10 (n=34)
-    comps n>=5: Ryth, C&I, Stellar, Prism, Tavi n=7 +36 | Ryth, Stellar, Marcella, Ren, Varg n=7 +21 | C&I, Stellar, Prism, Ren, Tavi n=6 +17 | Ryth, Stellar, Marcella, Ren, HoR n=16 +12 | Ryth, C&I, Stellar, Varg, Tavi n=5 +10
+  00contest: 748 games, 80% at round 2000, median 2000 rounds, winner 400 / loser 0 gems
+    champions: Ryth 77% +1 (n=285), Ren 69% -2 (n=255), Stellar 69% -1 (n=254), HoR 57% +0 (n=208), Varg 48% -9 (n=177), C&I 38% -1 (n=139), Tavi 32% +2 (n=117), Marcella 32% +8 (n=116), Vesper 27% -3 (n=101), Prism 19% +5 (n=71), Vendetta 17% +6 (n=64), Willow 14% -5 (n=53)
+    comps n>=5: Ryth, C&I, Stellar, Prism, Tavi n=13 +35 | Ryth, C&I, Stellar, Prism, Ren n=5 +31 | Ryth, Vendetta, C&I, Stellar, Ren n=5 +30 | Ryth, Stellar, Marcella, Ren, Varg n=7 +21 | Ryth, C&I, Stellar, Varg, Tavi n=6 +17
 
-  00corners: 431 games, 3% at round 2000, median 1249 rounds, winner 1012 / loser 567 gems
-    champions: Ren 78% -4 (n=183), Ryth 77% -2 (n=182), Stellar 76% -4 (n=179), HoR 61% -3 (n=143), Varg 54% -0 (n=127), Marcella 36% +7 (n=86), C&I 36% -2 (n=86), Vesper 24% +11 (n=56), Tavi 20% +13 (n=48), Willow 15% +4 (n=35), Vendetta 14% +7 (n=34), Prism 9% +8 (n=21)
-    comps n>=5: C&I, Stellar, Ren, Varg, HoR n=6 +33 | Ryth, Vesper, Stellar, Marcella, HoR n=7 +22 | Ryth, Stellar, Prism, Ren, Tavi n=10 +10 | C&I, Stellar, Marcella, Willow, HoR n=5 +9 | Ryth, Stellar, Marcella, Ren, Varg n=9 +5
+  00corners: 672 games, 2% at round 2000, median 1236 rounds, winner 1012 / loser 573 gems
+    champions: Ren 78% -3 (n=286), Ryth 77% -0 (n=282), Stellar 72% -2 (n=265), HoR 62% -5 (n=226), Varg 53% +1 (n=193), Marcella 37% +1 (n=134), C&I 34% +4 (n=124), Vesper 25% +8 (n=93), Tavi 22% +6 (n=82), Vendetta 16% +5 (n=60), Willow 16% -2 (n=58), Prism 9% +16 (n=32)
+    comps n>=5: Vesper, Vendetta, Marcella, Varg, Tavi n=5 +51 | Ryth, Prism, Marcella, Ren, HoR n=5 +50 | C&I, Stellar, Ren, Varg, HoR n=9 +39 | Ryth, Vesper, Stellar, Marcella, HoR n=8 +15 | Ryth, Stellar, Prism, Ren, Tavi n=14 +14
 
-  00eight: 466 games, 4% at round 2000, median 1312 rounds, winner 1015 / loser 272 gems
-    champions: Ryth 78% +2 (n=219), Stellar 76% +1 (n=214), Ren 70% +2 (n=196), HoR 62% -4 (n=175), Varg 60% -7 (n=168), C&I 34% +4 (n=96), Marcella 32% +2 (n=91), Vesper 23% -0 (n=64), Tavi 22% +8 (n=63), Willow 16% -3 (n=45), Vendetta 15% -8 (n=43), Prism 9% +7 (n=26)
-    comps n>=5: Ryth, Stellar, Prism, Ren, Tavi n=9 +39 | Ryth, Vendetta, Marcella, Ren, HoR n=5 +30 | Ryth, Vesper, Stellar, Marcella, HoR n=5 +25 | Ryth, C&I, Stellar, Ren, HoR n=10 +22 | Ryth, C&I, Stellar, Ren, Varg n=34 +12
+  00eight: 725 games, 4% at round 2000, median 1325 rounds, winner 1015 / loser 270 gems
+    champions: Ryth 77% +2 (n=324), Stellar 74% -0 (n=314), Ren 68% +0 (n=287), HoR 62% -2 (n=262), Varg 58% -5 (n=244), C&I 37% +2 (n=158), Marcella 35% +0 (n=147), Vesper 24% -2 (n=102), Tavi 23% +5 (n=96), Vendetta 19% -1 (n=80), Willow 16% +0 (n=66), Prism 7% +10 (n=30)
+    comps n>=5: Ryth, Stellar, Prism, Ren, Tavi n=10 +40 | Ryth, C&I, Stellar, Marcella, Tavi n=5 +31 | Ryth, Vendetta, Marcella, Ren, HoR n=8 +29 | Ryth, C&I, Stellar, Ren, HoR n=12 +25 | Ryth, C&I, Stellar, Varg, Tavi n=7 +22
 
-  00elkring: 415 games, 0% at round 2000, median 998 rounds, winner 1012 / loser 654 gems
-    champions: Ryth 77% +0 (n=172), Stellar 72% -7 (n=161), Ren 68% -4 (n=153), HoR 63% -3 (n=141), Varg 59% -1 (n=132), C&I 39% -2 (n=88), Marcella 37% +1 (n=82), Vesper 25% +10 (n=55), Vendetta 19% +25 (n=43), Willow 19% +7 (n=42), Tavi 17% +2 (n=37), Prism 6% +22 (n=14)
-    comps n>=5: C&I, Stellar, Marcella, Willow, HoR n=5 +25 | Ryth, C&I, Stellar, Varg, Tavi n=6 +17 | Ryth, Vesper, C&I, Ren, Varg n=5 +11 | Ryth, Stellar, Marcella, Ren, HoR n=15 +3 | Ryth, C&I, Stellar, Ren, Varg n=27 +2
+  00elkring: 696 games, 0% at round 2000, median 995 rounds, winner 1012 / loser 640 gems
+    champions: Ryth 76% -2 (n=281), Stellar 70% -3 (n=262), Ren 68% -3 (n=252), HoR 63% -2 (n=233), Varg 59% -1 (n=219), Marcella 38% +4 (n=140), C&I 35% +1 (n=131), Vesper 27% +4 (n=99), Vendetta 21% +12 (n=77), Tavi 20% -2 (n=73), Willow 18% +7 (n=66), Prism 7% +10 (n=27)
+    comps n>=5: C&I, Stellar, Marcella, Willow, HoR n=6 +30 | Ryth, Stellar, Willow, Ren, HoR n=5 +30 | Ryth, Vendetta, C&I, Ren, Varg n=5 +29 | Vesper, Vendetta, Marcella, Willow, HoR n=7 +22 | Ryth, Stellar, Marcella, Ren, HoR n=23 +14
 
-  00expanse: 433 games, 4% at round 2000, median 1379 rounds, winner 1011 / loser 730 gems
-    champions: Ryth 80% +1 (n=202), Stellar 72% -8 (n=181), Ren 70% -5 (n=176), Varg 63% +6 (n=158), HoR 60% -5 (n=150), C&I 38% +4 (n=95), Marcella 35% -3 (n=89), Vesper 27% +7 (n=68), Vendetta 26% +10 (n=66), Tavi 16% +5 (n=41), Willow 10% +9 (n=24), Prism 4% +10 (n=10)
-    comps n>=5: Ryth, Vendetta, C&I, Ren, Varg n=6 +34 | Ryth, C&I, Stellar, Ren, Varg n=35 +24 | Ryth, Stellar, Marcella, Ren, Varg n=6 -0 | Ryth, Stellar, Ren, Tavi, HoR n=7 -5 | Ryth, Stellar, Ren, Varg, HoR n=40 -17
+  00expanse: 693 games, 4% at round 2000, median 1373 rounds, winner 1011 / loser 728 gems
+    champions: Ryth 78% +2 (n=308), Stellar 70% -6 (n=277), Ren 70% -3 (n=277), Varg 64% +6 (n=250), HoR 60% -5 (n=236), C&I 37% +4 (n=146), Marcella 32% -3 (n=124), Vendetta 28% +7 (n=112), Vesper 27% +2 (n=107), Tavi 17% -0 (n=67), Willow 10% +6 (n=41), Prism 5% -5 (n=20)
+    comps n>=5: Vesper, Willow, Ren, Varg, HoR n=7 +35 | Ryth, Vendetta, C&I, Ren, Varg n=12 +34 | Ryth, Stellar, Marcella, Willow, Tavi n=6 +34 | Ryth, Vesper, Marcella, Varg, Tavi n=5 +30 | Ryth, C&I, Stellar, Ren, Varg n=48 +24
 
-  00fragment: 412 games, 50% at round 2000, median 1995 rounds, winner 999 / loser 181 gems
-    champions: Stellar 66% -10 (n=162), HoR 58% -5 (n=143), Ren 55% -6 (n=134), C&I 27% -1 (n=67), Ryth 18% +16 (n=44), Varg 18% -11 (n=43), Vesper 17% +26 (n=42), Marcella 16% +16 (n=40), Tavi 11% +10 (n=27), Vendetta 10% +25 (n=24), Willow 2% +17 (n=6), Prism 1% +50 (n=3)
-    comps n>=5: Marcella, Tavi, HoR n=5 +52 | Vesper, Marcella, HoR n=5 +52 | Ryth, Ren, HoR n=7 +37 | Vesper, C&I, Varg n=5 +30 | C&I, Stellar, Ren n=31 +11
+  00fragment: 672 games, 49% at round 2000, median 1982 rounds, winner 1000 / loser 166 gems
+    champions: Stellar 62% -10 (n=237), HoR 58% -3 (n=225), Ren 54% -5 (n=208), C&I 27% +0 (n=103), Ryth 21% +7 (n=79), Vesper 20% +19 (n=77), Varg 18% -9 (n=68), Marcella 17% +17 (n=65), Vendetta 12% +15 (n=46), Tavi 9% +16 (n=35), Willow 2% +17 (n=9), Prism 1% +50 (n=3)
+    comps n>=5: Marcella, Tavi, HoR n=5 +52 | Vesper, Marcella, Varg n=5 +51 | Ryth, Vendetta, HoR n=5 +48 | Vesper, Marcella, HoR n=9 +40 | Ryth, C&I, Stellar n=9 +28
 
-  00interlock: 434 games, 10% at round 2000, median 1578 rounds, winner 1011 / loser 510 gems
-    champions: Stellar 65% -5 (n=152), Ryth 65% -1 (n=151), HoR 63% -4 (n=147), Ren 62% -7 (n=145), Varg 30% +4 (n=70), C&I 29% -3 (n=67), Marcella 23% +3 (n=53), Vesper 21% +6 (n=48), Tavi 16% +4 (n=37), Vendetta 14% +24 (n=32), Willow 9% +14 (n=22), Prism 5% +17 (n=12)
-    comps n>=5: Vesper, Willow, Ren, HoR n=6 +16 | Ryth, C&I, Stellar, Varg n=11 +14 | Ryth, C&I, Varg, HoR n=10 +10 | Ryth, Stellar, Ren, HoR n=71 -6 | Ryth, Vesper, Marcella, HoR n=5 -7
+  00interlock: 733 games, 10% at round 2000, median 1569 rounds, winner 1012 / loser 510 gems
+    champions: HoR 63% -3 (n=245), Ryth 63% +2 (n=244), Stellar 62% -5 (n=241), Ren 61% -5 (n=235), Varg 31% +3 (n=120), C&I 29% -2 (n=111), Marcella 24% +6 (n=94), Vesper 21% +6 (n=83), Tavi 16% -4 (n=63), Vendetta 16% +11 (n=60), Willow 8% +15 (n=31), Prism 5% +17 (n=21)
+    comps n>=5: Vesper, Vendetta, Marcella, Varg n=5 +51 | Stellar, Marcella, Ren, HoR n=6 +31 | Ryth, Vesper, Vendetta, Willow n=5 +31 | Ryth, Vesper, Vendetta, Tavi n=5 +30 | Vesper, Willow, Ren, HoR n=7 +21
 
-  00lanes: 413 games, 1% at round 2000, median 1292 rounds, winner 1007 / loser 754 gems
-    champions: Ryth 74% +2 (n=163), HoR 69% -4 (n=153), Ren 68% +1 (n=150), Stellar 66% -2 (n=146), Varg 52% -6 (n=115), C&I 38% +1 (n=84), Marcella 37% +2 (n=81), Vendetta 29% +5 (n=63), Vesper 28% +8 (n=62), Tavi 24% +8 (n=54), Willow 11% +2 (n=25), Prism 4% -16 (n=9)
-    comps n>=5: Ryth, Vendetta, C&I, Ren, Varg n=5 +30 | Vesper, Stellar, Ren, Tavi, HoR n=6 +17 | Ryth, Vesper, Stellar, Marcella, HoR n=6 +16 | Ryth, Stellar, Ren, Tavi, HoR n=5 +9 | Ryth, C&I, Stellar, Ren, HoR n=11 +4
+  00lanes: 691 games, 2% at round 2000, median 1287 rounds, winner 1007 / loser 740 gems
+    champions: Ryth 71% +0 (n=264), Ren 66% -3 (n=246), HoR 66% -5 (n=246), Stellar 64% -3 (n=238), Varg 53% -4 (n=197), Marcella 38% +2 (n=142), C&I 38% +3 (n=139), Vesper 31% +8 (n=113), Vendetta 29% +10 (n=108), Tavi 24% +11 (n=90), Willow 13% +3 (n=49), Prism 5% -5 (n=18)
+    comps n>=5: Ryth, Vesper, Marcella, Willow, Tavi n=5 +48 | Ryth, Vendetta, C&I, Ren, Varg n=8 +38 | Vendetta, C&I, Willow, Ren, HoR n=5 +30 | Ryth, Vesper, Marcella, Ren, HoR n=5 +29 | Vesper, Stellar, Ren, Tavi, HoR n=7 +22
 
-  00monolith: 462 games, 3% at round 2000, median 1396 rounds, winner 1008 / loser 724 gems
-    champions: Ryth 81% +1 (n=230), Stellar 80% -1 (n=226), Ren 77% -3 (n=219), Varg 67% -3 (n=189), HoR 61% -5 (n=172), C&I 45% +3 (n=128), Marcella 24% +6 (n=68), Vesper 20% +8 (n=57), Vendetta 17% +18 (n=48), Tavi 12% +1 (n=35), Willow 10% -9 (n=27), Prism 6% +6 (n=16)
-    comps n>=5: Ryth, Vendetta, C&I, Stellar, Ren n=5 +50 | Ryth, Vesper, Stellar, Ren, HoR n=10 +20 | Ryth, Stellar, Marcella, Ren, Varg n=9 +6 | C&I, Stellar, Ren, Varg, HoR n=9 +5 | Ryth, C&I, Stellar, Ren, Varg n=53 +3
+  00monolith: 753 games, 3% at round 2000, median 1398 rounds, winner 1008 / loser 728 gems
+    champions: Ryth 82% +1 (n=357), Stellar 74% -1 (n=320), Ren 73% -3 (n=319), Varg 64% -2 (n=278), HoR 63% -4 (n=274), C&I 43% +6 (n=188), Marcella 26% -1 (n=115), Vesper 23% +6 (n=102), Vendetta 20% +15 (n=87), Tavi 14% +0 (n=63), Willow 11% -9 (n=47), Prism 6% +15 (n=25)
+    comps n>=5: Ryth, Vendetta, C&I, Stellar, Ren n=6 +50 | Ryth, Vendetta, C&I, Stellar, Varg n=6 +50 | Ryth, Vesper, Vendetta, Marcella, HoR n=6 +32 | Ryth, Vendetta, C&I, Ren, Varg n=5 +30 | Ryth, Vesper, Vendetta, Prism, HoR n=9 +30
 
-  00packs: 442 games, 2% at round 2000, median 1326 rounds, winner 1011 / loser 402 gems
-    champions: Stellar 60% -1 (n=147), HoR 58% +1 (n=142), Ren 53% -1 (n=129), C&I 28% -11 (n=67), Ryth 21% +2 (n=50), Varg 20% -1 (n=49), Vesper 19% +12 (n=47), Marcella 14% +10 (n=33), Vendetta 14% +8 (n=33), Tavi 9% +5 (n=22), Prism 2% -49 (n=6), Willow 2% -25 (n=4)
-    comps n>=5: Vesper, Marcella, HoR n=7 +38 | Ryth, C&I, Stellar n=7 +22 | Ryth, Varg, HoR n=6 +16 | Stellar, Ren, HoR n=61 +6 | Vesper, Vendetta, HoR n=9 +6
+  00packs: 709 games, 3% at round 2000, median 1331 rounds, winner 1010 / loser 404 gems
+    champions: Stellar 58% -1 (n=221), HoR 57% -1 (n=219), Ren 49% -1 (n=187), C&I 29% -8 (n=109), Varg 22% -4 (n=82), Ryth 21% +6 (n=81), Vesper 20% +12 (n=78), Vendetta 15% +3 (n=58), Marcella 15% +9 (n=57), Tavi 10% +13 (n=37), Prism 2% -27 (n=9), Willow 1% -10 (n=5)
+    comps n>=5: Marcella, Ren, HoR n=5 +52 | Stellar, Ren, Tavi n=8 +38 | Ryth, Vesper, HoR n=8 +34 | Ryth, Stellar, Tavi n=5 +30 | Vesper, Marcella, HoR n=14 +25
 
-  00pilgrimage: 430 games, 77% at round 2000, median 2000 rounds, winner 754 / loser 369 gems
-    champions: Ryth 76% +2 (n=181), Stellar 73% -3 (n=174), Ren 67% -1 (n=160), Varg 64% +3 (n=153), HoR 63% -1 (n=149), C&I 45% -5 (n=106), Marcella 27% +1 (n=65), Tavi 24% -5 (n=56), Vesper 22% +0 (n=53), Vendetta 20% +4 (n=48), Prism 11% +2 (n=25), Willow 8% +21 (n=20)
-    comps n>=5: Ryth, C&I, Prism, Varg, HoR n=6 +34 | Ryth, C&I, Stellar, Ren, Varg n=28 +4 | Ryth, Stellar, Ren, Varg, HoR n=36 +4 | Vendetta, C&I, Stellar, Varg, HoR n=6 +1 | C&I, Stellar, Ren, Varg, Tavi n=6 +1
+  00pilgrimage: 684 games, 76% at round 2000, median 2000 rounds, winner 755 / loser 358 gems
+    champions: Ryth 77% +0 (n=276), Stellar 71% -3 (n=256), Ren 67% -0 (n=241), Varg 65% +3 (n=233), HoR 61% +1 (n=220), C&I 42% -4 (n=151), Marcella 29% -0 (n=103), Vesper 26% +3 (n=95), Vendetta 23% -0 (n=82), Tavi 22% -7 (n=78), Prism 10% -0 (n=36), Willow 8% +26 (n=29)
+    comps n>=5: Ryth, Vendetta, Stellar, Varg, HoR n=5 +50 | Ryth, C&I, Prism, Varg, HoR n=7 +36 | Vesper, Willow, Ren, Varg, HoR n=6 +32 | Vendetta, Marcella, Ren, Varg, HoR n=5 +29 | Ryth, Vesper, Ren, Varg, HoR n=9 +17
 
-  00quadrants: 423 games, 1% at round 2000, median 766 rounds, winner 1018 / loser 669 gems
-    champions: Ryth 74% -2 (n=182), Stellar 73% +1 (n=180), Ren 73% -5 (n=179), HoR 64% -1 (n=158), Varg 59% -1 (n=146), C&I 37% +4 (n=91), Marcella 34% +2 (n=83), Vesper 24% +9 (n=58), Vendetta 22% -3 (n=55), Tavi 19% +5 (n=46), Willow 15% -5 (n=38), Prism 6% +7 (n=14)
-    comps n>=5: Vesper, Vendetta, Stellar, Marcella, HoR n=5 +28 | Ryth, C&I, Stellar, Ren, Varg n=32 +15 | C&I, Stellar, Ren, Varg, HoR n=6 -0 | Ryth, Stellar, Marcella, Ren, HoR n=22 -4 | Ryth, Vesper, Stellar, Ren, HoR n=5 -10
+  00quadrants: 710 games, 1% at round 2000, median 760 rounds, winner 1019 / loser 672 gems
+    champions: Ryth 76% -2 (n=320), Ren 72% -4 (n=305), Stellar 68% -0 (n=285), HoR 63% -2 (n=264), Varg 60% -0 (n=254), C&I 37% +7 (n=157), Marcella 33% +0 (n=141), Vesper 27% +4 (n=116), Vendetta 23% -2 (n=98), Tavi 19% +6 (n=80), Willow 15% -3 (n=64), Prism 6% +8 (n=26)
+    comps n>=5: Ryth, Marcella, Willow, Varg, HoR n=5 +30 | Ryth, Vesper, Vendetta, Prism, HoR n=5 +30 | Vesper, Vendetta, Stellar, Marcella, HoR n=5 +28 | Ryth, C&I, Stellar, Ren, Varg n=57 +16 | Ryth, Vesper, Marcella, Varg, Tavi n=8 +12
 
-  00reverse_spiral: 433 games, 58% at round 2000, median 2000 rounds, winner 897 / loser 289 gems
-    champions: Stellar 68% -2 (n=168), Ryth 63% -3 (n=156), Ren 58% -6 (n=143), HoR 53% -11 (n=130), Varg 37% +3 (n=91), C&I 32% +4 (n=79), Marcella 22% +16 (n=54), Vesper 21% +7 (n=51), Vendetta 17% +16 (n=41), Tavi 16% +18 (n=40), Willow 7% -6 (n=18), Prism 7% +15 (n=17)
-    comps n>=5: Ryth, C&I, Stellar, Tavi n=8 +25 | Vesper, Vendetta, Marcella, Varg n=5 +10 | C&I, Stellar, Ren, HoR n=6 +7 | C&I, Stellar, Ren, Varg n=13 +4 | Ryth, C&I, Stellar, Varg n=15 +3
+  00reverse_spiral: 740 games, 57% at round 2000, median 2000 rounds, winner 906 / loser 302 gems
+    champions: Stellar 64% -4 (n=269), Ryth 64% -4 (n=267), Ren 57% -4 (n=239), HoR 56% -8 (n=236), Varg 37% +1 (n=157), C&I 31% +1 (n=129), Marcella 23% +14 (n=98), Vesper 21% +9 (n=90), Vendetta 16% +13 (n=68), Tavi 15% +19 (n=64), Willow 7% -0 (n=30), Prism 7% -1 (n=29)
+    comps n>=5: Ryth, Marcella, Ren, Varg n=5 +51 | C&I, Stellar, Ren, Tavi n=6 +51 | Ryth, Marcella, Varg, Tavi n=5 +49 | Vesper, Marcella, Willow, Tavi n=6 +32 | Vesper, Marcella, Ren, HoR n=5 +27
 
-  00rows: 416 games, 16% at round 2000, median 1558 rounds, winner 1007 / loser 725 gems
-    champions: Stellar 63% -1 (n=149), HoR 62% -3 (n=145), Ryth 58% +2 (n=136), Ren 55% -1 (n=129), Varg 44% +4 (n=103), C&I 33% -1 (n=77), Marcella 24% +0 (n=56), Vendetta 20% +6 (n=46), Vesper 19% -12 (n=44), Tavi 10% -16 (n=24), Prism 7% -11 (n=16), Willow 6% +10 (n=15)
-    comps n>=5: C&I, Stellar, Ren, Varg n=7 +36 | Vesper, Vendetta, Marcella, HoR n=5 +30 | Ryth, C&I, Stellar, Varg n=9 +28 | Ryth, Stellar, Varg, HoR n=7 +22 | Ryth, Stellar, Marcella, Ren n=6 +17
+  00rows: 682 games, 15% at round 2000, median 1564 rounds, winner 1007 / loser 736 gems
+    champions: Stellar 61% +0 (n=227), HoR 59% -1 (n=222), Ren 53% +1 (n=199), Ryth 52% +2 (n=194), Varg 45% +4 (n=168), C&I 37% +1 (n=137), Vendetta 25% +3 (n=94), Marcella 24% -3 (n=89), Vesper 20% -11 (n=76), Tavi 12% -23 (n=45), Prism 7% -12 (n=27), Willow 6% +14 (n=22)
+    comps n>=5: Vendetta, Stellar, Ren, HoR n=8 +50 | Vendetta, C&I, Ren, Varg n=6 +33 | Ryth, Vesper, Marcella, HoR n=5 +33 | Vendetta, C&I, Willow, Varg n=9 +29 | C&I, Stellar, Ren, Varg n=13 +27
 
-  00rushbait_v2: 446 games, 21% at round 2000, median 1596 rounds, winner 1009 / loser 560 gems
-    champions: Stellar 69% -3 (n=184), HoR 61% -3 (n=164), Ren 60% -5 (n=161), Ryth 60% -3 (n=159), C&I 33% +6 (n=88), Varg 29% -1 (n=78), Marcella 27% +8 (n=72), Vesper 18% +13 (n=47), Tavi 17% +7 (n=46), Vendetta 14% +19 (n=37), Willow 6% +5 (n=17), Prism 6% -16 (n=15)
-    comps n>=5: Ryth, C&I, Stellar, Tavi n=6 +34 | C&I, Stellar, Varg, HoR n=5 +30 | Vesper, Vendetta, Marcella, HoR n=5 +29 | C&I, Stellar, Ren, Tavi n=10 +10 | Ryth, Vesper, Marcella, HoR n=8 +8
+  00rushbait_v2: 728 games, 19% at round 2000, median 1580 rounds, winner 1010 / loser 591 gems
+    champions: Stellar 66% -4 (n=292), HoR 59% -5 (n=264), Ryth 59% -2 (n=262), Ren 59% -7 (n=260), C&I 35% +2 (n=157), Varg 29% -1 (n=128), Marcella 27% +11 (n=120), Vendetta 19% +19 (n=84), Vesper 19% +13 (n=84), Tavi 16% +2 (n=73), Willow 7% +13 (n=29), Prism 5% -6 (n=23)
+    comps n>=5: Vesper, Marcella, Willow, Tavi n=5 +51 | Vesper, Vendetta, Marcella, HoR n=12 +36 | Ryth, Vendetta, Marcella, HoR n=12 +34 | Vendetta, C&I, Ren, Varg n=6 +33 | Ryth, Vendetta, C&I, Ren n=5 +30
 
-  00split: 410 games, 2% at round 2000, median 1118 rounds, winner 1014 / loser 528 gems
-    champions: Ryth 72% +0 (n=192), Ren 71% -0 (n=189), Stellar 66% -3 (n=178), HoR 65% -0 (n=174), Varg 60% -2 (n=161), C&I 41% +9 (n=109), Marcella 34% -3 (n=91), Vesper 30% -1 (n=80), Vendetta 28% +7 (n=75), Willow 15% +2 (n=41), Tavi 11% +9 (n=29), Prism 8% -7 (n=21)
-    comps n>=5: Ryth, C&I, Stellar, Varg, HoR n=6 +36 | Vesper, Vendetta, Ren, Varg, HoR n=6 +31 | Ryth, Vesper, Stellar, Marcella, HoR n=5 +30 | Ryth, Vesper, Marcella, Ren, HoR n=6 +16 | Ryth, C&I, Stellar, Ren, Varg n=33 +11
+  00split: 709 games, 2% at round 2000, median 1111 rounds, winner 1014 / loser 535 gems
+    champions: Ryth 72% +2 (n=318), Ren 69% -3 (n=305), Stellar 65% -4 (n=288), HoR 64% -2 (n=282), Varg 60% -0 (n=268), C&I 36% +8 (n=159), Marcella 35% -2 (n=153), Vesper 32% +1 (n=140), Vendetta 29% +4 (n=130), Tavi 18% +10 (n=78), Willow 13% +5 (n=59), Prism 8% -7 (n=35)
+    comps n>=5: Ryth, C&I, Stellar, Varg, HoR n=6 +36 | Ryth, Vesper, Vendetta, Varg, Tavi n=6 +33 | Vendetta, C&I, Ren, Varg, HoR n=5 +33 | Vesper, Vendetta, Ren, Varg, HoR n=7 +31 | Ryth, Vesper, Stellar, Marcella, HoR n=5 +30
 
-  00stampede: 474 games, 83% at round 2000, median 2000 rounds, winner 560 / loser 54 gems
-    champions: Stellar 80% -1 (n=193), Ren 74% -0 (n=178), Ryth 74% +0 (n=177), HoR 61% +2 (n=146), Varg 50% +1 (n=121), C&I 40% +3 (n=97), Marcella 32% -5 (n=77), Tavi 27% -5 (n=65), Vesper 23% +0 (n=55), Prism 16% -3 (n=39), Vendetta 13% +3 (n=31), Willow 9% +13 (n=21)
-    comps n>=5: Ryth, Vesper, Stellar, Ren, HoR n=7 +21 | C&I, Stellar, Ren, Varg, HoR n=10 +20 | Ryth, Stellar, Prism, Ren, HoR n=5 +19 | Ryth, C&I, Stellar, Ren, Varg n=27 +9 | Ryth, C&I, Stellar, Prism, Tavi n=7 +7
+  00stampede: 740 games, 85% at round 2000, median 2000 rounds, winner 506 / loser 80 gems
+    champions: Stellar 77% -0 (n=280), Ryth 73% +1 (n=267), Ren 73% +1 (n=267), HoR 62% +3 (n=226), Varg 53% +2 (n=193), C&I 39% +3 (n=142), Marcella 31% -7 (n=114), Vesper 26% -1 (n=96), Tavi 26% -6 (n=94), Prism 16% -8 (n=58), Vendetta 15% +2 (n=55), Willow 10% +0 (n=38)
+    comps n>=5: Ryth, Marcella, Ren, Tavi, HoR n=5 +50 | Ryth, Vesper, Stellar, Ren, HoR n=8 +25 | Ryth, C&I, Stellar, Varg, HoR n=7 +20 | C&I, Stellar, Ren, Varg, HoR n=14 +14 | Vesper, Vendetta, Marcella, Ren, HoR n=5 +12
 
-  00swirl: 422 games, 15% at round 2000, median 1542 rounds, winner 1009 / loser 208 gems
-    champions: Stellar 71% -0 (n=154), Ryth 58% -1 (n=126), HoR 57% -3 (n=124), Ren 56% +2 (n=123), Varg 36% -1 (n=79), C&I 31% -6 (n=67), Marcella 22% +8 (n=49), Vesper 21% +8 (n=45), Vendetta 16% +1 (n=34), Tavi 15% -10 (n=33), Prism 9% +19 (n=19), Willow 9% -7 (n=19)
-    comps n>=5: Vesper, Vendetta, Prism, Ren n=5 +50 | Vesper, Vendetta, Marcella, Varg n=6 +33 | Ryth, Stellar, Ren, Varg n=7 +22 | C&I, Stellar, Varg, HoR n=5 +10 | Ryth, Stellar, Ren, HoR n=46 +2
+  00swirl: 704 games, 15% at round 2000, median 1520 rounds, winner 1009 / loser 189 gems
+    champions: Stellar 70% -2 (n=281), Ryth 58% -1 (n=236), HoR 56% -3 (n=228), Ren 53% -2 (n=216), Varg 38% -1 (n=152), C&I 32% +1 (n=128), Marcella 25% +7 (n=100), Vesper 22% +7 (n=87), Vendetta 16% +1 (n=65), Tavi 16% -1 (n=64), Prism 8% +11 (n=31), Willow 7% -11 (n=28)
+    comps n>=5: Vesper, Vendetta, Prism, Ren n=7 +50 | Vesper, Marcella, Ren, HoR n=8 +38 | Ryth, Vesper, Ren, HoR n=5 +31 | Ryth, Stellar, Ren, Varg n=9 +28 | Ryth, Vendetta, Marcella, HoR n=7 +26
 
-  01big_world: 424 games, 14% at round 2000, median 1561 rounds, winner 1012 / loser 700 gems
-    champions: Ryth 75% -1 (n=164), Ren 74% -1 (n=162), Stellar 66% -5 (n=144), Varg 64% +3 (n=140), HoR 63% +2 (n=137), C&I 39% -3 (n=85), Marcella 32% -3 (n=69), Vesper 29% +3 (n=63), Vendetta 24% +4 (n=53), Tavi 17% +3 (n=36), Willow 15% -6 (n=32), Prism 2% -10 (n=5)
-    comps n>=5: Ryth, Marcella, Ren, Varg, HoR n=8 +12 | Ryth, Stellar, Ren, Tavi, HoR n=5 +10 | Vesper, C&I, Willow, Ren, Varg n=5 +10 | Ryth, Stellar, Ren, Varg, HoR n=34 +3 | Ryth, C&I, Stellar, Ren, Varg n=29 -5
+  01big_world: 730 games, 14% at round 2000, median 1567 rounds, winner 1011 / loser 696 gems
+    champions: Ryth 77% -0 (n=306), Ren 72% -3 (n=284), Varg 64% +3 (n=254), HoR 63% +1 (n=252), Stellar 62% -4 (n=246), C&I 38% +1 (n=149), Marcella 31% +0 (n=124), Vesper 30% +1 (n=121), Vendetta 28% +5 (n=113), Tavi 19% +6 (n=76), Willow 13% -5 (n=52), Prism 2% -25 (n=8)
+    comps n>=5: Ryth, Vendetta, C&I, Varg, Tavi n=8 +50 | Ryth, Vendetta, C&I, Marcella, HoR n=5 +49 | Ryth, Vesper, Stellar, Marcella, HoR n=5 +47 | Vendetta, C&I, Ren, Varg, HoR n=5 +32 | Vesper, Vendetta, Ren, Varg, HoR n=7 +32
 
-  01boss_battle: 394 games, 84% at round 2000, median 2000 rounds, winner 0 / loser 0 gems
-    champions: Ren 78% -5 (n=161), Stellar 77% -7 (n=158), Ryth 73% -2 (n=150), Varg 68% +1 (n=141), HoR 53% +7 (n=109), C&I 45% -11 (n=92), Marcella 23% -0 (n=47), Vesper 23% +16 (n=47), Tavi 21% +2 (n=43), Vendetta 21% +16 (n=43), Willow 11% +2 (n=23), Prism 8% +13 (n=16)
-    comps n>=5: Vendetta, C&I, Willow, Ren, Varg n=5 +30 | Vesper, Vendetta, Ren, Varg, HoR n=8 +16 | Ryth, C&I, Stellar, Ren, HoR n=6 +12 | Ryth, Stellar, Ren, Varg, HoR n=29 +10 | Ryth, C&I, Stellar, Varg, HoR n=5 -12
+  01boss_battle: 651 games, 82% at round 2000, median 2000 rounds, winner 0 / loser 0 gems
+    champions: Ryth 76% -1 (n=290), Ren 75% -4 (n=287), Stellar 73% -6 (n=279), Varg 65% -2 (n=250), HoR 56% +4 (n=214), C&I 41% -13 (n=157), Marcella 27% +3 (n=104), Vesper 25% +15 (n=96), Vendetta 22% +12 (n=84), Tavi 21% +5 (n=82), Willow 12% +15 (n=45), Prism 8% +6 (n=32)
+    comps n>=5: Vesper, Vendetta, Stellar, Varg, Tavi n=5 +50 | Vendetta, C&I, Willow, Ren, Varg n=9 +28 | Ryth, Stellar, Ren, Tavi, HoR n=7 +24 | Ryth, Vesper, Vendetta, Marcella, HoR n=7 +19 | Vendetta, Marcella, Willow, Ren, HoR n=6 +17
 
-  01broken_curve: 429 games, 4% at round 2000, median 1338 rounds, winner 1012 / loser 694 gems
-    champions: HoR 59% -4 (n=161), Stellar 55% -6 (n=150), Ren 48% -5 (n=130), C&I 29% -1 (n=79), Varg 28% +0 (n=77), Ryth 20% -2 (n=55), Vesper 18% +13 (n=48), Marcella 18% +6 (n=48), Vendetta 14% +16 (n=39), Tavi 9% +18 (n=24), Willow 1% +18 (n=3), Prism 1% -51 (n=2)
-    comps n>=5: Marcella, Ren, HoR n=6 +50 | C&I, Varg, HoR n=5 +28 | Vesper, Vendetta, HoR n=9 +27 | Ryth, C&I, Stellar n=5 +10 | C&I, Stellar, Ren n=23 +2
+  01broken_curve: 668 games, 5% at round 2000, median 1328 rounds, winner 1012 / loser 687 gems
+    champions: HoR 59% -1 (n=248), Stellar 54% -7 (n=226), Ren 44% -8 (n=184), C&I 29% -4 (n=119), Varg 28% +3 (n=115), Vesper 21% +13 (n=89), Ryth 20% +1 (n=82), Marcella 18% +7 (n=75), Vendetta 15% +15 (n=61), Tavi 10% +20 (n=42), Willow 2% -21 (n=7), Prism 1% -51 (n=3)
+    comps n>=5: Marcella, Ren, HoR n=9 +51 | Vesper, Stellar, Tavi n=5 +50 | Vesper, Stellar, HoR n=6 +33 | Vesper, Vendetta, HoR n=19 +24 | C&I, Varg, HoR n=8 +23
 
-  01concentrated_wealth: 421 games, 25% at round 2000, median 1697 rounds, winner 1009 / loser 432 gems
-    champions: Ryth 78% -3 (n=180), Stellar 74% -3 (n=172), Ren 72% -3 (n=168), HoR 66% +0 (n=153), Varg 59% +3 (n=137), C&I 38% +5 (n=88), Marcella 26% -8 (n=61), Vesper 26% +8 (n=61), Vendetta 25% +4 (n=58), Tavi 19% +4 (n=43), Prism 10% -6 (n=23), Willow 7% +19 (n=16)
-    comps n>=5: Ryth, Vesper, Stellar, Ren, HoR n=6 +16 | C&I, Stellar, Ren, Varg, HoR n=5 +9 | Ryth, C&I, Stellar, Ren, HoR n=12 +5 | Ryth, Stellar, Ren, Varg, HoR n=34 +3 | Ryth, Vendetta, Stellar, Varg, HoR n=6 +0
+  01concentrated_wealth: 681 games, 23% at round 2000, median 1705 rounds, winner 1009 / loser 442 gems
+    champions: Ryth 76% -3 (n=290), Ren 72% -4 (n=272), Stellar 70% -2 (n=267), HoR 65% +2 (n=246), Varg 59% +3 (n=225), C&I 38% +2 (n=144), Vesper 28% +8 (n=108), Marcella 27% -3 (n=101), Vendetta 26% +4 (n=98), Tavi 21% +4 (n=80), Prism 9% -5 (n=36), Willow 9% +20 (n=33)
+    comps n>=5: Vesper, Stellar, Varg, Tavi, HoR n=5 +30 | Ryth, C&I, Stellar, Ren, HoR n=19 +14 | Ryth, Vesper, Stellar, Ren, HoR n=10 +10 | Ryth, Vesper, Vendetta, Prism, Varg n=7 +7 | Ryth, C&I, Stellar, Varg, HoR n=5 +7
 
-  01corridors: 480 games, 44% at round 2000, median 1928 rounds, winner 1002 / loser 331 gems
-    champions: Ren 80% -0 (n=199), Ryth 78% +4 (n=195), Stellar 68% +2 (n=171), Varg 67% +3 (n=167), HoR 59% -1 (n=148), C&I 36% +2 (n=90), Marcella 32% -5 (n=79), Vesper 24% +3 (n=59), Vendetta 22% -9 (n=54), Tavi 17% -7 (n=42), Prism 10% +10 (n=25), Willow 8% -16 (n=21)
-    comps n>=5: Ryth, Stellar, Ren, Varg, Tavi n=5 +11 | Ryth, Stellar, Prism, Ren, HoR n=5 +9 | Ryth, C&I, Stellar, Ren, Varg n=39 +9 | Ryth, C&I, Stellar, Ren, HoR n=9 +8 | Vesper, Vendetta, Ren, Varg, HoR n=7 +6
+  01corridors: 748 games, 43% at round 2000, median 1924 rounds, winner 1004 / loser 347 gems
+    champions: Ren 76% -2 (n=291), Ryth 75% +1 (n=289), Stellar 69% +2 (n=266), Varg 64% +4 (n=244), HoR 62% -1 (n=237), C&I 35% +2 (n=133), Marcella 34% -2 (n=131), Vesper 24% +8 (n=91), Vendetta 22% -9 (n=85), Tavi 20% -0 (n=75), Prism 11% +0 (n=42), Willow 8% -8 (n=31)
+    comps n>=5: Ryth, Vesper, Ren, Varg, HoR n=7 +50 | Ryth, Stellar, Marcella, Varg, Tavi n=7 +35 | Vesper, Vendetta, Marcella, Varg, Tavi n=7 +21 | Vesper, Vendetta, Ren, Varg, HoR n=9 +14 | Ryth, Vesper, Vendetta, Prism, Varg n=5 +10
 
-  01elk_arena: 424 games, 30% at round 2000, median 1674 rounds, winner 1008 / loser 144 gems
-    champions: Ryth 74% +1 (n=185), Stellar 70% -1 (n=176), Ren 64% -3 (n=159), Varg 63% -10 (n=157), HoR 59% -3 (n=147), C&I 40% -3 (n=101), Tavi 33% +9 (n=83), Marcella 28% +11 (n=71), Vesper 24% +9 (n=61), Vendetta 16% +6 (n=40), Prism 14% +18 (n=35), Willow 14% +8 (n=35)
-    comps n>=5: Ryth, C&I, Stellar, Prism, Tavi n=8 +50 | Ryth, Stellar, Marcella, Ren, Varg n=7 +22 | Ryth, Stellar, Marcella, Ren, HoR n=8 +17 | Ryth, C&I, Stellar, Varg, Tavi n=5 +10 | Ryth, Marcella, Ren, Tavi, HoR n=7 +6
+  01elk_arena: 707 games, 29% at round 2000, median 1659 rounds, winner 1008 / loser 144 gems
+    champions: Ryth 76% +1 (n=321), Stellar 68% +0 (n=291), Ren 64% -1 (n=274), Varg 61% -7 (n=258), HoR 59% -1 (n=250), C&I 38% -3 (n=161), Tavi 31% +6 (n=133), Marcella 31% +11 (n=133), Vesper 28% +2 (n=119), Vendetta 18% -0 (n=75), Willow 13% +8 (n=57), Prism 12% +8 (n=53)
+    comps n>=5: Ryth, C&I, Stellar, Prism, Tavi n=9 +39 | Vesper, C&I, Marcella, Tavi, HoR n=5 +30 | Stellar, Prism, Willow, Tavi, HoR n=5 +30 | Ryth, Stellar, Marcella, Ren, HoR n=21 +29 | Ryth, Stellar, Marcella, Ren, Varg n=14 +21
 
-  01fracture: 410 games, 29% at round 2000, median 1756 rounds, winner 1009 / loser 590 gems
-    champions: Ryth 78% -4 (n=196), Stellar 71% -1 (n=179), Ren 71% -2 (n=178), Varg 65% +4 (n=164), HoR 56% +1 (n=140), C&I 36% -2 (n=91), Marcella 32% -3 (n=81), Vesper 26% +5 (n=66), Vendetta 24% +12 (n=60), Tavi 23% +6 (n=57), Willow 12% +12 (n=29), Prism 8% -19 (n=19)
-    comps n>=5: Ryth, Stellar, Marcella, Varg, Tavi n=6 +33 | C&I, Stellar, Ren, Varg, HoR n=5 +10 | Ryth, Stellar, Ren, Varg, HoR n=35 +7 | Ryth, Vesper, Stellar, Ren, HoR n=7 +7 | Ryth, C&I, Stellar, Ren, Varg n=35 -4
+  01fracture: 665 games, 29% at round 2000, median 1759 rounds, winner 1010 / loser 583 gems
+    champions: Ryth 76% -3 (n=311), Ren 69% -1 (n=280), Stellar 67% -2 (n=272), Varg 63% +3 (n=257), HoR 57% +1 (n=234), C&I 36% -5 (n=147), Marcella 33% -3 (n=135), Vesper 28% +5 (n=116), Tavi 25% +5 (n=103), Vendetta 25% +9 (n=101), Willow 13% +11 (n=52), Prism 8% -22 (n=32)
+    comps n>=5: Vesper, Vendetta, Stellar, Varg, Tavi n=5 +50 | Ryth, Stellar, Marcella, Varg, Tavi n=8 +37 | C&I, Stellar, Ren, Varg, Tavi n=6 +33 | Ryth, Marcella, Ren, Varg, HoR n=5 +32 | Ryth, Vesper, Vendetta, Marcella, HoR n=7 +19
 
-  01gold_rush: 424 games, 63% at round 2000, median 2000 rounds, winner 902 / loser 446 gems
-    champions: Stellar 65% -7 (n=177), HoR 63% -2 (n=172), Ren 51% -8 (n=140), C&I 24% +2 (n=65), Ryth 22% +1 (n=59), Vesper 20% +19 (n=54), Marcella 16% +6 (n=45), Varg 15% +8 (n=40), Vendetta 14% +29 (n=37), Tavi 9% -2 (n=25), Willow 2% +1 (n=6), Prism 1% -51 (n=2)
-    comps n>=5: Vesper, Marcella, HoR n=9 +41 | Ryth, Vendetta, HoR n=6 +31 | Ryth, Stellar, Varg n=5 +30 | Ryth, Vesper, HoR n=7 +22 | Vendetta, C&I, Varg n=6 +17
+  01gold_rush: 695 games, 60% at round 2000, median 2000 rounds, winner 913 / loser 452 gems
+    champions: Stellar 61% -6 (n=257), HoR 61% -3 (n=254), Ren 49% -9 (n=206), C&I 24% +3 (n=102), Ryth 22% +1 (n=91), Vesper 21% +23 (n=90), Marcella 18% +0 (n=74), Varg 16% +8 (n=66), Vendetta 15% +19 (n=64), Tavi 9% +4 (n=39), Willow 2% +1 (n=8), Prism 1% +16 (n=6)
+    comps n>=5: Vendetta, Marcella, HoR n=5 +48 | Vesper, Vendetta, HoR n=9 +39 | Vesper, Marcella, HoR n=15 +37 | Ryth, Stellar, Varg n=7 +36 | Vesper, Vendetta, Tavi n=6 +34
 
-  01hooks: 464 games, 12% at round 2000, median 1458 rounds, winner 1012 / loser 66 gems
-    champions: Stellar 64% -4 (n=182), Ryth 62% -7 (n=177), HoR 60% -2 (n=169), Ren 58% -4 (n=166), Varg 35% -5 (n=100), C&I 32% +3 (n=90), Vesper 23% +14 (n=65), Marcella 22% +14 (n=63), Tavi 17% +1 (n=47), Vendetta 15% +12 (n=44), Willow 7% +24 (n=19), Prism 5% +29 (n=14)
-    comps n>=5: Ryth, Stellar, Marcella, Ren n=6 +50 | Vesper, Vendetta, Marcella, HoR n=7 +23 | Ryth, C&I, Stellar, Tavi n=6 +16 | Ryth, C&I, Varg, HoR n=8 +13 | C&I, Stellar, Ren, HoR n=7 +10
+  01hooks: 785 games, 13% at round 2000, median 1463 rounds, winner 1012 / loser 66 gems
+    champions: Stellar 61% -5 (n=283), Ryth 61% -6 (n=283), HoR 59% +0 (n=275), Ren 58% -4 (n=268), Varg 36% -6 (n=165), C&I 30% +3 (n=138), Vesper 25% +11 (n=115), Marcella 24% +10 (n=112), Vendetta 17% +13 (n=80), Tavi 17% +3 (n=79), Willow 6% +22 (n=28), Prism 6% +19 (n=26)
+    comps n>=5: Ryth, Vesper, Vendetta, Willow n=5 +50 | Vesper, Vendetta, Prism, Ren n=5 +50 | Ryth, Stellar, Marcella, Ren n=9 +39 | Vendetta, Marcella, Willow, HoR n=5 +31 | Vesper, C&I, Varg, HoR n=5 +31
 
-  01islands: 428 games, 10% at round 2000, median 1355 rounds, winner 1010 / loser 501 gems
-    champions: Ryth 80% -0 (n=197), Ren 74% +2 (n=182), Stellar 71% -2 (n=174), HoR 67% +4 (n=164), Varg 59% -0 (n=144), Marcella 38% -4 (n=93), C&I 34% +6 (n=84), Vesper 25% -7 (n=61), Vendetta 23% -3 (n=57), Tavi 14% -10 (n=35), Willow 10% -2 (n=25), Prism 6% -21 (n=14)
-    comps n>=5: Ryth, C&I, Ren, Varg, HoR n=5 +31 | Ryth, Vesper, Vendetta, Marcella, HoR n=6 +19 | Ryth, C&I, Stellar, Ren, Varg n=35 +1 | Ryth, Stellar, Marcella, Ren, HoR n=28 +1 | Ryth, Stellar, Ren, Varg, HoR n=48 +1
+  01islands: 706 games, 10% at round 2000, median 1368 rounds, winner 1009 / loser 484 gems
+    champions: Ryth 78% +0 (n=299), Ren 73% -0 (n=280), Stellar 67% -2 (n=256), HoR 63% +2 (n=242), Varg 58% -1 (n=223), Marcella 37% +1 (n=141), C&I 34% +2 (n=130), Vesper 29% -3 (n=110), Vendetta 27% +1 (n=103), Tavi 15% -3 (n=58), Willow 11% +1 (n=43), Prism 7% -14 (n=25)
+    comps n>=5: Ryth, Marcella, Willow, Ren, HoR n=6 +33 | Ryth, Vendetta, C&I, Marcella, HoR n=5 +31 | Vesper, Stellar, Marcella, Ren, HoR n=5 +31 | Ryth, C&I, Ren, Varg, HoR n=5 +31 | Ryth, Vesper, Vendetta, Marcella, HoR n=11 +25
 
-  01shortcut: 383 games, 52% at round 2000, median 2000 rounds, winner 983 / loser 296 gems
-    champions: Stellar 61% -6 (n=147), HoR 60% -2 (n=146), Ryth 59% -0 (n=143), Ren 52% +1 (n=126), Varg 41% -6 (n=99), C&I 36% -12 (n=88), Vendetta 24% +13 (n=59), Marcella 24% +8 (n=57), Vesper 17% +16 (n=41), Tavi 15% -6 (n=36), Willow 6% +24 (n=15), Prism 5% +23 (n=11)
-    comps n>=5: Marcella, Willow, Ren, HoR n=5 +10 | Vesper, Vendetta, Marcella, HoR n=7 +8 | Ryth, C&I, Varg, HoR n=7 +5 | Ryth, Stellar, Ren, HoR n=54 +3 | Ryth, Vendetta, C&I, Varg n=7 -7
+  01shortcut: 641 games, 53% at round 2000, median 2000 rounds, winner 971 / loser 302 gems
+    champions: HoR 61% -1 (n=227), Stellar 60% -4 (n=221), Ryth 57% +0 (n=210), Ren 52% +4 (n=191), Varg 40% -5 (n=149), C&I 35% -11 (n=129), Marcella 26% +2 (n=95), Vendetta 24% +11 (n=88), Vesper 21% +9 (n=77), Tavi 15% -8 (n=55), Willow 6% +15 (n=23), Prism 4% +23 (n=15)
+    comps n>=5: Ryth, Marcella, Ren, Varg n=6 +33 | Ryth, C&I, Ren, Varg n=6 +33 | Ryth, Vendetta, Marcella, HoR n=5 +8 | Marcella, Willow, Ren, HoR n=7 +7 | Ryth, Stellar, Ren, HoR n=75 +6
 
-  01starfish: 424 games, 28% at round 2000, median 1742 rounds, winner 1008 / loser 248 gems
-    champions: Ryth 75% -3 (n=166), Stellar 68% -5 (n=149), Ren 65% +3 (n=143), HoR 64% -1 (n=140), Varg 55% -10 (n=121), Marcella 36% +14 (n=80), C&I 35% -6 (n=76), Vesper 33% +10 (n=72), Vendetta 27% +7 (n=59), Tavi 20% -1 (n=45), Willow 12% +23 (n=26), Prism 10% +16 (n=23)
-    comps n>=5: Vesper, Vendetta, Marcella, Ren, HoR n=9 +26 | Ryth, Vesper, Vendetta, Marcella, HoR n=6 +20 | Ryth, Stellar, Marcella, Ren, Varg n=6 +16 | Ryth, Vesper, Stellar, Marcella, HoR n=5 +16 | Ryth, Stellar, Marcella, Ren, HoR n=15 -2
+  01starfish: 716 games, 28% at round 2000, median 1719 rounds, winner 1008 / loser 248 gems
+    champions: Ryth 74% -2 (n=295), Stellar 67% -4 (n=264), Ren 65% +2 (n=259), HoR 63% +1 (n=249), Varg 56% -8 (n=221), C&I 37% -2 (n=145), Marcella 36% +9 (n=143), Vesper 32% +8 (n=127), Vendetta 27% +7 (n=107), Tavi 22% -5 (n=86), Willow 13% +5 (n=51), Prism 8% +11 (n=33)
+    comps n>=5: Vesper, Vendetta, Prism, Willow, Ren n=6 +50 | Vesper, Vendetta, Marcella, Willow, HoR n=7 +37 | Vesper, Vendetta, Marcella, Ren, HoR n=13 +33 | Ryth, Marcella, Ren, Tavi, HoR n=5 +31 | Ryth, Vendetta, C&I, Stellar, Ren n=5 +30
 
-  01starvation: 422 games, 88% at round 2000, median 2000 rounds, winner 678 / loser 218 gems
-    champions: Ryth 76% -2 (n=172), Stellar 71% +1 (n=159), Ren 69% -2 (n=156), Varg 61% -0 (n=138), HoR 60% -6 (n=135), C&I 43% -1 (n=97), Marcella 29% +8 (n=66), Vendetta 24% +1 (n=55), Vesper 24% -1 (n=54), Tavi 22% +3 (n=50), Prism 11% -18 (n=25), Willow 8% +17 (n=18)
-    comps n>=5: Ryth, Stellar, Marcella, Ren, Varg n=5 +30 | Ryth, Vendetta, Marcella, Ren, HoR n=5 +26 | C&I, Stellar, Varg, Tavi, HoR n=5 +10 | Ryth, C&I, Stellar, Ren, Varg n=29 +9 | Ryth, Stellar, Marcella, Ren, HoR n=9 -6
+  01starvation: 706 games, 88% at round 2000, median 2000 rounds, winner 679 / loser 220 gems
+    champions: Ryth 77% -2 (n=300), Ren 68% -3 (n=264), Stellar 66% +2 (n=257), HoR 62% -2 (n=243), Varg 59% -1 (n=230), C&I 41% -0 (n=159), Marcella 34% +8 (n=132), Vendetta 27% +4 (n=105), Vesper 26% +1 (n=102), Tavi 23% -3 (n=90), Prism 11% -14 (n=44), Willow 7% +9 (n=29)
+    comps n>=5: Vendetta, C&I, Ren, Varg, HoR n=6 +49 | Vesper, Vendetta, C&I, Stellar, Marcella n=5 +48 | Ryth, Stellar, Prism, Ren, Tavi n=6 +33 | Ryth, Vendetta, Marcella, Ren, HoR n=7 +33 | Ryth, Stellar, Marcella, Willow, Tavi n=5 +30
 
-  01the_farm: 453 games, 35% at round 2000, median 1603 rounds, winner 1006 / loser 357 gems
-    champions: HoR 64% -2 (n=157), Stellar 53% -6 (n=131), Ren 50% -4 (n=124), Varg 26% +4 (n=63), C&I 24% +4 (n=58), Ryth 23% -7 (n=56), Vesper 20% +13 (n=48), Marcella 14% +11 (n=34), Vendetta 13% +23 (n=33), Tavi 9% +12 (n=21), Prism 4% +11 (n=10), Willow 1% -17 (n=3)
-    comps n>=5: Vesper, Marcella, HoR n=6 +38 | Vesper, Vendetta, HoR n=10 +31 | C&I, Varg, HoR n=9 +29 | Vesper, Vendetta, Prism n=6 +17 | Stellar, Marcella, HoR n=7 +10
+  01the_farm: 721 games, 35% at round 2000, median 1644 rounds, winner 1007 / loser 386 gems
+    champions: HoR 62% -1 (n=239), Stellar 52% -11 (n=199), Ren 49% -4 (n=191), Varg 25% +5 (n=97), C&I 25% -1 (n=95), Ryth 23% +1 (n=90), Vesper 19% +12 (n=75), Vendetta 15% +25 (n=58), Marcella 15% +7 (n=56), Tavi 10% +13 (n=38), Prism 3% +14 (n=11), Willow 2% +5 (n=9)
+    comps n>=5: Vendetta, Ren, HoR n=5 +46 | Marcella, Varg, Tavi n=7 +35 | Vesper, Vendetta, HoR n=17 +32 | C&I, Varg, HoR n=12 +28 | Ryth, Ren, Varg n=7 +22
 
-  01yellow_brick_road: 440 games, 19% at round 2000, median 1198 rounds, winner 1007 / loser 260 gems
-    champions: Ryth 78% -0 (n=179), Stellar 76% -1 (n=175), Ren 76% +0 (n=175), Varg 66% -2 (n=151), HoR 59% -1 (n=134), C&I 39% +2 (n=89), Marcella 27% +6 (n=62), Vesper 24% -5 (n=55), Tavi 19% +2 (n=44), Vendetta 19% +5 (n=43), Willow 10% +2 (n=23), Prism 7% -23 (n=15)
-    comps n>=5: Ryth, Stellar, Marcella, Ren, HoR n=17 +15 | Ryth, C&I, Stellar, Ren, HoR n=7 +8 | Ryth, Stellar, Ren, Varg, HoR n=42 -0 | Ryth, C&I, Stellar, Ren, Varg n=41 -6 | C&I, Stellar, Ren, Varg, HoR n=9 -17
+  01yellow_brick_road: 689 games, 18% at round 2000, median 1192 rounds, winner 1007 / loser 259 gems
+    champions: Ryth 76% -1 (n=268), Ren 76% +0 (n=266), Stellar 73% -2 (n=257), Varg 64% -2 (n=227), HoR 61% +2 (n=214), C&I 35% -2 (n=124), Marcella 29% +10 (n=102), Vesper 28% -2 (n=97), Tavi 21% +0 (n=75), Vendetta 18% +7 (n=63), Willow 12% +2 (n=42), Prism 7% -26 (n=25)
+    comps n>=5: Ryth, Vendetta, Marcella, Ren, Varg n=6 +50 | Ryth, Vesper, Ren, Varg, HoR n=10 +40 | Ryth, Stellar, Marcella, Ren, HoR n=25 +22 | Vesper, Stellar, Marcella, Ren, HoR n=5 +11 | Ryth, C&I, Stellar, Ren, HoR n=8 +0
