@@ -20,7 +20,9 @@ Tenu par Claude pour Dorian et l'équipe. Les entrées sont datées (heure de Pa
 - **Candidat proposé : `tune-cand1b`** (E17) = v62 + draft corrigé sur **01big_world seulement** (appuyé par la méta du serveur) ; `work/submit/tune-cand1b.zip`. Rien n'est soumis.
 - 21/10 19h55 : **demande de Dorian sur les élans, les amas et le monolithe** (partie 8). Étape 0 (E18) : outils prêts ; chez les experts, 65 % des gemmes viennent des groupes à élans. En local (indicatif), v62 prend déjà autant d'élans que les experts : l'écart pourrait être le volume et les combats plutôt que le choix des groupes, **à vérifier sur nos résumés du serveur**. **Deux nouvelles cartes au pool : 00gemfight et 00gem_fields** (amas et élans), inconnues de notre bot.
 - 21/10 20h10 : complément de Dorian (2e hypothèse : organisation et temps morts). `experts.py` mesure maintenant le **temps farmé** (E19, poussé). Diagnostic local indicatif (E20) : la marche prend 64 % du temps sur 01corridors, l'aide aux alliés 15 % sur 00corners, et chaque champion revient 6 à 9 fois par partie vers une cible quittée moins de 30 rounds plus tôt. Drafts proposés pour 00gemfight et 00gem_fields d'après le serveur (E21).
-- **Prochaine étape (Dorian)** : télécharger nos 160 parties classées v62 et les 33 parties expertes des nouvelles cartes (scripts de E18), relancer `experts.py` (commande de E18, inchangée) et pousser. Ensuite : conclusion de l'étape 0 (types de groupes et temps farmé, au serveur), puis code (correctifs rapides (a), planificateur (b) si le temps le permet, monolithe (c)). Rien n'est soumis.
+- 21/10 20h15 : **étape 0 conclue au serveur** (E22) : notre part d'élans est bonne (hypothèse 1 infirmée sur 6 des 10 cartes faibles) ; **le temps farmé est l'écart** (hypothèse 2 confirmée : 8 à 27 % de rounds actifs contre 20 à 36 % pour les experts et plus que nous chez nos propres adversaires). Précisions de Dorian traitées (E23) : vrais demi-tours (17 à 58 par champion et par partie en local), appels à l'aide périmés (2 à 5 % du temps), trace compacte (3 000 de carburant par ligne, 56 Ko par partie, pas d'effet systématique mais elle fait dévier les parties comme tout changement de binaire), script de téléchargement des replays non classés.
+- 21/10 21h00 : **correctifs rapides (a)** (E24) : le bot fait ce qui est voulu (beaucoup moins de demi-tours), **mais le temps farmé ne monte pas**, et l'engagement strict le fait baisser (le champion garde des cibles lointaines). Les demi-tours ne sont pas la cause principale du temps perdu. Pas de candidat (a) en l'état.
+- **Prochaine étape (à décider avec Dorian)** : mesurer au serveur où passe le temps (trace des modes) avant de coder davantage ; planificateur (b) ; 01corridors à part ; drafts des nouvelles cartes (E21). Rien n'est soumis.
 
 ## 1. Les patchs 1.0.0 à 1.0.2 et ce qu'ils changent
 
@@ -546,7 +548,7 @@ Demande : « On ne récupère jamais les amas de gemmes, alors qu'ils rapportent
 - **Décision : on suit le plan de Dorian pour l'hypothèse 2** : correctifs rapides (a) d'abord (engagement sur une cible, réservation des groupes, binômes sur les élans, portée réelle des camps), puis le planificateur (b) si le temps le permet (date limite : vendredi 23/10 midi), puis le monolithe (c) sur 00contest, 01gold_rush, 01boss_battle (et 00rows, où les experts en tirent 19 %). 01corridors est traité à part après (a) (déplacement et groupe g1, précision 3 de Dorian). Les amas seuls de 01shortcut (et 00packs, 00reverse_spiral) : à regarder après (a), l'écart y est de choix de groupes.
 - Temps local consommé : aucun.
 
-### E23 · demi-tours, appels à l'aide et coût de la trace compacte (21/10 20h50)
+### E23 · demi-tours, appels à l'aide et coût de la trace compacte (21/10 20h20)
 - **Précision 1 de Dorian (demi-tours).** `scripts/sprint2/diag_trace.py` sépare maintenant, à chaque changement de cible d'un champion :
   - les **changements normaux** : depuis le changement précédent, le champion a capturé, déposé (marche ou canalisation), été rappelé, soigné, s'est replié, est mort ou s'est battu ;
   - les **vrais demi-tours** : rien de tout cela entre les deux (il lâche une cible vers laquelle il marchait ou qu'il attaquait) ; parmi eux, les retours vers une cible quittée moins de 30 rounds avant ;
@@ -568,3 +570,26 @@ Demande : « On ne récupère jamais les amas de gemmes, alors qu'ils rapportent
   - Proposition : **garder la trace compacte dans le candidat** ; elle donnera au serveur le tableau ci-dessus (modes, demi-tours, appels) pour les parties non classées.
 - **Téléchargement des replays non classés** : `scripts/sprint2/unranked_replays.py list --since <heure du passage> --label <nom>` liste nos parties contre les 8 équipes du plan et écrit `docs/sprint2/data/server/download-replays-<nom>.js` (à coller dans la console, connecté ; il enregistre `replays-<nom>.bin`) ; `split ~/Downloads/replays-<nom>.bin --label <nom>` les range dans `work/sprint2/replays/<nom>/<carte>__<adversaire>__<côté>.repl26a`, que `diag_trace.py` lit (trace `Q`). Testé sur le passage v62 (80 parties, groupes lancés le 21/10 à 13h30, heure de Paris) : `download-replays-v62.js` est prêt (les replays de v62 n'ont que les lignes `STALL` et `F`, pas la trace compacte).
 - Temps local consommé : 10 parties (trace enrichie) + 144 parties (déviation de la trace, 3 bots × 4 cartes × 12), environ 4 minutes de calcul.
+
+### E24 · correctifs rapides (a) : le comportement voulu apparaît, pas le gain de temps farmé (21/10 21h00)
+- **Changement global (`bot.cpp`), à signaler à l'équipe** ; base = v62 + trace compacte (`bots/tune-trace`). Variantes :
+  - `tune-qf` : tout (a) : **portée réelle des camps** (`attack_range()` du camp, au lieu de 3, dans `tileDanger`, le bouclier, l'attente de ralliement et le repli) ; **engagement strict** (hors escouade, la cible est gardée tant qu'elle reste utilisable, au lieu d'être réévaluée tous les 6 rounds) ; **réservation** (`reservedBy` : un groupe tenu par un allié de rang inférieur qui peut le prendre seul n'est plus choisi par les autres) ; **binômes** (bonus × 1,5 pour rejoindre un allié qui attend devant un groupe qu'il ne peut pas prendre seul, patience de ralliement × 3 tant qu'un allié arrive) ;
+  - pour séparer les effets : `tune-qf-range` (portée seule), `tune-qf-hyst` (portée + réservation + **hystérésis** : réévaluation tous les 6 rounds, mais la cible actuelle compte double, au lieu de × 1,25), `tune-qf-pair` (portée + binômes).
+- Vérification locale (**indicative**, comportement seulement : 16 parties par bot, 4 cartes sans escouade × `tune-imit-str` et `wolves-v68` × 2 côtés ; médianes ; script `work/qf_compare.sh`) :
+
+| Bot | 00corners : actif / gemmes < 600 / demi-tours | 01fracture | 00lanes | 00monolith |
+|---|---|---|---|---|
+| v62 + trace | 23 % / 288 / 17 | 18 % / 193 / 24 | 15 % / 234 / 21 | 26 % / 338 / 23 |
+| `tune-qf-range` | 17 % / 248 / 19 | 19 % / 196 / 23 | 14 % / 191 / 19 | 24 % / 355 / 23 |
+| `tune-qf-hyst` | 20 % / 263 / **10** | 18 % / 184 / **14** | 16 % / 183 / **14** | 21 % / 310 / **13** |
+| `tune-qf-pair` | 21 % / 218 / 21 | 17 % / 178 / 36 | 15 % / 194 / 24 | 24 % / 340 / 26 |
+| `tune-qf` (tout) | 17 % / **146** / **7** | 18 % / 171 / **8** | 16 % / **146** / **3** | 18 % / **234** / **6** |
+
+  (actif = part des rounds actifs par champion, E19 ; demi-tours = vrais demi-tours par champion et par partie, E23.)
+- Lecture :
+  - le bot fait ce qu'on lui demande : l'engagement strict fait tomber les demi-tours de 17-24 à 3-8 par champion et par partie, l'hystérésis les divise par deux ;
+  - **mais le temps farmé ne monte pas**, et l'engagement strict le fait baisser sur les 4 cartes (gemmes avant 600 : 288 → 146, 234 → 146, 338 → 234, 193 → 171) : la marche augmente (00corners 18 % → 24 % du temps, 01fracture 34 % → 46 %) ; le champion garde une cible lointaine alors qu'il découvre en route un groupe plus proche, ou que le sien est pris (il ne le voit qu'en arrivant). La réévaluation de v62 n'était donc pas que du bruit ;
+  - la portée réelle et les binômes ne changent rien de visible ;
+  - **conclusion : les demi-tours ne sont pas la cause principale du temps perdu.** Les rounds non actifs de v62 en local sont surtout de la marche (18 à 34 %), des combats et replis (15 à 20 %), l'aide aux alliés (5 à 13 %) et les dépôts (8 à 16 %) ; au serveur, contre des équipes plus fortes, la part des combats, des replis et des morts est sans doute plus grande, mais nous ne l'avons pas mesurée (les replays de v62 n'ont pas la trace des modes).
+- Décision : **engagement strict rejeté** ; hystérésis, réservation, portée réelle et binômes : neutres en local (comportement correct, pas d'effet sur le temps farmé), à garder seulement si le serveur les justifie. Pas de candidat (a) en l'état. La suite est à décider avec Dorian (partie 0).
+- Temps local consommé : 24 + 80 parties (environ 3 minutes de calcul).
