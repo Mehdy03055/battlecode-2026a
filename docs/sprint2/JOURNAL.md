@@ -9,6 +9,9 @@ Tenu par Claude pour Dorian et l'équipe. Les entrées sont datées (heure de Pa
 - 21/10 09h16 : demande de Dorian. Lire les patchs, étudier la méta, puis optimiser nos 10 cartes les plus faibles, en local et en non classé contre de vrais bots.
 - Bot en ligne : v60 (commit `53792dc`, identique à `bots/tune-ref`), active sur le serveur. Elo 1 594, 237e (+94 sur 7 jours).
 - 21/10 10h15 : parties 1 à 3 faites (patchs, méta, 10 cartes faibles) par la session de bureau. La suite (parties 4 à 6 : banc d'essai, idées, tests locaux et non classés) part dans une session Claude Code cloud, sur la branche `claude/sprint2-cloud`, avec `docs/sprint2/REPRISE.md` comme consigne. **Le journal vivant est `docs/sprint2/JOURNAL.md` sur cette branche.**
+- 21/10 10h20 : session cloud démarrée sur `claude/sprint2-cloud`. `scripts/cloud/setup.sh` passe du premier coup (cambc 3.0.4, moteur 1.0.2) ; les 35 cartes que `cambc init` retélécharge sont identiques à `maps/pool-2026-10-21/`. La machine a 4 cœurs : **420 parties en 11 min** (environ 2 300 parties par heure).
+- 21/10 11h45 : champ local renforcé (4 imitateurs de la méta, partie 5, E01). Référence `tune-ref` : 242 victoires sur 420 (58 %) contre ce champ, au lieu de 73 % contre l'ancien. **G1 (`tune-balance`) est neutre** (243/420, E02) : on garde `tune-ref` comme base. **00rows sans le bot dense : 11/12 au lieu de 4/12** (E03), gardé.
+- En cours : recherche de draft (8 compositions forcées sur les 10 cartes faibles, E04).
 
 ## 1. Les patchs 1.0.0 à 1.0.2 et ce qu'ils changent
 
@@ -156,3 +159,30 @@ Test avec le code du serveur (`bots/tune-probe` = `tune-ref` + une ligne qui aff
 - **Les 4 scripts experts (rows, expanse, lanes, monolith) ne s'appliquent plus nulle part** : leurs empreintes ne correspondent plus. Ces cartes jouent le bot adaptatif depuis le 20/10, avec un draft différent. C'est sans doute mieux que de rejouer des courses de l'ancienne économie, mais le draft n'a plus été choisi pour ces cartes.
 - **00rows** passe par le bot dense de `src/rows/`, qui prend la main dès que la carte fait 50×50 avec 9 groupes. C'est notre deuxième carte la plus faible : essayer en priorité de le désactiver.
 - Golems : seulement sur 00quadrants, 00reverse_spiral et 00split.
+
+## 5. Les essais
+
+Conventions. Champ de test (sauf mention contraire) : `tune-imit-hor`, `tune-imit-str`, `tune-imit-classic`, `tune-imit-van`, `wolves-v68`, `hard-model-economic`, une partie de chaque côté, soit **12 parties par carte**. Comparaison partie par partie avec `tune-ref` par `python3 scripts/sprint2/paired.py work/gauntlet/VARIANTE work/gauntlet/ref-all` : « + » = parties où la variante fait mieux (victoire au lieu de défaite, sinon meilleur écart de gemmes), « − » = moins bien, p = test des signes unilatéral. Les variantes d'une carte se créent avec `python3 scripts/sprint2/variant.py NOM --map CARTE [--draft ...] [--set cle=valeur ...] [--nodense]` (copie de `tune-ref`, changement limité à la carte).
+
+### E01 · toutes les cartes · champ renforcé et référence (21/10 11h00)
+- Hypothèse : le champ local (bots de l'ancienne économie) est trop faible et ne joue pas la méta ; des copies de `tune-ref` qui draftent les compositions de la méta 1.0.2 le rendent plus dur et plus réaliste.
+- Changement : quatre imitateurs = `tune-ref` dont `preferred()` (`src/draft.cpp`) renvoie toujours la même composition (tronquée à 3 ou 4 champions selon la carte) :
+  - `tune-imit-hor` : Heart of Ruin, Ren, Ryth, Stellar, Marcella ;
+  - `tune-imit-str` : Vesper Vale, Vendetta, Marcella, Heart of Ruin, Ryth ;
+  - `tune-imit-classic` : Ryth, Stellar, Ren, Varg, Heart of Ruin ;
+  - `tune-imit-van` : Ryth, C&I, Stellar, Ren, Varg (la composition la plus jouée avant Heart of Ruin).
+  Limite : notre bot ne lance pas le dash de Heart of Ruin, donc les imitateurs le jouent mal ; et ce sont des clones de notre bot (même jeu, autre draft).
+- Mesure : `tune-ref` contre le champ, 35 cartes, 420 parties (`work/gauntlet/ref-all`) : **242 victoires (58 %)**. Les plus faibles en local : 00contest (2/12), 01corridors (4/12), 00rows (4/12), 01boss_battle, 01big_world, 00lanes (5/12). Parmi nos 10 cartes faibles du serveur : 00rows 4, 01corridors 4, 01big_world 5, 01gold_rush 7, 01shortcut 7, 00elkring 7, 00rushbait_v2 8, 00ambush 8, 00corners 8, 01fracture 9.
+- Décision : champ adopté pour toutes les mesures. Les imitateurs sont dans Git (`git add -f`). Observation importante : **un petit changement de comportement fait basculer beaucoup de parties dans les deux sens** (effet papillon, E02) ; 12 parties par carte ne voient que les gros effets.
+
+### E02 · toutes les cartes · G1, corrections mécaniques du patch (`tune-balance`) (21/10 11h25)
+- Hypothèse : adapter le bot aux chiffres de 1.0.0 (seuils de dépôt ÷ 2,75, stats des champions, portée réelle des camps, or deux fois plus lent, dernier dépôt avant le round 2000) l'aide partout.
+- Changement : `bots/tune-balance` (écrit le 20/10, diff global dans `bot.cpp`, `params.h`, `maps/tactics.h`, `maps/expanse.h`, `maps/rushbait.h`).
+- Mesure : 420 parties contre `tune-ref` (`work/gauntlet/balance-all`) : victoires 242 → 243 ; écart de gemmes médian +74 → +90 ; 209 meilleures, 188 pires, 23 identiques (p = 0,16). Sur les 10 cartes faibles : 67 → 68 victoires. Par carte, rien de net (01the_farm 7 → 10, p = 0,02, mais 01starvation 9 → 5 et 01gold_rush 7 → 4).
+- Décision : **rejetée comme base** (pas de gain mesurable, changement global). Les morceaux pourront être retestés carte par carte (par exemple les seuils de dépôt dans une fiche).
+
+### E03 · 00rows · bot dense désactivé (21/10 11h40)
+- Hypothèse : le bot dense de `src/rows/` a été écrit pour l'ancienne course aux loups ; depuis 1.0.0, les loups ne valent plus que 4 gemmes et le centre (2 monolithes + 10 amas, 470 gemmes) domine. Le bot adaptatif fera mieux avec la fiche `rows`.
+- Changement : `bots/tune-rows-nodense` (`src/main.cpp`, une ligne : `denseRows = false`).
+- Mesure : 12 parties contre `tune-ref` (`work/gauntlet/rows-nodense`) : **victoires 4 → 11** ; écart de gemmes médian −72 → +720 ; 12 meilleures, 0 pire (p = 0,0002). Battu seulement par `hard-model-economic` côté A (−786 → −19). Réserve : sur 00rows, les imitateurs jouent eux aussi le bot dense.
+- Décision : **gardée** (candidat 1). Draft de rows à revoir ensuite (E04).
