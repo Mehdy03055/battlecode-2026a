@@ -1,0 +1,28 @@
+# 01starfish: 16 games won by teams rated >= 1850 (patch 1.0.2), frame of spawn A (2, 2), sym 0
+median win round 1370, gems 1028 vs 339, winner deaths/game 22.56, deposits/game 31.2 (median 16 gems, first at round 142)
+teams: ひななー (2), procless (2), Tartarus (1), Sponge(Albert and Bob) (1), Gem Simons (1), print dont int (1), Jupiter (1), 𝗥⟐𝗕𝗟◘𝗫 (1)
+drafts: Heart of Ruin, Marcella, Ryth, Willow, Varg (2) | Heart of Ruin, Vesper Vale, Ryth, Marcella, Vendetta (2) | Heart of Ruin, Marcella, Vesper Vale, Ryth, Ren (1) | Heart of Ruin, Vendetta, Ryth, Marcella, Ren (1) | Heart of Ruin, Ren, Ryth, Varg, Vesper Vale (1)
+
+pace (medians)                  first_cap    caps300    caps600    gems600       caps  deaths300     deaths   deposits dep_median       gems
+experts (winners)                      30          5         13        190         39          4         19         30         22       1028
+their opponents                        30          5         10         89         28          8         34         16          8        339
+
+group  center     kinds        gems  side   share  caps/game  first  gems/cap
+g0     (18, 10)   WWggg            8  ours    1.00      12.88     30         8
+g2     (20, 38)   GGGKK           51  ours    0.81       3.81    335        51
+g3     (29, 38)   GGGKK           51  ours    0.88       3.38    704        51
+g4     (24, 45)   GGGGWW          36  ours    0.81       3.38    524        36
+g15    (24, 17)   GGGGKKKKKKgg   118  ours    0.88       3.25    862       118
+g7     (21, 25)   W                4  ours    0.81       2.31    277         4
+g1     (31, 10)   WWggg            8  their   0.50       2.31    360         8
+g5     (2, 36)    GWWg            15  ours    0.69       2.12    198        15
+g9     (21, 27)   W                4  ours    0.62       1.50    317         4
+g11    (21, 29)   W                4  ours    0.50       1.06    727         4
+g8     (28, 25)   W                4  their   0.50       0.81    624         4
+g10    (28, 27)   W                4  their   0.38       0.81    796         4
+g13    (21, 31)   W                4  ours    0.44       0.81    891         4
+g14    (28, 31)   W                4  ours    0.44       0.62    630         4
+
+openings (order of the first 5 groups taken): g0-g4-g2-g3-g13 (1) | g0-g5-g9-g8-g7 (1) | g0-g4-g7-g5-g2 (1) | g0-g5-g1-g12-g2 (1) | g0-g7-g5-g1-g15 (1)
+loops (captures 3-12): g0-g7 (7) | g7-g0 (6) | g5-g0 (5) | g0-g1 (5) | g0-g2 (4) | g0-g4 (4) | g1-g0 (4) | g4-g0 (4)
+cycle for a Tactics file (group centres, frame of spawn A): {18, 10}, {21, 25}

@@ -1,0 +1,26 @@
+# 00interlock: 16 games won by teams rated >= 1850 (patch 1.0.2), frame of spawn A (0, 0), sym 2
+median win round 1315, gems 1017 vs 478, winner deaths/game 7.5, deposits/game 30.0 (median 37 gems, first at round 122)
+teams: Trzy Kwaterki (2), FürFortnite (2), OneTap (2), SilverSamurai (2), procless (2), Valenki (1), NEETCoders (1), Intercontinental Fish (1)
+drafts: Heart of Ruin, Vesper Vale, Ryth, Marcella (3) | Marcella, Vendetta, Cassi & Issac, Ryth (2) | Stellar, Heart of Ruin, Ren, Ryth (2) | Heart of Ruin, Marcella, Vesper Vale, Ren (2) | Cassi & Issac, Stellar, Ryth, Varg (2)
+
+pace (medians)                  first_cap    caps300    caps600    gems600       caps  deaths300     deaths   deposits dep_median       gems
+experts (winners)                      32         10         18        304         46          2          7         28         42       1018
+their opponents                        22          9         18        208         38          2         18         21         18        478
+us ranked won (1)                      53          4         11        303         25          1          4         32         37       1001
+  ranked       a77ca2ac side b WIN  vs Patient Lock Pickers (1574): 1001-170 in 1340 rounds, first cap 53 (them 26), caps<600 11 (them 24), deaths 4 (them 24)
+
+group  center     kinds        gems  side   share  caps/game  first  gems/cap
+g12    (4, 14)    GW              11  ours    1.00      10.62     41        11
+g10    (5, 8)     W                4  ours    1.00       7.69     41         4
+g0     (28, 3)    GKKg            37  ours    1.00       7.06    337        37
+g4     (4, 21)    Wg               4  ours    0.94       5.88     46         4
+g3     (7, 29)    GGKK            44  ours    1.00       5.19    550        44
+g2     (31, 10)   GGKK            44  their   1.00       4.75    405        44
+g1     (10, 36)   GKKg            37  their   0.88       3.06    665        37
+g5     (34, 18)   Wg               4  their   0.38       0.75    247         4
+g13    (34, 25)   GW              11  their   0.31       0.69    879        11
+g11    (34, 31)   W                4  their   0.12       0.31    831         4
+
+openings (order of the first 5 groups taken): g10-g4-g12-g3-g1 (2) | g12-g4-g10-g0-g3 (1) | g10-g12-g4-g5-g0 (1) | g12-g4-g10-g0-g2 (1) | g10-g12-g4-g5-g13 (1)
+loops (captures 3-12): g10-g12 (12) | g12-g10 (10) | g4-g10 (10) | g12-g4 (10) | g4-g10-g12 (9) | g10-g12-g4 (7) | g10-g4 (6) | g4-g12 (6)
+cycle for a Tactics file (group centres, frame of spawn A): {5, 8}, {4, 14}

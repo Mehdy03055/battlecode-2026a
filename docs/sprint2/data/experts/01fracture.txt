@@ -1,0 +1,51 @@
+# 01fracture: 50 games won by teams rated >= 1850 (patch 1.0.2), frame of spawn A (1, 1), sym 2
+median win round 1268, gems 1024 vs 712, winner deaths/game 5.78, deposits/game 25.5 (median 41 gems, first at round 195)
+teams: print dont int (4), Supaswag (4), procless (3), HouseOfCoders (3), new team(4) (3), E=mc^2+AI^3 (2), Tartarus (2), SkuBap (2)
+drafts: Stellar, Heart of Ruin, Varg, Ryth, Ren (4) | Vendetta, Heart of Ruin, Ren, Varg, Cassi & Issac (4) | Heart of Ruin, Vesper Vale, Ryth, Marcella, Vendetta (3) | Ren, Stellar, Varg, Ryth, Heart of Ruin (3) | Heart of Ruin, Varg, Ryth, Stellar, Tavi (3)
+
+pace (medians)                  first_cap    caps300    caps600    gems600       caps  deaths300     deaths   deposits dep_median       gems
+experts (winners)                      47         12         26        318         56          0          4         24         44       1024
+their opponents                        39         11         24        298         48          0          7         15         44        712
+us ranked won (2)                      53          8         18        202         51          0          3         38         26       1080
+us unranked v60 won (1)                48         10         17        133         62          0          8         44          8        958
+us unranked v60 lost (7)               75          9         19        149         48          0         17         18          4        303
+us unranked v62 won (4)                55          8         19        226         54          0          2         38         25       1010
+us unranked v62 lost (4)               51          8         18        200         40          0         12         22         22        472
+  unranked v60 0e4aab4c side a LOSS vs Micron: 604-751 in 2000 rounds, first cap 75 (them 36), caps<600 20 (them 15), deaths 15 (them 14)
+  unranked v60 9fd2a3e1 side a LOSS vs Live Love Larp: 427-640 in 2000 rounds, first cap 75 (them 50), caps<600 21 (them 16), deaths 15 (them 4)
+  unranked v60 96766d14 side a LOSS vs Antifreeze: 207-1001 in 1822 rounds, first cap 75 (them 37), caps<600 18 (them 18), deaths 17 (them 6)
+  unranked v60 be825cc2 side a LOSS vs Serious-Wyso: 224-1026 in 1548 rounds, first cap 75 (them 49), caps<600 16 (them 28), deaths 20 (them 2)
+  unranked v60 faa089e1 side b LOSS vs Palestine 🇵🇸: 683-713 in 2000 rounds, first cap 48 (them 111), caps<600 19 (them 11), deaths 20 (them 28)
+  unranked v60 48b4150e side b WIN  vs NotSoLonely: 958-865 in 2000 rounds, first cap 48 (them 34), caps<600 17 (them 30), deaths 8 (them 2)
+  unranked v60 9f0216db side b LOSS vs EggsAfter11AM: 303-1007 in 1113 rounds, first cap 48 (them 44), caps<600 18 (them 26), deaths 9 (them 0)
+  unranked v60 36ec5097 side b LOSS vs bbl: 243-1008 in 1472 rounds, first cap 48 (them 45), caps<600 22 (them 14), deaths 19 (them 12)
+  unranked v62 b58a5103 side a WIN  vs Micron: 1008-856 in 1909 rounds, first cap 55 (them 36), caps<600 18 (them 14), deaths 7 (them 19)
+  unranked v62 54401c00 side a WIN  vs Live Love Larp: 1034-630 in 1816 rounds, first cap 55 (them 50), caps<600 18 (them 18), deaths 3 (them 4)
+  unranked v62 071fad00 side a LOSS vs Antifreeze: 416-1003 in 1949 rounds, first cap 55 (them 37), caps<600 16 (them 18), deaths 18 (them 5)
+  unranked v62 2154d08d side a WIN  vs Serious-Wyso: 1009-861 in 1534 rounds, first cap 55 (them 49), caps<600 20 (them 27), deaths 1 (them 0)
+  unranked v62 fbf4943f side b LOSS vs Palestine 🇵🇸: 379-826 in 2000 rounds, first cap 51 (them 111), caps<600 13 (them 12), deaths 18 (them 21)
+  unranked v62 737a9b56 side b WIN  vs NotSoLonely: 1012-858 in 1483 rounds, first cap 51 (them 34), caps<600 23 (them 24), deaths 0 (them 3)
+  unranked v62 c042a33b side b LOSS vs EggsAfter11AM: 577-1017 in 1195 rounds, first cap 51 (them 44), caps<600 20 (them 21), deaths 1 (them 1)
+  unranked v62 06f3771d side b LOSS vs 𝗥⟐𝗕𝗟◘𝗫: 529-1010 in 1606 rounds, first cap 51 (them 45), caps<600 21 (them 17), deaths 7 (them 13)
+  ranked       066b5309 side a WIN  vs Turbo Pathfinders (1595): 1029-195 in 1586 rounds, first cap 55 (them 37), caps<600 15 (them 11), deaths 2 (them 44)
+  ranked       37b62ec9 side b WIN  vs MFF1 (1588): 1132-861 in 1814 rounds, first cap 51 (them 26), caps<600 20 (them 26), deaths 4 (them 3)
+
+group  center     kinds        gems  side   share  caps/game  first  gems/cap
+g2     (20, 4)    Wg               4  ours    0.98       8.54     52         4
+g12    (15, 24)   GKWWgg          30  ours    1.00       7.46    100        30
+g10    (1, 33)    GGWW            22  ours    0.88       6.68    118        22
+g8     (43, 8)    Kgg             15  ours    1.00       6.30     98        15
+g4     (34, 10)   Wg               4  ours    1.00       6.08     77         4
+g27    (34, 33)   Wg               4  ours    0.94       4.26    324         4
+g16    (39, 23)   GKg             22  ours    0.98       3.82    355        22
+g23    (34, 41)   GGKKg           44  their   0.90       2.88    688        44
+g26    (26, 36)   Wg               4  their   0.74       2.26    388         4
+g14    (35, 28)   GGKKKggg        59  ours    0.86       2.12    946        59
+g22    (25, 28)   GGKKg           44  ours    0.78       1.74    854        44
+g6     (55, 1)    Wg               4  ours    0.62       1.38    150         4
+g0     (13, 32)   GG              14  ours    0.20       0.92    186        14
+g15    (25, 41)   GGKKKggg        59  their   0.38       0.54    935        59
+
+openings (order of the first 5 groups taken): g2-g4-g8-g6-g10 (4) | g2-g4-g10-g8-g6 (3) | g12-g8-g2-g10-g4 (3) | g12-g2-g8-g10-g4 (3) | g12-g2-g4-g8-g27 (2)
+loops (captures 3-12): g2-g4 (26) | g12-g2 (18) | g4-g10 (15) | g10-g2 (15) | g4-g2 (15) | g10-g4 (14) | g4-g8 (13) | g2-g12 (13)
+cycle for a Tactics file (group centres, frame of spawn A): {20, 4}, {34, 10}

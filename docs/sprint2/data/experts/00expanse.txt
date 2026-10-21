@@ -1,0 +1,30 @@
+# 00expanse: 16 games won by teams rated >= 1850 (patch 1.0.2), frame of spawn A (3, 2), sym 2
+median win round 1119, gems 1020 vs 731, winner deaths/game 1.12, deposits/game 40.8 (median 15 gems, first at round 76)
+teams: ひななー (2), PENTAKILL (2), HouseOfCoders (2), SSSA (1), SkuBap (1), policy wonk (1), the uncancelables (1), E=mc^2+AI^3 (1)
+drafts: Heart of Ruin, Marcella, Ryth, Willow, Varg (2) | Heart of Ruin, Vendetta, Vesper Vale, Marcella, Ren (2) | Cassi & Issac, Stellar, Varg, Vendetta, Ryth (1) | Marcella, Varg, Vesper Vale, Vendetta, Tavi (1) | Marcella, Vesper Vale, Tavi, Willow, Ryth (1)
+
+pace (medians)                  first_cap    caps300    caps600    gems600       caps  deaths300     deaths   deposits dep_median       gems
+experts (winners)                      34         13         25        378         56          0          1         42         15       1020
+their opponents                        34         15         31        311         58          0          1         48         15        731
+us ranked won (1)                      36         14         27        307         70          2         16         65         11       1002
+  ranked       a14d4fcc side b WIN  vs The something (1598): 1002-662 in 1497 rounds, first cap 36 (them 35), caps<600 27 (them 26), deaths 16 (them 1)
+
+group  center     kinds        gems  side   share  caps/game  first  gems/cap
+g2     (25, 15)   Kgg             15  ours    1.00      12.62     46        15
+g6     (17, 33)   GW              11  ours    1.00       8.38     83        11
+g22    (40, 5)    GWWg            15  ours    1.00       7.62    142        15
+g20    (4, 22)    Wg               4  ours    1.00       6.06     59         4
+g18    (5, 12)    W                4  ours    1.00       6.00     58         4
+g9     (8, 59)    GGKKg           44  ours    1.00       5.19    459        44
+g5     (8, 66)    GGKKg           44  ours    0.94       3.56    614        44
+g1     (8, 74)    GGKKg           44  their   0.81       1.44    821        44
+g0     (71, 5)    GGKKg           44  ours    0.69       1.25    651        44
+g4     (71, 13)   GGKKg           44  their   0.69       1.12    881        44
+g8     (71, 20)   GGKKg           44  their   0.50       0.81    727        44
+g7     (62, 45)   GW              11  their   0.06       0.12    573        11
+g3     (53, 63)   Kgg             15  their   0.12       0.12    517        15
+g21    (74, 57)   Wg               4  their   0.06       0.06    610         4
+
+openings (order of the first 5 groups taken): g2-g6-g18-g9-g5 (2) | g18-g2-g20-g6-g22 (2) | g18-g20-g6-g2-g22 (2) | g2-g18-g22-g6-g20 (1) | g18-g2-g20-g22-g6 (1)
+loops (captures 3-12): g2-g20 (10) | g22-g2 (9) | g6-g22 (8) | g20-g22 (7) | g6-g2 (7) | g2-g18 (7) | g18-g2 (7) | g22-g6 (6)
+cycle for a Tactics file (group centres, frame of spawn A): {25, 15}, {4, 22}

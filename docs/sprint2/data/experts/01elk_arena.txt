@@ -1,0 +1,17 @@
+# 01elk_arena: 16 games won by teams rated >= 1850 (patch 1.0.2), frame of spawn A (12, 23), sym 2
+median win round 1601, gems 1008 vs 99, winner deaths/game 17.88, deposits/game 19.4 (median 36 gems, first at round 213)
+teams: Gem Simons (3), SilverSamurai (2), new team(4) (1), Pantheon (1), Valenki (1), 剑桥夜爬者 (1), PENTAKILL (1), print dont int (1)
+drafts: Heart of Ruin, Ren, Ryth, Varg, Vesper Vale (3) | Heart of Ruin, Marcella, Vesper Vale, Ryth, Stellar (2) | Varg, Cassi & Issac, Stellar, Ren, Ryth (2) | Heart of Ruin, Varg, Ryth, Stellar, Prism (1) | Stellar, Varg, Cassi & Issac, Willow, Tavi (1)
+
+pace (medians)                  first_cap    caps300    caps600    gems600       caps  deaths300     deaths   deposits dep_median       gems
+experts (winners)                     226          1          4        252         14          4         14         18         72       1008
+their opponents                        89          1          1         72          1          4         28          3         36         99
+us ranked won (1)                      65          2          3        216         13          2         27         15         72       1008
+  ranked       57162805 side b WIN  vs goated (1611): 1008-288 in 1916 rounds, first cap 65 (them 315), caps<600 3 (them 2), deaths 27 (them 41)
+
+group  center     kinds        gems  side   share  caps/game  first  gems/cap
+g0     (24, 24)   GGGGGGKK        72  ours    1.00      13.69    225        72
+
+openings (order of the first 5 groups taken): g0 (16)
+loops (captures 3-12): 
+cycle for a Tactics file (group centres, frame of spawn A): -

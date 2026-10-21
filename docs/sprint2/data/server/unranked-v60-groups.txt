@@ -1,0 +1,21 @@
+# Unranked reference groups (v60 live), launched 2026-10-21 11:19:38 UTC (13:19 Paris) from the desktop session's browser,
+# following docs/sprint2/unranked-plan.md (branch claude/sprint2-cloud). team = plan number, set 1 = 00rushbait_v2,00rows,
+# 01gold_rush,01corridors,01big_world ; set 2 = 00ambush,00corners,00elkring,01shortcut,01fracture.
+# Sides: odd teams a,b,a,b,a ; even teams b,a,b,a,b. Quota: 50 groups per rolling hour (resetsAt = first group + 1 h).
+team set groupId
+1 1 e6aff551-9988-4c74-8d98-2744346bd947
+1 2 55e905af-2d80-413b-b3e1-fd69fe037209
+3 1 cbc16b2e-4b08-4f5a-b252-efc39eb7abb0
+3 2 c31777e2-67d1-4df9-818a-48d73f390d66
+5 1 030f78c3-f9d9-455a-a5de-82d04fa5eaf4
+5 2 060bc055-a735-4356-9796-bc350df1e727
+7 1 40c8277f-f444-43c5-94db-8d888e29e6eb
+7 2 1f632d58-a064-48f5-b8c1-cb2040126039
+2 1 d545e511-6f6e-4536-9f6a-069fcc021a01
+2 2 5096faf5-937c-45e5-886c-a2d1fc347d9b
+4 1 bd7bc435-fea1-4e16-bf9a-54e1bc37d3d7
+4 2 daf51b79-9512-4e0b-b7bf-5568b2633608
+6 1 296766b5-be5b-45ad-b5c3-9ff924e0879d
+6 2 8908284c-a699-4517-9cff-391a6897d4ef
+8 1 60e68379-7974-48ff-86f7-0b9d52a8772d
+8 2 c9569f1c-c5b2-488b-8c3d-87926d57d9b3

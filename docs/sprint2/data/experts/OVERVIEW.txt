@@ -1,0 +1,79 @@
+# Pace of the winners rated >= 1850 against ours, per map (medians; gems600 = gems captured before round 600)
+
+map                    games  who                        n first caps600 gems600  caps deaths  deps dep_sz  gems
+00ambush                  50  experts                   50    79       7     279    27      3    25     37  1019
+                              us unranked v62 (1/8 won)   8    74       7     247    23      3    22     37   818
+                              us unranked v60 (0/8 won)   8   118       6     208    20     16    18     37   639
+                              us ranked (2/2 won)        2    73       6     214    29      2    28     35  1015
+00collision               16  experts                   16    28      23     266    50      2    30     22  1013
+                              us ranked (0/3 won)        3    18      23     176    58     20     5     20   197
+00contest                 15  experts                   15   966       0       0     5      8     5    200  1000
+                              us ranked (1/3 won)        3  1662       0       0     0     23     0      0     0
+00corners                 50  experts                   50    25      26     379    56      4    38     22  1010
+                              us unranked v62 (0/8 won)   8    48       8     134    20     12    10     16   178
+                              us unranked v60 (0/8 won)   8    36      10     118    16     20     8     12   108
+                              us ranked (1/2 won)        2    48      22     346    47      7    40     22   856
+00eight                   16  experts                   16    38      17     350    38      4    29     37  1020
+00elkring                 50  experts                   50    18      26     583    43      5    29     30  1012
+                              us unranked v62 (1/8 won)   8    18      17     374    24      8    12     22   286
+                              us unranked v60 (1/8 won)   8    18      20     429    30     15    20     22   473
+                              us ranked (1/1 won)        1    18      25     550    44      3    42     22  1078
+00expanse                 16  experts                   16    34      25     378    56      1    42     15  1020
+                              us ranked (1/1 won)        1    36      27     307    70     16    65     11  1002
+00fragment                16  experts                   16    24      18     221    66      3    43     26  1003
+00interlock               16  experts                   16    32      18     304    46      7    28     42  1018
+                              us ranked (1/1 won)        1    53      11     303    25      4    32     37  1001
+00lanes                   16  experts                   16    48      40     417    84      6    47     22  1007
+                              us ranked (1/1 won)        1    46      24     274    78     10    62     17  1000
+00monolith                16  experts                   16    32      34     432    76      4    32     27  1013
+                              us ranked (1/1 won)        1    35      27     328    71     14    60     15  1016
+00packs                   16  experts                   16    47      16     391    46      2    37     28  1012
+00pilgrimage              16  experts                   16    58       8     170    31     10    25     30  1006
+00quadrants               16  experts                   16    18      23     949    26      4    23     36  1026
+                              us ranked (0/1 won)        1    19      16     540    28     12    27     25   989
+00reverse_spiral          16  experts                   16    11      26     228    65      9    26     32  1012
+                              us ranked (1/1 won)        1    96      10     102    49     19    23     22   714
+00rows                    50  experts                   50    34      20     356    53      1    30     26  1010
+                              us unranked v62 (4/8 won)   8    35      18     328    53      0    34     26   959
+                              us unranked v60 (0/8 won)   8    38       8     124    20     38     7     28   187
+                              us ranked (0/1 won)        1    35      15     271    32      7     9     26   233
+00rushbait_v2             50  experts                   50    32      26     320    55      4    22     49  1012
+                              us unranked v62 (2/8 won)   8    39       8     215    26      4    22     28   622
+                              us unranked v60 (0/8 won)   8    26      32     184    68      6     6     22   182
+                              us ranked (1/1 won)        1    44      11     291    37      9    31     29  1036
+00split                   16  experts                   16    50      27     576    46      6    29     31  1014
+00stampede                14  experts                   14   876       0       0     7      6     8    160  1026
+                              us ranked (1/1 won)        1   527       1     160     8      9     7    160  1040
+00swirl                   16  experts                   16    31      13     264    42      8    38     23  1014
+01big_world               50  experts                   50    27      22     390    48      0    28     36  1016
+                              us unranked v62 (2/8 won)   8    24      17     192    42      2    32     15   673
+                              us unranked v60 (2/8 won)   8    30      16     178    48      4    36     15   628
+01boss_battle             13  experts                   13    44      25     507    71     11     4    249  1077
+                              us ranked (1/1 won)        1    61       9     141    39     60     5    102  1094
+01broken_curve            16  experts                   16    48      23     423    53      4    35     18  1010
+                              us ranked (2/2 won)        2    33      26     318    60     13    57     14  1014
+01concentrated_wealth     16  experts                   16    53      16     389    42      4    32     28  1010
+                              us ranked (1/1 won)        1    62      14     285    44      7    38     22  1020
+01corridors               50  experts                   50    56      10     287    30      6    19     58  1016
+                              us unranked v62 (1/8 won)   8    71       3      53     8      6     7     25   240
+                              us unranked v60 (1/8 won)   8   226       2      16     2     10     2     18    40
+01elk_arena               16  experts                   16   226       4     252    14     14    18     72  1008
+                              us ranked (1/1 won)        1    65       3     216    13     27    15     72  1008
+01fracture                50  experts                   50    47      26     318    56      4    24     44  1024
+                              us unranked v62 (4/8 won)   8    53      19     218    48      5    31     22   792
+                              us unranked v60 (1/8 won)   8    62      18     148    51     16    24      4   365
+                              us ranked (2/2 won)        2    53      18     202    51      3    38     26  1080
+01gold_rush               50  experts                   50    74      11     132    44      6    31     11  1014
+                              us unranked v62 (3/8 won)   8    28      15     165    54     15    48     11   610
+                              us unranked v60 (0/8 won)   8    26      13     143    46     40    33     11   396
+01hooks                   16  experts                   16    77      11     242    44      4    46     22  1012
+01islands                 16  experts                   16    52      12     407    26      4    30     30  1010
+01shortcut                50  experts                   50    25      16     370    40      7    18     51  1024
+                              us unranked v62 (4/7 won)   7    28      11     254    34     13    15     43   583
+                              us unranked v60 (1/8 won)   8    28      10     221    34     24     8     41   388
+                              us ranked (2/2 won)        2    28      12     267    37      8    16     37   790
+01starfish                16  experts                   16    30      13     190    39     19    30     22  1028
+01starvation              16  experts                   16   112      10     116    36     14    26     28   795
+                              us ranked (0/1 won)        1   127       6      96    12     54     4     16    64
+01the_farm                16  experts                   16    38      21     452    38      2    22     37  1016
+01yellow_brick_road       16  experts                   16    74      22     394    52      6    38     24  1012

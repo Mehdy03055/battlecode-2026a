@@ -1,0 +1,28 @@
+# 00swirl: 16 games won by teams rated >= 1850 (patch 1.0.2), frame of spawn A (26, 6), sym 2
+median win round 1138, gems 1014 vs 179, winner deaths/game 8.88, deposits/game 39.8 (median 23 gems, first at round 54)
+teams: Pantheon (3), Mite (1), Jupiter (1), Zarzorki (1), conqueror_of_openai (1), NEETCoders (1), hello (1), EggsAfter11AM (1)
+drafts: Heart of Ruin, Marcella, Vesper Vale, Ryth (4) | Heart of Ruin, Vesper Vale, Ryth, Marcella (2) | Varg, Ryth, Cassi & Issac, Stellar (1) | Heart of Ruin, Vesper Vale, Vendetta, Marcella (1) | Heart of Ruin, Vesper Vale, Marcella, Ryth (1)
+
+pace (medians)                  first_cap    caps300    caps600    gems600       caps  deaths300     deaths   deposits dep_median       gems
+experts (winners)                      31          5         13        264         42          3          8         38         23       1014
+their opponents                        48          3          6        110         12          6         30         10         15        179
+
+group  center     kinds        gems  side   share  caps/game  first  gems/cap
+g10    (19, 13)   Kggg            15  ours    1.00      11.44     31        15
+g18    (13, 12)   GWWWWggg        23  their   1.00       7.12    171        23
+g11    (24, 15)   Kggg            15  their   0.94       6.56    313        15
+g19    (30, 16)   GWWWWggg        23  ours    0.94       3.56    486        23
+g6     (7, 23)    KKgg            30  their   0.88       3.38    434        30
+g13    (13, 27)   GKKg            37  their   0.81       2.44    632        37
+g12    (31, 1)    GKKg            37  ours    0.81       2.25    747        37
+g7     (36, 5)    KKgg            30  ours    0.75       1.62    628        30
+g14    (18, 0)    GGKK            44  ours    0.56       1.00    817        44
+g15    (25, 28)   GGKK            44  their   0.38       0.69    797        44
+g17    (32, 27)   GGGGKKKKg       88  their   0.31       0.44    806        88
+g16    (12, 2)    GGGGKKKKg       88  ours    0.31       0.44    938        88
+g0     (1, 19)    WWg              8  their   0.25       0.31    733         8
+g2     (2, 12)    GGWWWg          26  their   0.25       0.25    576        26
+
+openings (order of the first 5 groups taken): g10-g11-g18-g6-g19 (2) | g10-g18-g11-g6-g19 (1) | g10-g19-g18-g11-g6 (1) | g10-g18-g11-g6-g2 (1) | g10-g18-g7-g11-g12 (1)
+loops (captures 3-12): g18-g10 (14) | g10-g11 (10) | g10-g18 (10) | g11-g18 (8) | g6-g10 (7) | g18-g6 (6) | g10-g11-g18 (6) | g11-g18-g10 (6)
+cycle for a Tactics file (group centres, frame of spawn A): {13, 12}, {19, 13}

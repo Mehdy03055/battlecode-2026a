@@ -1,0 +1,31 @@
+# 00collision: 16 games won by teams rated >= 1850 (patch 1.0.2), frame of spawn A (3, 1), sym 1
+median win round 1248, gems 1013 vs 245, winner deaths/game 3.38, deposits/game 30.9 (median 22 gems, first at round 138)
+teams: EggsAfter11AM (3), Gem Simons (2), HouseOfCoders (1), Nyx (1), NEETCoders (1), procless (1), Intercontinental Fish (1), Sponge(Albert and Bob) (1)
+drafts: Heart of Ruin, Ren, Ryth (3) | Heart of Ruin, Vesper Vale, Ryth (3) | Heart of Ruin, Vesper Vale, Marcella (2) | Ren, Stellar, Heart of Ruin (1) | Heart of Ruin, Vendetta, Vesper Vale (1)
+
+pace (medians)                  first_cap    caps300    caps600    gems600       caps  deaths300     deaths   deposits dep_median       gems
+experts (winners)                      28         10         23        266         50          0          2         30         22       1013
+their opponents                        32          9         19        200         34          2         11          7         24        245
+us ranked lost (3)                     18         12         23        176         58          2         20          5         20        197
+  ranked       279aa1a1 side b LOSS vs The something (1598): 504-1001 in 1723 rounds, first cap 18 (them 20), caps<600 23 (them 29), deaths 17 (them 5)
+  ranked       3c3b2315 side b LOSS vs MFF1 (1588): 197-1004 in 1293 rounds, first cap 18 (them 18), caps<600 17 (them 33), deaths 20 (them 5)
+  ranked       7d0f6634 side b LOSS vs Patient Lock Pickers (1574): 19-1005 in 1622 rounds, first cap 18 (them 36), caps<600 23 (them 15), deaths 21 (them 6)
+
+group  center     kinds        gems  side   share  caps/game  first  gems/cap
+g4     (19, 13)   GWg             11  ours    1.00       8.06     56        11
+g6     (24, 18)   GGW             18  ours    1.00       7.75    199        18
+g7     (24, 21)   GGW             18  ours    1.00       7.75    292        18
+g2     (14, 9)    Wgg              4  ours    1.00       7.50     38         4
+g14    (21, 3)    Kg              15  ours    0.94       6.00    182        15
+g0     (10, 4)    Wg               4  ours    1.00       5.00     31         4
+g16    (29, 3)    GKg             22  ours    1.00       4.94    382        22
+g18    (36, 3)    GGGKKK          66  ours    1.00       3.06    850        66
+g5     (19, 26)   GWg             11  their   0.69       1.44    554        11
+g17    (29, 37)   GKg             22  their   0.44       0.69    865        22
+g3     (14, 30)   Wgg              4  their   0.25       0.25    303         4
+g15    (21, 37)   Kg              15  their   0.06       0.12    637        15
+g19    (36, 37)   GGGKKK          66  their   0.12       0.12    988        66
+
+openings (order of the first 5 groups taken): g0-g2-g4-g6-g7 (2) | g0-g2-g4-g7-g6 (2) | g2-g0-g4-g7-g14 (1) | g2-g4-g6-g7-g0 (1) | g0-g2-g4-g14-g6 (1)
+loops (captures 3-12): g2-g0 (8) | g4-g2 (8) | g7-g2 (7) | g14-g2 (7) | g4-g0 (6) | g2-g4 (6) | g0-g4 (6) | g6-g7 (6)
+cycle for a Tactics file (group centres, frame of spawn A): {14, 9}, {10, 4}

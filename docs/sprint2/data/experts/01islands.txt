@@ -1,0 +1,28 @@
+# 01islands: 16 games won by teams rated >= 1850 (patch 1.0.2), frame of spawn A (28, 3), sym 2
+median win round 1122, gems 1009 vs 795, winner deaths/game 5.12, deposits/game 31.4 (median 30 gems, first at round 60)
+teams: Nyx (2), Tartarus (1), geese geese go (1), EMPEROR Tung (1), 剑桥夜爬者 (1), OneTap (1), Zarzorki (1), Trzy Kwaterki (1)
+drafts: Heart of Ruin, Vesper Vale, Ryth, Marcella, Vendetta (3) | Heart of Ruin, Ren, Ryth, Stellar, Tavi (2) | Tavi, Heart of Ruin, Cassi & Issac, Marcella, Willow (1) | Heart of Ruin, Vesper Vale, Marcella, Ryth, Vendetta (1) | Cassi & Issac, Varg, Stellar, Heart of Ruin, Vendetta (1)
+
+pace (medians)                  first_cap    caps300    caps600    gems600       caps  deaths300     deaths   deposits dep_median       gems
+experts (winners)                      52          5         12        407         26          1          4         30         30       1010
+their opponents                        48          4         10        384         24          0          4         22         30        795
+
+group  center     kinds        gems  side   share  caps/game  first  gems/cap
+g38    (8, 10)    KKgg            30  ours    1.00       8.56     53        30
+g41    (51, 9)    KKgg            30  ours    0.94       6.19    149        30
+g2     (4, 30)    GGGGKK          58  their   0.94       5.62    212        58
+g3     (54, 29)   GGGGKK          58  ours    0.81       2.81    403        58
+g16    (25, 21)   Kgg             15  ours    0.06       0.50    215        15
+g24    (15, 22)   GGK             29  ours    0.12       0.44    571        29
+g40    (7, 49)    KKgg            30  their   0.25       0.38    620        30
+g26    (12, 26)   GW              11  ours    0.12       0.38    677        11
+g12    (28, 17)   Wg               4  ours    0.12       0.38     86         4
+g30    (40, 14)   Wg               4  ours    0.19       0.31    176         4
+g35    (16, 29)   GGK             29  ours    0.06       0.31    527        29
+g31    (19, 44)   Wg               4  their   0.06       0.25    337         4
+g42    (21, 25)   GW              11  ours    0.06       0.25    690        11
+g11    (21, 20)   Wg               4  ours    0.19       0.19    665         4
+
+openings (order of the first 5 groups taken): g38-g41-g2-g3 (1) | g38-g41-g3-g2 (1) | g38-g2-g41-g3-g39 (1) | g38-g41-g3 (1) | g38-g2-g41-g3 (1)
+loops (captures 3-12): g38-g2 (11) | g38-g41 (9) | g2-g38 (9) | g41-g38 (8) | g2-g41 (8) | g41-g3 (8) | g38-g2-g41 (7) | g3-g38 (7)
+cycle for a Tactics file (group centres, frame of spawn A): {8, 10}, {4, 30}

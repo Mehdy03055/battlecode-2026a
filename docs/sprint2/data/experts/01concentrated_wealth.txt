@@ -1,0 +1,25 @@
+# 01concentrated_wealth: 16 games won by teams rated >= 1850 (patch 1.0.2), frame of spawn A (1, 29), sym 2
+median win round 1371, gems 1009 vs 318, winner deaths/game 5.19, deposits/game 33.3 (median 23 gems, first at round 149)
+teams: hello (2), Martin Shkreli's Defense Team (2), Gem Simons (1), HouseOfCoders (1), the uncancelables (1), new team(4) (1), SilverSamurai (1), Let's LARP again (1)
+drafts: Marcella, Heart of Ruin, Prism, Cassi & Issac, Ren (2) | Heart of Ruin, Ren, Stellar, Vendetta, Marcella (2) | Heart of Ruin, Ren, Ryth, Varg, Vesper Vale (1) | Ren, Stellar, Varg, Ryth, Heart of Ruin (1) | Heart of Ruin, Marcella, Vesper Vale, Vendetta, Ryth (1)
+
+pace (medians)                  first_cap    caps300    caps600    gems600       caps  deaths300     deaths   deposits dep_median       gems
+experts (winners)                      53          8         16        389         42          1          4         32         28       1010
+their opponents                        43          6         12        192         32          2         16         10         22        318
+us ranked won (1)                      62          5         14        285         44          2          7         38         22       1020
+  ranked       b15f516b side b WIN  vs Patient Lock Pickers (1574): 1020-136 in 1638 rounds, first cap 62 (them 47), caps<600 14 (them 6), deaths 7 (them 34)
+
+group  center     kinds        gems  side   share  caps/game  first  gems/cap
+g1     (1, 1)     GKg             22  ours    0.94       9.38     60        22
+g0     (30, 30)   GGGGGGGGKggg    71  ours    1.00       8.56    175        71
+g8     (34, 30)   Wg               4  their   1.00       7.75    224         4
+g7     (25, 30)   Wg               4  ours    1.00       7.12    222         4
+g5     (29, 12)   WWg              8  ours    0.94       6.88    117         8
+g9     (43, 17)   W                4  their   0.44       3.19    100         4
+g3     (58, 1)    GWW             15  their   0.69       2.38    481        15
+g4     (1, 58)    GWW             15  ours    0.12       0.25   1106        15
+g10    (17, 43)   W                4  ours    0.12       0.19   1218         4
+
+openings (order of the first 5 groups taken): g5-g9-g3-g1-g0 (1) | g1-g5-g8-g0-g9 (1) | g1-g7-g8-g5-g0 (1) | g1-g5-g7-g0-g8 (1) | g1-g0-g7-g5-g8 (1)
+loops (captures 3-12): g0-g7 (9) | g1-g0 (9) | g0-g8 (8) | g5-g0 (7) | g7-g1 (7) | g1-g5 (6) | g8-g1 (6) | g8-g7 (6)
+cycle for a Tactics file (group centres, frame of spawn A): {30, 30}, {25, 30}

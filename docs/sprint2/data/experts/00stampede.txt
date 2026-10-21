@@ -1,0 +1,17 @@
+# 00stampede: 14 games won by teams rated >= 1850 (patch 1.0.2), frame of spawn A (0, 0), sym 1
+median win round 1934, gems 1026 vs 240, winner deaths/game 6.21, deposits/game 8.9 (median 80 gems, first at round 925)
+teams: Nanyang Technological University (2), E=mc^2+AI^3 (1), Sponge(Albert and Bob) (1), Intercontinental Fish (1), SilverSamurai (1), NEETCoders (1), EMPEROR Tung (1), Jupiter (1)
+drafts: Vendetta, Vesper Vale, Heart of Ruin, Marcella, Ren (2) | Heart of Ruin, Vesper Vale, Ryth, Marcella, Varg (1) | Heart of Ruin, Vendetta, Ryth, Marcella, Ren (1) | Ryth, Stellar, Prism, Heart of Ruin, Ren (1) | Varg, Cassi & Issac, Stellar, Ren, Ryth (1)
+
+pace (medians)                  first_cap    caps300    caps600    gems600       caps  deaths300     deaths   deposits dep_median       gems
+experts (winners)                     876          0          0          0          7          1          6          8        160       1026
+their opponents                       960          0          0          0          1          4         21          2         67        240
+us ranked won (1)                     527          0          1        160          8          2          9          7        160       1040
+  ranked       62f984ca side b WIN  vs Patient Lock Pickers (1574): 1040-160 in 1778 rounds, first cap 527 (them None), caps<600 1 (them 0), deaths 9 (them 44)
+
+group  center     kinds        gems  side   share  caps/game  first  gems/cap
+g10    (57, 24)   GGGGGGGGGGKK   160  ours    1.00       6.07    875       160
+
+openings (order of the first 5 groups taken): g10 (14)
+loops (captures 3-12): 
+cycle for a Tactics file (group centres, frame of spawn A): -

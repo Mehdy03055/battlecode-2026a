@@ -1,0 +1,30 @@
+# 00lanes: 16 games won by teams rated >= 1850 (patch 1.0.2), frame of spawn A (2, 12), sym 0
+median win round 1157, gems 1007 vs 744, winner deaths/game 4.75, deposits/game 48.4 (median 22 gems, first at round 83)
+teams: tip (2), Nyx (2), Jupiter (1), geese geese go (1), the uncancelables (1), Sponge(Albert and Bob) (1), Gem Simons (1), conqueror_of_openai (1)
+drafts: Heart of Ruin, Vesper Vale, Ryth, Marcella, Vendetta (2) | Heart of Ruin, Marcella, Vesper Vale, Ryth, Stellar (2) | Heart of Ruin, Ren, Ryth, Stellar, Tavi (2) | Heart of Ruin, Vesper Vale, Vendetta, Marcella, Ryth (1) | Heart of Ruin, Marcella, Vesper Vale, Vendetta, Ryth (1)
+
+pace (medians)                  first_cap    caps300    caps600    gems600       caps  deaths300     deaths   deposits dep_median       gems
+experts (winners)                      48         18         40        417         84          1          6         47         22       1007
+their opponents                        51         16         34        349         64          1          7         41         22        744
+us ranked won (1)                      46         15         24        274         78          1         10         62         17       1000
+  ranked       16cc4ddf side b WIN  vs Midnight (1599): 1000-494 in 1806 rounds, first cap 46 (them 47), caps<600 24 (them 20), deaths 10 (them 40)
+
+group  center     kinds        gems  side   share  caps/game  first  gems/cap
+g30    (35, 6)    GW              11  ours    1.00       9.81     64        11
+g32    (35, 4)    GW              11  ours    1.00       9.62     67        11
+g8     (39, 4)    GK              22  ours    1.00       8.62    230        22
+g6     (39, 13)   GK              22  ours    1.00       8.38    259        22
+g34    (35, 2)    GW              11  ours    1.00       8.19     81        11
+g20    (39, 25)   GK              22  ours    0.94       5.56    421        22
+g36    (35, 13)   Wg               4  ours    1.00       5.12     70         4
+g40    (35, 11)   Wg               4  ours    1.00       5.00    164         4
+g38    (35, 15)   Wg               4  ours    0.88       3.38    104         4
+g22    (42, 27)   Wg               4  ours    0.75       2.44    361         4
+g10    (42, 6)    Wg               4  ours    0.94       2.19    504         4
+g24    (42, 25)   Wg               4  ours    0.62       2.12    217         4
+g0     (42, 15)   Wg               4  ours    0.69       1.69    250         4
+g26    (42, 23)   Wg               4  ours    0.56       1.69    330         4
+
+openings (order of the first 5 groups taken): g30-g34-g36-g8-g32 (2) | g30-g32-g36-g8-g34 (1) | g30-g32-g34-g40-g4 (1) | g38-g34-g32-g40-g30 (1) | g6-g22-g24-g30-g32 (1)
+loops (captures 3-12): g32-g34 (7) | g30-g32 (5) | g30-g32-g34 (5) | g34-g38 (4) | g36-g30 (4) | g30-g38 (4) | g36-g8 (3) | g36-g30-g38 (3)
+cycle for a Tactics file (group centres, frame of spawn A): {35, 4}, {35, 2}

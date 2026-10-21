@@ -1,0 +1,21 @@
+# 00contest: 15 games won by teams rated >= 1850 (patch 1.0.2), frame of spawn A (3, 3), sym 2
+median win round 1634, gems 1000 vs 0, winner deaths/game 9.07, deposits/game 4.5 (median 200 gems, first at round 1043)
+teams: EggsAfter11AM (2), EMPEROR Tung (2), Jupiter (1), OneTap (1), the uncancelables (1), 剑桥夜爬者 (1), Nanyang Technological University (1), E=mc^2+AI^3 (1)
+drafts: Heart of Ruin, Vesper Vale, Ryth, Marcella, Vendetta (2) | Heart of Ruin, Vesper Vale, Marcella, Ryth, Vendetta (2) | Heart of Ruin, Vesper Vale, Vendetta, Marcella, Ryth (1) | Heart of Ruin, Marcella, Vesper Vale, Cassi & Issac, Ryth (1) | Heart of Ruin, Marcella, Vesper Vale, Vendetta, Ryth (1)
+
+pace (medians)                  first_cap    caps300    caps600    gems600       caps  deaths300     deaths   deposits dep_median       gems
+experts (winners)                     966          0          0          0          5          2          8          5        200       1000
+their opponents                       933          0          0          0          0          7         40          0          0          0
+us ranked won (1)                    1662          0          0          0          1          2         23          1        200        200
+us ranked lost (2)                   None          0          0          0          0          2         54          0          0          0
+  ranked       85fd9613 side b WIN  vs goated (1611): 200-0 in 2000 rounds, first cap 1662 (them None), caps<600 0 (them 0), deaths 23 (them 61)
+  ranked       ff79f965 side a LOSS vs Turbo Pathfinders (1595): 0-0 in 2000 rounds, first cap None (them None), caps<600 0 (them 0), deaths 21 (them 14)
+  ranked       2169cff6 side b LOSS vs MFF1 (1588): 0-1000 in 1911 rounds, first cap None (them 1282), caps<600 0 (them 0), deaths 88 (them 16)
+
+group  center     kinds        gems  side   share  caps/game  first  gems/cap
+g0     (17, 31)   M              200  ours    0.87       2.73   1015       200
+g1     (32, 18)   M              200  their   0.80       2.00    969       200
+
+openings (order of the first 5 groups taken): g0-g1 (7) | g1-g0 (4) | g0 (2) | g1 (1) |  (1)
+loops (captures 3-12): g1-g0 (11) | g0-g1 (10)
+cycle for a Tactics file (group centres, frame of spawn A): {32, 18}, {17, 31}

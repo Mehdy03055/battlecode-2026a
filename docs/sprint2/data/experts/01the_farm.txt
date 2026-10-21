@@ -1,0 +1,28 @@
+# 01the_farm: 16 games won by teams rated >= 1850 (patch 1.0.2), frame of spawn A (1, 1), sym 0
+median win round 1021, gems 1016 vs 482, winner deaths/game 2.88, deposits/game 21.8 (median 39 gems, first at round 111)
+teams: 剑桥夜爬者 (2), EMPEROR Tung (2), Nyx (2), Gem Simons (2), Martin Shkreli's Defense Team (1), SilverSamurai (1), hello (1), NEETCoders (1)
+drafts: Heart of Ruin, Ren, Ryth (4) | Heart of Ruin, Vesper Vale, Marcella (2) | Heart of Ruin, Ren, Stellar (1) | Cassi & Issac, Stellar, Ren (1) | Varg, Heart of Ruin, Cassi & Issac (1)
+
+pace (medians)                  first_cap    caps300    caps600    gems600       caps  deaths300     deaths   deposits dep_median       gems
+experts (winners)                      38          9         21        452         38          0          2         22         37       1016
+their opponents                        41          8         16        348         32          1          6         12         42        482
+
+group  center     kinds        gems  side   share  caps/game  first  gems/cap
+g10    (13, 7)    GGK             29  ours    1.00       7.62     80        29
+g0     (2, 12)    GGWWg           22  ours    1.00       6.38     75        22
+g26    (1, 19)    GG              14  ours    0.88       5.31     80        14
+g7     (11, 2)    GKKgg           37  ours    1.00       5.06    210        37
+g12    (17, 17)   Kgg             15  ours    0.94       3.25    220        15
+g5     (9, 18)    GW              11  ours    0.88       2.75    194        11
+g17    (14, 22)   GGKW            33  ours    0.94       2.19    587        33
+g16    (24, 19)   WWgg             8  ours    0.88       1.94    523         8
+g3     (17, 12)   KWgg            19  ours    0.69       1.25    569        19
+g22    (7, 35)    GGKKgg          44  ours    0.38       0.50    793        44
+g18    (34, 22)   GGKW            33  their   0.31       0.50    877        33
+g9     (24, 1)    GGKKKKgg        74  ours    0.31       0.44    869        74
+g19    (10, 29)   GKWWWgggg       34  ours    0.25       0.38    776        34
+g2     (24, 7)    WWgg             8  ours    0.31       0.38    352         8
+
+openings (order of the first 5 groups taken): g0-g5-g12-g26-g16 (1) | g0-g26-g10-g5-g12 (1) | g0-g26-g2-g16-g10 (1) | g26-g0-g5-g10-g17 (1) | g7-g10-g26-g0-g12 (1)
+loops (captures 3-12): g26-g0 (8) | g0-g10 (7) | g0-g26 (6) | g26-g10 (6) | g0-g12 (6) | g10-g26 (6) | g10-g0 (5) | g12-g10 (5)
+cycle for a Tactics file (group centres, frame of spawn A): {1, 19}, {2, 12}

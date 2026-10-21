@@ -1,0 +1,22 @@
+# 00packs: 16 games won by teams rated >= 1850 (patch 1.0.2), frame of spawn A (0, 0), sym 2
+median win round 1227, gems 1012 vs 376, winner deaths/game 3.44, deposits/game 36.9 (median 28 gems, first at round 93)
+teams: Martin Shkreli's Defense Team (2), Intercontinental Fish (2), meow (1), 剑桥夜爬者 (1), Tartarus (1), Pantheon (1), geese geese go (1), Nyx (1)
+drafts: Stellar, Heart of Ruin, Ren (3) | Heart of Ruin, Ren, Stellar (2) | Heart of Ruin, Marcella, Vesper Vale (2) | Heart of Ruin, Ren, Ryth (2) | Varg, Stellar, Cassi & Issac (1)
+
+pace (medians)                  first_cap    caps300    caps600    gems600       caps  deaths300     deaths   deposits dep_median       gems
+experts (winners)                      47          8         16        391         46          0          2         37         28       1012
+their opponents                        49          5         10        185         22          2         12         18         28        376
+
+group  center     kinds        gems  side   share  caps/game  first  gems/cap
+g2     (11, 17)   GGGGggggg       28  ours    1.00      12.56     91        28
+g0     (7, 2)     WWgg             8  ours    1.00       9.94    110         8
+g3     (19, 13)   GGGGggggg       28  their   1.00       9.88     99        28
+g4     (15, 2)    WWgg             8  ours    1.00       6.12    172         8
+g6     (23, 2)    KKgg            30  ours    1.00       6.06    442        30
+g7     (6, 27)    KKgg            30  their   0.81       2.00    779        30
+g1     (22, 27)   WWgg             8  their   0.25       0.44   1032         8
+g5     (14, 27)   WWgg             8  their   0.31       0.38   1127         8
+
+openings (order of the first 5 groups taken): g0-g4-g3-g2-g6 (2) | g2-g3-g0-g4-g6 (2) | g0-g2-g4-g3-g7 (1) | g2-g3-g0-g6-g7 (1) | g2-g0-g3-g4-g6 (1)
+loops (captures 3-12): g2-g3 (11) | g0-g4 (10) | g2-g0 (9) | g4-g2 (8) | g0-g2 (8) | g3-g0 (7) | g0-g3 (7) | g3-g2 (7)
+cycle for a Tactics file (group centres, frame of spawn A): {11, 17}, {19, 13}
