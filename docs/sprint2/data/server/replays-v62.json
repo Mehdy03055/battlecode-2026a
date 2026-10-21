@@ -1,0 +1,642 @@
+[
+{
+"id": "02a1d990-9d62-41de-bc42-2831a04bf849",
+"map": "00ambush",
+"opp": "\ud835\udde5\u27d0\ud835\uddd5\ud835\udddf\u25d8\ud835\uddeb",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:31:01.571Z"
+},
+{
+"id": "e2e5241b-9cf7-4df7-849b-d8c2bee38a90",
+"map": "00corners",
+"opp": "\ud835\udde5\u27d0\ud835\uddd5\ud835\udddf\u25d8\ud835\uddeb",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:31:01.579Z"
+},
+{
+"id": "26f65a90-61c9-489c-938e-3f8285c6b5cb",
+"map": "00elkring",
+"opp": "\ud835\udde5\u27d0\ud835\uddd5\ud835\udddf\u25d8\ud835\uddeb",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:31:01.589Z"
+},
+{
+"id": "84e83165-726b-4cfe-b863-bd014bf7c7a4",
+"map": "01shortcut",
+"opp": "\ud835\udde5\u27d0\ud835\uddd5\ud835\udddf\u25d8\ud835\uddeb",
+"side": "a",
+"result": "win",
+"created": "2026-10-21T11:31:01.602Z"
+},
+{
+"id": "06f3771d-e83f-4fc4-8dc9-a79e7de1d423",
+"map": "01fracture",
+"opp": "\ud835\udde5\u27d0\ud835\uddd5\ud835\udddf\u25d8\ud835\uddeb",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:31:01.617Z"
+},
+{
+"id": "cd998efa-8543-4718-8531-ca593ea39389",
+"map": "00rushbait_v2",
+"opp": "\ud835\udde5\u27d0\ud835\uddd5\ud835\udddf\u25d8\ud835\uddeb",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:31:00.762Z"
+},
+{
+"id": "8dce1a89-79d0-4a8c-9bc7-55ec7d974bba",
+"map": "00rows",
+"opp": "\ud835\udde5\u27d0\ud835\uddd5\ud835\udddf\u25d8\ud835\uddeb",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:31:00.783Z"
+},
+{
+"id": "455c2df8-82aa-4217-b475-af6e877cbd7c",
+"map": "01gold_rush",
+"opp": "\ud835\udde5\u27d0\ud835\uddd5\ud835\udddf\u25d8\ud835\uddeb",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:31:00.799Z"
+},
+{
+"id": "f190c290-0140-488f-9376-8606534a8443",
+"map": "01corridors",
+"opp": "\ud835\udde5\u27d0\ud835\uddd5\ud835\udddf\u25d8\ud835\uddeb",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:31:00.816Z"
+},
+{
+"id": "b326b6b9-d8d1-46a9-b3bb-fc97eb225cf9",
+"map": "01big_world",
+"opp": "\ud835\udde5\u27d0\ud835\uddd5\ud835\udddf\u25d8\ud835\uddeb",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:31:00.848Z"
+},
+{
+"id": "96a34dd8-af14-437f-8120-d5e834d263bc",
+"map": "00ambush",
+"opp": "EggsAfter11AM",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:30:59.570Z"
+},
+{
+"id": "c72c642a-670c-4114-8582-55d363df6149",
+"map": "00corners",
+"opp": "EggsAfter11AM",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:30:59.604Z"
+},
+{
+"id": "c5946e74-aa7f-46f2-a089-0e8e6ae941d5",
+"map": "00elkring",
+"opp": "EggsAfter11AM",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:30:59.649Z"
+},
+{
+"id": "403920aa-7353-4a34-b659-ef87ce83b0f8",
+"map": "01shortcut",
+"opp": "EggsAfter11AM",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:30:59.683Z"
+},
+{
+"id": "c042a33b-d018-4764-a3d8-0bfb4704efa5",
+"map": "01fracture",
+"opp": "EggsAfter11AM",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:30:59.713Z"
+},
+{
+"id": "d6241a10-879c-421f-8c37-178a5db7d1f9",
+"map": "00rushbait_v2",
+"opp": "EggsAfter11AM",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:30:57.777Z"
+},
+{
+"id": "e29fe565-13e6-4c7d-9762-c0f4117bb580",
+"map": "00rows",
+"opp": "EggsAfter11AM",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:30:57.785Z"
+},
+{
+"id": "5941477b-b0c7-4201-92e9-b4a99bb3e886",
+"map": "01gold_rush",
+"opp": "EggsAfter11AM",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:30:57.803Z"
+},
+{
+"id": "a360d65b-83af-4fb3-a185-66234dcac437",
+"map": "01corridors",
+"opp": "EggsAfter11AM",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:30:57.826Z"
+},
+{
+"id": "fb6456be-1d91-4d42-a2b3-96be9495b21c",
+"map": "01big_world",
+"opp": "EggsAfter11AM",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:30:57.832Z"
+},
+{
+"id": "51d787ad-5829-4e37-8bad-a946346b8b54",
+"map": "00ambush",
+"opp": "NotSoLonely",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:30:57.095Z"
+},
+{
+"id": "9d8ef775-dd14-43bd-8298-68a68176cf58",
+"map": "00corners",
+"opp": "NotSoLonely",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:30:57.106Z"
+},
+{
+"id": "73331c44-2066-4259-b31f-005588dd9099",
+"map": "00elkring",
+"opp": "NotSoLonely",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:30:57.114Z"
+},
+{
+"id": "60272793-d7ed-4ad0-9399-79c6e5eb5ebb",
+"map": "01shortcut",
+"opp": "NotSoLonely",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:30:57.130Z"
+},
+{
+"id": "737a9b56-9164-4dfa-bf42-c09d05e45852",
+"map": "01fracture",
+"opp": "NotSoLonely",
+"side": "b",
+"result": "win",
+"created": "2026-10-21T11:30:57.147Z"
+},
+{
+"id": "09f7c204-6648-44d1-a8da-4bc3072980ca",
+"map": "00rushbait_v2",
+"opp": "NotSoLonely",
+"side": "b",
+"result": "win",
+"created": "2026-10-21T11:30:56.369Z"
+},
+{
+"id": "725a7f2c-b063-4475-b65c-95976b653716",
+"map": "00rows",
+"opp": "NotSoLonely",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:30:56.387Z"
+},
+{
+"id": "78307eb8-aea5-4c15-b904-bc373fe14c4a",
+"map": "01gold_rush",
+"opp": "NotSoLonely",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:30:56.397Z"
+},
+{
+"id": "8fe3189c-1b70-4839-8e30-d6b7a5bb5156",
+"map": "01corridors",
+"opp": "NotSoLonely",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:30:56.414Z"
+},
+{
+"id": "54d23bb2-0078-45c7-8786-eab25e706838",
+"map": "01big_world",
+"opp": "NotSoLonely",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:30:56.439Z"
+},
+{
+"id": "02b3d45a-c134-4385-84fd-8dadcd5624a1",
+"map": "00ambush",
+"opp": "Palestine \ud83c\uddf5\ud83c\uddf8",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:30:55.580Z"
+},
+{
+"id": "1ed5e3d6-ae9e-43e3-aaa7-a559dfedd20b",
+"map": "00corners",
+"opp": "Palestine \ud83c\uddf5\ud83c\uddf8",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:30:55.609Z"
+},
+{
+"id": "a6f472b1-472f-4475-9f1c-f59b83ccec7c",
+"map": "00elkring",
+"opp": "Palestine \ud83c\uddf5\ud83c\uddf8",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:30:55.644Z"
+},
+{
+"id": "1dedd4b5-b20d-4088-84ab-d94c40b0ff4c",
+"map": "01shortcut",
+"opp": "Palestine \ud83c\uddf5\ud83c\uddf8",
+"side": "a",
+"result": "win",
+"created": "2026-10-21T11:30:55.667Z"
+},
+{
+"id": "fbf4943f-9408-4cf4-8d3c-5b7b32d0811f",
+"map": "01fracture",
+"opp": "Palestine \ud83c\uddf5\ud83c\uddf8",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:30:55.690Z"
+},
+{
+"id": "81933cea-620b-4fd1-875c-649194b0b8d8",
+"map": "00rushbait_v2",
+"opp": "Palestine \ud83c\uddf5\ud83c\uddf8",
+"side": "b",
+"result": "win",
+"created": "2026-10-21T11:30:54.515Z"
+},
+{
+"id": "6381b2ac-82e5-472f-8966-c91a2c209f90",
+"map": "00rows",
+"opp": "Palestine \ud83c\uddf5\ud83c\uddf8",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:30:54.524Z"
+},
+{
+"id": "0c16ef6e-3db3-4839-895e-49714ad07173",
+"map": "01gold_rush",
+"opp": "Palestine \ud83c\uddf5\ud83c\uddf8",
+"side": "b",
+"result": "win",
+"created": "2026-10-21T11:30:54.533Z"
+},
+{
+"id": "cf3a5016-fb8d-452b-9a0a-7a53cf92a376",
+"map": "01corridors",
+"opp": "Palestine \ud83c\uddf5\ud83c\uddf8",
+"side": "a",
+"result": "win",
+"created": "2026-10-21T11:30:54.541Z"
+},
+{
+"id": "f77670e3-f920-4c77-b28a-da8566e0bf71",
+"map": "01big_world",
+"opp": "Palestine \ud83c\uddf5\ud83c\uddf8",
+"side": "b",
+"result": "win",
+"created": "2026-10-21T11:30:54.545Z"
+},
+{
+"id": "5d60cdf3-1f15-47a3-b7a4-11bb0512baa1",
+"map": "00ambush",
+"opp": "Serious-Wyso",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:30:53.841Z"
+},
+{
+"id": "f1a49bfb-db9e-4975-81dc-4e0057fffb36",
+"map": "00corners",
+"opp": "Serious-Wyso",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:30:53.849Z"
+},
+{
+"id": "b282e9be-a911-4c73-9f4e-b46edf08e404",
+"map": "00elkring",
+"opp": "Serious-Wyso",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:30:53.855Z"
+},
+{
+"id": "20f2496a-25a1-413d-b1e6-480e97609d67",
+"map": "01shortcut",
+"opp": "Serious-Wyso",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:30:53.864Z"
+},
+{
+"id": "2154d08d-abbd-44f5-82a4-63a676ddeb63",
+"map": "01fracture",
+"opp": "Serious-Wyso",
+"side": "a",
+"result": "win",
+"created": "2026-10-21T11:30:53.870Z"
+},
+{
+"id": "59c7ab5f-6222-40ef-9737-299384384395",
+"map": "00rushbait_v2",
+"opp": "Serious-Wyso",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:30:53.242Z"
+},
+{
+"id": "54b5d974-ef84-49a2-8b0d-2288f4493a76",
+"map": "00rows",
+"opp": "Serious-Wyso",
+"side": "b",
+"result": "win",
+"created": "2026-10-21T11:30:53.249Z"
+},
+{
+"id": "fd14a3c9-cb29-44fd-bb54-7027f6b34e3d",
+"map": "01gold_rush",
+"opp": "Serious-Wyso",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:30:53.256Z"
+},
+{
+"id": "636d681c-f701-439a-851d-45167ce415d1",
+"map": "01corridors",
+"opp": "Serious-Wyso",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:30:53.264Z"
+},
+{
+"id": "b07d222d-7c8f-4ea3-a9fe-2d91af814e3a",
+"map": "01big_world",
+"opp": "Serious-Wyso",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:30:53.271Z"
+},
+{
+"id": "6b6bddf5-28e5-4766-bb5b-939a3a71758f",
+"map": "00ambush",
+"opp": "Antifreeze",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:30:52.591Z"
+},
+{
+"id": "c5cebf2d-c729-4d68-b2e6-861a5cb62020",
+"map": "00corners",
+"opp": "Antifreeze",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:30:52.616Z"
+},
+{
+"id": "a741ce31-3c3a-46f6-8cf9-b1cff7c51281",
+"map": "00elkring",
+"opp": "Antifreeze",
+"side": "a",
+"result": "win",
+"created": "2026-10-21T11:30:52.632Z"
+},
+{
+"id": "b47f220a-3901-4a07-bc82-fc010ce74ef3",
+"map": "01shortcut",
+"opp": "Antifreeze",
+"side": "b",
+"result": "win",
+"created": "2026-10-21T11:30:52.650Z"
+},
+{
+"id": "071fad00-889c-422d-a806-544352fdd430",
+"map": "01fracture",
+"opp": "Antifreeze",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:30:52.675Z"
+},
+{
+"id": "e91b0597-d686-46c4-b4f3-b135c03cba91",
+"map": "00rushbait_v2",
+"opp": "Antifreeze",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:30:51.786Z"
+},
+{
+"id": "e2fdf7cc-e4a5-40cc-be75-fbacbe6badbe",
+"map": "00rows",
+"opp": "Antifreeze",
+"side": "b",
+"result": "win",
+"created": "2026-10-21T11:30:51.833Z"
+},
+{
+"id": "81f77480-cde8-4b85-b79f-4fba57269a3c",
+"map": "01gold_rush",
+"opp": "Antifreeze",
+"side": "a",
+"result": "win",
+"created": "2026-10-21T11:30:51.869Z"
+},
+{
+"id": "be2ce772-b1e9-4827-a499-2d7a4ccf1aa7",
+"map": "01corridors",
+"opp": "Antifreeze",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:30:51.906Z"
+},
+{
+"id": "31549236-6634-470d-8895-fc420728221c",
+"map": "01big_world",
+"opp": "Antifreeze",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:30:51.925Z"
+},
+{
+"id": "05ac6cbe-fb37-492f-a425-0f742632604a",
+"map": "00ambush",
+"opp": "Live Love Larp",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:30:50.979Z"
+},
+{
+"id": "3f9677ba-7d40-4db5-87b6-f92c5989ddfb",
+"map": "00corners",
+"opp": "Live Love Larp",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:30:50.996Z"
+},
+{
+"id": "7abff6d4-df3b-43df-940d-397faa4e54d1",
+"map": "00elkring",
+"opp": "Live Love Larp",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:30:51.038Z"
+},
+{
+"id": "803999a8-d0c0-4e18-a329-2fd87b59a961",
+"map": "01shortcut",
+"opp": "Live Love Larp",
+"side": "b",
+"result": "win",
+"created": "2026-10-21T11:30:51.057Z"
+},
+{
+"id": "54401c00-de5e-42b9-b557-c5556b6af248",
+"map": "01fracture",
+"opp": "Live Love Larp",
+"side": "a",
+"result": "win",
+"created": "2026-10-21T11:30:51.079Z"
+},
+{
+"id": "32eb313c-4959-4d65-b029-ffb5b2be0b83",
+"map": "00rushbait_v2",
+"opp": "Live Love Larp",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:30:50.223Z"
+},
+{
+"id": "b9c2e0d8-640c-4808-aa4f-85148755ca95",
+"map": "00rows",
+"opp": "Live Love Larp",
+"side": "b",
+"result": "win",
+"created": "2026-10-21T11:30:50.236Z"
+},
+{
+"id": "45c39ed2-27ee-434c-871b-9e1ba5b69d5c",
+"map": "01gold_rush",
+"opp": "Live Love Larp",
+"side": "a",
+"result": "win",
+"created": "2026-10-21T11:30:50.246Z"
+},
+{
+"id": "26754082-3f36-4226-88bb-a4225b3708bf",
+"map": "01corridors",
+"opp": "Live Love Larp",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:30:50.260Z"
+},
+{
+"id": "28f4cd22-00ff-48c8-9aa8-1863bb42bc09",
+"map": "01big_world",
+"opp": "Live Love Larp",
+"side": "a",
+"result": "win",
+"created": "2026-10-21T11:30:50.268Z"
+},
+{
+"id": "1ba06784-4362-4c82-b499-f6b0b0cdb425",
+"map": "00ambush",
+"opp": "Micron",
+"side": "a",
+"result": "win",
+"created": "2026-10-21T11:30:49.526Z"
+},
+{
+"id": "d4ae8649-f08d-44c0-b129-e418585d6c1e",
+"map": "00corners",
+"opp": "Micron",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:30:49.540Z"
+},
+{
+"id": "3b0e8870-a772-4df7-b2ba-de6757180073",
+"map": "00elkring",
+"opp": "Micron",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:30:49.553Z"
+},
+{
+"id": "157b54e2-2024-43e5-923a-9f17560da4b7",
+"map": "01shortcut",
+"opp": "Micron",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:30:49.568Z"
+},
+{
+"id": "b58a5103-acd0-4234-b5b7-0e7c7ed4a342",
+"map": "01fracture",
+"opp": "Micron",
+"side": "a",
+"result": "win",
+"created": "2026-10-21T11:30:49.592Z"
+},
+{
+"id": "9ac8aee6-7c09-4921-b0e7-c201c0a56b61",
+"map": "00rushbait_v2",
+"opp": "Micron",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:29:37.276Z"
+},
+{
+"id": "0fe160a2-e86a-4964-983b-d95715eb9006",
+"map": "00rows",
+"opp": "Micron",
+"side": "b",
+"result": "win",
+"created": "2026-10-21T11:29:37.281Z"
+},
+{
+"id": "225a272a-f33c-4d16-97cd-0c4907ff1643",
+"map": "01gold_rush",
+"opp": "Micron",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:29:37.288Z"
+},
+{
+"id": "5b04d51c-5766-482e-8415-16e80a3eec74",
+"map": "01corridors",
+"opp": "Micron",
+"side": "b",
+"result": "loss",
+"created": "2026-10-21T11:29:37.292Z"
+},
+{
+"id": "f916ff9f-bac6-42ac-a650-c426ebae4846",
+"map": "01big_world",
+"opp": "Micron",
+"side": "a",
+"result": "loss",
+"created": "2026-10-21T11:29:37.301Z"
+}
+]

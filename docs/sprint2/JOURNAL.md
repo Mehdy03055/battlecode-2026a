@@ -516,7 +516,7 @@ Demande : « On ne récupère jamais les amas de gemmes, alors qu'ils rapportent
 - Réserve : 2 h 30 de parties, échantillons petits ; à revoir avec plus de données avant la soumission. La boucle des experts (fiche) attend les résumés des 33 parties expertes (E18).
 - Temps local : aucun.
 
-### E22 · étape 0 conclue sur les données du serveur (21/10 20h30)
+### E22 · étape 0 conclue sur les données du serveur (21/10 20h15)
 - Données (commit `49c9fd7`, poussé par Dorian) : `docs/sprint2/data/experts/TYPES.txt` et `FARM.txt`, avec nos **160 parties classées v62** (depuis le 21/10 13h29), nos 160 parties non classées (v60, v62) et les parties gagnées par les équipes ≥ 1850 (dont les nouvelles cartes). « Nos adversaires » = les équipes contre qui nous avons joué ces parties (rating 1 500 à 1 900 environ).
 - Tableau (nous = v62, parties classées et non classées réunies, moyenne des médianes pondérée par le nombre de parties ; actif = part des rounds où un champion frappe, soigne, capture ou dépose, E19) :
 
@@ -545,3 +545,26 @@ Demande : « On ne récupère jamais les amas de gemmes, alors qu'ils rapportent
 - Dégâts reçus des camps (`TYPES.txt`) : du même ordre que les experts sur toutes les cartes (00corners 31 000 à 42 000 contre 33 000) ; les camps ne sont pas la cause des pertes de temps.
 - **Décision : on suit le plan de Dorian pour l'hypothèse 2** : correctifs rapides (a) d'abord (engagement sur une cible, réservation des groupes, binômes sur les élans, portée réelle des camps), puis le planificateur (b) si le temps le permet (date limite : vendredi 23/10 midi), puis le monolithe (c) sur 00contest, 01gold_rush, 01boss_battle (et 00rows, où les experts en tirent 19 %). 01corridors est traité à part après (a) (déplacement et groupe g1, précision 3 de Dorian). Les amas seuls de 01shortcut (et 00packs, 00reverse_spiral) : à regarder après (a), l'écart y est de choix de groupes.
 - Temps local consommé : aucun.
+
+### E23 · demi-tours, appels à l'aide et coût de la trace compacte (21/10 20h50)
+- **Précision 1 de Dorian (demi-tours).** `scripts/sprint2/diag_trace.py` sépare maintenant, à chaque changement de cible d'un champion :
+  - les **changements normaux** : depuis le changement précédent, le champion a capturé, déposé (marche ou canalisation), été rappelé, soigné, s'est replié, est mort ou s'est battu ;
+  - les **vrais demi-tours** : rien de tout cela entre les deux (il lâche une cible vers laquelle il marchait ou qu'il attaquait) ; parmi eux, les retours vers une cible quittée moins de 30 rounds avant ;
+  - les **appels à l'aide** (épisodes du mode `assist`) **utiles** (un ennemi vu ou un combat pendant l'épisode ou dans les 5 rounds qui suivent) ou **périmés** (personne).
+  Trace de diagnostic enrichie (`bots/tune-dbg-trace` : position et nombre d'ennemis vus), mêmes 10 parties locales que E20 (**indicatif**) :
+
+| Carte | Changements normaux | Vrais demi-tours | dont retours < 30 rounds | Demi-tours par champion et par partie | Appels utiles / périmés | Rounds perdus en appels périmés |
+|---|---|---|---|---|---|---|
+| 00corners | 311 | 168 | 32 | 17 | 332 / 121 | 4,7 % |
+| 00eight | 341 | 224 | 41 | 22 | – | – |
+| 00elkring | 246 | 303 | 44 | 30 | – | – |
+| 00swirl | 317 | 372 | 67 | 37 | – | – |
+| 01corridors | 74 | 579 | 92 | 58 | 21 / 44 | 1,9 % |
+
+  Lecture : les **vrais demi-tours** dépassent les changements normaux sur 00elkring, 00swirl et 01corridors (17 à 58 par champion et par partie) ; ils viennent de la réévaluation de la cible tous les 6 rounds et du choix de groupe qui change à mesure que le champion se déplace. Les appels à l'aide périmés coûtent 2 à 5 % du temps sur les cartes où ils servent (00corners, 01corridors). Sur 00elkring et 00swirl (escouade), la cible change avec celle de l'escouade.
+- **Précision 2 (trace dans le candidat).** Trace compacte : une ligne `Q round rang mode cible x y ennemis` quand le mode ou la cible change, écrite en fin de tour (elle ne peut pas changer les décisions du tour) et seulement s'il reste plus de 2 000 de carburant (`bots/tune-trace`). Mesures :
+  - **coût** : environ **3 000 unités de carburant par ligne** (`bots/tune-trace-fuel`, 74 750 lignes mesurées), soit 3 % du budget d'un tour, seulement sur les tours où le mode ou la cible change ; environ 1 800 lignes par partie pour 5 champions ; **au plus 56 Ko par partie** (limite : 1 Mo par équipe) ;
+  - **déviation** (12 parties par carte contre le champ principal, appariées avec v62 sans trace) : 00interlock 11 parties identiques sur 12 ; **00corners, 00lanes et 00monolith : aucune partie identique** ; victoires 12 → 11, 5 → 7, 9 → 11, 9 → 9 ; au total 21 parties meilleures, 16 pires, 11 identiques (p = 0,26). La trace ne change pas les décisions du tour, mais elle change le binaire, et comme pour tout changement de code (E10), les parties dévient (le bot a 39 seuils sur le carburant restant). Pas d'effet systématique, mais **elle ne peut pas être « neutre partie par partie »** : les cartes justes changeront de toute façon avec les correctifs.
+  - Proposition : **garder la trace compacte dans le candidat** ; elle donnera au serveur le tableau ci-dessus (modes, demi-tours, appels) pour les parties non classées.
+- **Téléchargement des replays non classés** : `scripts/sprint2/unranked_replays.py list --since <heure du passage> --label <nom>` liste nos parties contre les 8 équipes du plan et écrit `docs/sprint2/data/server/download-replays-<nom>.js` (à coller dans la console, connecté ; il enregistre `replays-<nom>.bin`) ; `split ~/Downloads/replays-<nom>.bin --label <nom>` les range dans `work/sprint2/replays/<nom>/<carte>__<adversaire>__<côté>.repl26a`, que `diag_trace.py` lit (trace `Q`). Testé sur le passage v62 (80 parties, groupes lancés le 21/10 à 13h30, heure de Paris) : `download-replays-v62.js` est prêt (les replays de v62 n'ont que les lignes `STALL` et `F`, pas la trace compacte).
+- Temps local consommé : 10 parties (trace enrichie) + 144 parties (déviation de la trace, 3 bots × 4 cartes × 12), environ 4 minutes de calcul.

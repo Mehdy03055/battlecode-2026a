@@ -1606,7 +1606,9 @@ void Bot::turn() {
     // Diagnostic trace (tune-dbg-trace only): one line per champion and round.
     if (bc::fuel_remaining() > 3000) {
         auto& me = bc::self();
-        std::cout << "T " << round << ' ' << rank << ' ' << mode << ' ' << target << ' ' << (me.is_alive() ? me.gem_count() : -1) << '\n';
+        const vec2 tp = me.is_alive() ? me.position() : vec2{-1, -1};
+        std::cout << "T " << round << ' ' << rank << ' ' << mode << ' ' << target << ' ' << (me.is_alive() ? me.gem_count() : -1)
+                  << ' ' << tp.x << ' ' << tp.y << ' ' << enemies.size() << '\n';
     }
     // Stall trace: a champion that has neither moved nor acted for a while says why (read from the
     // server diagnostics). One line per 10 rounds, only while stalled.
