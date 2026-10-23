@@ -1081,3 +1081,26 @@ cambc bundle tune-prism-v66 --output work/submit/tune-prism-v66-61599bd.zip  # s
   Notes : `tune-prism 61599bd: tune-focus + Prism carrier (drafted first, Health only, takes the captures, banks at 300 gems, the win or the end); others bank small bags.` et `tune-prism-v66 61599bd: v66 + Prism carrier (drafted first, Health only, takes the captures, banks at 300 gems, the win or the end); others bank small bags.`
   Test au serveur : les 16 groupes de référence de v66 ; retour : `cambc submit tune-recall-c` (v66).
 - Temps local : 2 séries de 74 parties (environ 4 minutes de calcul).
+
+## 9. Cartes à loups (demande de Dorian du 23/10 après-midi, base `tune-pf-los`)
+
+### E37 · élans ou loups : classement des 37 cartes (23/10 16h00)
+- **Méthode** (`python3 scripts/sprint2/map_types.py`, sortie `docs/sprint2/data/map-types.txt`) : part des gemmes des experts (gagnants ≥ 1 850, patch 1.0.2, `TYPES.txt`) prise sur des groupes à loups (loups + amas de gemmes, ou loups seuls) ; **« loups » à 40 % ou plus, « mixte » de 25 à 40 %**, sinon le type dominant. Nos parts : toutes les lignes « us ranked » de `TYPES.txt` réunies ; nos non classés : `unranked-v6*-results.txt`. Rendement : groupes de notre moitié (plus près de notre spawn à pied), temps de kill à 60 de dégâts par champion et par round, 5 rounds de capture, marche depuis le groupe voisin le plus proche (BFS, murs et trous), dégâts subis en tuant les monstres l'un après l'autre.
+- **Cartes à loups (6)** : 00rows 81 %, 00gemfight 62 %, 00monolith 62 %, 00collision 51 %, 01gold_rush 50 % (le reste : monolithe), 00lanes 44 %. **Mixtes (8)** : 00quadrants 33 %, 00pilgrimage 31 %, 01yellow_brick_road 31 %, **01starfish 30 %**, 00reverse_spiral 29 %, **00split 28 %**, 00expanse 25 %, 00swirl 25 % (01starfish et 00split s'ajoutent à la liste de Dorian). Amas : 00packs (62 % d'amas seuls), 01starvation (50 %) ; monolithe : 00contest ; les 20 autres : élans.
+- **Les loups des experts sont des loups avec amas** : 00rows 62 % (loups + amas) + 19 % (loups seuls) + 19 % monolithe ; 00monolith 51 + 11 ; 00collision 45 + 6 ; 01gold_rush 50 + 0 et **50 % sur le monolithe** ; 00lanes 30 + 14. Les loups seuls ne pèsent que sur 00rows (19 %) et 00lanes (14 %).
+- **Rendement par type de groupe** (médiane sur les groupes de notre moitié, 37 cartes) :
+
+| Type | Groupes | Gemmes / 1 000 PV | Gemmes / round de champion, seul | à deux | Dégâts subis / gemme, seul | à deux |
+|---|---|---|---|---|---|---|
+| loups seuls | 96 | 3,0 | 0,12 | 0,10 | 90 | 45 |
+| loups + amas | 51 | 8,1 | 0,32 | 0,26 | **33** | 16 |
+| élans | 129 | 8,8 | 0,40 | 0,35 | 128 | 64 |
+| amas de gemmes seuls | 34 (+ 104 d'or seul) | – | 0,57 | 0,31 | 0 | 0 |
+| golem | 4 | 18,4 | 0,85 | 0,80 | 96 | 48 |
+| monolithe | 15 | 10,3 | 0,60 | 0,58 | 267 | 133 |
+
+  - Un groupe loups + amas rapporte presque autant qu'un élan par round de champion (0,32 contre 0,40) pour **quatre fois moins de dégâts** : c'est un groupe à faire **seul** (à deux, chaque champion y gagne 20 % de moins, et les dégâts sont déjà faibles). Les loups seuls (0,12) ne valent le détour que sur le chemin.
+  - Les élans : à deux, 11 % de rendement en moins pour moitié moins de dégâts.
+- **Nous contre les experts** (parts de gemmes, `TYPES.txt`) : sur les cartes à loups, **notre part de loups n'est pas plus basse** : 00rows 100 % contre 81 %, 00collision 69 % contre 51 %, 01gold_rush 86 % contre 50 %, 00monolith 55 % contre 62 %. Ce qui manque : **le monolithe** (00rows 19 %, 01gold_rush 50 % chez les experts, 0 et 14 % chez nous) et **le volume** (00collision : 484 gemmes par partie classée de v66 contre 860 pour les experts ; 01gold_rush v62 688 contre 988). Sur 00packs nous prenons 52 % de loups seuls, les experts 13 % (62 % d'amas seuls) ; sur 00swirl et 00pilgrimage nous prenons plus de loups qu'eux (45 % contre 25 %, 68 % contre 31 %).
+- **Non classés** (8 parties par version, v66 / v67 / v68) : 00rows 2 / 1 / 2 (≈ 790 gemmes contre 1 020), **00monolith 0 / 1 / 0 (385 à 656 contre ≈ 1 040)**, **00collision 0 / 0 / 0 (40 à 128 gemmes contre ≈ 1 030)** : sur 00collision, nous ne déposons presque rien.
+- Lecture : sur les cartes à loups, ce n'est pas le choix des loups qui manque mais le rythme (00collision), le monolithe (00rows, 01gold_rush) et, sur 00monolith, la fiche (à vérifier, E38).
