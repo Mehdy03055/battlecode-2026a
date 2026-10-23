@@ -111,3 +111,21 @@ for t in c877bb23-a84a-4989-bd01-a88511d92cae d9124ac1-e2c0-40ca-ba01-6297618af1
   cambc match-groups create $t --maps $T --sides b,a,b,a,b
 done
 ```
+
+## Jeu 6 « sac de Prism » (cartes où Prism perd le plus de gemmes au serveur, 23/10 au soir, E50)
+
+- Jeu 6 : `00monolith,00elkring,01the_farm,01gold_rush,00collision` : les quatre pires cartes de Prism au serveur (v69 : 200, 194, 165 et 154 gemmes perdues par partie) plus 00collision. Mêmes équipes et mêmes côtés que les jeux 1 à 5 : équipes impaires `a,b,a,b,a`, paires `b,a,b,a,b` (8 groupes, 40 parties, chaque carte 4 fois de chaque côté).
+- Deux passages, le 24/10 à partir de 11h (heure de Paris) : d'abord avec la version active (référence, 8 groupes), puis, une fois les 8 groupes terminés, avec `tune-prismsafe` soumis (8 groupes). Ne rien soumettre entre les deux. 00collision, 00monolith et 01gold_rush sont aussi dans le jeu 4 : si la version active est `tune-wolf` et que son passage du jeu 4 est déjà joué, ses parties sur ces trois cartes servent de référence en plus.
+
+```sh
+P=00monolith,00elkring,01the_farm,01gold_rush,00collision
+for t in 695ddbdf-afd9-43bf-9988-2a98fdb0f750 292625c5-0f3a-49f0-a08a-9757b8f58658 2de3fa1c-2f18-4911-9d0d-c282886b9b34 0c75a4f1-2e92-48e4-b1c1-384ddad80450; do   # équipes 1, 3, 5, 7
+  cambc match-groups create $t --maps $P --sides a,b,a,b,a
+done
+for t in c877bb23-a84a-4989-bd01-a88511d92cae d9124ac1-e2c0-40ca-ba01-6297618af1dd d4f3c646-d772-4f2c-805f-2d1e35337946 58cf3e57-7f17-4712-903c-88b3a27eb79d; do   # équipes 2, 4, 6, 8
+  cambc match-groups create $t --maps $P --sides b,a,b,a,b
+done
+```
+
+- Lecture : `python3 scripts/sprint2/unranked.py --since <début de la référence> --split <heure de soumission de tune-prismsafe>` (paires par équipe, carte et côté ; écarter une équipe dont la version a changé entre les deux passages). À lire en plus des victoires : les gemmes perdues par Prism à la mort et portées à la fin (résumés `.camstat`, ou la ligne `X` de `tune-prismsafe` dans `team-?.stdout` des replays).
+- Quota : 16 groupes pour les deux passages (fenêtre glissante de 24 heures, 50 groupes) ; avec le jeu 5 (cristaux), 32 groupes en tout si les deux sont joués le 24/10.
