@@ -1,0 +1,17 @@
+# v67 = tune-focus (commit 002c3fc), launched 2026-10-23T09:50:19.436Z (UTC), same compositions and sides as the v66 run
+set3 Micron 181e48aa-fa5f-497c-8960-30db81aa81e7
+set3 Palestine bb51127d-b85b-411b-8987-c0257d4f7beb
+set3 Live Love Larp 0e49a75e-6f83-4155-9cf2-415a549f0067
+set3 NotSoLonely 40d0952a-3da0-441d-aaef-1654452b8d81
+set3 Antifreeze 4acfbcc9-a03f-4278-ac10-4f2ad6eeddc6
+set3 EggsAfter11AM 71ff5957-4c09-489b-9d24-25468da8e1bf
+set3 Serious-Wyso ad57d957-590b-4167-ab4d-f1cbb7163dd7
+set3 bbl 03984b6f-b29d-417e-bdcf-3bfd257c008d
+rows-elk Micron 704f1d33-d00e-462a-bb94-be4f55d0e6be
+rows-elk Palestine f912ca58-1a81-403f-b9b5-53b6d87a0ac3
+rows-elk Live Love Larp 58e0d9f8-fb72-457a-b53f-ef29d9181980
+rows-elk NotSoLonely b00819ca-64aa-455a-93f7-0431ccf5d20e
+rows-elk Antifreeze 233c5227-d639-409e-bcc7-3f0393f5c756
+rows-elk EggsAfter11AM 40cdbf31-276c-487f-99e8-d3d5de294fb8
+rows-elk Serious-Wyso 797b2270-42d7-40c2-af0a-4d2bf279276d
+rows-elk bbl 5d967f97-3151-4c05-a924-99eac1351fbf

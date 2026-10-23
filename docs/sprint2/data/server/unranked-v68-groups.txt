@@ -1,0 +1,17 @@
+# v68 = tune-prism (commit 61599bd), launched 2026-10-23T10:01:53.018Z (UTC), same compositions and sides as the v66 and v67 runs
+set3 Micron 04f749e4-15b7-4eef-a45a-0651b551f5f5
+set3 Palestine 83a1b96c-b8d3-4f53-8d26-7c16ebe8ac6e
+set3 Live Love Larp 60f6476f-18b9-498b-9262-f432161bdeb2
+set3 NotSoLonely 3aa0d68d-a5ca-4001-ae7a-54f68d8dcaf1
+set3 Antifreeze 22068c45-e308-4df6-a1fc-6bc5a9598dd9
+set3 EggsAfter11AM 3ac7f509-b068-4cd2-ac92-74438c9d8bb2
+set3 Serious-Wyso 0be8f33f-8381-43ea-ae25-11876e8f9575
+set3 bbl 9ae221e0-a22a-4a3a-92bb-a05eaca3e45a
+rows-elk Micron 746fa949-104f-41ad-ba74-e86c496d4335
+rows-elk Palestine c7de321d-a50c-4fb0-8b72-ff2abae82918
+rows-elk Live Love Larp 8907d6a2-1729-4397-804c-f715e6bf8e08
+rows-elk NotSoLonely b36e64fc-837d-4ac1-a7cf-0f4b284e75b0
+rows-elk Antifreeze 72fb11cf-929c-4aa4-8a72-a5ed2bc6d374
+rows-elk EggsAfter11AM 3f3805e7-bd19-4ab5-a815-fe17f17c0e8c
+rows-elk Serious-Wyso 45938531-6797-439a-bfee-7968014f0614
+rows-elk bbl 55144830-f2e4-45da-9aa9-e5c6536d33fe

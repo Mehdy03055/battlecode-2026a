@@ -1,0 +1,19 @@
+# v66 = tune-recall-c (commit e3598e2), launched 2026-10-23 11:01-11:03 Paris
+# set3 = 00packs,00collision,00contest,00swirl,00monolith ; odd teams a,b,a,b,a, even b,a,b,a,b
+set3 Micron 7e9d2fb4-b51d-40d8-80d1-40c6f384eda3
+set3 Palestine e9488f94-d920-4fd7-9ab7-a811f7348b67
+set3 Live Love Larp ef53be35-ed1f-4b54-a58c-57add0da70a8
+set3 NotSoLonely d6f18367-968e-411e-b9c0-b4265f971b85
+set3 Antifreeze 7bba0f2b-378e-4cd9-ba44-894b2e6fb139
+set3 EggsAfter11AM 0e7f327b-fe49-4311-8c05-9eb1176b14b4
+set3 Serious-Wyso 2bb7f88f-41e5-417b-8d61-08c0be9ca0bf
+set3 bbl 061c6af1-4e6f-415f-9103-1e2b32214be9
+# rows-elk = 00rows,00elkring,00corners,01corridors,00rushbait_v2 (the site requires 5 maps) ; same side pattern
+rows-elk Micron ab2305a0-e98f-4c41-88e9-2f7e7abcfff7
+rows-elk Palestine 37a5619b-6bb6-4ca9-909b-19dc4c0834c1
+rows-elk Live Love Larp 9f47972c-d6a9-40bd-ae19-5519d1dcb914
+rows-elk NotSoLonely 96ff6965-21cd-4a7e-af81-2d7ff0e451c2
+rows-elk Antifreeze 4673b6a3-ff56-4490-aa4b-d020a803f2b3
+rows-elk EggsAfter11AM 76b2b3e5-eceb-469f-9cf5-c2daae43c2a5
+rows-elk Serious-Wyso 3d5ecaaa-f3cd-4a5b-83cd-196c7c400fdf
+rows-elk bbl dc7195f4-41c2-4cec-9acb-ee98c68f612d
