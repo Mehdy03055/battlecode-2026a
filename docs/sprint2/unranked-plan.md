@@ -79,3 +79,20 @@ cambc bundle BOT --output work/submit/BOT.zip
 ```
 
 Exemple (v65) : `tune-recall 36fcf02: v62 + camp awake state from the engine, retreat out of reach then recall, elk groups in waves; deaths to camps halved locally.`
+
+## Jeu 4 « loups » (cartes à loups, 23/10, E41)
+
+- Jeu 4 : `00rows,00collision,00monolith,00gemfight,01gold_rush` : les cartes à loups (les experts y prennent 50 % ou plus de leurs gemmes sur des groupes à loups, `docs/sprint2/data/map-types.txt`) où `tune-wolf` change le jeu. 00lanes (44 %) en est retirée : les binômes y coûtent 35 % de nos gemmes en local (E40), `tune-wolf` y joue comme la version active. Mêmes équipes et mêmes côtés que les jeux 1 à 3 : équipes impaires `a,b,a,b,a`, paires `b,a,b,a,b` ; chaque carte est jouée 4 fois de chaque côté (8 groupes, 40 parties).
+- Deux passages : d'abord avec la version active (référence), puis, une fois les 8 groupes terminés, avec `tune-wolf` soumis. Ne rien soumettre entre-temps.
+
+```sh
+W=00rows,00collision,00monolith,00gemfight,01gold_rush
+for t in 695ddbdf-afd9-43bf-9988-2a98fdb0f750 292625c5-0f3a-49f0-a08a-9757b8f58658 2de3fa1c-2f18-4911-9d0d-c282886b9b34 0c75a4f1-2e92-48e4-b1c1-384ddad80450; do   # équipes 1, 3, 5, 7
+  cambc match-groups create $t --maps $W --sides a,b,a,b,a
+done
+for t in c877bb23-a84a-4989-bd01-a88511d92cae d9124ac1-e2c0-40ca-ba01-6297618af1dd d4f3c646-d772-4f2c-805f-2d1e35337946 58cf3e57-7f17-4712-903c-88b3a27eb79d; do   # équipes 2, 4, 6, 8
+  cambc match-groups create $t --maps $W --sides b,a,b,a,b
+done
+```
+
+- Lecture : `python3 scripts/sprint2/unranked.py --since <début de la référence> --split <heure de soumission de tune-wolf>` (paires par équipe, carte et côté ; écarter une équipe dont la version a changé entre les deux passages).
