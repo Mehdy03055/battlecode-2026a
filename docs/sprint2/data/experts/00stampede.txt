@@ -1,0 +1,40 @@
+# 00stampede: 14 games won by teams rated >= 1850 (patch 1.0.2), frame of spawn A (0, 0), sym 1
+median win round 1934, gems 1026 vs 240, winner deaths/game 6.21, deposits/game 8.9 (median 80 gems, first at round 925)
+teams: Nanyang Technological University (2), E=mc^2+AI^3 (1), Sponge(Albert and Bob) (1), Intercontinental Fish (1), SilverSamurai (1), NEETCoders (1), EMPEROR Tung (1), Jupiter (1)
+drafts: Vendetta, Vesper Vale, Heart of Ruin, Marcella, Ren (2) | Heart of Ruin, Vesper Vale, Ryth, Marcella, Varg (1) | Heart of Ruin, Vendetta, Ryth, Marcella, Ren (1) | Ryth, Stellar, Prism, Heart of Ruin, Ren (1) | Varg, Cassi & Issac, Stellar, Ren, Ryth (1)
+
+pace (medians)                  first_cap    caps300    caps600    gems600       caps  deaths300     deaths   deposits dep_median       gems
+experts (winners)                     876          0          0          0          7          1          6          8        160       1026
+their opponents                       960          0          0          0          1          4         21          2         67        240
+us ranked won (1)                     527          0          1        160          8          2          9          7        160       1040
+us ranked v62 won (2)                 887          0          0          0          3          0         26          2        160        400
+us ranked v62 lost (1)               1456          0          0          0          2          1         20          2        160        320
+  ranked       62f984ca side b WIN  vs Patient Lock Pickers (1574): 1040-160 in 1778 rounds, first cap 527 (them None), caps<600 1 (them 0), deaths 9 (them 44)
+  ranked v62   0ed690b5 side a WIN  vs Micron (1588): 480-0 in 2000 rounds, first cap 1144 (them None), caps<600 0 (them 0), deaths 18 (them 21)
+  ranked v62   2f7f66d3 side b WIN  vs T1 Faker (1596): 320-160 in 2000 rounds, first cap 630 (them None), caps<600 0 (them 0), deaths 34 (them 19)
+  ranked v62   07c4222b side a LOSS vs Hidden Pathfinders (1596): 320-320 in 2000 rounds, first cap 1456 (them 705), caps<600 0 (them 0), deaths 20 (them 20)
+
+gems by group type (share of all gem captures; per game: gems and captures; median damage taken from camps and from champions)
+                                            elk        wolf_gems             wolf         clusters            golem         monolith            other  camp dmg champ dmg
+experts (winners) (14)          100%   971/ 6.1    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     33071     43605
+their opponents (14)            100%   217/ 1.4    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     25952     59974
+us ranked (1)                   100%  1280/ 8.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     46528     19924
+opp of us ranked (1)              0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     30565     29719
+us ranked v62 (3)               100%   427/ 2.7    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     34573     24947
+opp of us ranked v62 (3)        100%   107/ 0.7    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0      5200     37067
+
+farmed time (medians over games; active = damaging camps or champions, healing, capturing, tributing)
+                                active  act<600  longest idle  idle>=30/champ  capture gap
+experts (winners) (14)             13%      11%         103.0            20.3        216.0
+their opponents (14)               10%      10%         134.0            19.1        307.0
+us ranked (1)                       9%       9%           130            20.2          262
+opp of us ranked (1)                7%       7%           153            17.3         None
+us ranked v62 (3)                   6%       7%           209            20.8          464
+opp of us ranked v62 (3)            7%       7%           134            24.3         None
+
+group  center     kinds        gems  side   share  caps/game  first  gems/cap
+g10    (57, 24)   GGGGGGGGGGKK   160  ours    1.00       6.07    875       160
+
+openings (order of the first 5 groups taken): g10 (14)
+loops (captures 3-12): 
+cycle for a Tactics file (group centres, frame of spawn A): -

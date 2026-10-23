@@ -1,0 +1,116 @@
+MAP 60x60 sym=2 teamsize=5
+group 0 gems=41 gold=220 respawn=60 : K(26,28) K(25,28) W(25,27) G(26,27)
+group 1 gems=41 gold=220 respawn=60 : K(33,31) K(34,31) W(34,32) G(33,32)
+group 2 gems=58 gold=180 respawn=60 : K(4,30) K(5,30) G(4,31) G(5,31) G(4,29) G(5,29)
+group 3 gems=58 gold=180 respawn=60 : K(55,29) K(54,29) G(55,28) G(54,28) G(55,30) G(54,30)
+group 4 gems=7 gold=0 respawn=50 : G(34,24)
+group 5 gems=7 gold=0 respawn=50 : G(25,35)
+group 6 gems=0 gold=20 respawn=50 : g(20,31)
+group 7 gems=0 gold=20 respawn=50 : g(39,28)
+group 8 gems=0 gold=60 respawn=50 : g(32,12) g(33,12) g(34,12)
+group 9 gems=0 gold=60 respawn=50 : g(27,47) g(26,47) g(25,47)
+group 10 gems=4 gold=60 respawn=50 : W(38,39) g(38,38)
+group 11 gems=4 gold=60 respawn=50 : W(21,20) g(21,21)
+group 12 gems=4 gold=60 respawn=50 : W(28,17) g(29,17)
+group 13 gems=4 gold=60 respawn=50 : W(31,42) g(30,42)
+group 14 gems=4 gold=60 respawn=50 : W(23,17) g(24,17)
+group 15 gems=4 gold=60 respawn=50 : W(36,42) g(35,42)
+group 16 gems=15 gold=130 respawn=60 : K(26,21) g(25,21) g(26,22)
+group 17 gems=15 gold=130 respawn=60 : K(33,38) g(34,38) g(33,37)
+group 18 gems=4 gold=60 respawn=50 : W(47,20) g(48,20)
+group 19 gems=4 gold=60 respawn=50 : W(12,39) g(11,39)
+group 20 gems=0 gold=40 respawn=50 : g(24,39) g(23,39)
+group 21 gems=0 gold=40 respawn=50 : g(35,20) g(36,20)
+group 22 gems=0 gold=40 respawn=50 : g(16,16) g(16,15)
+group 23 gems=0 gold=40 respawn=50 : g(43,43) g(43,44)
+group 24 gems=29 gold=90 respawn=60 : K(15,22) G(15,21) G(15,23)
+group 25 gems=29 gold=90 respawn=60 : K(44,37) G(44,38) G(44,36)
+group 26 gems=11 gold=40 respawn=50 : W(12,26) G(12,27)
+group 27 gems=11 gold=40 respawn=50 : W(47,33) G(47,32)
+group 28 gems=8 gold=100 respawn=50 : W(30,27) g(29,27) W(31,27)
+group 29 gems=8 gold=100 respawn=50 : W(29,32) g(30,32) W(28,32)
+group 30 gems=4 gold=60 respawn=50 : W(40,15) g(40,14)
+group 31 gems=4 gold=60 respawn=50 : W(19,44) g(19,45)
+group 32 gems=4 gold=60 respawn=50 : W(40,24) g(40,25)
+group 33 gems=4 gold=60 respawn=50 : W(19,35) g(19,34)
+group 34 gems=29 gold=90 respawn=60 : K(42,29) G(43,29) G(43,30)
+group 35 gems=29 gold=90 respawn=60 : K(17,30) G(16,30) G(16,29)
+group 36 gems=11 gold=40 respawn=50 : W(31,22) G(31,21)
+group 37 gems=11 gold=40 respawn=50 : W(28,37) G(28,38)
+group 38 gems=30 gold=220 respawn=60 : K(9,10) K(8,10) g(9,11) g(8,11)
+group 39 gems=30 gold=220 respawn=60 : K(50,49) K(51,49) g(50,48) g(51,48)
+group 40 gems=30 gold=220 respawn=60 : K(8,50) K(7,50) g(7,49) g(8,49)
+group 41 gems=30 gold=220 respawn=60 : K(51,9) K(52,9) g(52,10) g(51,10)
+group 42 gems=11 gold=40 respawn=50 : W(21,25) G(22,25)
+group 43 gems=11 gold=40 respawn=50 : W(38,34) G(37,34)
+group 44 gems=0 gold=40 respawn=50 : g(29,7) g(30,7)
+group 45 gems=0 gold=40 respawn=50 : g(30,52) g(29,52)
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+"""""""""""........................................"""""""""
+""""""""".............................................""""""
+""""""".....................SSSS......................."""""
+"""""....................A..SSSS..A.....................""""
+""""........................SSSS........................."""
+"""......................................................"""
+""...........................gg...........................""
+""........................................................""
+"..........................oooooooooooo............KK......"
+".......KK.............ooooooooooo...ooooooo.......gg......"
+".......gg..........ooooo....oo......oooo..oo.............."
+".................oooooo.....o..ggg.ooooo..ooo............."
+"..............ooooo...oooo..oooo....oo...ooooo............"
+".............ooooo...oo..oo..oooooooo..g....oo............"
+"............oo.g.ooo.oo..ooooo."o..o.A.W"".oooo..........."
+"...........ooo.goooooo...oo...."oooooo.."ooooooo.........."
+"...........o.ooooo""..Wgoo.Wg...oo...oooooooo..oo........."
+"...........ooooo......ooooo......o....ooooooo..ooo........"
+"..........oo..oooooooooo..ooooooooooooooo..ooo...oo......."
+"..........oo......""Wooo..oo.ooooogg"ooo....ooWg."o......."
+".........oooo.G.....g..ogK.o..Goo...oooooo...ooo."o......."
+".........o..o.K..ooooooo.g....W.ooooooo.ooo..ooo..o......."
+".........o".o.G.ooo..oo.A.."oo..ooooooo..o..."oo..oo......"
+"........oo".oo.oooo...oo..."oooooGooo..W.oooo"ooo..o......"
+"........o....ooo..ooWG.oo.."ooooooo....g..oooooo...o......"
+"........oooW."ooo..ooooo........o"....o""..ooo.....o......"
+".......ooo.G.ooo...oo...WG..gWW.oo..oooooooooo.."ooo......"
+".......ooo.A.oo..o..o..oKK..oooooooooogoooooooooooo..GG..."
+"...GG..ooo..oooG.oo.o.oo..oooooo..oooooo.KGoooo.o.o..KK..."
+"...KK..o.o.ooooGK.oooooo..oooooo..oo.o.oo.Gooo..ooo..GG..."
+"...GG..oooooooooooogoooooooooo..KKo..o..o..oo.A.ooo......."
+"......ooo"..oooooooooo..oo.WWg..GW...oo...ooo.G.ooo......."
+"......o.....ooo..""o...."o........ooooo..ooo".Wooo........"
+"......o...oooooo..g....ooooooo"..oo.GWoo..ooo....o........"
+"......o..ooo"oooo.W..oooGooooo"...oo...oooo.oo."oo........"
+"......oo..oo"...o..ooooooo..oo"..A.oo..ooo.G.o."o........."
+".......o..ooo..ooo.ooooooo.W....g.ooooooo..K.o..o........."
+".......o".ooo...oooooo...ooG..o.Kgo..g.....G.oooo........."
+".......o".gWoo....ooo"ggooooo.oo..oooW""......oo.........."
+".......oo...ooo..ooooooooooooooo..oooooooooo..oo.........."
+"........ooo..ooooooo....o......ooooo......ooooo..........."
+".........oo..oooooooo...oo...gW.oogW..""ooooo.o..........."
+"..........ooooooo"..oooooo"....oo...oooooog.ooo..........."
+"...........oooo.""W.A.o..o".ooooo..oo.ooo.g.oo............"
+"............oo....g..oooooooo..oo..oo...ooooo............."
+"............ooooo...oo....oooo..oooo...ooooo.............."
+".............ooo..ooooo.ggg..o.....oooooo................."
+"..............oo..oooo......oo....ooooo..........gg......."
+"......gg.......ooooooo...ooooooooooo.............KK......."
+"......KK............oooooooooooo.........................."
+""........................................................""
+""...........................gg...........................""
+"""......................................................"""
+""".........................EEEE........................""""
+"""".....................A..EEEE..A...................."""""
+""""".......................EEEE....................."""""""
+""""""............................................."""""""""
+"""""""""........................................"""""""""""
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+CAMP K kind=1 health=2400.000000 strength=60.000000 range=4 vision=8.000000
+CAMP W kind=0 health=1350.000000 strength=20.000000 range=3 vision=8.000000
+CAMP G kind=2 health=120.000000 strength=0.000000 range=3 vision=8.000000
+CAMP g kind=3 health=120.000000 strength=0.000000 range=3 vision=8.000000
+SETTINGS kill_gold=100 assist_gold=0 passive_gold=0 ward_cooldown=10 altar_lock_hits=5 winning_gems=1000 max_rounds=2000 respawn_time=60 capture_time=5
+CHAMP ryth health=1200+100 strength=45+5 focus=100+10 range=1 campmult=1 | modifier=1 range=4 radius=1
+CHAMP vesper_vale health=1000+100 strength=55+5 focus=100+10 range=3 campmult=1 | modifier=0 range=2 radius=0
+CHAMP vendetta health=1000+100 strength=70+6 focus=100+10 range=1 campmult=1 | modifier=0 range=2 radius=0
+CHAMP cassi health=600+65 strength=30+3 focus=70+13 range=3 campmult=

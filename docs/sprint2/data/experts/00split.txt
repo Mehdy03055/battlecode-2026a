@@ -1,0 +1,45 @@
+# 00split: 16 games won by teams rated >= 1850 (patch 1.0.2), frame of spawn A (10, 1), sym 0
+median win round 936, gems 1013 vs 764, winner deaths/game 6.12, deposits/game 28.6 (median 29 gems, first at round 91)
+teams: OneTap (2), FürFortnite (1), NEETCoders (1), policy wonk (1), EvilMangohh (1), Nanyang Technological University (1), Intercontinental Fish (1), SSSA (1)
+drafts: Heart of Ruin, Vesper Vale, Ryth, Ren, Marcella (2) | Stellar, Heart of Ruin, Ren, Ryth, Marcella (1) | Vesper Vale, Cassi & Issac, Marcella, Vendetta, Stellar (1) | Marcella, Vesper Vale, Tavi, Willow, Ryth (1) | Ren, Stellar, Heart of Ruin, Ryth, Varg (1)
+
+pace (medians)                  first_cap    caps300    caps600    gems600       caps  deaths300     deaths   deposits dep_median       gems
+experts (winners)                      50         12         27        576         46          1          6         29         31       1014
+their opponents                        57         10         21        458         32          2         10         22         29        764
+us ranked v62 lost (2)                 56          8         12        280         24          4         32         15         16        398
+  ranked v62   0af54671 side a LOSS vs weAreSoCooked (1569): 688-1013 in 1670 rounds, first cap 56 (them 48), caps<600 14 (them 15), deaths 37 (them 38)
+  ranked v62   4a69e938 side a LOSS vs ᕙ(⇀‸↼‶)ᕗ (1567): 108-1006 in 786 rounds, first cap 57 (them 43), caps<600 11 (them 45), deaths 28 (them 2)
+
+gems by group type (share of all gem captures; per game: gems and captures; median damage taken from camps and from champions)
+                                            elk        wolf_gems             wolf         clusters            golem         monolith            other  camp dmg champ dmg
+experts (winners) (16)           39%   411/15.6   20%   212/ 8.5    8%    83/10.1    4%    48/ 6.8   26%   272/ 4.2    2%    27/ 0.1    0%     0/ 0.0     36334     15295
+their opponents (16)             33%   270/ 9.8   24%   191/ 7.6    6%    48/ 5.8   10%    77/11.1   26%   208/ 3.2    2%    13/ 0.1    0%     0/ 0.0     34606     18783
+us ranked v62 (2)                35%   190/ 6.5   30%   162/ 6.5    2%     8/ 1.5   10%    52/ 7.5   24%   128/ 2.0    0%     0/ 0.0    0%     0/ 0.0     45786     15799
+opp of us ranked v62 (2)         38%   383/13.0   30%   300/12.0    1%    12/ 2.5   15%   150/21.5   16%   160/ 2.5    0%     0/ 0.0    0%     0/ 0.0     43396     13153
+
+farmed time (medians over games; active = damaging camps or champions, healing, capturing, tributing)
+                                active  act<600  longest idle  idle>=30/champ  capture gap
+experts (winners) (16)             34%      35%          82.0             6.7         66.0
+their opponents (16)               30%      32%          92.0             8.4         92.0
+us ranked v62 (2)                  13%      14%         118.0            13.2        186.0
+opp of us ranked v62 (2)           25%      24%          96.0            11.8         52.0
+
+group  center     kinds        gems  side   share  caps/game  first  gems/cap
+g14    (17, 31)   GGGW            25  ours    0.94       5.88    123        25
+g10    (12, 25)   GGK             29  ours    1.00       5.56    155        29
+g2     (17, 21)   GGKW            33  ours    1.00       4.75    213        33
+g4     (1, 15)    Kggg            15  ours    1.00       4.38     86        15
+g22    (17, 26)   G                7  ours    0.88       4.12    122         7
+g12    (11, 19)   GGGGL           64  ours    0.94       4.06    357        64
+g6     (3, 21)    WWWgggg         12  ours    0.81       3.56    127        12
+g0     (8, 13)    WWg              8  ours    0.94       3.50    104         8
+g16    (16, 15)   W                4  ours    0.75       3.00    168         4
+g15    (26, 31)   GGGW            25  ours    0.81       2.62    297        25
+g24    (10, 31)   G                7  ours    0.50       1.19    214         7
+g23    (27, 26)   G                7  ours    0.56       1.06    606         7
+g3     (26, 21)   GGKW            33  ours    0.31       0.44    583        33
+g11    (31, 25)   GGK             29  ours    0.38       0.44    297        29
+
+openings (order of the first 5 groups taken): g0-g2-g4-g12-g10 (1) | g4-g14-g22-g11-g10 (1) | g16-g12-g0-g14-g22 (1) | g0-g2-g14-g22-g10 (1) | g0-g6-g4-g22-g10 (1)
+loops (captures 3-12): g14-g16 (4) | g4-g14 (4) | g14-g22 (4) | g10-g22 (4) | g12-g2 (3) | g0-g10 (3) | g4-g6 (3) | g6-g0 (3)
+cycle for a Tactics file (group centres, frame of spawn A): {17, 31}, {16, 15}

@@ -1,0 +1,81 @@
+team|set|map|our_side|result|our_gems|their_gems|rounds|end|their_draft|our_draft|match_id|opponent|opp_version|opp_submission|our_version
+1|1|00rushbait_v2|a|loss|16|1001|1591|gems|11.2.3.8|3.0.4.8|5b27b0a5-5ec0-4998-a91d-8fb4a4642ec8|Micron|||60
+1|1|00rows|b|loss|441|952|2000|tiebreak_gems|11.2.3.8|3.9.4.10|a8f2000e-afc4-44af-a7d8-f405313ffb70|Micron|||60
+1|1|01gold_rush|a|loss|330|1007|1547|gems|11.2.3|3.9.4|b95493ba-1e2d-4632-93aa-a85dea20ca60|Micron|||60
+1|1|01corridors|b|loss|41|998|2000|tiebreak_gems|11.2.3.8.9|3.9.4.10.8|70dbaca2-19d1-4e8f-832d-ea4c8f5da666|Micron|||60
+1|1|01big_world|a|win|1001|663|1826|gems|11.2.3.8.9|3.9.4.10.8|7cb97804-a4f8-43c3-b9d3-f0358858a382|Micron|||60
+1|2|00ambush|a|loss|920|1024|1912|gems|11.2.3.8.9|3.9.4.10.8|633ef812-4c54-4aa8-80b6-3b379771246f|Micron|||60
+1|2|00corners|b|loss|32|1006|1744|gems|11.2.3.8.9|3.4.8.0.9|1a1b022b-7954-482d-9ddc-61e67d3f605c|Micron|||60
+1|2|00elkring|a|loss|853|1020|1365|gems|11.2.3.8.9|3.4.9.0.8|aa7e37f5-5944-4046-847d-c049346fc183|Micron|||60
+1|2|01shortcut|b|loss|733|813|2000|tiebreak_gems|11.2.3.8|3.9.4.10|1ebd6df7-014e-477d-959d-6ab0a1bbaf87|Micron|||60
+1|2|01fracture|a|loss|604|751|2000|tiebreak_gems|11.2.3.8.9|3.9.4.10.8|0e4aab4c-d694-4364-937e-92bc40a4b495|Micron|||60
+3|1|00rushbait_v2|a|loss|310|1034|1553|gems|11.4.8.0|3.0.4.8|aa215839-73f0-48d3-b120-b1d4db8dff2f|Live Love Larp|||60
+3|1|00rows|b|loss|403|1333|1611|gems|11.4.8.0|3.9.4.10|93edcf59-3d59-404a-be4e-ac6ae4c05863|Live Love Larp|||60
+3|1|01gold_rush|a|loss|528|638|2000|tiebreak_gems|11.4.8|3.9.4|94bae2fc-1da9-43c4-bcfa-9d0907464f79|Live Love Larp|||60
+3|1|01corridors|b|loss|66|1006|1770|gems|11.4.8.0.9|3.9.4.10.8|9681531a-d04c-45fc-9b8e-6b3cb0827526|Live Love Larp|||60
+3|1|01big_world|a|win|898|827|2000|tiebreak_gems|11.4.8.0.9|3.9.4.10.8|1005ac92-8f79-4cad-b6b6-5044adfe74ea|Live Love Larp|||60
+3|2|00ambush|a|loss|946|1021|1609|gems|11.4.8.0.9|3.9.4.10.8|2caa546c-623c-4f0f-9d79-45daf8c7aa32|Live Love Larp|||60
+3|2|00corners|b|loss|72|1031|1179|gems|11.4.8.0.9|3.4.8.0.9|aeb54446-8848-4a3e-9e8d-a99c5af1a815|Live Love Larp|||60
+3|2|00elkring|a|loss|220|1034|991|gems|11.4.8.0.9|3.4.9.0.8|8ae1d3ea-030e-4c8d-9d16-b32c64f3bcdc|Live Love Larp|||60
+3|2|01shortcut|b|loss|66|865|2000|tiebreak_gems|11.4.8.0|3.9.4.10|6f49de12-3697-4941-a02a-0eec505f900f|Live Love Larp|||60
+3|2|01fracture|a|loss|427|640|2000|tiebreak_gems|11.4.8.0.9|3.9.4.10.8|9fd2a3e1-620e-43eb-9c89-f0313a45c152|Live Love Larp|||60
+5|1|00rushbait_v2|a|loss|590|1015|1749|gems|11.6.1.2|3.0.4.8|73b6792b-cbb6-411b-8eac-4205c62cd0dc|Antifreeze|||60
+5|1|00rows|b|loss|422|1011|1807|gems|11.6.1.2|3.9.4.10|6d9979a6-9b65-4e16-9232-bd24a6828b80|Antifreeze|||60
+5|1|01gold_rush|a|loss|385|517|2000|tiebreak_gems|11.6.1|3.9.4|116b29e7-8c85-4261-9adf-144f0e77404d|Antifreeze|||60
+5|1|01corridors|b|loss|8|1014|1326|gems|11.6.1.2.0|3.9.4.10.8|78c7bcd7-a185-4370-9f76-1ecc94893672|Antifreeze|||60
+5|1|01big_world|a|loss|585|1016|1419|gems|11.6.1.2.0|3.9.4.10.8|b198ca12-8f6f-4521-8125-ddcd200808b2|Antifreeze|||60
+5|2|00ambush|a|loss|750|1003|1801|gems|11.6.1.2.0|3.9.4.10.8|33f11459-f879-4969-a33d-d602f5a1c3d2|Antifreeze|||60
+5|2|00corners|b|loss|111|1008|1275|gems|11.6.1.2.0|3.4.8.0.9|70eb9df6-7acb-4c45-89b4-208d7a5c51a2|Antifreeze|||60
+5|2|00elkring|a|win|1001|495|1352|gems|11.6.1.2.0|3.4.9.0.8|71d44cbc-9bef-4572-bb1a-7c8224016fae|Antifreeze|||60
+5|2|01shortcut|b|win|735|444|2000|tiebreak_gems|11.6.1.2|3.9.4.10|6a775fac-0440-4e30-a90d-d3efaab56909|Antifreeze|||60
+5|2|01fracture|a|loss|207|1001|1822|gems|11.6.1.2.0|3.9.4.10.8|96766d14-5b66-4eb8-b821-36bdd3fbad00|Antifreeze|||60
+7|1|00rushbait_v2|a|loss|138|1008|1385|gems|1.10.2.0|3.0.4.8|d22d5b25-8ad8-4580-b458-b98a18137b81|Serious-Wyso|||60
+7|1|00rows|b|loss|160|1010|1656|gems|1.3.9.0|3.9.4.10|1c111704-1e35-405e-83a6-ffe26792081e|Serious-Wyso|||60
+7|1|01gold_rush|a|loss|264|803|2000|tiebreak_gems|1.10.2|3.9.4|d96dc56a-e769-4066-a5c4-59e12295701a|Serious-Wyso|||60
+7|1|01corridors|b|loss|40|1012|1829|gems|1.3.9.0.10|3.9.4.10.8|e844f75b-941f-4514-b790-47129e222fe7|Serious-Wyso|||60
+7|1|01big_world|a|loss|671|1025|1786|gems|1.10.2.0.9|3.9.4.10.8|b9547e26-a6fc-49b4-a772-a4a55859f2a7|Serious-Wyso|||60
+7|2|00ambush|a|loss|545|1009|1328|gems|1.10.2.0.9|3.9.4.10.8|73acb788-21ce-4231-bef2-6a81a46d42b5|Serious-Wyso|||60
+7|2|00corners|b|loss|68|1022|1028|gems|1.10.2.0.9|3.4.8.0.9|df5a6368-5c08-4bd3-85c6-0f02a94cb850|Serious-Wyso|||60
+7|2|00elkring|a|loss|330|1210|804|gems|1.10.2.0.9|3.4.9.0.8|6ad2e4d3-5ca9-4b2c-b96f-5fbcbee75c34|Serious-Wyso|||60
+7|2|01shortcut|b|loss|57|1008|1500|gems|1.3.9.0|3.9.4.10|49a611ec-b87c-41c6-b284-a82b9784be1e|Serious-Wyso|||60
+7|2|01fracture|a|loss|224|1026|1548|gems|1.10.2.0.9|3.9.4.10.8|be825cc2-059e-4b70-90e7-d3588358c612|Serious-Wyso|||60
+2|1|00rushbait_v2|b|loss|227|1007|1531|gems|9.0.4.8|3.0.4.8|0fe5f4ea-1abf-4d5d-9014-529e8ac6b02a|Palestine 🇵🇸|||60
+2|1|00rows|a|loss|169|1000|1509|gems|3.4.9.10|3.9.4.10|3af4960a-8063-466e-a796-5b62896f5c42|Palestine 🇵🇸|||60
+2|1|01gold_rush|b|loss|407|451|2000|tiebreak_gems|3.4.9|3.9.4|395937f5-b9af-47aa-93da-ff069a2b1104|Palestine 🇵🇸|||60
+2|1|01corridors|a|win|870|298|2000|tiebreak_gems|3.4.9.10.8|3.9.4.10.8|e82a1ab2-aaf6-4382-81d8-b099207bab92|Palestine 🇵🇸|||60
+2|1|01big_world|b|loss|917|1005|1999|gems|3.9.4.8.10|3.9.4.10.8|93e10eaf-7f08-4f6e-a476-0fa0d6be8e56|Palestine 🇵🇸|||60
+2|2|00ambush|b|loss|733|1019|1743|gems|9.0.4.8.10|3.9.4.10.8|e01068e8-17d5-4c8d-869c-aeb573542ce4|Palestine 🇵🇸|||60
+2|2|00corners|a|loss|240|1019|1280|gems|9.0.4.8.10|3.4.8.0.9|eaa4a7a5-1e9e-4f9d-af4c-dc381e43c98a|Palestine 🇵🇸|||60
+2|2|00elkring|b|loss|682|1012|1182|gems|9.0.4.8.10|3.4.9.0.8|728ab6b7-7b18-462e-80d4-4329d0bbeb05|Palestine 🇵🇸|||60
+2|2|01shortcut|a|loss|470|577|2000|tiebreak_gems|3.8.4.10|3.9.4.10|ec0111d8-7a04-4759-a52d-57b254889081|Palestine 🇵🇸|||60
+2|2|01fracture|b|loss|683|713|2000|tiebreak_gems|3.9.4.8.10|3.9.4.10.8|faa089e1-7fbb-4531-8167-8baa4289161e|Palestine 🇵🇸|||60
+4|1|00rushbait_v2|b|loss|370|1028|1923|gems|8.4.3.10|3.0.4.8|c370e970-fc4f-45d1-8e9b-2a364a328c47|NotSoLonely|||60
+4|1|00rows|a|loss|205|1005|1349|gems|9.2.3.7|3.9.4.10|b569f87a-c4b3-43f2-8719-e12517ac8845|NotSoLonely|||60
+4|1|01gold_rush|b|loss|772|814|2000|tiebreak_gems|8.4.3|3.9.4|67ecd8b8-d9f2-422a-8163-6a163b3f06ee|NotSoLonely|||60
+4|1|01corridors|a|loss|234|1034|1636|gems|8.4.3.0.9|3.9.4.10.8|ecce237b-492b-46d4-a9a1-da980fe715f1|NotSoLonely|||60
+4|1|01big_world|b|loss|460|1000|1148|gems|9.7.3.8.1|3.9.4.10.8|e31ec7a1-553b-428c-b11b-a3fa358d94ec|NotSoLonely|||60
+4|2|00ambush|b|loss|500|1029|1313|gems|9.2.3.7.8|3.9.4.10.8|a072c1a8-681d-444b-878d-cc61688a044b|NotSoLonely|||60
+4|2|00corners|a|loss|183|1015|1344|gems|8.4.3.0.9|3.4.8.0.9|25dcc275-260d-4c03-8264-466c12e5e126|NotSoLonely|||60
+4|2|00elkring|b|loss|616|1012|989|gems|8.4.3.0.9|3.4.9.0.8|a9b92ee5-c23b-477d-9159-42d66a449a2a|NotSoLonely|||60
+4|2|01shortcut|a|loss|380|703|2000|tiebreak_gems|8.4.3.0|3.9.4.10|c23eb361-e685-4bb8-add4-ddf6fe6fac00|NotSoLonely|||60
+4|2|01fracture|b|win|958|865|2000|tiebreak_gems|9.2.3.7.8|3.9.4.10.8|48b4150e-44f4-4525-85d2-a9cf995ef1ea|NotSoLonely|||60
+6|1|00rushbait_v2|b|loss|19|1005|1026|gems|11.1.0.6|3.0.4.8|ae184ba7-b58e-4cfc-9631-b9e3049e8065|EggsAfter11AM|||60
+6|1|00rows|a|loss|131|1008|1406|gems|11.1.0.6|3.9.4.10|25659561-14ea-4723-b4d2-d28078863cce|EggsAfter11AM|||60
+6|1|01gold_rush|b|loss|662|1011|1949|gems|11.1.0|3.9.4|4b03b1de-6973-4c0e-b516-548c14faab9f|EggsAfter11AM|||60
+6|1|01corridors|a|loss|8|1056|1391|gems|11.1.0.6.2|3.9.4.10.8|c7a310c9-7703-4d7d-94a4-273e5951dadc|EggsAfter11AM|||60
+6|1|01big_world|b|loss|263|1007|1152|gems|11.1.0.6.2|3.9.4.10.8|b338dd85-7979-44d3-bf7c-a4202be18917|EggsAfter11AM|||60
+6|2|00ambush|b|loss|494|1017|1318|gems|11.1.0.6.2|3.9.4.10.8|be50a9dc-924b-45c4-9735-dd7cef01a0e1|EggsAfter11AM|||60
+6|2|00corners|a|loss|243|1037|918|gems|11.1.0.6.2|3.4.8.0.9|c6458288-ab6b-460e-9cbe-a5acc078e963|EggsAfter11AM|||60
+6|2|00elkring|b|loss|154|1012|683|gems|11.1.0.6.2|3.4.9.0.8|285acbc0-75e4-4eff-ac10-75e76a43d823|EggsAfter11AM|||60
+6|2|01shortcut|a|loss|0|1086|1583|gems|11.1.0.6|3.9.4.10|d0113a8a-977d-4fd4-a193-682e341d7b2f|EggsAfter11AM|||60
+6|2|01fracture|b|loss|303|1007|1113|gems|11.1.0.6.2|3.9.4.10.8|9f0216db-6e26-40b5-b230-281744d31685|EggsAfter11AM|||60
+8|1|00rushbait_v2|b|loss|63|1020|1244|gems|4.10.8.3|3.0.4.8|9711500a-3ed5-42ea-b156-87a32838d263|bbl|||60
+8|1|00rows|a|loss|93|1007|1372|gems|3.2.4.1|3.9.4.10|262a345c-858c-49ca-921e-ecb0f4f8b7fe|bbl|||60
+8|1|01gold_rush|b|loss|308|1001|1883|gems|4.8.10|3.9.4|cedb1777-31e2-4e50-b7e9-6146d4108b0a|bbl|||60
+8|1|01corridors|a|loss|16|1030|1540|gems|4.10.7.3.8|3.9.4.10.8|310e494a-0190-41bb-aae7-15a932cf8dd2|bbl|||60
+8|1|01big_world|b|loss|323|1017|1270|gems|3.2.4.1.10|3.9.4.10.8|fcc5f202-599b-4ba1-81d9-a28b1739db65|bbl|||60
+8|2|00ambush|b|loss|531|1000|1497|gems|3.2.4.1.10|3.9.4.10.8|dae522c7-7e23-4f75-a5e2-c0658a2d541a|bbl|||60
+8|2|00corners|a|loss|105|1003|1057|gems|4.10.7.3.8|3.4.8.0.9|1a09524e-c55c-49df-ae88-58bc6ffedc12|bbl|||60
+8|2|00elkring|b|loss|242|1012|906|gems|4.10.7.3.8|3.4.9.0.8|c8f8515f-832a-4f26-a929-4357c5a36b3b|bbl|||60
+8|2|01shortcut|a|loss|395|703|2000|tiebreak_gems|3.2.4.1|3.9.4.10|996f849a-12eb-4b64-9d54-0863558343b0|bbl|||60
+8|2|01fracture|b|loss|243|1008|1472|gems|3.2.4.1.10|3.9.4.10.8|36ec5097-54d3-45b4-8351-d4ac8ae09f00|bbl|||60

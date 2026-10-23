@@ -1,0 +1,64 @@
+MAP 45x30 sym=2 teamsize=4
+group 0 gems=8 gold=100 respawn=50 : g(1,19) W(1,20) W(1,18)
+group 1 gems=8 gold=100 respawn=50 : g(43,10) W(43,9) W(43,11)
+group 2 gems=26 gold=140 respawn=50 : g(3,13) W(2,13) W(2,12) W(3,12) G(2,11) G(3,11)
+group 3 gems=26 gold=140 respawn=50 : g(41,16) W(42,16) W(42,17) W(41,17) G(42,18) G(41,18)
+group 4 gems=48 gold=210 respawn=60 : W(5,8) G(7,7) G(6,6) W(6,8) K(5,7) W(6,7) G(7,6)
+group 5 gems=48 gold=210 respawn=60 : W(39,21) G(37,22) G(38,23) W(38,21) K(39,22) W(38,22) G(37,23)
+group 6 gems=30 gold=220 respawn=60 : K(8,24) K(7,24) g(7,23) g(8,23)
+group 7 gems=30 gold=220 respawn=60 : K(36,5) K(37,5) g(37,6) g(36,6)
+group 8 gems=0 gold=40 respawn=50 : g(8,18) g(9,18)
+group 9 gems=0 gold=40 respawn=50 : g(36,11) g(35,11)
+group 10 gems=15 gold=150 respawn=60 : K(20,14) g(20,13) g(19,14) g(19,13)
+group 11 gems=15 gold=150 respawn=60 : K(24,15) g(24,16) g(25,15) g(25,16)
+group 12 gems=37 gold=200 respawn=60 : K(31,2) G(31,1) K(30,1) g(32,2)
+group 13 gems=37 gold=200 respawn=60 : K(13,27) G(13,28) K(14,28) g(12,27)
+group 14 gems=44 gold=180 respawn=60 : K(19,1) K(18,1) G(18,0) G(19,0)
+group 15 gems=44 gold=180 respawn=60 : K(25,28) K(26,28) G(26,29) G(25,29)
+group 16 gems=88 gold=380 respawn=60 : K(13,2) K(12,2) K(12,3) K(13,3) G(12,1) G(13,1) G(11,2) g(11,1) G(11,3)
+group 17 gems=88 gold=380 respawn=60 : K(31,27) K(32,27) K(32,26) K(31,26) G(32,28) G(31,28) G(33,27) g(33,28) G(33,26)
+group 18 gems=23 gold=220 respawn=50 : W(13,13) W(13,12) W(14,12) W(14,13) g(12,12) G(12,13) g(15,13) g(15,12)
+group 19 gems=23 gold=220 respawn=50 : W(31,16) W(31,17) W(30,17) W(30,16) g(32,17) G(32,16) g(29,16) g(29,17)
+group 20 gems=0 gold=40 respawn=50 : g(20,8) g(20,9)
+group 21 gems=0 gold=40 respawn=50 : g(24,21) g(24,20)
+ooooooooooooooo...GG.........................
+ooooooooooogGG....KK..........KG.............
+ooooooooo..GKK......ooooooo....Kg............
+ooooooo....GKK...ooooooooooooo...............
+oooooo.........oooooooooooooooo..............
+ooooo........ooooooo.......ooooo....KK.......
+oooo..GG...oooooo.........SSS.oo....gg...o...
+ooo..KWG..ooooo...........SSS.#..........o...
+ooo..WW..oooo.......g.....SSS.#.........oo...
+oo......oooo........g.........#.........oo.W.
+oo.....oooo............A."#####.........oo.g.
+o.GG..oooo..............."#........gg...oo.W.
+o.WW.oooo...gWWg......""""#............ooo...
+o.Wgoooo....GWWg...gg.#####............ooo...
+....ooo............gK."...............ooo....
+....ooo...............".Kg............ooo....
+...ooo............#####.gg...gWWG....oooogW.o
+...ooo............#""""......gWWg...oooo.WW.o
+.W.oo...gg........#"...............oooo..GG.o
+.g.oo.........#####".A............oooo.....oo
+.W.oo.........#.........g........oooo......oo
+...oo.........#.EEE.....g.......oooo..WW..ooo
+...o..........#.EEE...........ooooo..GWK..ooo
+...o...gg....oo.EEE.........oooooo...GG..oooo
+.......KK....ooooo.......ooooooo........ooooo
+..............oooooooooooooooo.........oooooo
+...............ooooooooooooo...KKG....ooooooo
+............gK....ooooooo......KKG..ooooooooo
+.............GK..........KK....GGgooooooooooo
+.........................GG...ooooooooooooooo
+CAMP g kind=3 health=120.000000 strength=0.000000 range=3 vision=8.000000
+CAMP W kind=0 health=1350.000000 strength=20.000000 range=3 vision=8.000000
+CAMP G kind=2 health=120.000000 strength=0.000000 range=3 vision=8.000000
+CAMP K kind=1 health=2400.000000 strength=60.000000 range=4 vision=8.000000
+SETTINGS kill_gold=100 assist_gold=0 passive_gold=0 ward_cooldown=10 altar_lock_hits=5 winning_gems=1000 max_rounds=2000 respawn_time=60 capture_time=5
+CHAMP ryth health=1200+100 strength=45+5 focus=100+10 range=1 campmult=1 | modifier=1 range=4 radius=1
+CHAMP vesper_vale health=1000+100 strength=55+5 focus=100+10 range=3 campmult=1 | modifier=0 range=2 radius=0
+CHAMP vendetta health=1000+100 strength=70+6 focus=100+10 range=1 campmult=1 | modifier=0 range=2 radius=0
+CHAMP cassi health=600+65 strength=30+3 focus=70+13 range=3 campmult=1 | modifier=2 range=4 | modifier=0 range=4
+CHAMP issac health=900+80 strength=40+3 focus=100+10 range=1 campmult=1 | modifier=0 range=2 radius=0
+CHAMP stellar health=650+65 strength=

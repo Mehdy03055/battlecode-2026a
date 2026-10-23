@@ -1,0 +1,72 @@
+# 00rows: 50 games won by teams rated >= 1850 (patch 1.0.2), frame of spawn A (2, 2), sym 2
+median win round 1333, gems 1010 vs 819, winner deaths/game 2.34, deposits/game 31.4 (median 26 gems, first at round 84)
+teams: Zarzorki (5), Let's LARP again (4), meow (3), tip (3), Intercontinental Fish (3), HouseOfCoders (2), Mite (2), PENTAKILL (2)
+drafts: Vendetta, Vesper Vale, Heart of Ruin, Marcella (6) | Varg, Vendetta, Cassi & Issac, Willow (4) | Varg, Stellar, Cassi & Issac, Ryth (3) | Heart of Ruin, Vesper Vale, Ryth, Marcella (3) | Heart of Ruin, Ren, Varg, Ryth (3)
+
+pace (medians)                  first_cap    caps300    caps600    gems600       caps  deaths300     deaths   deposits dep_median       gems
+experts (winners)                      34          8         20        356         53          0          1         30         26       1010
+their opponents                        35          7         17        302         46          0          0         32         24        819
+us ranked lost (1)                     35          8         15        271         32          0          7          9         26        233
+us ranked v62 won (2)                  35          8         18        332         56          0          4         36         26       1008
+us ranked v62 lost (1)                 35          7         12        186         36          0          0         19         26        482
+us unranked v60 lost (8)               38          2          8        124         20         10         38          7         28        187
+us unranked v62 won (4)                35          8         18        318         55          0          0         36         26       1005
+us unranked v62 lost (4)               35          8         18        335         48          0          0         30         27        848
+  unranked v60 a8f2000e side b LOSS vs Micron: 441-952 in 2000 rounds, first cap 38 (them 41), caps<600 6 (them 11), deaths 50 (them 0)
+  unranked v60 93edcf59 side b LOSS vs Live Love Larp: 403-1333 in 1611 rounds, first cap 38 (them 39), caps<600 6 (them 16), deaths 31 (them 0)
+  unranked v60 6d9979a6 side b LOSS vs Antifreeze: 422-1011 in 1807 rounds, first cap 38 (them 44), caps<600 6 (them 14), deaths 45 (them 0)
+  unranked v60 1c111704 side b LOSS vs Serious-Wyso: 160-1010 in 1656 rounds, first cap 38 (them 178), caps<600 6 (them 8), deaths 40 (them 5)
+  unranked v60 3af4960a side a LOSS vs Palestine 🇵🇸: 169-1000 in 1509 rounds, first cap 38 (them 34), caps<600 10 (them 17), deaths 35 (them 0)
+  unranked v60 b569f87a side a LOSS vs NotSoLonely: 205-1005 in 1349 rounds, first cap 38 (them 31), caps<600 10 (them 22), deaths 27 (them 0)
+  unranked v60 25659561 side a LOSS vs EggsAfter11AM: 131-1008 in 1406 rounds, first cap 38 (them 33), caps<600 10 (them 20), deaths 40 (them 0)
+  unranked v60 262a345c side a LOSS vs bbl: 93-1007 in 1372 rounds, first cap 38 (them 30), caps<600 10 (them 20), deaths 32 (them 9)
+  unranked v62 0fe160a2 side b WIN  vs Micron: 1005-650 in 1600 rounds, first cap 35 (them 41), caps<600 17 (them 11), deaths 0 (them 0)
+  unranked v62 b9c2e0d8 side b WIN  vs Live Love Larp: 1005-906 in 1600 rounds, first cap 35 (them 39), caps<600 17 (them 16), deaths 0 (them 0)
+  unranked v62 e2fdf7cc side b WIN  vs Antifreeze: 1003-740 in 1591 rounds, first cap 35 (them 44), caps<600 18 (them 14), deaths 1 (them 3)
+  unranked v62 54b5d974 side b WIN  vs Serious-Wyso: 1005-767 in 1652 rounds, first cap 35 (them 146), caps<600 18 (them 8), deaths 0 (them 3)
+  unranked v62 6381b2ac side a LOSS vs Palestine 🇵🇸: 879-1000 in 1509 rounds, first cap 35 (them 34), caps<600 18 (them 17), deaths 0 (them 0)
+  unranked v62 725a7f2c side a LOSS vs NotSoLonely: 817-1010 in 1445 rounds, first cap 35 (them 31), caps<600 18 (them 22), deaths 0 (them 3)
+  unranked v62 e29fe565 side a LOSS vs EggsAfter11AM: 915-1051 in 1554 rounds, first cap 35 (them 33), caps<600 18 (them 20), deaths 0 (them 3)
+  unranked v62 8dce1a89 side a LOSS vs 𝗥⟐𝗕𝗟◘𝗫: 739-1000 in 1339 rounds, first cap 35 (them 30), caps<600 17 (them 21), deaths 1 (them 10)
+  ranked       a4e773f6 side a LOSS vs Turbo Pathfinders (1595): 233-1006 in 1418 rounds, first cap 35 (them 32), caps<600 15 (them 18), deaths 7 (them 3)
+  ranked v62   38b582a4 side a WIN  vs Silent Gem Thieves (1562): 1012-898 in 1684 rounds, first cap 35 (them 42), caps<600 18 (them 16), deaths 0 (them 0)
+  ranked v62   4f9f08f4 side b WIN  vs LionelMSISS (1599): 1005-844 in 1666 rounds, first cap 35 (them 62), caps<600 18 (them 13), deaths 7 (them 5)
+  ranked v62   8ee3cf13 side a LOSS vs big (1615): 482-1377 in 1652 rounds, first cap 35 (them 44), caps<600 12 (them 10), deaths 0 (them 7)
+
+gems by group type (share of all gem captures; per game: gems and captures; median damage taken from camps and from champions)
+                                            elk        wolf_gems             wolf         clusters            golem         monolith            other  camp dmg champ dmg
+experts (winners) (50)            0%     0/ 0.0   62%   677/30.5   19%   212/17.7    0%     0/ 0.0    0%     0/ 0.0   19%   207/ 0.4    0%     0/ 0.0     25342      1043
+their opponents (50)              0%     0/ 0.0   74%   635/28.7   24%   203/16.9    0%     0/ 0.0    0%     0/ 0.0    2%    19/ 0.0    0%     0/ 0.0     23044      1037
+us ranked (1)                     0%     0/ 0.0   62%   327/15.0   38%   204/17.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     16576      7186
+opp of us ranked (1)              0%     0/ 0.0   79%   765/34.0   21%   204/17.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     22678      3868
+us ranked v62 (3)                 0%     0/ 0.0   71%   616/28.0   29%   252/21.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     18752       405
+opp of us ranked v62 (3)          0%     0/ 0.0   50%   540/25.0   20%   220/18.3    0%     0/ 0.0    0%     0/ 0.0   29%   313/ 0.7    0%     0/ 0.0     52608      1569
+us unranked v60 (8)               0%     0/ 0.0   60%   192/10.1   40%   129/10.8    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     37140       495
+opp of us unranked v60 (8)        0%     0/ 0.0   70%   747/34.0   24%   254/21.1    0%     0/ 0.0    0%     0/ 0.0    6%    59/ 0.1    0%     0/ 0.0     24259         0
+us unranked v62 (8)               0%     0/ 0.0   77%   728/32.6   23%   222/18.5    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     22649        42
+opp of us unranked v62 (8)        0%     0/ 0.0   70%   686/31.2   24%   237/19.8    0%     0/ 0.0    0%     0/ 0.0    6%    59/ 0.1    0%     0/ 0.0     27172       410
+
+farmed time (medians over games; active = damaging camps or champions, healing, capturing, tributing)
+                                active  act<600  longest idle  idle>=30/champ  capture gap
+experts (winners) (50)             32%      36%          70.0             9.6         62.0
+their opponents (50)               31%      36%          72.0             9.8         68.0
+us ranked (1)                      17%      24%           151            13.4           71
+opp of us ranked (1)               25%      29%            94            12.2           56
+us ranked v62 (3)                  24%      28%           107            16.0           76
+opp of us ranked v62 (3)           23%      29%           162            15.6           79
+us unranked v60 (8)                13%      16%         242.0             9.3         74.0
+opp of us unranked v60 (8)         28%      35%          82.0            10.8         65.0
+us unranked v62 (8)                24%      28%         102.0            15.0         74.0
+opp of us unranked v62 (8)         28%      36%          99.0            11.6         64.0
+
+group  center     kinds        gems  side   share  caps/game  first  gems/cap
+g0     (18, 4)    WWWggg          12  ours    1.00      17.64     34        12
+g2     (31, 4)    GWWWgg          19  ours    1.00      16.72     66        19
+g4     (42, 4)    GGWWW           26  ours    1.00      13.80    116        26
+g6     (24, 24)   GGGGGGGGGGMM   470  ours    0.38       0.44   1140       470
+g1     (30, 45)   WWWggg          12  their   0.02       0.06    686        12
+g3     (17, 45)   GWWWgg          19  their   0.02       0.02    551        19
+
+openings (order of the first 5 groups taken): g0-g2-g4 (30) | g0-g2-g4-g6 (17) | g0-g2-g6-g4 (1) | g2-g0-g4 (1) | g0-g2-g4-g3-g1 (1)
+loops (captures 3-12): g0-g2 (49) | g4-g0 (40) | g2-g4 (38) | g2-g0 (37) | g4-g0-g2 (37) | g0-g2-g4 (37) | g2-g4-g0 (37) | g0-g4 (18)
+cycle for a Tactics file (group centres, frame of spawn A): {18, 4}, {31, 4}

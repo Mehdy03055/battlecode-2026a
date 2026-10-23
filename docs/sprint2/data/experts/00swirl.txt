@@ -1,0 +1,50 @@
+# 00swirl: 16 games won by teams rated >= 1850 (patch 1.0.2), frame of spawn A (26, 6), sym 2
+median win round 1138, gems 1014 vs 179, winner deaths/game 8.88, deposits/game 39.8 (median 23 gems, first at round 54)
+teams: Pantheon (3), Mite (1), Jupiter (1), Zarzorki (1), conqueror_of_openai (1), NEETCoders (1), hello (1), EggsAfter11AM (1)
+drafts: Heart of Ruin, Marcella, Vesper Vale, Ryth (4) | Heart of Ruin, Vesper Vale, Ryth, Marcella (2) | Varg, Ryth, Cassi & Issac, Stellar (1) | Heart of Ruin, Vesper Vale, Vendetta, Marcella (1) | Heart of Ruin, Vesper Vale, Marcella, Ryth (1)
+
+pace (medians)                  first_cap    caps300    caps600    gems600       caps  deaths300     deaths   deposits dep_median       gems
+experts (winners)                      31          5         13        264         42          3          8         38         23       1014
+their opponents                        48          3          6        110         12          6         30         10         15        179
+us ranked v62 won (4)                  40          6         14        305         44          2         14         44         23       1010
+us ranked v62 lost (2)                 35          4          8        160         24         10         42         22         23        531
+  ranked v62   81951bec side b WIN  vs CeePeePee (1575): 1009-437 in 1860 rounds, first cap 35 (them 124), caps<600 14 (them 7), deaths 30 (them 65)
+  ranked v62   43e888a7 side b LOSS vs LionelMSISS (1599): 413-1025 in 1252 rounds, first cap 35 (them 25), caps<600 9 (them 16), deaths 41 (them 12)
+  ranked v62   d7870fd6 side a WIN  vs big (1615): 1010-113 in 1368 rounds, first cap 38 (them 101), caps<600 17 (them 4), deaths 2 (them 68)
+  ranked v62   03cd2ab5 side a WIN  vs Quantum Lock Pickers (1615): 1001-438 in 1866 rounds, first cap 70 (them 120), caps<600 12 (them 3), deaths 10 (them 64)
+  ranked v62   16513831 side b LOSS vs Undefined Behavior (1620): 649-1031 in 1515 rounds, first cap 35 (them 53), caps<600 6 (them 7), deaths 44 (them 22)
+  ranked v62   c99e5b5b side a WIN  vs Princess Donut the Queen Anne Chonk (1617): 1013-884 in 1528 rounds, first cap 42 (them 103), caps<600 15 (them 10), deaths 19 (them 35)
+
+gems by group type (share of all gem captures; per game: gems and captures; median damage taken from camps and from champions)
+                                            elk        wolf_gems             wolf         clusters            golem         monolith            other  camp dmg champ dmg
+experts (winners) (16)           75%   763/30.6   25%   256/11.1    0%     2/ 0.3    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     33474     48316
+their opponents (16)             67%   163/ 7.6   30%    74/ 3.2    2%     6/ 0.7    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     18914     80035
+us ranked v62 (6)                55%   460/21.2   45%   381/16.5    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     31572     47419
+opp of us ranked v62 (6)         71%   503/19.8   29%   204/ 8.7    1%     5/ 0.7    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     33657     65837
+
+farmed time (medians over games; active = damaging camps or champions, healing, capturing, tributing)
+                                active  act<600  longest idle  idle>=30/champ  capture gap
+experts (winners) (16)             36%      34%          72.0             4.2         52.0
+their opponents (16)               19%      25%          96.0             8.5        120.0
+us ranked v62 (6)                  21%      26%          96.0            11.4         76.0
+opp of us ranked v62 (6)           17%      16%         122.0            11.9        104.0
+
+group  center     kinds        gems  side   share  caps/game  first  gems/cap
+g10    (19, 13)   Kggg            15  ours    1.00      11.44     31        15
+g18    (13, 12)   GWWWWggg        23  their   1.00       7.12    171        23
+g11    (24, 15)   Kggg            15  their   0.94       6.56    313        15
+g19    (30, 16)   GWWWWggg        23  ours    0.94       3.56    486        23
+g6     (7, 23)    KKgg            30  their   0.88       3.38    434        30
+g13    (13, 27)   GKKg            37  their   0.81       2.44    632        37
+g12    (31, 1)    GKKg            37  ours    0.81       2.25    747        37
+g7     (36, 5)    KKgg            30  ours    0.75       1.62    628        30
+g14    (18, 0)    GGKK            44  ours    0.56       1.00    817        44
+g15    (25, 28)   GGKK            44  their   0.38       0.69    797        44
+g17    (32, 27)   GGGGKKKKg       88  their   0.31       0.44    806        88
+g16    (12, 2)    GGGGKKKKg       88  ours    0.31       0.44    938        88
+g0     (1, 19)    WWg              8  their   0.25       0.31    733         8
+g2     (2, 12)    GGWWWg          26  their   0.25       0.25    576        26
+
+openings (order of the first 5 groups taken): g10-g11-g18-g6-g19 (2) | g10-g18-g11-g6-g19 (1) | g10-g19-g18-g11-g6 (1) | g10-g18-g11-g6-g2 (1) | g10-g18-g7-g11-g12 (1)
+loops (captures 3-12): g18-g10 (14) | g10-g11 (10) | g10-g18 (10) | g11-g18 (8) | g6-g10 (7) | g18-g6 (6) | g10-g11-g18 (6) | g11-g18-g10 (6)
+cycle for a Tactics file (group centres, frame of spawn A): {13, 12}, {19, 13}

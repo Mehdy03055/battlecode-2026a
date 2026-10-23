@@ -1,0 +1,51 @@
+# 01starfish: 16 games won by teams rated >= 1850 (patch 1.0.2), frame of spawn A (2, 2), sym 0
+median win round 1370, gems 1028 vs 339, winner deaths/game 22.56, deposits/game 31.2 (median 16 gems, first at round 142)
+teams: ひななー (2), procless (2), Tartarus (1), Sponge(Albert and Bob) (1), Gem Simons (1), print dont int (1), Jupiter (1), 𝗥⟐𝗕𝗟◘𝗫 (1)
+drafts: Heart of Ruin, Marcella, Ryth, Willow, Varg (2) | Heart of Ruin, Vesper Vale, Ryth, Marcella, Vendetta (2) | Heart of Ruin, Marcella, Vesper Vale, Ryth, Ren (1) | Heart of Ruin, Vendetta, Ryth, Marcella, Ren (1) | Heart of Ruin, Ren, Ryth, Varg, Vesper Vale (1)
+
+pace (medians)                  first_cap    caps300    caps600    gems600       caps  deaths300     deaths   deposits dep_median       gems
+experts (winners)                      30          5         13        190         39          4         19         30         22       1028
+their opponents                        30          5         10         89         28          8         34         16          8        339
+us ranked v62 won (2)                  58          5         12        142         31          6         43         14         24        580
+us ranked v62 lost (5)                 99          3          5         28         13          8         57          4          8        101
+  ranked v62   fbdbedbb side a WIN  vs ᕙ(⇀‸↼‶)ᕗ (1567): 501-185 in 2000 rounds, first cap 60 (them 47), caps<600 14 (them 3), deaths 52 (them 47)
+  ranked v62   f6cfdf3d side b LOSS vs - (1567): 347-486 in 2000 rounds, first cap 163 (them 54), caps<600 5 (them 10), deaths 67 (them 47)
+  ranked v62   87261e62 side a LOSS vs Hidden Pathfinders (1596): 63-1018 in 1829 rounds, first cap 56 (them 61), caps<600 4 (them 15), deaths 52 (them 31)
+  ranked v62   4b9c5a79 side b LOSS vs EE (1600): 0-1000 in 1408 rounds, first cap 134 (them 44), caps<600 7 (them 17), deaths 57 (them 10)
+  ranked v62   1d5506a2 side b LOSS vs 67 (1604): 138-1089 in 1981 rounds, first cap 34 (them 35), caps<600 6 (them 8), deaths 85 (them 19)
+  ranked v62   80459071 side a LOSS vs Quantum Lock Pickers (1615): 101-1000 in 1538 rounds, first cap 99 (them 40), caps<600 5 (them 32), deaths 52 (them 22)
+  ranked v62   3f84a87e side a WIN  vs CeePeePee (1617): 660-227 in 2000 rounds, first cap 55 (them 74), caps<600 11 (them 6), deaths 34 (them 83)
+
+gems by group type (share of all gem captures; per game: gems and captures; median damage taken from camps and from champions)
+                                            elk        wolf_gems             wolf         clusters            golem         monolith            other  camp dmg champ dmg
+experts (winners) (16)           71%   750/10.4   15%   154/ 5.6   15%   155/23.5    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     71142     44819
+their opponents (16)             49%   210/ 2.6   18%    78/ 2.8   32%   138/21.7    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     54464     57814
+us ranked v62 (7)                69%   258/ 3.0   12%    45/ 1.4   19%    70/14.4    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     53556     56591
+opp of us ranked v62 (7)         45%   344/ 5.4   28%   215/ 8.7   27%   205/36.6    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     57662     43047
+
+farmed time (medians over games; active = damaging camps or champions, healing, capturing, tributing)
+                                active  act<600  longest idle  idle>=30/champ  capture gap
+experts (winners) (16)             25%      24%          92.0            11.1         90.0
+their opponents (16)               18%      19%         100.0            12.3        134.0
+us ranked v62 (7)                  10%      13%           161            17.2          240
+opp of us ranked v62 (7)           16%      17%           117            15.8          114
+
+group  center     kinds        gems  side   share  caps/game  first  gems/cap
+g0     (18, 10)   WWggg            8  ours    1.00      12.88     30         8
+g2     (20, 38)   GGGKK           51  ours    0.81       3.81    335        51
+g3     (29, 38)   GGGKK           51  ours    0.88       3.38    704        51
+g4     (24, 45)   GGGGWW          36  ours    0.81       3.38    524        36
+g15    (24, 17)   GGGGKKKKKKgg   118  ours    0.88       3.25    862       118
+g7     (21, 25)   W                4  ours    0.81       2.31    277         4
+g1     (31, 10)   WWggg            8  their   0.50       2.31    360         8
+g5     (2, 36)    GWWg            15  ours    0.69       2.12    198        15
+g9     (21, 27)   W                4  ours    0.62       1.50    317         4
+g11    (21, 29)   W                4  ours    0.50       1.06    727         4
+g8     (28, 25)   W                4  their   0.50       0.81    624         4
+g10    (28, 27)   W                4  their   0.38       0.81    796         4
+g13    (21, 31)   W                4  ours    0.44       0.81    891         4
+g14    (28, 31)   W                4  ours    0.44       0.62    630         4
+
+openings (order of the first 5 groups taken): g0-g4-g2-g3-g13 (1) | g0-g5-g9-g8-g7 (1) | g0-g4-g7-g5-g2 (1) | g0-g5-g1-g12-g2 (1) | g0-g7-g5-g1-g15 (1)
+loops (captures 3-12): g0-g7 (7) | g7-g0 (6) | g5-g0 (5) | g0-g1 (5) | g0-g2 (4) | g0-g4 (4) | g1-g0 (4) | g4-g0 (4)
+cycle for a Tactics file (group centres, frame of spawn A): {18, 10}, {21, 25}

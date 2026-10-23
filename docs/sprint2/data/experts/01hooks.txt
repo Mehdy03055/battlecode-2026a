@@ -1,0 +1,37 @@
+# 01hooks: 16 games won by teams rated >= 1850 (patch 1.0.2), frame of spawn A (1, 1), sym 2
+median win round 1334, gems 1012 vs 77, winner deaths/game 9.0, deposits/game 45.2 (median 22 gems, first at round 95)
+teams: Let's LARP again (3), Tartarus (2), PENTAKILL (1), policy wonk (1), EggsAfter11AM (1), new team(4) (1), :3 (1), 𝗥⟐𝗕𝗟◘𝗫 (1)
+drafts: Heart of Ruin, Marcella, Vesper Vale, Ryth (3) | Heart of Ruin, Ren, Stellar, Ryth (2) | Heart of Ruin, Vendetta, Vesper Vale, Marcella (1) | Marcella, Vesper Vale, Tavi, Willow (1) | Heart of Ruin, Vesper Vale, Ryth, Marcella (1)
+
+pace (medians)                  first_cap    caps300    caps600    gems600       caps  deaths300     deaths   deposits dep_median       gems
+experts (winners)                      77          3         11        242         44          2          4         46         22       1012
+their opponents                       128          2          4         77          4          6         30          3         22         77
+us ranked v62 won (4)                  68          4         10        231         45          5         12         45         22       1012
+  ranked v62   598c33b6 side a WIN  vs Gobfrey (1572): 1012-330 in 1834 rounds, first cap 76 (them 171), caps<600 8 (them 7), deaths 31 (them 54)
+  ranked v62   d4b6b54a side a WIN  vs Apex Gamma (1591): 1012-110 in 1371 rounds, first cap 60 (them 116), caps<600 13 (them 4), deaths 9 (them 23)
+  ranked v62   1dc39507 side a WIN  vs Micron (1588): 1012-22 in 1361 rounds, first cap 51 (them 532), caps<600 16 (them 1), deaths 10 (them 45)
+  ranked v62   19e80f29 side a WIN  vs CeePeePee (1617): 1012-154 in 1523 rounds, first cap 107 (them 148), caps<600 8 (them 5), deaths 15 (them 53)
+
+gems by group type (share of all gem captures; per game: gems and captures; median damage taken from camps and from champions)
+                                            elk        wolf_gems             wolf         clusters            golem         monolith            other  camp dmg champ dmg
+experts (winners) (16)          100%   957/43.5    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     26783     35102
+their opponents (16)            100%   142/ 6.4    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     12901     76532
+us ranked v62 (4)               100%   996/45.2    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     35285     28795
+opp of us ranked v62 (4)        100%   176/ 8.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     21843     84088
+
+farmed time (medians over games; active = damaging camps or champions, healing, capturing, tributing)
+                                active  act<600  longest idle  idle>=30/champ  capture gap
+experts (winners) (16)             30%      27%          77.0             6.3         59.0
+their opponents (16)               12%      17%         117.0            11.2          157
+us ranked v62 (4)                  23%      22%          94.0            12.8         78.0
+opp of us ranked v62 (4)            9%      12%         136.0            15.7          174
+
+group  center     kinds        gems  side   share  caps/game  first  gems/cap
+g4     (16, 9)    GK              22  ours    1.00      12.44     93        22
+g2     (15, 13)   GK              22  ours    1.00      12.38    173        22
+g3     (15, 16)   GK              22  their   1.00      10.50    307        22
+g5     (14, 20)   GK              22  their   1.00       8.19    457        22
+
+openings (order of the first 5 groups taken): g4-g2-g3-g5 (4) | g4-g2-g5-g3 (3) | g2-g4-g3-g5 (2) | g2-g3-g4-g5 (1) | g4-g5-g2-g3 (1)
+loops (captures 3-12): g2-g4 (14) | g4-g2 (10) | g3-g4 (10) | g4-g3 (10) | g3-g2 (10) | g2-g4-g3 (10) | g2-g3 (8) | g2-g5 (7)
+cycle for a Tactics file (group centres, frame of spawn A): {15, 13}, {16, 9}

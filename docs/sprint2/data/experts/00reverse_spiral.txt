@@ -1,0 +1,51 @@
+# 00reverse_spiral: 16 games won by teams rated >= 1850 (patch 1.0.2), frame of spawn A (12, 13), sym 2
+median win round 1694, gems 1011 vs 529, winner deaths/game 10.69, deposits/game 27.6 (median 29 gems, first at round 128)
+teams: geese geese go (2), Let's LARP again (2), Martin Shkreli's Defense Team (1), PENTAKILL (1), OneTap (1), SilverSamurai (1), 剑桥夜爬者 (1), policy wonk (1)
+drafts: Heart of Ruin, Marcella, Vesper Vale, Ryth (2) | Heart of Ruin, Vesper Vale, Ryth, Marcella (2) | Heart of Ruin, Marcella, Ryth, Vesper Vale (1) | Heart of Ruin, Ren, Stellar, Vendetta (1) | Heart of Ruin, Vendetta, Vesper Vale, Marcella (1)
+
+pace (medians)                  first_cap    caps300    caps600    gems600       caps  deaths300     deaths   deposits dep_median       gems
+experts (winners)                      11         12         26        228         65          1          9         26         32       1012
+their opponents                        13         10         18        144         48          2         16         16         29        529
+us ranked won (1)                      96          4         10        102         49          2         19         23         22        714
+us ranked v62 lost (2)                 41          7         12        111         46          4         24          8         22        202
+  ranked       34c2ee0e side b WIN  vs Midnight (1599): 714-21 in 2000 rounds, first cap 96 (them 9), caps<600 10 (them 20), deaths 19 (them 48)
+  ranked v62   eb631f87 side a LOSS vs The row boats are hier (1567): 273-911 in 2000 rounds, first cap 11 (them 15), caps<600 11 (them 22), deaths 19 (them 7)
+  ranked v62   fb53535e side a LOSS vs Chain User (1617): 132-1020 in 1461 rounds, first cap 71 (them 8), caps<600 14 (them 25), deaths 29 (them 7)
+
+gems by group type (share of all gem captures; per game: gems and captures; median damage taken from camps and from champions)
+                                            elk        wolf_gems             wolf         clusters            golem         monolith            other  camp dmg champ dmg
+experts (winners) (16)           22%   220/ 5.0   23%   230/10.4    6%    56/ 7.1   29%   290/41.4   20%   198/ 2.8    0%     0/ 0.0    0%     0/ 0.0     28930     22541
+their opponents (16)             20%   121/ 2.8   20%   120/ 5.4    7%    42/ 5.3   39%   237/33.8   14%    86/ 1.2    0%     0/ 0.0    0%     0/ 0.0     20640     38107
+us ranked (1)                     8%    44/ 1.0   31%   176/ 8.0    3%    16/ 2.0   46%   259/37.0   13%    72/ 1.0    0%     0/ 0.0    0%     0/ 0.0     16243     42194
+opp of us ranked (1)              0%     0/ 0.0    0%     0/ 0.0    8%    32/ 4.0   92%   378/54.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0      9653     54245
+us ranked v62 (2)                 5%    22/ 0.5   26%   110/ 5.0    3%    12/ 1.5   66%   276/39.5    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     12576     20422
+opp of us ranked v62 (2)         24%   220/ 5.0   19%   176/ 8.0    7%    68/ 8.5   39%   360/51.5   12%   108/ 1.5    0%     0/ 0.0    0%     0/ 0.0     27195     31075
+
+farmed time (medians over games; active = damaging camps or champions, healing, capturing, tributing)
+                                active  act<600  longest idle  idle>=30/champ  capture gap
+experts (winners) (16)             24%      23%          95.0            12.9         64.0
+their opponents (16)               18%      18%         114.0            13.8         88.0
+us ranked (1)                      12%      12%           133            19.0           80
+opp of us ranked (1)                9%      12%           145            17.6          154
+us ranked v62 (2)                  10%      10%         132.0            15.1        119.0
+opp of us ranked v62 (2)           22%      21%         110.0            14.2         55.0
+
+group  center     kinds        gems  side   share  caps/game  first  gems/cap
+g12    (10, 11)   G                7  ours    1.00      16.00     11         7
+g2     (23, 11)   G                7  their   0.88      13.06     21         7
+g5     (23, 22)   G                7  their   0.88      10.94     42         7
+g7     (2, 22)    WWg              8  ours    1.00       6.50     86         8
+g1     (14, 27)   GGWW            22  their   0.94       6.19    144        22
+g0     (14, 2)    GGWW            22  ours    0.94       4.25    296        22
+g9     (1, 7)     GGKK            44  ours    1.00       4.06    854        44
+g11    (2, 27)    GGGGLWWgg       72  ours    0.88       2.44   1116        72
+g8     (27, 21)   GGKK            44  their   0.50       0.94    790        44
+g4     (6, 7)     G                7  ours    0.38       0.56    432         7
+g6     (27, 7)    WWg              8  their   0.38       0.56    493         8
+g3     (6, 18)    G                7  ours    0.50       0.56    419         7
+g13    (19, 18)   G                7  their   0.25       0.31    677         7
+g10    (27, 2)    GGGGLWWgg       72  their   0.19       0.31   1305        72
+
+openings (order of the first 5 groups taken): g12-g2-g5-g7-g1 (2) | g12-g7-g0-g1-g2 (1) | g12-g2-g5-g1-g7 (1) | g12-g2-g1-g5-g0 (1) | g12-g2-g5-g1-g0 (1)
+loops (captures 3-12): g2-g5 (9) | g12-g2 (9) | g1-g12 (8) | g7-g1 (7) | g5-g12 (6) | g12-g2-g5 (6) | g1-g12-g2 (6) | g12-g0 (5)
+cycle for a Tactics file (group centres, frame of spawn A): {23, 11}, {23, 22}

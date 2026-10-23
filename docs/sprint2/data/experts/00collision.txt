@@ -1,0 +1,56 @@
+# 00collision: 16 games won by teams rated >= 1850 (patch 1.0.2), frame of spawn A (3, 1), sym 1
+median win round 1248, gems 1013 vs 245, winner deaths/game 3.38, deposits/game 30.9 (median 22 gems, first at round 138)
+teams: EggsAfter11AM (3), Gem Simons (2), HouseOfCoders (1), Nyx (1), NEETCoders (1), procless (1), Intercontinental Fish (1), Sponge(Albert and Bob) (1)
+drafts: Heart of Ruin, Ren, Ryth (3) | Heart of Ruin, Vesper Vale, Ryth (3) | Heart of Ruin, Vesper Vale, Marcella (2) | Ren, Stellar, Heart of Ruin (1) | Heart of Ruin, Vendetta, Vesper Vale (1)
+
+pace (medians)                  first_cap    caps300    caps600    gems600       caps  deaths300     deaths   deposits dep_median       gems
+experts (winners)                      28         10         23        266         50          0          2         30         22       1013
+their opponents                        32          9         19        200         34          2         11          7         24        245
+us ranked lost (3)                     18         12         23        176         58          2         20          5         20        197
+us ranked v62 won (1)                  18         12         27        231         92          1          2         51         18       1002
+us ranked v62 lost (4)                 18         14         22        188         78          0          6          8         18        148
+  ranked       279aa1a1 side b LOSS vs The something (1598): 504-1001 in 1723 rounds, first cap 18 (them 20), caps<600 23 (them 29), deaths 17 (them 5)
+  ranked       3c3b2315 side b LOSS vs MFF1 (1588): 197-1004 in 1293 rounds, first cap 18 (them 18), caps<600 17 (them 33), deaths 20 (them 5)
+  ranked       7d0f6634 side b LOSS vs Patient Lock Pickers (1574): 19-1005 in 1622 rounds, first cap 18 (them 36), caps<600 23 (them 15), deaths 21 (them 6)
+  ranked v62   5b8c9bea side a LOSS vs weAreSoCooked (1569): 19-1013 in 1805 rounds, first cap 17 (them 43), caps<600 23 (them 20), deaths 2 (them 19)
+  ranked v62   718bb76d side b WIN  vs CeePeePee (1575): 1002-359 in 1808 rounds, first cap 18 (them 50), caps<600 27 (them 7), deaths 2 (them 44)
+  ranked v62   a2bc5758 side b LOSS vs - (1586): 141-603 in 2000 rounds, first cap 18 (them 88), caps<600 22 (them 15), deaths 4 (them 25)
+  ranked v62   a2881e5f side b LOSS vs 67 (1604): 438-1020 in 1557 rounds, first cap 18 (them 21), caps<600 22 (them 22), deaths 23 (them 9)
+  ranked v62   8a236659 side b LOSS vs Hidden Pathfinders (1621): 155-557 in 2000 rounds, first cap 18 (them 68), caps<600 28 (them 15), deaths 9 (them 29)
+
+gems by group type (share of all gem captures; per game: gems and captures; median damage taken from camps and from champions)
+                                            elk        wolf_gems             wolf         clusters            golem         monolith            other  camp dmg champ dmg
+experts (winners) (16)           50%   426/14.9   45%   384/25.0    6%    51/12.8    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     19148     27586
+their opponents (16)             64%   384/13.6   28%   170/11.9    8%    48/11.9    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     19034     41510
+us ranked (3)                    35%   169/ 7.0   39%   188/15.0   26%   127/31.7    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     13755     40902
+opp of us ranked (3)              8%    72/ 4.3   77%   691/45.7   15%   131/32.7    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     12482     28157
+us ranked v62 (5)                28%   216/ 8.0   50%   386/29.0   22%   173/43.2    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     18982     25904
+opp of us ranked v62 (5)         38%   295/14.2   56%   439/28.6    6%    45/11.2    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     22343     41621
+
+farmed time (medians over games; active = damaging camps or champions, healing, capturing, tributing)
+                                active  act<600  longest idle  idle>=30/champ  capture gap
+experts (winners) (16)             40%      42%          80.0             4.0         44.0
+their opponents (16)               30%      34%          91.0             7.2         66.0
+us ranked (3)                      26%      33%           103             9.5           49
+opp of us ranked (3)               37%      43%            77             4.3           33
+us ranked v62 (5)                  27%      35%            84            10.8           54
+opp of us ranked v62 (5)           19%      28%           105            16.0           72
+
+group  center     kinds        gems  side   share  caps/game  first  gems/cap
+g4     (19, 13)   GWg             11  ours    1.00       8.06     56        11
+g6     (24, 18)   GGW             18  ours    1.00       7.75    199        18
+g7     (24, 21)   GGW             18  ours    1.00       7.75    292        18
+g2     (14, 9)    Wgg              4  ours    1.00       7.50     38         4
+g14    (21, 3)    Kg              15  ours    0.94       6.00    182        15
+g0     (10, 4)    Wg               4  ours    1.00       5.00     31         4
+g16    (29, 3)    GKg             22  ours    1.00       4.94    382        22
+g18    (36, 3)    GGGKKK          66  ours    1.00       3.06    850        66
+g5     (19, 26)   GWg             11  their   0.69       1.44    554        11
+g17    (29, 37)   GKg             22  their   0.44       0.69    865        22
+g3     (14, 30)   Wgg              4  their   0.25       0.25    303         4
+g15    (21, 37)   Kg              15  their   0.06       0.12    637        15
+g19    (36, 37)   GGGKKK          66  their   0.12       0.12    988        66
+
+openings (order of the first 5 groups taken): g0-g2-g4-g6-g7 (2) | g0-g2-g4-g7-g6 (2) | g2-g0-g4-g7-g14 (1) | g2-g4-g6-g7-g0 (1) | g0-g2-g4-g14-g6 (1)
+loops (captures 3-12): g2-g0 (8) | g4-g2 (8) | g7-g2 (7) | g14-g2 (7) | g4-g0 (6) | g2-g4 (6) | g0-g4 (6) | g6-g7 (6)
+cycle for a Tactics file (group centres, frame of spawn A): {14, 9}, {10, 4}

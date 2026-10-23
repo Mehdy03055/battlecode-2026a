@@ -1,0 +1,32 @@
+# SPSA sur v62 (tune-cand1), 25 itérations par carte, 21/10 de 16h15 à 19h05 (heure de Paris). scripts/sprint2/spsa.py ;
+# champ de réglage : camper, hard-model-focus-leashed, tune-exp-2, tune-imit-classic, wolves-v68 (10 parties par évaluation) ;
+# champ de contrôle : hard-model-economic, tune-exp-1, tune-imit-cvw, tune-imit-hor, tune-imit-rsm, tune-imit-str, tune-imit-van, wolves-v14, wolves-v66 (18 parties).
+# f = victoire + 0,5 x écart de gemmes / 1000 (moyenne) ; wins = [départ, final, parties] ; sign = [meilleures, pires, p] de final contre départ.
+# 00rows : arrêté à l'itération 19 sur demande de Dorian, sans résultat.
+00ambush         reject f 1.284->1.296 wins [10, 10, 10] sign [4, 6, 0.8281] neigh [1.3044, 1.3044, 1.2962, 1.303] | ctrl f [0.9319, 0.8155] wins [15, 13, 18] sign [6, 12, 0.9519]
+                 start {'depGems': 44, 'depMidGems': 22, 'lowHp': 0.35, 'escapeHp': 0.4, 'engage': 1.4, 'breakRatio': 0.85, 'midFactor': 1.0, 'dangerFactor': 0.4}
+                 final {'depGems': 51, 'depMidGems': 26, 'lowHp': 0.3, 'escapeHp': 0.451, 'engage': 1.291, 'breakRatio': 0.747, 'midFactor': 0.999, 'dangerFactor': 0.267}
+00corners        reject f 1.237->1.362 wins [9, 10, 10] sign [6, 4, 0.377] neigh [1.2606, 1.3681, 1.3696, 1.3636] | ctrl f [1.2996, 1.2519] wins [18, 17, 18] sign [10, 8, 0.4073]
+                 start {'depGems': 44, 'depMidGems': 22, 'lowHp': 0.35, 'escapeHp': 0.4, 'engage': 1.4, 'breakRatio': 0.85, 'midFactor': 1.0, 'dangerFactor': 0.4}
+                 final {'depGems': 40, 'depMidGems': 21, 'lowHp': 0.35, 'escapeHp': 0.39, 'engage': 1.429, 'breakRatio': 0.842, 'midFactor': 1.061, 'dangerFactor': 0.462}
+00elkring        reject f 1.254->1.214 wins [10, 10, 10] sign [2, 5, 0.9375] neigh [1.2166, 1.2144, 1.2144, 1.2144] | ctrl f [1.0489, 0.8575] wins [17, 14, 18] sign [4, 13, 0.9936]
+                 start {'depGems': 44, 'depMidGems': 22, 'lowHp': 0.35, 'escapeHp': 0.4, 'engage': 1.4, 'breakRatio': 0.55, 'midFactor': 0.5, 'dangerFactor': 0.4}
+                 final {'depGems': 38, 'depMidGems': 19, 'lowHp': 0.382, 'escapeHp': 0.354, 'engage': 1.507, 'breakRatio': 0.6, 'midFactor': 0.537, 'dangerFactor': 0.469}
+00rushbait_v2    reject f 1.074->1.185 wins [8, 9, 10] sign [4, 6, 0.8281] neigh [1.0768, 1.185, 1.1977, 1.1968] | ctrl f [1.221, 1.2665] wins [18, 18, 18] sign [12, 6, 0.1189]
+                 start {'depGems': 30, 'depMidGems': 15, 'lowHp': 0.35, 'escapeHp': 0.4, 'engage': 1.4, 'breakRatio': 0.55, 'midFactor': 1.0, 'dangerFactor': 0.4}
+                 final {'depGems': 26, 'depMidGems': 7, 'lowHp': 0.415, 'escapeHp': 0.384, 'engage': 1.595, 'breakRatio': 0.612, 'midFactor': 0.897, 'dangerFactor': 0.33}
+01big_world      reject f 1.053->1.041 wins [8, 8, 10] sign [3, 2, 0.5] neigh [1.0457, 1.0408, 1.0436, 1.1862] | ctrl f [0.7548, 0.8244] wins [12, 13, 18] sign [6, 3, 0.2539]
+                 start {'depGems': 44, 'depMidGems': 22, 'lowHp': 0.35, 'escapeHp': 0.4, 'engage': 1.4, 'breakRatio': 0.55, 'midFactor': 1.0, 'dangerFactor': 0.4}
+                 final {'depGems': 45, 'depMidGems': 19, 'lowHp': 0.35, 'escapeHp': 0.408, 'engage': 1.44, 'breakRatio': 0.552, 'midFactor': 1.085, 'dangerFactor': 0.395}
+01corridors      reject f 1.028->1.175 wins [8, 9, 10] sign [7, 3, 0.1719] neigh [1.1833, 1.1751, 1.1751, 1.0835] | ctrl f [1.0644, 1.0991] wins [15, 16, 18] sign [9, 9, 0.5927]
+                 start {'depGems': 44, 'depMidGems': 22, 'lowHp': 0.35, 'escapeHp': 0.4, 'engage': 1.4, 'breakRatio': 0.55, 'midFactor': 1.0, 'dangerFactor': 0.4}
+                 final {'depGems': 55, 'depMidGems': 19, 'lowHp': 0.404, 'escapeHp': 0.315, 'engage': 2.0, 'breakRatio': 0.438, 'midFactor': 0.6, 'dangerFactor': 0.82}
+01fracture       reject f 1.370->1.311 wins [10, 10, 10] sign [3, 7, 0.9453] neigh [1.3241, 1.3112, 1.3112, 1.3305] | ctrl f [1.0199, 1.0939] wins [15, 16, 18] sign [8, 10, 0.7597]
+                 start {'depGems': 44, 'depMidGems': 22, 'lowHp': 0.35, 'escapeHp': 0.4, 'engage': 1.4, 'breakRatio': 0.55, 'midFactor': 1.0, 'dangerFactor': 0.4}
+                 final {'depGems': 50, 'depMidGems': 28, 'lowHp': 0.298, 'escapeHp': 0.478, 'engage': 1.192, 'breakRatio': 0.442, 'midFactor': 1.08, 'dangerFactor': 0.291}
+01gold_rush      reject f 1.111->1.128 wins [9, 9, 10] sign [6, 4, 0.377] neigh [1.0993, 1.1277, 1.1277, 1.2633] | ctrl f [0.9217, 0.8641] wins [14, 13, 18] sign [7, 11, 0.8811]
+                 start {'depGems': 44, 'depMidGems': 22, 'lowHp': 0.35, 'escapeHp': 0.4, 'engage': 1.4, 'breakRatio': 0.55, 'midFactor': 1.0, 'dangerFactor': 0.4}
+                 final {'depGems': 60, 'depMidGems': 14, 'lowHp': 0.415, 'escapeHp': 0.367, 'engage': 1.147, 'breakRatio': 0.68, 'midFactor': 1.123, 'dangerFactor': 0.392}
+01shortcut       reject f 1.186->0.992 wins [9, 7, 10] sign [6, 4, 0.377] neigh [1.1006, 1.3704, 0.989, 1.3201] | ctrl f [1.0953, 1.178] wins [15, 16, 18] sign [9, 9, 0.5927]
+                 start {'depGems': 44, 'depMidGems': 22, 'lowHp': 0.35, 'escapeHp': 0.4, 'engage': 1.4, 'breakRatio': 0.55, 'midFactor': 1.0, 'dangerFactor': 0.4}
+                 final {'depGems': 59, 'depMidGems': 18, 'lowHp': 0.498, 'escapeHp': 0.309, 'engage': 1.581, 'breakRatio': 0.37, 'midFactor': 0.667, 'dangerFactor': 0.93}

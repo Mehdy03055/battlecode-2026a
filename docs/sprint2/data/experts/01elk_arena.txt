@@ -1,0 +1,42 @@
+# 01elk_arena: 16 games won by teams rated >= 1850 (patch 1.0.2), frame of spawn A (12, 23), sym 2
+median win round 1601, gems 1008 vs 99, winner deaths/game 17.88, deposits/game 19.4 (median 36 gems, first at round 213)
+teams: Gem Simons (3), SilverSamurai (2), new team(4) (1), Pantheon (1), Valenki (1), 剑桥夜爬者 (1), PENTAKILL (1), print dont int (1)
+drafts: Heart of Ruin, Ren, Ryth, Varg, Vesper Vale (3) | Heart of Ruin, Marcella, Vesper Vale, Ryth, Stellar (2) | Varg, Cassi & Issac, Stellar, Ren, Ryth (2) | Heart of Ruin, Varg, Ryth, Stellar, Prism (1) | Stellar, Varg, Cassi & Issac, Willow, Tavi (1)
+
+pace (medians)                  first_cap    caps300    caps600    gems600       caps  deaths300     deaths   deposits dep_median       gems
+experts (winners)                     226          1          4        252         14          4         14         18         72       1008
+their opponents                        89          1          1         72          1          4         28          3         36         99
+us ranked won (1)                      65          2          3        216         13          2         27         15         72       1008
+us ranked v62 won (2)                  56          2          4        324         12          1         24         14         72        900
+us ranked v62 lost (3)                154          1          3        216          7          4         67          7         72        396
+  ranked       57162805 side b WIN  vs goated (1611): 1008-288 in 1916 rounds, first cap 65 (them 315), caps<600 3 (them 2), deaths 27 (them 41)
+  ranked v62   efbebf74 side b LOSS vs CeePeePee (1566): 144-1008 in 1921 rounds, first cap 138 (them 332), caps<600 1 (them 3), deaths 86 (them 31)
+  ranked v62   9a496881 side b WIN  vs LionelMSISS (1599): 1008-72 in 1354 rounds, first cap 55 (them 291), caps<600 4 (them 1), deaths 6 (them 44)
+  ranked v62   d5ef44b3 side a WIN  vs Quantum Lock Pickers (1615): 792-720 in 2000 rounds, first cap 57 (them 1008), caps<600 5 (them 0), deaths 43 (them 36)
+  ranked v62   62b0a329 side b LOSS vs Undefined Behavior (1620): 396-1008 in 1937 rounds, first cap 154 (them 581), caps<600 4 (them 1), deaths 67 (them 25)
+  ranked v62   c3711e81 side a LOSS vs Princess Donut the Queen Anne Chonk (1617): 504-936 in 2000 rounds, first cap 205 (them 74), caps<600 3 (them 1), deaths 41 (them 46)
+
+gems by group type (share of all gem captures; per game: gems and captures; median damage taken from camps and from champions)
+                                            elk        wolf_gems             wolf         clusters            golem         monolith            other  camp dmg champ dmg
+experts (winners) (16)          100%   986/13.7    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     19327    108041
+their opponents (16)            100%   202/ 2.8    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     11152    123031
+us ranked (1)                   100%   936/13.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     21990     83776
+opp of us ranked (1)            100%   360/ 5.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0      9612    144258
+us ranked v62 (5)               100%   662/ 9.2    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     17238    110377
+opp of us ranked v62 (5)        100%   662/ 9.2    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     13707    103045
+
+farmed time (medians over games; active = damaging camps or champions, healing, capturing, tributing)
+                                active  act<600  longest idle  idle>=30/champ  capture gap
+experts (winners) (16)             18%      20%          79.0            10.6        148.0
+their opponents (16)               13%      17%          93.0            11.2        344.0
+us ranked (1)                      16%      18%            97            13.8          364
+opp of us ranked (1)               10%      15%           110            17.8          451
+us ranked v62 (5)                  12%      18%           150            17.0          265
+opp of us ranked v62 (5)           10%      12%           102            18.2        178.0
+
+group  center     kinds        gems  side   share  caps/game  first  gems/cap
+g0     (24, 24)   GGGGGGKK        72  ours    1.00      13.69    225        72
+
+openings (order of the first 5 groups taken): g0 (16)
+loops (captures 3-12): 
+cycle for a Tactics file (group centres, frame of spawn A): -

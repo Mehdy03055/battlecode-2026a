@@ -1,0 +1,54 @@
+# 00interlock: 16 games won by teams rated >= 1850 (patch 1.0.2), frame of spawn A (0, 0), sym 2
+median win round 1315, gems 1017 vs 478, winner deaths/game 7.5, deposits/game 30.0 (median 37 gems, first at round 122)
+teams: Trzy Kwaterki (2), FürFortnite (2), OneTap (2), SilverSamurai (2), procless (2), Valenki (1), NEETCoders (1), Intercontinental Fish (1)
+drafts: Heart of Ruin, Vesper Vale, Ryth, Marcella (3) | Marcella, Vendetta, Cassi & Issac, Ryth (2) | Stellar, Heart of Ruin, Ren, Ryth (2) | Heart of Ruin, Marcella, Vesper Vale, Ren (2) | Cassi & Issac, Stellar, Ryth, Varg (2)
+
+pace (medians)                  first_cap    caps300    caps600    gems600       caps  deaths300     deaths   deposits dep_median       gems
+experts (winners)                      32         10         18        304         46          2          7         28         42       1018
+their opponents                        22          9         18        208         38          2         18         21         18        478
+us ranked won (1)                      53          4         11        303         25          1          4         32         37       1001
+us ranked v62 won (6)                  53          6         11        236         32          3         21         31         37       1002
+us ranked v62 lost (2)                154          3          6        160         19          4         30         18         37        537
+  ranked       a77ca2ac side b WIN  vs Patient Lock Pickers (1574): 1001-170 in 1340 rounds, first cap 53 (them 26), caps<600 11 (them 24), deaths 4 (them 24)
+  ranked v62   144ff6a1 side b WIN  vs CeePeePee (1566): 1000-473 in 1767 rounds, first cap 53 (them 44), caps<600 8 (them 14), deaths 15 (them 39)
+  ranked v62   d5e208f9 side b WIN  vs - (1567): 943-885 in 2000 rounds, first cap 53 (them 26), caps<600 12 (them 21), deaths 23 (them 29)
+  ranked v62   34e457c0 side b WIN  vs - (1586): 943-885 in 2000 rounds, first cap 53 (them 26), caps<600 12 (them 21), deaths 23 (them 29)
+  ranked v62   f5a91731 side b LOSS vs EE (1600): 439-1036 in 1942 rounds, first cap 254 (them 56), caps<600 3 (them 12), deaths 32 (them 36)
+  ranked v62   98de42ae side b WIN  vs big daddy (1589): 1019-261 in 1581 rounds, first cap 53 (them 32), caps<600 8 (them 25), deaths 22 (them 25)
+  ranked v62   96fd5040 side b LOSS vs LionelMSISS (1599): 635-1024 in 1548 rounds, first cap 53 (them 49), caps<600 9 (them 13), deaths 29 (them 13)
+  ranked v62   15fedbb2 side b WIN  vs Undefined Behavior (1620): 1003-567 in 1822 rounds, first cap 53 (them 21), caps<600 10 (them 11), deaths 10 (them 26)
+  ranked v62   a8997869 side a WIN  vs Princess Donut the Queen Anne Chonk (1617): 1006-418 in 1771 rounds, first cap 54 (them 42), caps<600 12 (them 22), deaths 20 (them 11)
+
+gems by group type (share of all gem captures; per game: gems and captures; median damage taken from camps and from champions)
+                                            elk        wolf_gems             wolf         clusters            golem         monolith            other  camp dmg champ dmg
+experts (winners) (16)           82%   812/20.1   12%   124/11.3    6%    58/14.6    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     41191     23823
+their opponents (16)             56%   292/ 7.1   30%   154/14.0   14%    75/18.8    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     22640     39429
+us ranked (1)                    95%   796/20.0    4%    33/ 3.0    1%     8/ 2.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     34653     22917
+opp of us ranked (1)              0%     0/ 0.0   61%   209/19.0   39%   136/34.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0      8120     30497
+us ranked v62 (8)                90%   742/18.6    8%    67/ 6.1    1%    10/ 2.6    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     42128     40294
+opp of us ranked v62 (8)         63%   496/12.0   25%   194/17.6   12%    95/23.8    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0    0%     0/ 0.0     31978     41528
+
+farmed time (medians over games; active = damaging camps or champions, healing, capturing, tributing)
+                                active  act<600  longest idle  idle>=30/champ  capture gap
+experts (winners) (16)             31%      33%          86.0             8.4         74.0
+their opponents (16)               24%      28%         100.0             9.7         92.0
+us ranked (1)                      19%      21%           114            14.8           85
+opp of us ranked (1)               23%      27%           103             9.0           87
+us ranked v62 (8)                  16%      20%         118.0            18.2         89.0
+opp of us ranked v62 (8)           20%      26%         115.0            15.5         90.0
+
+group  center     kinds        gems  side   share  caps/game  first  gems/cap
+g12    (4, 14)    GW              11  ours    1.00      10.62     41        11
+g10    (5, 8)     W                4  ours    1.00       7.69     41         4
+g0     (28, 3)    GKKg            37  ours    1.00       7.06    337        37
+g4     (4, 21)    Wg               4  ours    0.94       5.88     46         4
+g3     (7, 29)    GGKK            44  ours    1.00       5.19    550        44
+g2     (31, 10)   GGKK            44  their   1.00       4.75    405        44
+g1     (10, 36)   GKKg            37  their   0.88       3.06    665        37
+g5     (34, 18)   Wg               4  their   0.38       0.75    247         4
+g13    (34, 25)   GW              11  their   0.31       0.69    879        11
+g11    (34, 31)   W                4  their   0.12       0.31    831         4
+
+openings (order of the first 5 groups taken): g10-g4-g12-g3-g1 (2) | g12-g4-g10-g0-g3 (1) | g10-g12-g4-g5-g0 (1) | g12-g4-g10-g0-g2 (1) | g10-g12-g4-g5-g13 (1)
+loops (captures 3-12): g10-g12 (12) | g12-g10 (10) | g4-g10 (10) | g12-g4 (10) | g4-g10-g12 (9) | g10-g12-g4 (7) | g10-g4 (6) | g4-g12 (6)
+cycle for a Tactics file (group centres, frame of spawn A): {5, 8}, {4, 14}
