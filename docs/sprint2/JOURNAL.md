@@ -32,7 +32,8 @@ Tenu par Claude pour Dorian et l'équipe. Les entrées sont datées (heure de Pa
 - 22/10 00h55 : **`tune-fight` codé (décrochage demandé), pire en local** (E32) : contre v62, morts face aux champions 14,6 → 16,8 par partie, kills 11,2 → 8,2, victoires 35 → 24 sur 74 ; 55 % de ses morts arrivent dans les 8 rounds qui suivent un décrochage (le poursuivant frappe celui qui part). Les deux moitiés (décrochage seul, engagement seul) dégradent chacune. **Non livré** ; ZIP prêt si Dorian veut le serveur malgré tout. Pistes : décrocher avant le contact seulement, retirer le bonus de posture au contact, garder le soutien de v62.
 - 23/10 11h20 : **v66 (`tune-recall-c`) active depuis le 22/10 00h40**. Classé (E33) : 1 030 parties, **−0,3 ± 1,8** pour 100 contre l'attendu ; **v66 − v62 : +1,2 ± 3,7, neutre** (à heures égales +1,8 ± 4,7) ; 01big_world 28 victoires sur 28 ; en bas 00lanes −35, 00collision −26, 00interlock −22. **Trois nouvelles cartes au pool** (00great_wall, 00lost_world, 00road_of_riches), inconnues du bot. Replays : nous perdons l'exécution des combats, pas les décisions d'entrer ou de sortir (seuils abandonnés). Plans A (« Prism porteur », risque élevé) et B (concentration des coups, risque moyen, recommandé d'abord) dans E33.
 - 23/10 11h35 : **nouvelle référence non classée** : 5 des 8 équipes du plan ont changé de bot ; les 16 groupes joués ce matin avec v66 (jeu 3 : 4/40 ; jeu ciblé : 3/40) servent de référence aux candidats (E35). **`tune-focus`** (`002c3fc`) livré : cible commune dans l'octet 6 ; en local, 80 % des coups sur la cible commune, escouades qui retrouvent leur cible, morts face aux champions 3,92 contre 4,26 pour 10 combats, kills inchangés.
-- **Prochaine étape** : Dorian teste `tune-focus` sur les 16 groupes de référence ; `tune-prism` (Prism porteur) en cours.
+- 23/10 11h45 : **`tune-prism` livré en deux constructions** (E36 ; sur `tune-focus` et sur v66) : Prism drafté en premier partout, Santé seulement, prend les captures et garde ses gemmes jusqu'à 300, la victoire ou la fin ; les autres déposent par petits paquets. Local : sac moyen de 201-210 gemmes au plus par partie, Prism meurt moins que les autres (1,3-1,6 contre 1,8-2,0 par champion). Aucune API ne permet de passer des gemmes à un allié. Remarque : sur 01boss_battle, en local, v66 ne dépose presque rien (v62 : 574) : à examiner.
+- **Prochaine étape** : Dorian teste `tune-focus` sur les 16 groupes de référence, puis `tune-prism` (sur `tune-focus` s'il marche, sinon `tune-prism-v66`).
 
 ## 1. Les patchs 1.0.0 à 1.0.2 et ce qu'ils changent
 
@@ -373,6 +374,7 @@ Chaque livraison : `cambc bundle BOT --output work/submit/BOT.zip` et une note d
 | 22/10 00h30 | **`tune-recall-c`** (`3c3f683`, `tune-recall-c.zip`) | E30 : v65 + `refresh()` marque éveillé un camp frappé + fiches 00packs, 00collision, 00contest | 34 autres cartes identiques à la version sans fiches ; 00packs 27 captures du centre contre 20 ; 00collision 694 contre 766 gemmes ; 00contest 300 contre 0 | jeu 3 + jeu ciblé 00rows / 00elkring, contre v65 | note : `tune-recall-c 3c3f683: v65 + camps marked awake after our own hits (refresh), centre-cluster ring on 00packs, elk-first ring on 00collision, no gold loop on 00contest.` |
 | 22/10 00h45 | **v66 = `tune-recall-c`** (`e3598e2`, `tune-recall-c-e3598e2.zip`) | E31 : comme E30 sans la fiche 00collision (fiche de v65) | 00collision identique à v65 + correction, 36 autres cartes identiques à E30 | jeu 3 + jeu ciblé 00rows / 00elkring (lancés le 23/10) ; **classé : −0,3 ± 1,8 sur 1 030 parties, v66 − v62 +1,2 ± 3,7** | note : `tune-recall-c e3598e2: v65 + camps marked awake after our own hits (refresh), centre-cluster ring on 00packs, no gold loop on 00contest.` |
 | 23/10 11h35 | `tune-focus` (`002c3fc`, `tune-focus-002c3fc.zip`) | E35 : v66 + cible commune (octet 6 = 250 + k) ; **changement global** | 80 % des coups sur la cible commune ; morts face aux champions 3,92 contre 4,26 pour 10 combats ; kills inchangés | les 16 groupes de référence de v66 | note : `tune-focus 002c3fc: v66 + shared focus target in byte 6 (250 + enemy index) written by the first champion in contact with an ally near; squad targets kept and given back.` |
+| 23/10 11h45 | `tune-prism` / `tune-prism-v66` (`61599bd`) | E36 : Prism porteur, sur `tune-focus` / sur v66 ; **changement global** | sac moyen 201 / 210 gemmes au plus ; Prism meurt moins que les autres ; 720 / 703 gemmes déposées contre 670 | les 16 groupes de référence de v66 | notes dans E36 |
 | 22/10 00h55 | `tune-fight` (`2c0304e`, `tune-fight-2c0304e.zip`) | E32 : `tune-recall-c` + décrochage 1,0 / 0,9, engagement 1,3 / 1,15, sortie sur deux tours de dégâts ; **changement global** | **pire** : morts face aux champions 16,8 contre 14,6, kills 8,2 contre 11,2, victoires 24 contre 35 sur 74 | – | **non livré** (proposition : ne pas le tester tel quel) |
 
 ### E11 · 25 autres cartes · le draft vvm ailleurs (21/10 12h45)
@@ -1040,3 +1042,42 @@ cambc bundle tune-focus --output work/submit/tune-focus-002c3fc.zip
   Note : `tune-focus 002c3fc: v66 + shared focus target in byte 6 (250 + enemy index) written by the first champion in contact with an ally near; squad targets kept and given back.`
   Test au serveur : les 16 groupes de référence de v66 (jeu 3 et jeu ciblé, mêmes équipes, cartes et côtés). Retour : `cambc submit tune-recall-c` (v66).
 - Temps local : 3 séries de 74 parties (environ 5 minutes de calcul).
+
+### E36 · `tune-prism` : Prism porteur, deux constructions (23/10 11h45)
+- Demande de Dorian : « Prism porteur », d'après l'équipe « prism best girl » (2e du classement, 2 193, bot fixe depuis le 22/10 9h30), construit sur `tune-focus` s'il marche au serveur, sinon sur v66. Le résultat de `tune-focus` n'étant pas connu, **le même correctif est livré sur les deux bases** : `tune-prism` (sur `tune-focus`) et `tune-prism-v66` (sur v66, `tune-recall-c`) ; les deux diffs sont identiques à un commentaire près.
+- **Passer des gemmes à un allié : impossible avec l'API** (le champion n'a que `submit_gems` à l'autel, l'achat, la vente, le rappel ; aucune fonction de don ou de transfert ; les règles non plus). Les récompenses d'une capture vont aux alliés présents sur les cases : **Prism se remplit en prenant les captures**.
+- **SDK contre règles** : `GameRules.md` dit encore 0,2 Focus par gemme portée, le SDK 3.0.4 dit 1,5 (`prism_focus_per_gem`) ; mesuré en local : **1,57 Focus par gemme** (médiane, sacs de 50 gemmes ou plus). Focus le plus haut vu : 1 104 (635 gemmes, 01boss_battle).
+- **Changements** (`P_PRISM_CARRY` = 1, `P_PRISM_BAG` = 300 dans `params.h` ; **changement global**) :
+  1. draft : **Prism, Vesper Vale, Marcella, Vendetta, Ryth** sur toutes les cartes (tronqué par le nombre de champions ; pas de Heart of Ruin), à la place des drafts par carte et de ceux des scripts enregistrés (qui ne se déclenchent donc plus) ;
+  2. boutique : Prism n'achète que de la Santé (Puissance, Durabilité, Brute) ;
+  3. capture : Prism prend la capture quand il est à 5 cases au plus de plus que l'allié le mieux placé ;
+  4. Prism ne dépose que si son tribut fait gagner, à 300 gemmes, ou assez tard pour marcher jusqu'à l'autel et faire le tribut (gemmes / 10 tours) avant le round 2 000, avec 60 rounds de marge ; bas en vie, il rentre (le rappel garde les gemmes) au lieu de déposer ;
+  5. Prism avec 30 gemmes ou plus est traité comme Cassi en combat : il quitte un combat sauf victoire nette, n'engage pas une simple « cible tuable », fuit au contact sous 60 % de vie, rentre à 60 % ;
+  6. les autres déposent par paquets de 30 au plus (12 près d'un autel) quand l'équipe a un Prism ;
+  7. trace `P round rang gemmes Focus PV` tous les 100 rounds ; mesure : `python3 scripts/sprint2/prism_check.py work/gauntlet/RUN …` (nouveau).
+- **Vérification locale** (fonctionnement ; 37 cartes × 2 côtés contre v66) :
+
+| | v66 contre v66 | `tune-prism` (sur `tune-focus`) | `tune-prism-v66` |
+|---|---|---|---|
+| Prism drafté | – | 74 / 74 | 74 / 74 |
+| plus gros sac de Prism par partie (moyenne) ; ≥ 200 gemmes | – | **201** ; 45 parties | **210** ; 43 parties |
+| tributs de Prism : nombre, médiane, round médian | – | 78, **288 gemmes**, round 1 314 | 83, 230 gemmes, round 1 297 |
+| morts par champion et par partie : Prism / les autres | – | **1,3 / 1,8** | **1,6 / 2,0** |
+| gemmes perdues à la mort par partie : Prism / les autres | – | 37 / 31 | 54 / 88 |
+| tributs des autres : par partie, médiane | 26,1, 22 gemmes | 18,3, 22 gemmes | 18,0, 22 gemmes |
+| gemmes déposées par partie | 670 | 720 | 703 |
+| victoires (sur 74) | 37 | 45 | 44 |
+| erreurs du bot | 43 | 10 | 6 |
+
+  - Prism porte plusieurs centaines de gemmes, ne meurt pas plus que les autres, dépose au plafond ou à la fin ; pas de nouvelle erreur.
+  - **Remarque hors Prism** : sur 01boss_battle, en local, **v66 lui-même ne dépose presque rien** (0 et 19 gemmes à la fin, contre 574 et 511 pour v62 sur les mêmes parties) ; Prism y finit avec 635 gemmes non déposées. C'est un recul local de v65 / v66 sur cette carte (le classé de v66 y est pourtant à +25 ± 10) : à examiner à part, pas corrigé ici.
+- **Livraison** :
+
+```sh
+cambc bundle tune-prism --output work/submit/tune-prism-61599bd.zip          # si tune-focus marche
+cambc bundle tune-prism-v66 --output work/submit/tune-prism-v66-61599bd.zip  # sinon
+```
+
+  Notes : `tune-prism 61599bd: tune-focus + Prism carrier (drafted first, Health only, takes the captures, banks at 300 gems, the win or the end); others bank small bags.` et `tune-prism-v66 61599bd: v66 + Prism carrier (drafted first, Health only, takes the captures, banks at 300 gems, the win or the end); others bank small bags.`
+  Test au serveur : les 16 groupes de référence de v66 ; retour : `cambc submit tune-recall-c` (v66).
+- Temps local : 2 séries de 74 parties (environ 4 minutes de calcul).
