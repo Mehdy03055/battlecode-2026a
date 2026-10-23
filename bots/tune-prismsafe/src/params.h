@@ -200,9 +200,10 @@
 #ifndef P_PRISM_BAG
 #define P_PRISM_BAG (P_PS_CAP ? 200 : 300)
 #endif
-// tune-prismsafe: protect Prism's bag (server: 2.7 Prism deaths and 111 gems lost per lost game). 0 = tune-wolf.
+// tune-prismsafe: protect Prism's bag (server: 2.7 Prism deaths and 111 gems lost per lost game). All 0 = tune-wolf;
+// the candidate keeps (a) only, without the trace (E50).
 #ifndef P_PS_BANK60
-#define P_PS_BANK60 0  // (a) Prism banks from 60 gems when an enemy champion was seen in the last 15 rounds
+#define P_PS_BANK60 1  // (a) Prism banks from 60 gems when an enemy champion was seen in the last 15 rounds
 #endif
 #ifndef P_PS_BANK60_GEMS
 #define P_PS_BANK60_GEMS 60  // (a) bag size from which a recent sighting makes Prism bank
@@ -214,5 +215,5 @@
 #define P_PS_RETREAT 0  // (b) Prism with >= 100 gems and an enemy champion within 8 tiles backs off behind its allies, then recalls
 #endif
 #ifndef P_PS_LOG
-#define P_PS_LOG 1  // X line when Prism dies (last state, health when the contact began, killers)
+#define P_PS_LOG 0  // X line when Prism dies (last state, health when the contact began, killers)
 #endif
