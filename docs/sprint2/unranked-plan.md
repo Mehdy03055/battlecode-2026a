@@ -96,3 +96,18 @@ done
 ```
 
 - Lecture : `python3 scripts/sprint2/unranked.py --since <début de la référence> --split <heure de soumission de tune-wolf>` (paires par équipe, carte et côté ; écarter une équipe dont la version a changé entre les deux passages).
+
+## Jeu 5 (cristaux de téléportation, 23/10 au soir)
+
+- Cartes : `00road_of_riches,01shortcut,01concentrated_wealth,01starvation,00great_wall` (les 5 cartes où `tune-tp` gagne le plus de rounds de marche, `docs/sprint2/JOURNAL.md`, E47) ; les 8 équipes du tableau, côtés `a,b,a,b,a` (équipes 1, 3, 5, 7) et `b,a,b,a,b` (2, 4, 6, 8) : 8 groupes, 40 parties.
+- Deux passages : la version active d'abord (référence), puis `tune-tp` une fois soumis ; ne rien soumettre entre les deux. Lecture : `python3 scripts/sprint2/unranked.py --since <début de la référence> --split <heure de soumission de tune-tp>`.
+
+```sh
+T=00road_of_riches,01shortcut,01concentrated_wealth,01starvation,00great_wall
+for t in 695ddbdf-afd9-43bf-9988-2a98fdb0f750 292625c5-0f3a-49f0-a08a-9757b8f58658 2de3fa1c-2f18-4911-9d0d-c282886b9b34 0c75a4f1-2e92-48e4-b1c1-384ddad80450; do
+  cambc match-groups create $t --maps $T --sides a,b,a,b,a
+done
+for t in c877bb23-a84a-4989-bd01-a88511d92cae d9124ac1-e2c0-40ca-ba01-6297618af1dd d4f3c646-d772-4f2c-805f-2d1e35337946 58cf3e57-7f17-4712-903c-88b3a27eb79d; do
+  cambc match-groups create $t --maps $T --sides b,a,b,a,b
+done
+```
