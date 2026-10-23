@@ -1,0 +1,78 @@
+MAP 35x31 sym=1 teamsize=5
+group 0 gems=0 gold=20 respawn=50 : g(18,8)
+group 1 gems=0 gold=20 respawn=50 : g(18,22)
+group 2 gems=7 gold=0 respawn=50 : G(17,15)
+group 3 gems=7 gold=0 respawn=50 : G(18,14)
+group 4 gems=7 gold=0 respawn=50 : G(18,16)
+group 5 gems=8 gold=80 respawn=40 : W(5,3) W(5,4)
+group 6 gems=8 gold=80 respawn=40 : W(5,27) W(5,26)
+group 7 gems=7 gold=0 respawn=50 : G(19,15)
+group 8 gems=14 gold=0 respawn=50 : G(18,12) G(18,11)
+group 9 gems=14 gold=0 respawn=50 : G(18,18) G(18,19)
+group 10 gems=36 gold=240 respawn=80 : g(34,15) g(33,14) g(33,16) g(32,15) L(33,15)
+group 11 gems=14 gold=0 respawn=50 : G(21,15) G(22,15)
+group 12 gems=228 gold=300 respawn=150 : G(1,14) G(1,16) G(0,15) G(2,15) M(1,15)
+group 13 gems=21 gold=0 respawn=50 : G(20,12) G(21,12) G(21,13)
+group 14 gems=21 gold=0 respawn=50 : G(20,18) G(21,18) G(21,17)
+group 15 gems=21 gold=0 respawn=50 : G(15,18) G(15,17) G(16,18)
+group 16 gems=21 gold=0 respawn=50 : G(15,12) G(15,13) G(16,12)
+group 17 gems=14 gold=0 respawn=50 : G(14,15) G(15,15)
+group 18 gems=0 gold=60 respawn=50 : g(8,4) g(8,3) g(9,3)
+group 19 gems=0 gold=60 respawn=50 : g(8,26) g(8,27) g(9,27)
+group 20 gems=0 gold=40 respawn=50 : g(26,3) g(25,3)
+group 21 gems=0 gold=40 respawn=50 : g(26,27) g(25,27)
+group 22 gems=21 gold=0 respawn=50 : G(29,6) G(28,6) G(30,6)
+group 23 gems=21 gold=0 respawn=50 : G(29,24) G(28,24) G(30,24)
+group 24 gems=0 gold=60 respawn=50 : g(28,8) g(29,8) g(30,8)
+group 25 gems=0 gold=60 respawn=50 : g(28,22) g(29,22) g(30,22)
+group 26 gems=7 gold=0 respawn=50 : G(19,3)
+group 27 gems=7 gold=0 respawn=50 : G(19,27)
+group 28 gems=15 gold=100 respawn=50 : W(13,0) W(14,0) g(12,0) G(15,0)
+group 29 gems=15 gold=100 respawn=50 : W(13,30) W(14,30) g(12,30) G(15,30)
+group 30 gems=22 gold=90 respawn=60 : K(29,1) G(29,0)
+group 31 gems=22 gold=90 respawn=60 : K(29,29) G(29,30)
+group 32 gems=7 gold=0 respawn=50 : G(33,6)
+group 33 gems=7 gold=0 respawn=50 : G(33,24)
+SSS#........gWWG.............G.....
+SSS#.........................K...A.
+SSS#...###########...#######...#...
+...#.W.#gg.........G....#gg#...#...
+...#.W.#g...............#..o...#...
+...#...#########oo####..#..o...#...
+...#.................#..#..#GGG#.G.
+...#.................#..#..#####...
+...###########....g.....#..#ggg#...
+...........................#...#...
+................ooooo......#...#...
+..............ooo.G.ooo........#...
+..............oGG.G.GGo........#...
+"""##########ooG.....Goo########"""
+.G."........."....G....".......".g.
+GMG"........."GG.GAG.GG"......."gLg
+.G."........."....G....".......".g.
+"""##########ooG.....Goo########"""
+..............oGG.G.GGo........#...
+..............ooo.G.ooo........#...
+................ooooo......#...#...
+...........................#...#...
+...###########....g.....#..#ggg#...
+...#.................#..#..#####...
+...#.................#..#..#GGG#.G.
+...#...#########oo####..#..o...#...
+...#.W.#g...............#..o...#...
+...#.W.#gg.........G....#gg#...#...
+EEE#...###########...#######...#...
+EEE#.........................K...A.
+EEE#........gWWG.............G.....
+CAMP g kind=3 health=120.000000 strength=0.000000 range=3 vision=8.000000
+CAMP G kind=2 health=120.000000 strength=0.000000 range=3 vision=8.000000
+CAMP W kind=0 health=1350.000000 strength=20.000000 range=3 vision=8.000000
+CAMP L kind=5 health=5000.000000 strength=120.000000 range=4 vision=8.000000
+CAMP M kind=4 health=20000.000000 strength=200.000000 range=5 vision=8.000000
+CAMP K kind=1 health=2400.000000 strength=60.000000 range=4 vision=8.000000
+SETTINGS kill_gold=100 assist_gold=0 passive_gold=0 ward_cooldown=10 altar_lock_hits=5 winning_gems=1000 max_rounds=2000 respawn_time=60 capture_time=5
+CHAMP ryth health=1200+100 strength=45+5 focus=100+10 range=1 campmult=1 | modifier=1 range=4 radius=1
+CHAMP vesper_vale health=1000+100 strength=55+5 focus=100+10 range=3 campmult=1 | modifier=0 range=2 radius=0
+CHAMP vendetta health=1000+100 strength=70+6 focus=100+10 range=1 campmult=1 | modifier=0 range=2 radius=0
+CHAMP cassi health=600+65 strength=30+3 focus=70+13 range=3 campmult=1 | modifier=2 range=4 | modifier=0 range=4
+CHAMP issac health=900+80 strength=40+3 focus=100+10 range=

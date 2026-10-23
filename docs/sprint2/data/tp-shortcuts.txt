@@ -1,0 +1,239 @@
+# Raccourcis par cristal de téléportation, par carte (23/10, scripts/tp/shortcuts.cpp sur docs/maps/v100/, 40 cartes)
+#
+# Un cristal pose le champion jusqu'à 3 cases plus loin (Chebyshev), sans tenir compte du terrain, après 3 fins de tour
+# de canalisation. Un saut t -> t' fait gagner marche(t, t') - 4 rounds (3 de canalisation + 1).
+# Atterrissage interdit (et marche impossible) : mur, trou, autel, spawn ennemi, camp vivant (les camps des autres groupes
+# comptent comme des murs). Trajets examinés : spawn -> chaque groupe, groupe à gemmes -> autel, autel -> groupe,
+# groupe -> ses 3 voisins les plus proches (à pied), spawn -> autel. Buts : les cases à 1 case du groupe ou de l'autel.
+#
+# Par carte :
+#   path6 = trajets qui gagnent au moins 6 rounds avec un saut pris SUR un plus court chemin à pied (ce que trouve
+#           un marcheur qui regarde les 48 atterrissages autour de lui à chaque pas : c'est la règle de tune-tp) ;
+#   any detour = la même chose en acceptant un détour pour aller jusqu'au point de saut ;
+#   shortcuts = sauts distincts (regroupés à 3 cases près au départ et à l'arrivée) qui servent ces trajets ;
+#   jump-only = groupes qu'aucun chemin à pied n'atteint (enclos de murs et de trous) : seul un saut (ou un dash
+#           au-dessus des trous) y mène ; il faut ensuite un rappel ou un second cristal pour en sortir.
+# Lignes : gain sur le chemin (opt = gain avec détour), case de départ -> case d'arrivée, trajets servis.
+# gx(x,y) = groupe x de docs/maps/v100/<carte>.txt (première case du groupe), vu du spawn S.
+
+== 00ambush 100x100 groups=12 routes=69 | path6: 20 (any detour: 40) | shortcuts: 6 on path (16 with detours)
+  jump-only groups (no walking route): g8(31,49) g9(68,50)
+  gain  27 (opt  27)  (60,50) -> (63,53)  routes 3: spawn->g7(68,55) spawn->g10(78,55) altar->g7(68,55)
+  gain  23 (opt  24)  (35,41) -> (38,44)  routes 2: g6(31,44)->g4(41,49) g6(31,44)->altar
+  gain  23 (opt  24)  (64,58) -> (61,55)  routes 3: g7(68,55)->g5(58,50) g7(68,55)->g4(41,49) g7(68,55)->altar
+  gain  10 (opt  21)  (41,35) -> (44,38)  routes 4: g6(31,44)->g5(58,50) g11(21,44)->g4(41,49) g11(21,44)->g5(58,50) spawn->g0(43,65)
+  gain   9 (opt  11)  (43,63) -> (46,60)  routes 1: g0(43,65)->g5(58,50)
+== 00collision 41x41 groups=20 routes=115 | path6: 2 (any detour: 4) | shortcuts: 2 on path (4 with detours)
+  gain  10 (opt  10)  (35,5) -> (32,8)  routes 1: g18(37,3)->altar
+  gain  10 (opt  10)  (34,34) -> (31,31)  routes 1: g19(37,37)->altar
+  gain   3 (opt  10)  (24,9) -> (27,6)  routes 1: altar->g18(37,3)
+  gain   3 (opt  10)  (24,31) -> (27,34)  routes 1: altar->g19(37,37)
+== 00contest 50x50 groups=14 routes=73 | path6: 4 (any detour: 6) | shortcuts: 4 on path (6 with detours)
+  gain  10 (opt  10)  (23,26) -> (20,29)  routes 1: altar->g0(17,31)
+  gain  10 (opt  10)  (27,22) -> (30,19)  routes 1: altar->g1(32,18)
+  gain   6 (opt   6)  (16,30) -> (16,27)  routes 1: g0(17,31)->g4(18,27)
+  gain   6 (opt   6)  (33,19) -> (33,22)  routes 1: g1(32,18)->g5(31,22)
+  gain   4 (opt  10)  (19,33) -> (22,33)  routes 1: g0(17,31)->altar
+== 00corners 71x71 groups=30 routes=175 | path6: 1 (any detour: 1) | shortcuts: 1 on path (1 with detours)
+  gain   9 (opt   9)  (43,11) -> (46,8)  routes 1: spawn->g9(49,9)
+== 00eight 41x30 groups=8 routes=49 | path6: 0 (any detour: 0) | shortcuts: 0 on path (0 with detours)
+== 00elkring 30x30 groups=10 routes=61 | path6: 0 (any detour: 0) | shortcuts: 0 on path (0 with detours)
+== 00expanse 80x80 groups=24 routes=137 | path6: 1 (any detour: 4) | shortcuts: 1 on path (4 with detours)
+  gain   9 (opt   9)  (33,38) -> (36,41)  routes 1: spawn->g15(50,53)
+  gain   3 (opt  16)  (48,24) -> (51,21)  routes 1: spawn->g10(54,4)
+  gain   0 (opt  11)  (49,7) -> (52,4)  routes 1: altar->g10(54,4)
+  gain   0 (opt  11)  (31,69) -> (28,72)  routes 1: altar->g11(25,75)
+== 00fragment 30x30 groups=6 routes=37 | path6: 0 (any detour: 0) | shortcuts: 0 on path (0 with detours)
+== 00gem_fields 50x40 groups=18 routes=109 | path6: 15 (any detour: 15) | shortcuts: 6 on path (6 with detours)
+  gain  31 (opt  31)  (19,14) -> (16,11)  routes 2: spawn->g2(4,4) spawn->g16(21,7)
+  gain  24 (opt  24)  (20,14) -> (22,11)  routes 7: spawn->g13(30,3) spawn->g11(47,1) spawn->g1(39,20) spawn->g5(28,15) ...
+  gain  11 (opt  11)  (5,28) -> (2,31)  routes 1: spawn->g10(2,38)
+  gain  10 (opt  10)  (5,35) -> (7,32)  routes 1: g10(2,38)->g7(9,30)
+  gain  10 (opt  10)  (45,3) -> (42,6)  routes 1: g11(47,1)->g6(40,9)
+== 00gemfight 30x30 groups=19 routes=111 | path6: 33 (any detour: 34) | shortcuts: 12 on path (12 with detours)
+  gain  30 (opt  30)  (5,5) -> (8,7)  routes 9: spawn->g3(13,6) spawn->g15(8,10) g7(8,1)->altar spawn->g0(14,14) ...
+  gain  19 (opt  19)  (23,25) -> (20,22)  routes 1: g8(21,28)->altar
+  gain  17 (opt  17)  (13,24) -> (10,27)  routes 1: altar->g6(9,27)
+  gain  17 (opt  17)  (16,4) -> (19,1)  routes 1: altar->g5(20,2)
+  gain  17 (opt  17)  (24,19) -> (21,16)  routes 2: g12(22,24)->altar g18(27,20)->altar
+== 00great_wall 50x40 groups=17 routes=101 | path6: 63 (any detour: 64) | shortcuts: 24 on path (25 with detours)
+  gain  29 (opt  29)  (28,18) -> (25,15)  routes 2: g2(24,19)->g13(30,10) g1(29,19)->g13(30,10)
+  gain  29 (opt  29)  (27,5) -> (28,8)  routes 5: spawn->g13(30,10) spawn->g1(29,19) spawn->g8(37,31) spawn->g10(40,38) ...
+  gain  27 (opt  27)  (18,21) -> (15,24)  routes 5: g0(20,19)->g6(20,30) altar->g6(20,30) altar->g4(9,31) altar->g12(4,35) ...
+  gain  27 (opt  27)  (18,18) -> (15,15)  routes 5: g0(20,19)->g5(20,9) altar->g5(20,9) altar->g3(9,8) altar->g11(4,4) ...
+  gain  26 (opt  26)  (31,21) -> (28,24)  routes 2: g1(29,19)->g14(30,29) altar->g14(30,29)
+== 00interlock 40x40 groups=14 routes=81 | path6: 4 (any detour: 8) | shortcuts: 4 on path (7 with detours)
+  gain   8 (opt   8)  (34,5) -> (31,2)  routes 1: g8(36,2)->g0(28,3)
+  gain   8 (opt   8)  (6,33) -> (9,34)  routes 1: g9(3,37)->g1(11,36)
+  gain   7 (opt   7)  (6,22) -> (3,25)  routes 1: g4(5,21)->altar
+  gain   7 (opt   7)  (32,16) -> (35,13)  routes 2: g5(34,18)->altar altar->g5(34,18)
+  gain   5 (opt   8)  (28,5) -> (31,8)  routes 1: g0(28,3)->g8(36,2)
+== 00lanes 90x30 groups=42 routes=247 | path6: 0 (any detour: 0) | shortcuts: 0 on path (0 with detours)
+== 00lost_world 35x31 groups=34 routes=197 | path6: 19 (any detour: 28) | shortcuts: 10 on path (14 with detours)
+  gain  24 (opt  24)  (2,2) -> (5,0)  routes 7: spawn->g28(13,0) spawn->g5(5,3) spawn->g18(8,4) spawn->g26(19,3) ...
+  gain  17 (opt  17)  (29,27) -> (26,26)  routes 3: altar->g21(26,27) altar->g25(28,22) altar->g1(18,22)
+  gain  17 (opt  17)  (29,2) -> (26,4)  routes 3: altar->g20(26,3) altar->g24(28,8) altar->g0(18,8)
+  gain  15 (opt  17)  (15,23) -> (12,26)  routes 1: spawn->g19(8,26)
+  gain  11 (opt  11)  (5,20) -> (4,23)  routes 2: spawn->g29(13,30) spawn->g6(5,27)
+== 00monolith 50x50 groups=20 routes=117 | path6: 0 (any detour: 0) | shortcuts: 0 on path (0 with detours)
+== 00packs 31x31 groups=8 routes=49 | path6: 0 (any detour: 0) | shortcuts: 0 on path (0 with detours)
+== 00pilgrimage 50x65 groups=23 routes=121 | path6: 14 (any detour: 20) | shortcuts: 5 on path (10 with detours)
+  gain 107 (opt 107)  (10,27) -> (13,30)  routes 9: spawn->g0(15,37) spawn->g15(16,46) spawn->g2(16,26) spawn->g13(16,16) ...
+  gain  71 (opt  79)  (27,38) -> (30,41)  routes 3: spawn->g16(33,46) spawn->g1(34,37) g16(33,46)->altar
+  gain  47 (opt  47)  (27,32) -> (30,29)  routes 1: spawn->g3(33,26)
+  gain   6 (opt   6)  (18,9) -> (21,6)  routes 1: g13(16,16)->g18(24,3)
+  gain   6 (opt   6)  (31,9) -> (28,6)  routes 1: g14(33,16)->g18(24,3)
+== 00quadrants 45x45 groups=21 routes=127 | path6: 27 (any detour: 29) | shortcuts: 6 on path (9 with detours)
+  jump-only groups (no walking route): g0(21,22)
+  gain  22 (opt  22)  (14,21) -> (16,24)  routes 1: spawn->g12(18,25)
+  gain  17 (opt  17)  (21,11) -> (24,14)  routes 1: spawn->g11(26,19)
+  gain  12 (opt  12)  (14,21) -> (11,24)  routes 9: spawn->g18(16,34) spawn->g16(13,31) spawn->g20(10,28) spawn->g14(30,30) ...
+  gain  10 (opt  10)  (21,11) -> (24,9)  routes 7: spawn->g19(34,16) spawn->g15(31,13) spawn->g17(28,10) spawn->g9(34,2) ...
+  gain  10 (opt  10)  (9,9) -> (6,6)  routes 2: g13(14,14)->g1(5,5) spawn->g1(5,5)
+== 00reverse_spiral 30x30 groups=14 routes=85 | path6: 16 (any detour: 22) | shortcuts: 8 on path (12 with detours)
+  gain 102 (opt 104)  (15,12) -> (18,15)  routes 2: spawn->g13(19,18) spawn->g3(6,18)
+  gain  79 (opt  84)  (16,11) -> (13,8)  routes 1: spawn->g4(6,7)
+  gain  61 (opt  61)  (17,10) -> (20,7)  routes 4: spawn->g6(27,7) spawn->g10(27,2) spawn->g0(16,2) spawn->g9(2,7)
+  gain  42 (opt  42)  (23,14) -> (26,17)  routes 4: spawn->g8(27,22) spawn->altar g12(10,11)->altar g2(23,11)->altar
+  gain  31 (opt  32)  (22,22) -> (25,25)  routes 1: g5(23,22)->altar
+== 00road_of_riches 40x40 groups=51 routes=293 | path6: 121 (any detour: 121) | shortcuts: 22 on path (22 with detours)
+  gain 118 (opt 134)  (17,14) -> (20,17)  routes 27: spawn->g28(25,16) spawn->g14(26,10) spawn->g24(6,33) spawn->g38(32,37) ...
+  gain 111 (opt 111)  (17,14) -> (14,17)  routes 17: spawn->g1(15,18) spawn->g3(11,19) altar->g7(6,13) spawn->g29(6,24) ...
+  gain 101 (opt 101)  (21,21) -> (24,24)  routes 10: altar->g8(33,26) altar->g18(33,29) altar->g6(32,33) altar->g20(22,33) ...
+  gain 100 (opt 100)  (11,14) -> (8,17)  routes 1: spawn->g31(6,20)
+  gain  74 (opt 101)  (20,7) -> (23,10)  routes 2: g7(6,13)->altar g17(6,10)->altar
+== 00rows 50x50 groups=9 routes=53 | path6: 20 (any detour: 26) | shortcuts: 11 on path (15 with detours)
+  gain  35 (opt  35)  (11,40) -> (8,37)  routes 1: g5(7,44)->g6(25,24)
+  gain  35 (opt  35)  (38,9) -> (35,12)  routes 1: g4(42,5)->g6(25,24)
+  gain  27 (opt  33)  (19,19) -> (16,22)  routes 2: spawn->g8(1,32) spawn->g1(31,44)
+  gain  24 (opt  35)  (25,37) -> (22,40)  routes 4: spawn->g5(7,44) spawn->g3(18,44) g3(18,44)->g6(25,24) g3(18,44)->altar
+  gain  24 (opt  24)  (27,9) -> (24,12)  routes 3: g2(31,5)->g6(25,24) g7(48,17)->g0(18,5) g6(25,24)->g0(18,5)
+== 00rushbait_v2 30x80 groups=18 routes=109 | path6: 18 (any detour: 23) | shortcuts: 15 on path (15 with detours)
+  gain  52 (opt  52)  (12,34) -> (15,31)  routes 1: spawn->g10(16,29)
+  gain  42 (opt  42)  (12,29) -> (15,26)  routes 1: spawn->g12(16,24)
+  gain  32 (opt  32)  (12,24) -> (15,21)  routes 1: spawn->g14(16,19)
+  gain  22 (opt  22)  (12,19) -> (15,16)  routes 1: spawn->g16(16,14)
+  gain   7 (opt  50)  (11,66) -> (12,69)  routes 6: g17(13,65)->g9(16,67) spawn->g1(16,48) spawn->g3(16,53) spawn->g5(16,58) ...
+== 00split 45x35 groups=32 routes=185 | path6: 33 (any detour: 33) | shortcuts: 2 on path (2 with detours)
+  gain  17 (opt  17)  (6,9) -> (3,12)  routes 2: spawn->g4(2,16) spawn->g8(4,12)
+  gain  15 (opt  24)  (10,3) -> (13,6)  routes 31: spawn->altar spawn->g31(30,12) spawn->g17(28,15) spawn->g1(36,14) ...
+== 00stampede 60x50 groups=13 routes=67 | path6: 0 (any detour: 0) | shortcuts: 0 on path (0 with detours)
+== 00swirl 45x30 groups=22 routes=129 | path6: 19 (any detour: 32) | shortcuts: 9 on path (13 with detours)
+  gain  24 (opt  24)  (14,3) -> (17,6)  routes 2: g16(13,2)->altar altar->g16(13,2)
+  gain  24 (opt  24)  (30,25) -> (27,22)  routes 3: g17(31,27)->altar altar->g17(31,27) spawn->g17(31,27)
+  gain  15 (opt  20)  (25,5) -> (27,2)  routes 4: spawn->g4(5,8) g14(19,1)->altar spawn->g2(3,13) altar->g12(31,2)
+  gain  12 (opt  19)  (17,27) -> (18,24)  routes 2: g15(25,28)->altar altar->g13(13,27)
+  gain  10 (opt  10)  (30,3) -> (27,6)  routes 1: g12(31,2)->altar
+== 01big_world 100x100 groups=24 routes=143 | path6: 45 (any detour: 59) | shortcuts: 24 on path (35 with detours)
+  jump-only groups (no walking route): g0(28,22) g1(71,77) g2(53,28) g3(46,71)
+  gain  59 (opt  59)  (43,10) -> (40,7)  routes 1: spawn->g14(33,7)
+  gain  54 (opt  54)  (38,15) -> (35,12)  routes 1: altar->g14(33,7)
+  gain  54 (opt  54)  (60,83) -> (62,86)  routes 2: altar->g15(66,92) altar->g21(92,98)
+  gain  45 (opt  54)  (72,86) -> (69,83)  routes 2: g15(66,92)->altar g15(66,92)->g11(59,65)
+  gain  45 (opt  54)  (27,13) -> (30,16)  routes 2: g14(33,7)->altar g14(33,7)->g10(40,34)
+== 01boss_battle 50x41 groups=31 routes=124 | path6: 15 (any detour: 15) | shortcuts: 0 on path (1 with detours)
+  jump-only groups (no walking route): g1(42,39) g11(8,39) g13(45,23) g15(8,34) g18(27,23) g20(49,25) g22(16,28) g24(37,25) g26(0,37) g28(37,40) g3(5,25) g30(38,31) g5(8,23) g7(46,34) g9(28,27)
+== 01broken_curve 40x40 groups=22 routes=129 | path6: 14 (any detour: 21) | shortcuts: 12 on path (14 with detours)
+  gain  14 (opt  14)  (31,21) -> (32,24)  routes 2: spawn->g5(33,26) altar->g5(33,26)
+  gain  14 (opt  14)  (21,3) -> (18,0)  routes 1: spawn->g12(3,2)
+  gain  14 (opt  14)  (34,9) -> (31,12)  routes 1: g10(36,4)->altar
+  gain  14 (opt  14)  (4,27) -> (7,24)  routes 2: g11(3,35)->altar altar->g11(3,35)
+  gain  11 (opt  11)  (26,7) -> (25,10)  routes 2: spawn->g2(30,14) spawn->altar
+== 01concentrated_wealth 61x61 groups=11 routes=67 | path6: 25 (any detour: 25) | shortcuts: 13 on path (13 with detours)
+  gain  84 (opt 101)  (12,23) -> (15,26)  routes 4: spawn->g2(59,59) spawn->g4(1,59) spawn->g6(30,47) spawn->g10(17,43)
+  gain  71 (opt  71)  (14,19) -> (17,22)  routes 5: spawn->g7(26,30) spawn->altar spawn->g0(30,30) g1(1,1)->altar ...
+  gain  63 (opt  64)  (42,43) -> (39,40)  routes 1: g2(59,59)->altar
+  gain  47 (opt  47)  (32,15) -> (29,18)  routes 1: g5(30,13)->altar
+  gain  47 (opt  47)  (28,45) -> (31,42)  routes 1: g6(30,47)->altar
+== 01corridors 51x40 groups=12 routes=73 | path6: 24 (any detour: 24) | shortcuts: 12 on path (12 with detours)
+  gain  28 (opt  28)  (8,18) -> (5,18)  routes 2: g5(9,19)->g4(5,19) g4(5,19)->g5(9,19)
+  gain  28 (opt  28)  (44,18) -> (41,18)  routes 2: g11(45,19)->g10(41,19) g10(41,19)->g11(45,19)
+  gain  28 (opt  28)  (45,18) -> (48,18)  routes 2: g11(45,19)->g2(50,19) g2(50,19)->g11(45,19)
+  gain  28 (opt  28)  (40,18) -> (37,18)  routes 2: g10(41,19)->g9(37,19) g9(37,19)->g10(41,19)
+  gain  28 (opt  28)  (36,18) -> (33,18)  routes 2: g9(37,19)->g8(32,19) g8(32,19)->g9(37,19)
+== 01elk_arena 50x50 groups=29 routes=147 | path6: 6 (any detour: 20) | shortcuts: 2 on path (11 with detours)
+  gain  14 (opt  14)  (5,35) -> (8,38)  routes 4: spawn->g8(10,42) altar->g8(10,42) altar->g16(17,48) spawn->g16(17,48)
+  gain  14 (opt  14)  (44,12) -> (41,9)  routes 2: altar->g7(39,7) altar->g15(32,1)
+  gain   5 (opt  14)  (7,44) -> (4,46)  routes 1: g8(10,42)->g18(5,32)
+  gain   5 (opt  14)  (42,5) -> (45,3)  routes 1: g7(39,7)->g17(44,17)
+  gain   5 (opt   6)  (21,22) -> (18,19)  routes 2: altar->g11(23,3) altar->g23(17,13)
+== 01fracture 61x71 groups=28 routes=165 | path6: 39 (any detour: 67) | shortcuts: 7 on path (29 with detours)
+  jump-only groups (no walking route): g0(13,32) g1(47,38)
+  gain  29 (opt 107)  (21,42) -> (19,45)  routes 16: spawn->g17(20,46) altar->g17(20,46) g17(20,46)->altar g17(20,46)->g19(12,42) ...
+  gain  27 (opt  65)  (41,28) -> (38,25)  routes 8: altar->g16(40,24) g16(40,24)->altar altar->g10(2,33) altar->g12(15,24) ...
+  gain  16 (opt  16)  (41,23) -> (44,26)  routes 1: g16(40,24)->g18(48,28)
+  gain  11 (opt  11)  (19,48) -> (21,51)  routes 1: g17(20,46)->g5(25,60)
+  gain  11 (opt  11)  (41,22) -> (38,19)  routes 1: g16(40,24)->g4(35,10)
+== 01gold_rush 31x31 groups=15 routes=83 | path6: 15 (any detour: 15) | shortcuts: 4 on path (4 with detours)
+  gain  30 (opt  32)  (3,16) -> (6,19)  routes 3: spawn->g12(5,25) spawn->g10(16,27) spawn->g14(27,22)
+  gain  21 (opt  21)  (5,14) -> (8,12)  routes 10: spawn->g7(12,15) spawn->g3(13,16) spawn->g1(13,14) spawn->g5(15,18) ...
+  gain   9 (opt   9)  (7,7) -> (10,10)  routes 1: g13(3,8)->g4(17,14)
+  gain   9 (opt   9)  (23,20) -> (20,17)  routes 1: g14(27,22)->g3(13,16)
+== 01hooks 31x31 groups=12 routes=65 | path6: 0 (any detour: 0) | shortcuts: 0 on path (0 with detours)
+== 01islands 60x60 groups=46 routes=245 | path6: 80 (any detour: 82) | shortcuts: 1 on path (37 with detours)
+  jump-only groups (no walking route): g10(38,39) g11(21,20) g12(28,17) g13(31,42) g14(23,17) g15(36,42) g18(47,20) g19(12,39) g20(24,39) g21(35,20) g22(16,16) g23(43,43) g24(15,22) g25(44,37) g26(12,26) g27(47,33) g30(40,15) g31(19,44) g32(40,24) g33(19,35) g34(42,29) g35(17,30) g42(21,25) g43(38,34) g8(32,12) g9(27,47)
+  gain  19 (opt  19)  (8,26) -> (11,27)  routes 2: g2(4,30)->altar altar->g2(4,30)
+== 01shortcut 40x40 groups=21 routes=125 | path6: 56 (any detour: 76) | shortcuts: 14 on path (21 with detours)
+  jump-only groups (no walking route): g7(16,6) g8(16,33)
+  gain  98 (opt  98)  (23,29) -> (26,26)  routes 15: spawn->g6(31,27) spawn->altar altar->g4(12,25) altar->g20(16,28) ...
+  gain  98 (opt  98)  (34,37) -> (31,34)  routes 1: g10(39,39)->altar
+  gain  98 (opt  98)  (34,2) -> (31,5)  routes 1: g9(39,0)->altar
+  gain  94 (opt  98)  (26,13) -> (23,10)  routes 4: altar->g3(12,14) altar->g19(16,11) altar->g9(39,0) altar->g11(1,2)
+  gain  92 (opt  92)  (23,29) -> (26,31)  routes 1: spawn->g16(27,33)
+== 01starfish 50x50 groups=16 routes=97 | path6: 0 (any detour: 0) | shortcuts: 0 on path (0 with detours)
+== 01starvation 80x80 groups=14 routes=79 | path6: 37 (any detour: 43) | shortcuts: 15 on path (17 with detours)
+  gain 155 (opt 155)  (4,51) -> (1,54)  routes 2: spawn->g8(4,73) spawn->g0(35,76)
+  gain 105 (opt 105)  (8,55) -> (11,58)  routes 4: spawn->g1(44,76) spawn->g9(75,73) spawn->g4(64,25) spawn->g7(53,15)
+  gain  98 (opt  98)  (5,46) -> (8,43)  routes 1: spawn->g12(15,41)
+  gain  66 (opt  66)  (19,27) -> (16,24)  routes 7: spawn->g3(15,25) spawn->g6(26,15) spawn->g2(39,16) spawn->altar ...
+  gain  25 (opt  25)  (41,72) -> (38,72)  routes 4: g1(44,76)->g0(35,76) g0(35,76)->g1(44,76) g0(35,76)->g9(75,73) g1(44,76)->g8(4,73)
+== 01the_farm 50x40 groups=28 routes=169 | path6: 13 (any detour: 23) | shortcuts: 4 on path (8 with detours)
+  gain  12 (opt  13)  (8,13) -> (6,16)  routes 3: spawn->g26(1,19) spawn->g14(2,24) spawn->g5(10,18)
+  gain   6 (opt   6)  (27,21) -> (30,18)  routes 2: altar->g13(32,17) altar->g4(32,12)
+  gain   6 (opt   6)  (22,21) -> (19,18)  routes 6: altar->g12(17,17) altar->g10(13,7) altar->g9(24,1) altar->g7(10,2) ...
+  gain   6 (opt   6)  (28,20) -> (25,17)  routes 2: altar->g11(36,7) altar->g8(39,2)
+  gain   5 (opt   6)  (34,8) -> (31,11)  routes 1: g11(36,7)->altar
+== 01yellow_brick_road 40x30 groups=28 routes=167 | path6: 0 (any detour: 0) | shortcuts: 0 on path (0 with detours)
+
+## Classement (python3 scripts/tp/summary.py docs/sprint2/data/tp-shortcuts.txt)
+carte                  taille  groupes  raccourcis  trajets>=6  meilleur gain  groupes par saut seulement
+01big_world            100x100   24        24     45/143         59            4
+00great_wall           50x40     17        24     63/101         29            0
+00road_of_riches       40x40     51        22    121/293        118            0
+01starvation           80x80     14        15     37/79         155            0
+00rushbait_v2          30x80     18        15     18/109         52            0
+01shortcut             40x40     21        14     56/125         98            2
+01concentrated_wealth  61x61     11        13     25/67          84            0
+00gemfight             30x30     19        12     33/111         30            0
+01corridors            51x40     12        12     24/73          28            0
+01broken_curve         40x40     22        12     14/129         14            0
+00rows                 50x50      9        11     20/53          35            0
+00lost_world           35x31     34        10     19/197         24            0
+00swirl                45x30     22         9     19/129         24            0
+00reverse_spiral       30x30     14         8     16/85         102            0
+01fracture             61x71     28         7     39/165         29            2
+00gem_fields           50x40     18         6     15/109         31            0
+00ambush               100x100   12         6     20/69          27            2
+00quadrants            45x45     21         6     27/127         22            1
+00pilgrimage           50x65     23         5     14/121        107            0
+01gold_rush            31x31     15         4     15/83          30            0
+01the_farm             50x40     28         4     13/169         12            0
+00contest              50x50     14         4      4/73          10            0
+00interlock            40x40     14         4      4/81           8            0
+00split                45x35     32         2     33/185         17            0
+01elk_arena            50x50     29         2      6/147         14            0
+00collision            41x41     20         2      2/115         10            0
+01islands              60x60     46         1     80/245         19           26
+00corners              71x71     30         1      1/175          9            0
+00expanse              80x80     24         1      1/137          9            0
+00eight                41x30      8         0      0/49           0            0
+00elkring              30x30     10         0      0/61           0            0
+00fragment             30x30      6         0      0/37           0            0
+00lanes                90x30     42         0      0/247          0            0
+00monolith             50x50     20         0      0/117          0            0
+00packs                31x31      8         0      0/49           0            0
+00stampede             60x50     13         0      0/67           0            0
+01boss_battle          50x41     31         0     15/124          0           15
+01hooks                31x31     12         0      0/65           0            0
+01starfish             50x50     16         0      0/97           0            0
+01yellow_brick_road    40x30     28         0      0/167          0            0
