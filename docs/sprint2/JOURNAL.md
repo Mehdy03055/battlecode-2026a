@@ -34,6 +34,7 @@ Tenu par Claude pour Dorian et l'équipe. Les entrées sont datées (heure de Pa
 - 23/10 11h35 : **nouvelle référence non classée** : 5 des 8 équipes du plan ont changé de bot ; les 16 groupes joués ce matin avec v66 (jeu 3 : 4/40 ; jeu ciblé : 3/40) servent de référence aux candidats (E35). **`tune-focus`** (`002c3fc`) livré : cible commune dans l'octet 6 ; en local, 80 % des coups sur la cible commune, escouades qui retrouvent leur cible, morts face aux champions 3,92 contre 4,26 pour 10 combats, kills inchangés.
 - 23/10 11h45 : **`tune-prism` livré en deux constructions** (E36 ; sur `tune-focus` et sur v66) : Prism drafté en premier partout, Santé seulement, prend les captures et garde ses gemmes jusqu'à 300, la victoire ou la fin ; les autres déposent par petits paquets. Local : sac moyen de 201-210 gemmes au plus par partie, Prism meurt moins que les autres (1,3-1,6 contre 1,8-2,0 par champion). Aucune API ne permet de passer des gemmes à un allié. Remarque : sur 01boss_battle, en local, v66 ne dépose presque rien (v62 : 574) : à examiner.
 - **Prochaine étape** : Dorian teste `tune-focus` sur les 16 groupes de référence, puis `tune-prism` (sur `tune-focus` s'il marche, sinon `tune-prism-v66`).
+- 23/10 15h00 : **cartes à loups** (partie 9, E37 à E41). Classement des 37 cartes d'après les experts : **loups** 00rows, 00gemfight, 00monolith, 00collision, 01gold_rush, 00lanes ; mixtes 00quadrants, 00pilgrimage, 01yellow_brick_road, 01starfish, 00reverse_spiral, 00split, 00expanse, 00swirl ; élans ailleurs (`docs/sprint2/data/map-types.txt`). Un groupe loups + amas rend presque autant qu'un élan par round de champion pour quatre fois moins de dégâts. Au serveur, 00collision et 00monolith se perdent aux combats, 00rows au rythme. **`tune-wolf`** (`1da72e3`, sur `tune-pf-los`) : meutes à un ou deux champions, dégâts loup après loup, pas de ralliement pour un troisième, dépôts à la taille des experts, sur 5 cartes (00lanes retirée, elle recule) ; local **26 → 33 victoires sur 40** sur ces cartes (marges 28 / 12, p ≈ 0,006, gemmes +10 %), Prism ne coûte rien (variante sans Prism : 33 aussi). Les autres cartes ne peuvent pas rester identiques à la partie près (tout changement du code déplace le carburant), contrôle statistique neutre. Jeu non classé 4 « loups » prêt (E41).
 
 ## 1. Les patchs 1.0.0 à 1.0.2 et ce qu'ils changent
 
@@ -375,6 +376,7 @@ Chaque livraison : `cambc bundle BOT --output work/submit/BOT.zip` et une note d
 | 22/10 00h45 | **v66 = `tune-recall-c`** (`e3598e2`, `tune-recall-c-e3598e2.zip`) | E31 : comme E30 sans la fiche 00collision (fiche de v65) | 00collision identique à v65 + correction, 36 autres cartes identiques à E30 | jeu 3 + jeu ciblé 00rows / 00elkring (lancés le 23/10) ; **classé : −0,3 ± 1,8 sur 1 030 parties, v66 − v62 +1,2 ± 3,7** | note : `tune-recall-c e3598e2: v65 + camps marked awake after our own hits (refresh), centre-cluster ring on 00packs, no gold loop on 00contest.` |
 | 23/10 11h35 | `tune-focus` (`002c3fc`, `tune-focus-002c3fc.zip`) | E35 : v66 + cible commune (octet 6 = 250 + k) ; **changement global** | 80 % des coups sur la cible commune ; morts face aux champions 3,92 contre 4,26 pour 10 combats ; kills inchangés | les 16 groupes de référence de v66 | note : `tune-focus 002c3fc: v66 + shared focus target in byte 6 (250 + enemy index) written by the first champion in contact with an ally near; squad targets kept and given back.` |
 | 23/10 11h45 | `tune-prism` / `tune-prism-v66` (`61599bd`) | E36 : Prism porteur, sur `tune-focus` / sur v66 ; **changement global** | sac moyen 201 / 210 gemmes au plus ; Prism meurt moins que les autres ; 720 / 703 gemmes déposées contre 670 | les 16 groupes de référence de v66 | notes dans E36 |
+| 23/10 15h00 | `tune-wolf` (`1da72e3`, `tune-wolf-1da72e3.zip`) | E40 : `tune-pf-los` + meutes à un ou deux champions, modèle séquentiel, pas de ralliement pour un troisième, dépôts des experts, sur 00rows, 00collision, 00monolith, 00gemfight, 01gold_rush | sur ces 5 cartes 26 → 33 / 40, marges 28 / 12 (p ≈ 0,006), gemmes +10 % ; 31 autres cartes : bruit (199 → 194) | jeu 4 « loups » (E41), après sa référence | note dans E40 ; réserve `tune-wolf-np` (sans Prism sur ces cartes) |
 | 22/10 00h55 | `tune-fight` (`2c0304e`, `tune-fight-2c0304e.zip`) | E32 : `tune-recall-c` + décrochage 1,0 / 0,9, engagement 1,3 / 1,15, sortie sur deux tours de dégâts ; **changement global** | **pire** : morts face aux champions 16,8 contre 14,6, kills 8,2 contre 11,2, victoires 24 contre 35 sur 74 | – | **non livré** (proposition : ne pas le tester tel quel) |
 
 ### E11 · 25 autres cartes · le draft vvm ailleurs (21/10 12h45)
@@ -1084,7 +1086,7 @@ cambc bundle tune-prism-v66 --output work/submit/tune-prism-v66-61599bd.zip  # s
 
 ## 9. Cartes à loups (demande de Dorian du 23/10 après-midi, base `tune-pf-los`)
 
-### E37 · élans ou loups : classement des 37 cartes (23/10 16h00)
+### E37 · élans ou loups : classement des 37 cartes (23/10 14h20)
 - **Méthode** (`python3 scripts/sprint2/map_types.py`, sortie `docs/sprint2/data/map-types.txt`) : part des gemmes des experts (gagnants ≥ 1 850, patch 1.0.2, `TYPES.txt`) prise sur des groupes à loups (loups + amas de gemmes, ou loups seuls) ; **« loups » à 40 % ou plus, « mixte » de 25 à 40 %**, sinon le type dominant. Nos parts : toutes les lignes « us ranked » de `TYPES.txt` réunies ; nos non classés : `unranked-v6*-results.txt`. Rendement : groupes de notre moitié (plus près de notre spawn à pied), temps de kill à 60 de dégâts par champion et par round, 5 rounds de capture, marche depuis le groupe voisin le plus proche (BFS, murs et trous), dégâts subis en tuant les monstres l'un après l'autre.
 - **Cartes à loups (6)** : 00rows 81 %, 00gemfight 62 %, 00monolith 62 %, 00collision 51 %, 01gold_rush 50 % (le reste : monolithe), 00lanes 44 %. **Mixtes (8)** : 00quadrants 33 %, 00pilgrimage 31 %, 01yellow_brick_road 31 %, **01starfish 30 %**, 00reverse_spiral 29 %, **00split 28 %**, 00expanse 25 %, 00swirl 25 % (01starfish et 00split s'ajoutent à la liste de Dorian). Amas : 00packs (62 % d'amas seuls), 01starvation (50 %) ; monolithe : 00contest ; les 20 autres : élans.
 - **Les loups des experts sont des loups avec amas** : 00rows 62 % (loups + amas) + 19 % (loups seuls) + 19 % monolithe ; 00monolith 51 + 11 ; 00collision 45 + 6 ; 01gold_rush 50 + 0 et **50 % sur le monolithe** ; 00lanes 30 + 14. Les loups seuls ne pèsent que sur 00rows (19 %) et 00lanes (14 %).
@@ -1105,7 +1107,7 @@ cambc bundle tune-prism-v66 --output work/submit/tune-prism-v66-61599bd.zip  # s
 - **Non classés** (8 parties par version, v66 / v67 / v68) : 00rows 2 / 1 / 2 (≈ 790 gemmes contre 1 020), **00monolith 0 / 1 / 0 (385 à 656 contre ≈ 1 040)**, **00collision 0 / 0 / 0 (40 à 128 gemmes contre ≈ 1 030)** : sur 00collision, nous ne déposons presque rien.
 - Lecture : sur les cartes à loups, ce n'est pas le choix des loups qui manque mais le rythme (00collision), le monolithe (00rows, 01gold_rush) et, sur 00monolith, la fiche (à vérifier, E38).
 
-### E38 · diagnostic de 00collision, 00monolith, 00rows (et des trois autres cartes à loups) (23/10 16h40)
+### E38 · diagnostic de 00collision, 00monolith, 00rows (et des trois autres cartes à loups) (23/10 14h25)
 - **Reconnaissance** : `tactics.cpp` attend 00monolith à 22 groupes, la carte en a 20 depuis 1.0.0 : la fiche ne s'applique pas, **mais elle est vide** (aucun réglage) ; le draft de la clé à 20 groupes existe (E06) mais `tune-prism` / `tune-pf-los` draftent Prism partout. Rien n'est perdu par la reconnaissance. 00rows (50×50, 9) et 00collision (41×41, 20) sont reconnues ; 00gemfight (30×30, 19) et 01gold_rush (31×31, 15) n'ont pas de fiche ; les scripts enregistrés sont coupés avec le draft Prism.
 - **Rythme local de `tune-pf-los`** (`python3 scripts/sprint2/wolf_pace.py work/gauntlet/wolf-base` : 6 cartes × 4 adversaires × 2 paires, médianes) contre les experts (`docs/sprint2/data/experts/<carte>.txt`) :
 
@@ -1124,8 +1126,60 @@ cambc bundle tune-prism-v66 --output work/submit/tune-prism-v66-61599bd.zip  # s
   - Les experts prennent le monolithe sur 00rows (19 %) et 01gold_rush (50 %) ; nous 0 et 75 gemmes par partie.
 - **Au serveur, le problème de 00collision et 00monolith n'est pas le rythme** : non classé de v68, 00collision 0 / 8 avec **0 à 187 gemmes** (adversaires 864 à 1 101), 00monolith 0 / 8 (159 à 726) ; classé : 20 morts par partie sur 00collision contre 2 pour les experts (`experts/00collision.txt`), 14 sur 00monolith contre 4. **Nos champions se font tuer et perdent leur sac** (Prism porteur compris sur une carte à 3 champions). Sur 00rows (2 / 8, ≈ 790 contre 1 020 gemmes, morts faibles), c'est bien le rythme.
 
-### E39 · ce qui marchait sur les loups avant le patch (23/10 16h50)
+### E39 · ce qui marchait sur les loups avant le patch (23/10 14h28)
 - Historique (`git log --until=2026-10-20`) : v31 « déposer après chaque capture comme les meilleurs » ; v35 (rows) le capteur rentre faire ses achats juste après la capture ; v40-v42 scripts enregistrés de course sur rows (Shawn, 351 rounds) ; v47 abandon d'une capture qui n'aboutit pas ; v50 lanes plus audacieux (les meilleurs prennent 2 fois plus de groupes, nous mourions 1 fois par partie) ; v51 doctrine d'escouade sur packs et elkring ; v64 escouades sur ambush, eight, interlock ; 9d1db7f ouvertures d'escouade des experts (collision, packs, swirl) ; 53792dc rushbait-v2 (escouade, anneau sur 5 loups, dépôt 88 / 44 au bout du couloir) et swirl (escouade, boucle sur notre meute et les deux camps du centre).
 - **La mécanique d'avant le patch, sur les loups, c'était l'escouade entière en boucle courte** (`squad`, `cycle`, `cycleRing`), pas les binômes : rushbait-v2 « un loup toutes les 9-10 rounds avec toute l'équipe », packs « petits groupes de 2 loups travaillés par toute l'escouade (kill 17, trajet 8) ». Le bot dense de 00rows (`src/rows/`) faisait une variante utile : **un champion tient la capture (5 rounds) pendant que les autres partent nettoyer le groupe suivant**, et un champion à dégâts de zone boucle seul sur la meute la plus proche.
 - Ce qui ne se transpose pas : les seuils (loups à 22 gemmes, dépôt 88 / 44), les scripts (empreintes cassées depuis 1.0.0, draft étranger). Les experts de 1.0.2 confirment l'escouade unique sur 00rows, 00collision, 01gold_rush (E38) et le partage sur 00monolith, 00lanes, 00gemfight.
 - **Conséquence pour `tune-wolf`** : la demande (binômes ou solos sur les meutes, pas de ralliement à 3) colle aux cartes partagées (00monolith, 00lanes, 00gemfight) et au défaut de modèle trouvé sur 00rows (ralliement inutile) ; sur 00rows, 00collision et 01gold_rush les experts restent groupés. La mesure locale tranchera carte par carte (E40).
+
+### E40 · `tune-wolf` : meutes en binôme ou en solo sur les cartes à loups (23/10 14h55)
+- **Hypothèse** : sur les cartes à loups, le bot rallie trois champions sur une meute de trois loups (son modèle de dégâts compte les trois loups vivants jusqu'à la fin) et attend des réapparitions ; une meute à un ou deux champions, avec des dégâts comptés loup après loup, rend du temps de farm.
+- **Changement** (`bots/tune-wolf` = `tune-pf-los` `c1ece73` + un drapeau `Tactics::wolfPairs`, commit `1da72e3`), seulement sur les cartes classées « loups » (E37) : **00rows, 00collision, 00monolith, 00gemfight, 01gold_rush** (fiches `rows`, `collision`, `monolith` avec la clé à 20 groupes, et deux nouvelles fiches `gemfight` et `goldrush`) :
+  1. choix du groupe (`pickGroup`) : un groupe de loups (sans élan, golem ni monolithe) prend un ou deux champions, jamais un troisième ; dégâts subis = modèle séquentiel (`killDamage`, les loups meurent l'un après l'autre) au lieu de « tous vivants jusqu'au bout » ;
+  2. ralliement (`farm`) : deux champions présents attaquent la meute sans attendre de troisième ; seul, le champion attend un partenaire si le modèle séquentiel l'exige ;
+  3. dépôt à la taille médiane des experts (rows 26, collision 22, monolith 27, gemfight 26, gold_rush 11 ; moitié près d'un autel) ; avec Prism dans l'équipe, les autres gardent leur plafond de 30 / 12 ;
+  4. 00collision : l'escouade (`squad`) de la fiche est coupée (les binômes la remplacent) ;
+  5. trace `SET tactics <fiche> wolfPairs 1` au début de partie (152 lignes sur 40 parties : drapeau reconnu sur les 5 cartes).
+  - **00lanes en est retirée** : avec le drapeau, ses gemmes baissent de 35 à 47 % dans les quatre séries mesurées (deux constructions × deux variantes, 2 meilleures / 6 pires à chaque fois). Les autres cartes à loups gardent le drapeau.
+- **Deuxième variante `tune-wolf-np`** : la même chose, sans Prism sur ces 5 cartes : drafts des experts (`docs/sprint2/data/experts/<carte>.txt`), Heart of Ruin remplacé (son dash n'est pas joué par ce bot) : rows Vendetta, Vesper Vale, Marcella, Ryth ; collision Vesper Vale, Ryth, Ren ; monolith Vesper Vale, Ryth, Marcella, Vendetta, Varg ; gemfight Vesper Vale, Ryth, Ren, Marcella ; gold_rush Vesper Vale, Vendetta, Marcella.
+- **Mesure locale** (`scripts/pf/run.py`, `scripts/pf/pool2.py`, contre `tune-recall-c`, `tune-cand1`, `hard-model-economic`, `tune-imit-hor`, 2 côtés ; parties appariées avec `tune-pf-los`, `work/pf/`) :
+
+| 8 parties par carte | `tune-pf-los` | `tune-wolf` | marges meilleures / pires | gemmes | `tune-wolf-np` | marges | gemmes |
+|---|---|---|---|---|---|---|---|
+| 00rows | 5 | 6 | 7 / 1 | 7 267 → 7 706 | 5 | 5 / 3 | 7 902 |
+| 00collision | 5 | **7** | 6 / 2 | 6 596 → 7 887 | **7** | 5 / 3 | 7 703 |
+| 00monolith | 4 | **6** | 6 / 2 | 6 287 → 7 280 | **7** | 7 / 1 | 7 918 |
+| 00gemfight | 7 | 8 | 4 / 4 | 8 078 → 8 297 | 8 | 5 / 3 | 8 180 |
+| 01gold_rush | 5 | 6 | 5 / 3 | 6 375 → 6 949 | 6 | 3 / 5 | 6 329 |
+| **5 cartes (40 parties)** | **26** | **33** | **28 / 12 (p ≈ 0,006)** | **+10,2 %** | **33** | 25 / 15 (p ≈ 0,06) | +9,9 % |
+
+  - Par partie, sur ces 5 cartes : rounds de ralliement 39 → 16, attente de réapparition 186 → 101 ; nos morts 4,2 → 3,6, celles des adversaires 17,9 → 19,3. Erreurs du bot : 13 → 47, toutes de la classe connue « assist, engine error 5 », qui varie de 13 à 100 d'une série à l'autre (E32) ; aucune nouvelle classe.
+  - **Prism ou pas** : `tune-wolf-np` contre `tune-wolf` sur ces 5 cartes : 33 / 33 victoires, marges 17 / 22, gemmes −0,2 %. **Prism ne coûte rien ici** : on garde `tune-wolf` (avec Prism), comme le prévoit la consigne ; `tune-wolf-np` reste en réserve.
+  - **Les cartes à élans ne peuvent pas rester identiques à la partie près** : le moteur est déterministe (une copie exacte de `tune-pf-los` rejoue les mêmes parties, binaire identique), mais **tout changement du code, même un aiguillage vide d'une ligne par tour dans `main.cpp`, fait diverger 9 parties sur 12** : les tours sont limités par le carburant (la boucle de `pickGroup` s'arrête sous 25 000, la vue par lignes de vue de `tune-pf-los` coûte cher), donc quelques instructions de plus déplacent un choix de groupe dès les premiers rounds. Sur ces cartes, le code de `tune-wolf` prend exactement les mêmes décisions que `tune-pf-los` (branche à part, drapeau lu une fois à l'initialisation), et le contrôle est statistique : **31 autres cartes, 248 parties : 199 → 194 victoires, marges 55 / 71 (p ≈ 0,15 bilatéral)** ; une première construction de même sens donnait 199 → 199 et 71 / 79. C'est le bruit d'un changement de binaire (une carte isolée bouge de ±3 victoires sur 8, 00corners 7 → 4 ici, 7 → 6 dans la première construction). 00lanes sans le drapeau : 7 → 8.
+  - Réserve : le local ne prédit pas le serveur. Au serveur, 00collision et 00monolith se perdent surtout aux combats (E38) ; `tune-wolf` n'y change rien.
+- **Décision proposée** : `tune-wolf` passe la règle (il gagne sur ses cartes : victoires, écart de gemmes, test des signes) ; à tester au non classé (jeu 4, E41) avant tout classé.
+
+```sh
+cambc bundle tune-wolf --output work/submit/tune-wolf-1da72e3.zip
+```
+
+  Note : `tune-wolf 1da72e3 (on tune-pf-los c1ece73): on 00rows, 00collision, 00monolith, 00gemfight, 01gold_rush, wolf packs taken by one or two champions (sequential damage, no rally for a third), experts' deposit size; local 26 -> 33 / 40 there.`
+  Réserve : `cambc bundle tune-wolf-np --output work/submit/tune-wolf-np-1da72e3.zip`, note : `tune-wolf-np 1da72e3: tune-wolf + the experts' drafts without Prism on its five wolf maps.` Retour : resoumettre le ZIP de la version active (`tune-pf-los`).
+- Temps local : environ 35 minutes (8 séries de 48 parties, 3 séries de 296, contrôles d'identité).
+
+### E41 · jeu non classé « loups » (23/10 15h00)
+- **Jeu 4** (`docs/sprint2/unranked-plan.md`) : `00rows,00collision,00monolith,00gemfight,01gold_rush` (00lanes remplacée par 01gold_rush : `tune-wolf` ne change pas 00lanes, E40), les 8 équipes du plan, côtés `a,b,a,b,a` (équipes 1, 3, 5, 7) et `b,a,b,a,b` (2, 4, 6, 8) : 8 groupes, 40 parties, chaque carte 4 fois de chaque côté.
+- **Deux passages** : la version active d'abord (référence, 8 groupes), puis `tune-wolf` une fois soumis (8 groupes) ; ne rien soumettre entre les deux.
+
+```sh
+W=00rows,00collision,00monolith,00gemfight,01gold_rush
+for t in 695ddbdf-afd9-43bf-9988-2a98fdb0f750 292625c5-0f3a-49f0-a08a-9757b8f58658 2de3fa1c-2f18-4911-9d0d-c282886b9b34 0c75a4f1-2e92-48e4-b1c1-384ddad80450; do
+  cambc match-groups create $t --maps $W --sides a,b,a,b,a
+done
+for t in c877bb23-a84a-4989-bd01-a88511d92cae d9124ac1-e2c0-40ca-ba01-6297618af1dd d4f3c646-d772-4f2c-805f-2d1e35337946 58cf3e57-7f17-4712-903c-88b3a27eb79d; do
+  cambc match-groups create $t --maps $W --sides b,a,b,a,b
+done
+```
+
+- Lecture : `python3 scripts/sprint2/unranked.py --since <début de la référence> --split <heure de soumission de tune-wolf>` ; paires par équipe, carte et côté, test des signes et écart de gemmes ; écarter une équipe dont la version change entre les deux passages. Repère : v68 avait 2 / 8 sur 00rows, 0 / 8 sur 00collision et 00monolith (0 à 187 et 159 à 726 gemmes).
+- Quota : 16 groupes pour les deux passages (fenêtre glissante de 24 heures, 50 groupes).
