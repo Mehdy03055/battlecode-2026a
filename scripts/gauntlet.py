@@ -6,7 +6,7 @@ pairs: one game with our bot as team A and one as team B. Engine 0.0.3 draws a f
 repeated pairs are different games.
 
 Usage:
-  python scripts/gauntlet.py run BOT [--opponents wolves-v68 wolves-v14 ...] [--maps elkring corners ...]
+  python scripts/gauntlet.py run BOT [--opponents wolves-v68 wolves-v14 ...] [--maps 00rows 01big-world ...] [--pool DIR]
                                      [--pairs 2] [--jobs 4] [--tag NAME]
   python scripts/gauntlet.py report work/gauntlet/NAME [work/gauntlet/OTHER]
 
@@ -25,9 +25,11 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-POOL = ROOT / 'work' / 'pool'
+# Current map pool: the newest maps/pool-YYYY-MM-DD folder (team convention), else work/pool.
+_pools = sorted((ROOT / 'maps').glob('pool-*'))
+POOL = _pools[-1] if _pools else ROOT / 'work' / 'pool'
 OUT = ROOT / 'work' / 'gauntlet'
-DEFAULT_OPPONENTS = ['wolves-v68', 'wolves-v14', 'hard-model-economic', 'hard-model-focus-leashed']
+DEFAULT_OPPONENTS = ['tune-recall-c', 'tune-focus', 'tune-wolf', 'wolves-alex']
 
 
 def cli():
@@ -57,6 +59,9 @@ def z_better(k1, n1, k2, n2):
 
 
 def run(a):
+    global POOL
+    if a.pool:
+        POOL = Path(a.pool).resolve()
     maps = a.maps or sorted(p.stem for p in POOL.glob('*.map26a'))
     missing = [m for m in maps if not (POOL / f'{m}.map26a').exists()]
     if missing:
@@ -176,6 +181,7 @@ def main():
     r.add_argument('--pairs', type=int, default=2, help='pairs (A+B games) per opponent and map')
     r.add_argument('--jobs', type=int, default=max(1, (os.cpu_count() or 4) // 2))
     r.add_argument('--tag')
+    r.add_argument('--pool', help='folder of .map26a files (default: newest maps/pool-*)')
     p = sp.add_parser('report')
     p.add_argument('dirs', nargs='+')
     a = ap.parse_args()
