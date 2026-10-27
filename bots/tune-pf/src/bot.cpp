@@ -471,7 +471,10 @@ void Bot::shop() {
         std::array<int, 21> required{};
         int pick = -1;
         for (int i = 0; pick < 0 && i < 40; ++i) {
-            const Step st = i < int(plan.size()) ? plan[i] : tail[(i - plan.size()) % tail.size()];
+            // Guarded modulo: built with cambc 4.0.0, tune-recall-c trapped here (integer divide by zero) on every
+            // shop turn although tail is never empty; the 3.0.5 toolchain built the same code without the trap.
+            const std::size_t tn = tail.size();
+            const Step st = i < int(plan.size()) ? plan[i] : (tn ? tail[std::size_t(i - int(plan.size())) % tn] : plan.back());
             const int k = st.family * 3 + st.stat;
             required[k] += 5;
             if (owned[k] < required[k]) pick = k;
